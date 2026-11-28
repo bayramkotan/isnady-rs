@@ -22,7 +22,7 @@ const SUNNI_FILTERS = [["sahih", "sahih"], ["hasan", "hasan"], ["daif", "da'if"]
 const SHIA_FILTERS = [["imami-sahih", "sahih"], ["imami-hasan", "hasan"], ["muwaththaq", "muwaththaq"], ["imami-daif", "da'if"], ["imami-ungraded", "not graded"]];
 const DIRECT = "no chain: the compiler gives the words without the narrators between";
 const BORROWED_PROBLEM = "the chain of the hadith before it (\"from him\" / \"with this chain\")";
-const TO_US = new Set(["haddathana", "haddathani", "akhbarana", "akhbarani", "anba'ana", "anba'ani", "sami'tu", "qara'tu 'ala", "bare"]);
+const TO_US = new Set(["haddathana", "haddathani", "akhbarana", "akhbarani", "anba'ana", "anba'ani", "sami'tu", "qara'tu 'ala", "bare", "rawaytuhu"]);
 const SHIA_COLOR = { 1: 2, 2: 4, 3: 5, 4: 9 };
 
 const SEARCH = {

@@ -602,6 +602,7 @@
    "qala": "{name} said",
    "qara'tu 'ala": "I read it to {name}",
    "quri'a 'ala": "it was read to {name}",
+   "rawaytuhu": "by his own road, from {name}",
    "sa'ala": "he asked {name}",
    "sa'altu": "I asked {name}",
    "sami'a": "he heard {name}",
@@ -625,6 +626,7 @@
    "qala": "Cited without saying how it was received (ta'liq): the compiler or a narrator quotes him, as al-Bukhari does after a tahwil (\"وقال ابن وهب\").",
    "qara'tu 'ala": "The narrator read the text back to the teacher ('ard).",
    "quri'a 'ala": "The text was read back to the teacher while the narrator listened.",
+   "rawaytuhu": "The compiler's own road to the man he names, as he gives it in his Mashyakha at the end of the book (al-Saduq in al-Faqih): his words, not the hadith's.",
    "sa'ala": "The narrator asked him and heard the answer from him: heard directly.",
    "sa'altu": "The narrator asked him and heard the answer from him: heard directly.",
    "sami'a": "Reports that the narrator heard it directly.",
@@ -690,6 +692,10 @@
     "قرئ على",
     "it was read to"
    ],
+   "rawaytuhu": [
+    "رويته عن",
+    "his own road, from"
+   ],
    "sa'ala": [
     "سأل",
     "asked"
@@ -724,6 +730,7 @@
    "I found it in the writing of {name}": "{name_gen} yazısında buldum",
    "I heard {name}": "{name_acc} işittim",
    "I read it to {name}": "{name_dat} okudum",
+   "by his own road, from {name}": "kendi yoluyla {name_abl}",
    "from {name}": "{name_abl}",
    "he asked {name}": "{name_dat} sordu",
    "he heard {name}": "{name_acc} işitti",
@@ -9307,7 +9314,7 @@
    "zaydi": "Zaydi"
   }
  },
- "parser_id": "isnady-isnad-16",
+ "parser_id": "isnady-isnad-17",
  "rijal": {
   "note_start": "^[بو]?(?:بتقديم|بتأخير|تقديم|تأخير|بالضم|بالفتح|بالكسر|بالسكون|الضم|الفتح|الكسر|همزة|بهمزة|الهمزة|ياء|فتح|ضم|كسر|سكون|تشديد|تخفيف|التشديد|التخفيف|تثقيل|التثقيل|الموحدة|موحدة|المعجمة|معجمة|معجمتين|المهملة|مهملة|مهملتين|مهملات|التحتانية|تحتانية|الفوقانية|فوقانية|المثناة|مثناة|المثلثة|مثلثة|نون|النون|راء|الراء|زاي|الزاي|فاء|الفاء|قاف|القاف|جيم|الجيم|حاء|خاء|دال|ذال|سين|شين|صاد|ضاد|طاء|ظاء|عين|غين|كاف|لام|ميم|هاء|واو|ياء|مصغر|مصغرا|مكبر|بالتصغير|بالتكبير|بوزن|بلفظ|وزن)$",
   "note_words": "^(?:و|ثم|بعدها|قبلها|آخره|وآخره|أوله|ثانيه|ثالثه|الأولى|الثانية|خفيفة|ثقيلة|مفتوحة|مضمومة|مكسورة|ساكنة|بعد|على|المشهور|الصحيح|وقيل|ويقال|أو|مثلها|كذلك|مخففة|مشددة|المضمومة|المفتوحة|المكسورة|الساكنة|الخفيفة|الثقيلة|المشددة|المخففة|المثقلة|الأخيرة|الأخرى|مضمومة|مفتوحة|مكسورة|مثقلة)$",

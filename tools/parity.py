@@ -331,6 +331,12 @@ CASES = [
     ["chain", "istibsar", "1:4"],
     ["chain", "istibsar", "1:8"],
     ["narrator", "حريز", "--tradition", "shia"],
+    # al-Saduq's roads from his Mashyakha drawn at the head of al-Faqih's chains (0.8.3, isnady-isnad-17): his first
+    # road, "بهذا الإسناد" as far as the man, the man named in both once
+    ["chain", "faqih", "8"],
+    ["chain", "faqih", "24"],
+    ["chain", "faqih", "137"],
+    ["chain", "faqih", "140"],
 ]
 
 TIME = re.compile(r" in \d+ ms")

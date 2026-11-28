@@ -3,8 +3,19 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
-## [Unreleased]
+## [0.8.3] — 2026-11-28
 
+- **As the Python isnady — al-Saduq's roads from his Mashyakha (Bayram, 2026-11-28: "Meşyeha").** In *al-Faqih* al-Saduq names only the
+  man he took a hadith from ("وروى حريز عن أبي عبد الله"); at the end of the book, in his Mashyakha, he gives his own
+  road to each of them ("وما كان فيه عن حريز بن عبد الله فقد رويته عن أبي … عن حريز"). The chain of such a hadith is
+  now drawn whole from his words: his road (the first he gives; "بهذا الإسناد" as far as the man), then the hadith's own
+  links, the man named in both once. The book's text is not changed; the first link of the road says "رويته عن" (his
+  own road), and the chain begins with al-Saduq. The man is taken to be the one of the Mashyakha only when one man of
+  it bears his name (all the words of the shorter name in the longer, in order, the first word the same: "عمار
+  الساباطي" is "عمار بن موسى الساباطي"); "حماد" alone, who could be two men, is left as it is. 317 roads read; on
+  isnady-data 2,249 of al-Faqih's 3,892 chains drawn whole, 66.6% of its links identified (57.6% before). No way of
+  identifying a narrator was added. Chains read again: al-Faqih's only (isnady-isnad-17). al-Tusi's Mashyakha of
+  *al-Tahdhib* and *al-Istibsar* is not in the OpenITI copies.
 - **As the Python isnady — each book once (Bayram, 2026-11-28: "Sahih Buhari'nin sadece bir tane kopyası olması lazım").** A second edition
   of a book isnady-data already has (Sahih al-Bukhari of the LK corpus, of Open Hadith Data, of sunnah.com …: key
   `bukhari-lk`, `bukhari-ohd`) is off until switched on in Settings → Books (`books.enabled`): it is left out of

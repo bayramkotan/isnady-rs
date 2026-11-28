@@ -50,6 +50,7 @@ pub struct Stats {
     pub links: i64,
     pub problems: BTreeMap<String, i64>,
     pub borrowed: i64,
+    pub mashyakha: i64,
 }
 
 fn is_whole(c: &Parsed) -> bool {
@@ -288,6 +289,7 @@ fn read_all(conn: &Connection, say: &dyn Fn(&str), rebuild: bool) -> rusqlite::R
     }
     no_links.sort();
     stats.borrowed = borrow_previous(&tx, &no_links)?;
+    stats.mashyakha = super::mashyakha::apply_mashyakha(&tx)?;
     tx.commit()?;
     crate::log::info(
         "chains",
