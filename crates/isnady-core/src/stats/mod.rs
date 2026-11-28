@@ -508,8 +508,8 @@ pub fn fingerprint(conn: &Connection, collection: Option<&str>) -> rusqlite::Res
         Ok(format!("[{}]", parts.join(", ")))
     };
     let off: String = if collection.is_none() {
-        let mut d: Vec<String> = books::disabled().into_iter().collect();
-        d.sort();
+        // the books left out of "all books" (switched off, and second editions not switched on)
+        let d = books::inactive_keys(conn)?;
         format!(
             "[{}]",
             d.iter()
@@ -556,8 +556,7 @@ fn ascii_json(s: &str) -> String {
 
 /// The file a result is kept in (`stats_corpus.cache_name`): one per book, one per set of active books.
 pub fn cache_name(prefix: &str, collection: Option<&str>) -> String {
-    let mut off: Vec<String> = books::disabled().into_iter().collect();
-    off.sort();
+    let off = books::state();
     let all = matches!(collection, None | Some(SHIA_SCOPE));
     let tail = if !all || off.is_empty() {
         String::new()

@@ -1,7 +1,9 @@
 //! The imported hadith collections in reading order, and which are active — as the Python isnady's
 //! `isnady/core/books.py`: the six books, the Muwatta, the Musnad and al-Darimi first (in their classical order), then
 //! the others by name read without its leading apostrophe or article; Shia collections after all Sunni ones, al-Kafi
-//! first. A book switched off (`books.disabled`) stays in the database and is left out.
+//! first. A book switched off (`books.disabled`) stays in the database and is left out. A second edition of a book
+//! isnady-data already has ("bukhari-lk", "bukhari-ohd" beside "bukhari") is off until switched on (`books.enabled`),
+//! so each book is searched, listed and counted once.
 
 use regex::Regex;
 use rusqlite::Connection;
@@ -57,17 +59,78 @@ fn sort_key(b: &Book) -> (usize, usize, String, String) {
     (order, rank, sort_name(&b.name), b.key.clone())
 }
 
-pub fn disabled() -> HashSet<String> {
-    config::get_str("books.disabled", "")
+fn keys(name: &str) -> HashSet<String> {
+    config::get_str(name, "")
         .split(',')
         .filter(|k| !k.is_empty())
         .map(String::from)
         .collect()
 }
 
+/// The books switched off by hand.
+pub fn disabled() -> HashSet<String> {
+    keys("books.disabled")
+}
+
+/// The second editions switched on by hand.
+pub fn enabled() -> HashSet<String> {
+    keys("books.enabled")
+}
+
+/// A second edition of a book of isnady-data ("bukhari-lk" beside "bukhari"): its key is the book's key, a dash and
+/// the source's mark, and the key itself is no book of the catalog ("amali-saduq" is a book of its own).
+pub fn second_edition(key: &str) -> bool {
+    let catalog = &crate::works::library().catalog;
+    match key.split_once('-') {
+        Some((base, _)) => catalog.contains_key(base) && !catalog.contains_key(key),
+        None => false,
+    }
+}
+
+/// Whether a book is left out: switched off by hand, or a second edition not switched on.
+pub fn is_off(key: &str, off: &HashSet<String>, on: &HashSet<String>) -> bool {
+    off.contains(key) || (second_edition(key) && !on.contains(key))
+}
+
+/// What was switched by hand, for the names of the statistics ("-key" off, "+key" on).
+pub fn state() -> Vec<String> {
+    let mut off: Vec<String> = disabled().into_iter().map(|k| format!("-{k}")).collect();
+    off.sort();
+    let mut on: Vec<String> = enabled().into_iter().map(|k| format!("+{k}")).collect();
+    on.sort();
+    off.extend(on);
+    off
+}
+
+/// A book switched on or off (`books.set_active`): a second edition is switched on in `books.enabled`.
+pub fn set_active(keys: &[String], active: bool) -> Result<(), String> {
+    let (mut off, mut on) = (disabled(), enabled());
+    for k in keys {
+        if active {
+            off.remove(k);
+        } else {
+            off.insert(k.clone());
+        }
+        if second_edition(k) {
+            if active {
+                on.insert(k.clone());
+            } else {
+                on.remove(k);
+            }
+        }
+    }
+    let join = |s: HashSet<String>| {
+        let mut v: Vec<String> = s.into_iter().collect();
+        v.sort();
+        v.join(",")
+    };
+    config::set("books.disabled", serde_json::json!(join(off)))?;
+    config::set("books.enabled", serde_json::json!(join(on)))
+}
+
 /// Every collection that has texts, in reading order; the inactive ones too when asked.
 pub fn all_books(conn: &Connection, include_inactive: bool) -> rusqlite::Result<Vec<Book>> {
-    let off = disabled();
+    let (off, on) = (disabled(), enabled());
     let mut stmt = conn.prepare(
         "SELECT c.key, c.name, c.tradition, COUNT(DISTINCT h.id) FROM collections c
          JOIN hadiths h ON h.collection_id = c.id
@@ -79,7 +142,7 @@ pub fn all_books(conn: &Connection, include_inactive: bool) -> rusqlite::Result<
             let key: String = r.get(0)?;
             let tradition: Option<String> = r.get(2)?;
             Ok(Book {
-                active: !off.contains(&key),
+                active: !is_off(&key, &off, &on),
                 key,
                 name: r.get(1)?,
                 tradition: tradition
@@ -117,12 +180,27 @@ pub fn order_sql(conn: &Connection, column: &str) -> rusqlite::Result<String> {
 
 /// The keys to search when "all books" is asked for: None when every book is active.
 pub fn active_keys(conn: &Connection) -> rusqlite::Result<Option<Vec<String>>> {
-    if disabled().is_empty() {
+    let rows = all_books(conn, true)?;
+    if rows.iter().all(|b| b.active) {
         return Ok(None);
     }
     Ok(Some(
-        all_books(conn, false)?.into_iter().map(|b| b.key).collect(),
+        rows.into_iter()
+            .filter(|b| b.active)
+            .map(|b| b.key)
+            .collect(),
     ))
+}
+
+/// The keys of the books left out of "all books", A to Z (switched off, and second editions not switched on).
+pub fn inactive_keys(conn: &Connection) -> rusqlite::Result<Vec<String>> {
+    let mut off: Vec<String> = all_books(conn, true)?
+        .into_iter()
+        .filter(|b| !b.active)
+        .map(|b| b.key)
+        .collect();
+    off.sort();
+    Ok(off)
 }
 
 /// The languages after Arabic in the order chosen (view.language_order); empty means A to Z.

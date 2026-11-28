@@ -105,12 +105,13 @@ fn start(state: tauri::State<Data>, window: tauri::WebviewWindow) -> Value {
         }
         Err(e) => out["error"] = json!(e),
     }
-    // the footer: every hadith in every book, as the Python window counts them
+    // the footer: the books searched and their hadith, as the Python window counts them (a second edition or a
+    // book switched off is not counted): each book once
     if let Ok((hadith, books)) = with_db(&state, |conn| {
-        let count = |sql: &str| conn.query_row(sql, [], |r| r.get::<_, i64>(0)).map_err(err);
+        let active = books::all_books(conn, false).map_err(err)?;
         Ok((
-            count("SELECT COUNT(*) FROM hadiths")?,
-            count("SELECT COUNT(*) FROM collections")?,
+            active.iter().map(|b| b.count).sum::<i64>(),
+            active.len() as i64,
         ))
     }) {
         out["hadith_all"] = json!(hadith);
@@ -258,17 +259,7 @@ fn reset_data(state: tauri::State<Data>, kind: String) -> Result<Value, String> 
 /// Preferences → Books: a book switched on or off (books.set_active).
 #[tauri::command]
 fn book_active(keys: Vec<String>, on: bool) -> Result<(), String> {
-    let mut off = books::disabled();
-    for k in keys {
-        if on {
-            off.remove(&k);
-        } else {
-            off.insert(k);
-        }
-    }
-    let mut list: Vec<String> = off.into_iter().collect();
-    list.sort();
-    config::set("books.disabled", json!(list.join(",")))
+    books::set_active(&keys, on)
 }
 
 /// A setting the menus change, stored as the Python isnady stores it (config.set), with what goes with it: the

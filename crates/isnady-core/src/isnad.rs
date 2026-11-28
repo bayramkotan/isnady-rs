@@ -1193,6 +1193,15 @@ fn kept<T: Clone + Send + 'static>(
 /// Per book: chains read, split into narrators, reaching the Prophet (on road B: a Ma'sum), and why the rest were not
 /// split, in the books' reading order.
 pub fn book_stats(conn: &Connection) -> rusqlite::Result<Vec<BookStats>> {
+    // a book switched off, or a second edition, is not shown
+    let (off, on) = (books::disabled(), books::enabled());
+    Ok(book_stats_counted(conn)?
+        .into_iter()
+        .filter(|b| !books::is_off(&b.key, &off, &on))
+        .collect())
+}
+
+fn book_stats_counted(conn: &Connection) -> rusqlite::Result<Vec<BookStats>> {
     static KEPT: std::sync::Mutex<Option<(String, Vec<BookStats>)>> = std::sync::Mutex::new(None);
     kept(&KEPT, conn, || {
         let order = books::order_sql(conn, "c.key")?;

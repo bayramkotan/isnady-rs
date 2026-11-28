@@ -778,7 +778,7 @@ pub fn prophet_hadith(
         .enumerate()
         .map(|(i, b)| (b.key, i))
         .collect();
-    let off = books::disabled();
+    let off: std::collections::HashSet<String> = books::inactive_keys(conn)?.into_iter().collect();
     let mut items: Vec<(&str, usize, f64, i64, String, String)> = found
         .into_iter()
         .filter(|(_, v)| !off.contains(&v.0))

@@ -230,7 +230,7 @@ pub fn validate(key: &str, value: &Value) -> Result<Value, String> {
                 ))
             };
         }
-        "books.disabled" => {
+        "books.disabled" | "books.enabled" => {
             let mut set: Vec<String> = parts(&text);
             set.sort();
             set.dedup();

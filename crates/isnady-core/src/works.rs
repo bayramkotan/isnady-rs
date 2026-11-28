@@ -66,6 +66,22 @@ fn clean(title: &str) -> String {
         .join(" ")
 }
 
+/// The short titles (before the dash) that more than one book of the catalog has.
+fn shared_short() -> &'static std::collections::HashSet<String> {
+    static SHARED: OnceLock<std::collections::HashSet<String>> = OnceLock::new();
+    SHARED.get_or_init(|| {
+        let mut seen: HashMap<String, usize> = HashMap::new();
+        for e in library().catalog.values().filter(|e| !e.title.is_empty()) {
+            let short = e.title.split(" — ").next().unwrap_or("").to_string();
+            *seen.entry(short).or_insert(0) += 1;
+        }
+        seen.into_iter()
+            .filter(|(_, n)| *n > 1)
+            .map(|(t, _)| t)
+            .collect()
+    })
+}
+
 /// A book's title in the language ("Sahîh-i Buhârî", "صحيح البخاري", "Sahih al-Bukhari").
 pub fn book_title(key: &str, fallback: &str, lang: &str) -> String {
     let lib = library();
@@ -80,7 +96,14 @@ pub fn book_title(key: &str, fallback: &str, lang: &str) -> String {
         }
     }
     if let Some(e) = lib.catalog.get(key).filter(|e| !e.title.is_empty()) {
-        return e.title.split(" — ").next().unwrap_or("").to_string();
+        let short = e.title.split(" — ").next().unwrap_or("");
+        // two books of one name (al-Amali of al-Saduq and of al-Mufid, Kitab al-Ghayba of al-Nu'mani and of
+        // al-Tusi) keep their compiler, or the lists show the same title twice
+        return if shared_short().contains(short) {
+            e.title.clone()
+        } else {
+            short.to_string()
+        };
     }
     if fallback.is_empty() {
         key.to_string()
@@ -614,7 +637,7 @@ pub fn list_works(conn: &Connection, lang: &str) -> rusqlite::Result<Vec<Work>> 
         .enumerate()
         .map(|(i, b)| (b.key, i))
         .collect();
-    let off = books::disabled();
+    let off: std::collections::HashSet<String> = books::inactive_keys(conn)?.into_iter().collect();
     let roads = &library().sahifa_roads;
     let mut works: Vec<Work> = rows
         .into_iter()
