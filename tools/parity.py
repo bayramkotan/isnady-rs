@@ -352,6 +352,9 @@ CASES = [
     # 0.8.5: al-Mufid at the head of al-Tusi's chains ("أخبرني الشيخ أيده الله"); al-Saduq's father in al-Faqih (case 8)
     ["chain", "istibsar", "1:1"],
     ["chain", "istibsar", "1:14"],
+    # 0.8.6: al-Tusi's roads from his Mashyakha (via al-Kulayni; al-Husayn b. Sa'id by his next road)
+    ["chain", "istibsar", "1:1004"],
+    ["chain", "istibsar", "1:1010"],
 ]
 
 TIME = re.compile(r" in \d+ ms")

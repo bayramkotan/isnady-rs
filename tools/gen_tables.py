@@ -579,6 +579,8 @@ def parser() -> str:
         "name_words": sorted(isnad._name_words()),
         "masum_names": [list(x) for x in traditions._NAMES],
         "always_masum": list(traditions.ALWAYS_MASUM),
+        # 0.8.6: al-Tusi's Mashyakha of al-Tahdhib and al-Istibsar, his words (assets/sources/mashyakha.json)
+        "mashyakha_texts": isnad._printed_mashyakha(),
         # the narrator matcher (core/narrators.py: link_narrators) and core/tahwil_meet.py
         "matcher": {
             "id": narrators.MATCHER_ID, "death_rule": rijal.DEATH_RULE,

@@ -11,7 +11,7 @@ use super::pyre::{split, Ps};
 use super::*;
 
 /// The books with a Mashyakha (`MASHYAKHA_BOOKS`).
-pub const MASHYAKHA_BOOKS: [&str; 1] = ["faqih"];
+pub const MASHYAKHA_BOOKS: [&str; 3] = ["faqih", "tahdhib", "istibsar"];
 /// The term of the first link of a road (`ROAD_TERM`).
 pub const ROAD_TERM: &str = "rawaytuhu";
 
@@ -20,7 +20,8 @@ fn trim(text: &str) -> String {
 }
 
 /// `mashyakha_roads`: [(the man, normalised; the narrators from the compiler down to him, him left out)], in the order
-/// of the Mashyakha, the first road given for each man.
+/// of the Mashyakha, the first road given for each man; "فقد رويته بهذه الأسانيد عن محمد بن يعقوب عن فلان" is the road
+/// to the first man named and then the men named.
 pub fn mashyakha_roads(text: &str) -> Vec<(String, Vec<String>)> {
     let t = Ps::new(text);
     let starts = p("_MASH_STMT_RE").finditer_in(&t, 0, t.len());
@@ -32,22 +33,30 @@ pub fn mashyakha_roads(text: &str) -> Vec<(String, Vec<String>)> {
         } else {
             t.len()
         };
+        if m.group0().contains("جملة") {
+            continue; // "ومن جملة ما ذكرته عن فلان ما رويته …": a road to some of his hadith, not to which
+        }
         let body = t.sl(m.end(), end).to_string();
         let b = Ps::new(&body);
         let said = p("_MASH_SAID_RE").search_at(&b, 0);
-        let mut same = said
+        let same = said
             .as_ref()
-            .is_some_and(|s| p("_MASH_SAME_RE").match_at(&b, s.end()).is_some());
-        let subject = match &said {
+            .and_then(|s| p("_MASH_SAME_RE").match_at(&b, s.end()));
+        let (subject, mut names) = match &said {
             None => {
                 // "وكذلك ما كان فيه عن حماد بن عيسى." after "… بهذا الإسناد": the same road
                 if !(!last.is_empty() && m.group0().contains("كذلك")) {
                     continue;
                 }
-                same = true;
-                trim(&p("_MASH_BLESS_RE").sub(&body, " "))
+                (trim(&p("_MASH_BLESS_RE").sub(&body, " ")), last.clone())
             }
-            Some(s) => trim(&p("_MASH_BLESS_RE").sub(b.sl(0, s.start()), " ")),
+            Some(s) => (
+                trim(
+                    &p("_MASH_TAKEN_RE")
+                        .sub(&trim(&p("_MASH_BLESS_RE").sub(b.sl(0, s.start()), " ")), ""),
+                ),
+                vec![],
+            ),
         };
         // a man, not a matter ("جاء نفر من اليهود …") nor his words on one matter ("حريز بن عبد الله في الزكاة")
         if subject.is_empty()
@@ -56,37 +65,57 @@ pub fn mashyakha_roads(text: &str) -> Vec<(String, Vec<String>)> {
         {
             continue;
         }
-        let names: Vec<String> = if same {
-            last.clone()
-        } else {
-            let s = said.as_ref().expect("said");
-            let rest_full = b.from(s.end()).to_string();
-            let r = Ps::new(&rest_full);
-            let cut = match p("_MASH_END_RE").search_at(&r, 0) {
-                Some(e) => r.sl(0, e.start()).to_string(),
-                None => rest_full.clone(),
-            };
-            let rest = p("_MASH_BLESS_RE").sub(&cut, " ");
-            if p("_MASH_ROAD_START_RE").match_(&rest).is_none() {
+        if let Some(s) = &said {
+            let after = b
+                .from(same.as_ref().map(|x| x.end()).unwrap_or(s.end()))
+                .to_string();
+            let mut own = one_road(&after, s.group0().contains("خبر"), &subject);
+            if same.is_none()
+                && !own.is_empty()
+                && !own[1..].iter().any(|n| road_name_is(n, &subject))
+            {
+                // the first road does not name him: the next that does ("وأخبرني به أيضا فلان عن … عن الحسين بن
+                // سعيد")
+                let a = Ps::new(&after);
+                let also = p("_MASH_ALSO_RE")
+                    .finditer_in(&a, 0, a.len())
+                    .iter()
+                    .find_map(|x| {
+                        let r = one_road(a.from(x.end()), true, &subject);
+                        let k = (1..r.len()).find(|&k| road_name_is(&r[k], &subject))?;
+                        Some(r[..k + 1].to_vec())
+                    });
+                if let Some(also) = also {
+                    own = also;
+                }
+            }
+            if same.is_some()
+                && (own.is_empty() || last.iter().skip(1).any(|n| road_name_is(n, &subject)))
+            {
+                names = last.clone(); // "بهذا الإسناد": the road before
+            } else if same.is_some() {
+                // "بهذه الأسانيد عن محمد بن يعقوب عن …": the road to the first man named, then the men named
+                let road = road_of(&own[0], &out, "").cloned();
+                let at = last.iter().position(|n| road_name_is(n, &own[0]));
+                if road.is_none() && at.is_none() {
+                    continue;
+                }
+                let mut n = match (road, at) {
+                    (Some(r), _) => r,
+                    (None, Some(at)) => last[..at].to_vec(),
+                    _ => vec![],
+                };
+                n.extend(own);
+                last = n.clone();
+                names = n;
+            } else if !own.is_empty() {
+                last = own.clone();
+                names = own;
+            } else {
                 last = vec![];
                 continue;
             }
-            let mut names = vec![];
-            for part in p("_MASH_LINK_RE").split(&rest) {
-                let part = trim(&p("_MASH_ALL_RE").sub(&trim(&part), ""));
-                if !part.is_empty() {
-                    let no_comma = p("_MASH_NAME_COMMA_RE").sub(&part, "");
-                    let first = p("_MASH_AND_RE")
-                        .split(&no_comma)
-                        .into_iter()
-                        .next()
-                        .unwrap_or_default();
-                    names.push(trim(&p("_MASH_SPACES_RE").sub(&first, " ")));
-                }
-            }
-            last = names.clone();
-            names
-        };
+        }
         let Some(at) = (0..names.len())
             .rev()
             .find(|&k| road_name_is(&names[k], &subject))
@@ -104,15 +133,61 @@ pub fn mashyakha_roads(text: &str) -> Vec<(String, Vec<String>)> {
     out
 }
 
+/// `_one_road`: one road of a Mashyakha, as far as its end ("." or the next road).
+fn one_road(after: &str, akhbar: bool, subject: &str) -> Vec<String> {
+    let a = Ps::new(after);
+    let mut rest = match p("_MASH_END_RE").search_at(&a, 0) {
+        Some(e) => a.sl(0, e.start()).to_string(),
+        None => after.to_string(),
+    };
+    let r = Ps::new(&rest);
+    if let Some(him) = p("_MASH_HIM_RE").search_at(&r, 0) {
+        let before = r.sl(0, him.start()).to_string();
+        let tail = p("_MASH_LINK_RE").split(&before).pop().unwrap_or_default();
+        if split(&tail).len() <= 12 {
+            rest = format!("{before} عن {subject}"); // "… عن سعد بن عبد الله عنه": from the man himself
+        }
+    }
+    let mut rest = p("_MASH_BLESS_RE").sub(&rest, " ");
+    if akhbar {
+        rest = format!(" عن {rest}"); // "فقد أخبرني به فلان عن …"
+    }
+    if p("_MASH_ROAD_START_RE").match_(&rest).is_none() {
+        return vec![];
+    }
+    road_names(&rest)
+}
+
+/// `_road_names`: the narrators of one road, "عن فلان عن فلان"; the first of two or three teachers at a link.
+fn road_names(rest: &str) -> Vec<String> {
+    let mut names = vec![];
+    for part in p("_MASH_LINK_RE").split(rest) {
+        let part = trim(&p("_MASH_ALL_RE").sub(&trim(&part), ""));
+        if !part.is_empty() {
+            let no_comma = p("_MASH_NAME_COMMA_RE").sub(&part, "");
+            let first = p("_MASH_AND_RE")
+                .split(&no_comma)
+                .into_iter()
+                .next()
+                .unwrap_or_default();
+            names.push(trim(&p("_MASH_SPACES_RE").sub(&first, " ")));
+        }
+    }
+    names
+}
+
 fn road_words(name: &str) -> Vec<String> {
     let n = normalize(&p("_MASH_BLESS_RE").sub(name, " "))
         .replace('،', " ")
         .replace(',', " ");
     split(&n)
         .into_iter()
-        .map(|w| {
+        .enumerate()
+        .map(|(k, w)| {
             if w == "ابي" || w == "ابا" {
                 "ابو".to_string()
+            } else if w == "ابن" && k > 0 {
+                "بن".to_string() // "محمد ابن يعقوب" is "محمد بن يعقوب"
             } else {
                 w.to_string()
             }
@@ -138,10 +213,23 @@ pub fn road_name_is(short: &str, full: &str) -> bool {
     a.iter().all(|w| it.any(|x| x == w))
 }
 
-fn road_of<'a>(name: &str, roads: &'a [(String, Vec<String>)]) -> Option<&'a Vec<String>> {
+/// `_road_of`: the road to the man a hadith begins with — only when one man of the Mashyakha is he; a road given for
+/// one man from another ("وما ذكرته عن محمد بن إسماعيل عن الفضل بن شاذان") is the road of a chain that names both.
+fn road_of<'a>(
+    name: &str,
+    roads: &'a [(String, Vec<String>)],
+    second: &str,
+) -> Option<&'a Vec<String>> {
+    let n = normalize(name);
+    if let Some((_, r)) = roads.iter().find(|(k, _)| *k == n) {
+        return Some(r);
+    }
     let hits: Vec<&(String, Vec<String>)> = roads
         .iter()
-        .filter(|(k, _)| road_name_is(name, k))
+        .filter(|(k, _)| match k.split_once(" عن ") {
+            Some((head, tail)) => road_name_is(name, head) && road_name_is(second, tail),
+            None => road_name_is(name, k),
+        })
         .collect();
     if hits.len() == 1 {
         Some(&hits[0].1)
@@ -155,8 +243,13 @@ fn road_of<'a>(name: &str, roads: &'a [(String, Vec<String>)]) -> Option<&'a Vec
 pub fn apply_mashyakha(conn: &Connection) -> rusqlite::Result<i64> {
     let mut done = 0;
     for book in MASHYAKHA_BOOKS {
-        let row: Option<(i64, Option<String>)> = conn
-            .query_row(
+        // al-Tusi's Mashyakha of al-Tahdhib and al-Istibsar: his words from the printed edition (the books in
+        // isnady-data are their hadith alone; the Python isnady's assets/sources/mashyakha.json)
+        let printed = tables().mashyakha_texts.get(book).cloned();
+        let row: Option<(i64, Option<String>)> = if printed.is_some() {
+            Some((0, printed))
+        } else {
+            conn.query_row(
                 "SELECT h.id, t.text FROM hadiths h JOIN collections c ON c.id = h.collection_id
                  JOIN texts t ON t.hadith_id = h.id JOIN editions e ON e.id = t.edition_id
                  WHERE c.key = ? AND e.language = 'Arabic' AND t.text LIKE '%ما كان في هذا الكتاب عن%'
@@ -164,7 +257,8 @@ pub fn apply_mashyakha(conn: &Connection) -> rusqlite::Result<i64> {
                 [book],
                 |r| Ok((r.get(0)?, r.get(1)?)),
             )
-            .optional()?;
+            .optional()?
+        };
         let Some((mash_id, text)) = row else {
             continue;
         };
@@ -194,7 +288,8 @@ pub fn apply_mashyakha(conn: &Connection) -> rusqlite::Result<i64> {
             if links.is_empty() || links[0].1.as_deref() == Some(ROAD_TERM) {
                 continue;
             }
-            let Some(road) = road_of(&links[0].0, &roads) else {
+            let second = links.get(1).map(|l| l.0.as_str()).unwrap_or("");
+            let Some(road) = road_of(&links[0].0, &roads, second) else {
                 continue;
             };
             if road.is_empty() {
@@ -244,6 +339,39 @@ mod tests {
             vec!["أبي", "عبد الله ابن جعفر الحميري", "محمد بن عيسى بن عبيد"]
         );
         assert!(road_name_is("عمار الساباطي", "عمار بن موسى الساباطي"));
+        assert!(road_name_is("محمد ابن يعقوب", "محمد بن يعقوب"));
         assert!(!road_name_is("ابن أبي عمير", "محمد بن أبي عمير"));
+    }
+
+    #[test]
+    fn roads_of_al_tusi() {
+        let text = "فما ذكرته عن محمد بن يعقوب الكليني رحمه الله فقد أخبرنا به الشيخ المفيد أبو عبد الله محمد بن محمد بن النعمان عن أبي القاسم جعفر بن محمد بن قولويه عن محمد بن يعقوب ، وأخبرنا به أيضا الحسين بن عبيد الله عن أبي غالب الزراري عن محمد بن يعقوب. وما ذكرته عن علي بن إبراهيم بن هاشم فقد رويته بهذه الأسانيد عن محمد بن يعقوب عن علي بن إبراهيم. ومن جملة ما ذكرته عن أحمد بن محمد بن عيسى ما رويته بهذه الأسانيد عن محمد بن يعقوب عن عدة من أصحابنا عن أحمد بن محمد بن عيسى. وما ذكرته عن الحسين بن سعيد فقد أخبرني به الشيخ أبو عبد الله عن أحمد بن محمد بن الحسن بن الوليد عن أبيه محمد بن الحسن بن الوليد ، وأخبرني أيضا أبو الحسين بن أبي جيد عن محمد بن الحسن بن الوليد عن الحسين بن الحسن بن أبان عن الحسين بن سعيد. وما ذكرته عن أبي جعفر محمد بن علي بن الحسين فقد اخبرني به الشيخ أبو عبد الله محمد بن محمد بن النعمان عنه ، ";
+        let r = mashyakha_roads(text);
+        let get = |k: &str| {
+            r.iter()
+                .find(|(n, _)| n == &normalize(k))
+                .map(|x| x.1.clone())
+        };
+        let kulayni = vec![
+            "الشيخ المفيد أبو عبد الله محمد بن محمد بن النعمان",
+            "أبي القاسم جعفر بن محمد بن قولويه",
+        ];
+        assert_eq!(get("محمد بن يعقوب الكليني").unwrap(), kulayni);
+        let mut ali = kulayni.clone();
+        ali.push("محمد بن يعقوب");
+        assert_eq!(get("علي بن إبراهيم بن هاشم").unwrap(), ali);
+        assert!(get("أحمد بن محمد بن عيسى").is_none());
+        assert_eq!(
+            get("الحسين بن سعيد").unwrap(),
+            vec![
+                "أبو الحسين بن أبي جيد",
+                "محمد بن الحسن بن الوليد",
+                "الحسين بن الحسن بن أبان"
+            ]
+        );
+        assert_eq!(
+            get("أبي جعفر محمد بن علي بن الحسين").unwrap(),
+            vec!["الشيخ أبو عبد الله محمد بن محمد بن النعمان"]
+        );
     }
 }

@@ -3,6 +3,29 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [Unreleased]
+
+- **As the Python isnady — al-Tusi's roads from his Mashyakha (Bayram, 2026-11-29: "Tusi nin Mesyehasini nereden bulacagiz??????").** al-Tusi
+  begins most hadith of *al-Tahdhib* and *al-Istibsar* with the man he took them from ("محمد بن يعقوب عن …", "الحسين
+  بن سعيد عن …") and gives his own road to each of them at the end of the book. isnady-data's two books are their
+  hadith alone, so his Mashyakha is read from the printed edition (al-Tahdhib with the Sharh al-Mashyakha of Hasan
+  al-Musawi al-Kharsan, al-Istibsar volume 4 pages 305-343, as lib.eshia.ir gives them): his own words alone, kept in
+  `assets/sources/mashyakha.json` (`tools/build_mashyakha.py`). His road is drawn at the head of the chain as
+  al-Saduq's in al-Faqih: "رويته عن" at its first link; the book's text is not changed.
+- **How his Mashyakha is read.** "فقد أخبرني به فلان عن …" is a road as "فقد رويته عن …"; "بهذه الأسانيد عن محمد بن
+  يعقوب عن علي بن إبراهيم" is his road to al-Kulayni and then the men he names; "… عن فلان عنه" ends at the man
+  himself; when his first road stops short of the man ("… عن أبيه محمد بن الحسن بن الوليد") his next road that names
+  him is taken ("وأخبرني به أيضا أبو الحسين بن أبي جيد … عن الحسين بن سعيد"); "ومن جملة ما ذكرته عن فلان ما رويته …"
+  (a road to some of his hadith, not saying which) is left out; a road given for one man from another ("محمد بن
+  إسماعيل عن الفضل بن شاذان") is drawn only on a chain that names both. "محمد ابن يعقوب" is "محمد بن يعقوب": with
+  that, seven more of al-Saduq's roads in al-Faqih are read.
+- **al-Mufid and Ibn Abdun as al-Tusi names them in his roads** ("الشيخ المفيد أبو عبد الله محمد بن محمد بن النعمان",
+  "الشيخ أبو عبد الله محمد بن النعمان", "أحمد بن عبدون المعروف بابن الحاشر") are his own teachers at the head of the
+  road (traditions.COMPILER_TEACHERS). The chains of the three books are read again (isnady-isnad-18) and the
+  narrators identified again (isnady-narrators-23). On the full isnady-data with the guesses off: al-Tahdhib 57.6
+  percent of its links identified (44,139; 30,097 before), al-Istibsar 62.6 (21,803; 13,072 before); in all 481,480 of
+  888,959 links (459,778 before).
+
 ## [0.8.5] — 2026-11-29
 
 - **As the Python isnady — al-Saduq's father and al-Tusi's shaykh identified (Bayram, 2026-11-29: "baba sabit … kesin olduğuna inanıyorsan

@@ -42,6 +42,9 @@ pub struct Tables {
     pub name_words: HashSet<String>,
     pub masum_names: Vec<(String, String)>,
     pub always_masum: Vec<String>,
+    /// al-Tusi's Mashyakha of al-Tahdhib and al-Istibsar (the Python isnady's assets/sources/mashyakha.json)
+    #[serde(default)]
+    pub mashyakha_texts: HashMap<String, String>,
 }
 
 pub fn tables() -> &'static Tables {
