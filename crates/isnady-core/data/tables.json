@@ -773,7 +773,7 @@
    "مولاه"
   ]
  },
- "matcher_id": "isnady-narrators-23",
+ "matcher_id": "isnady-narrators-24",
  "name_parts": {
   "known": "(?:المعروف|يعرف)\\s+(?:ب)?((?:ابن\\s+|بابن\\s+)?[\\u0621-\\u064A]+(?:\\s+[\\u0621-\\u064A]+)?)",
   "laqab": "(?:الملقب|لقبه|يلقب)\\s+(?:ب)?([\\u0621-\\u064A]+(?:\\s+[\\u0621-\\u064A]+)?)",
@@ -1126,6 +1126,10 @@
     "İbrâhim",
     "Ibrahim"
    ],
+   "ابن": [
+    "İbn",
+    "Ibn"
+   ],
    "ابو": [
     "Ebû",
     "Abu"
@@ -1242,6 +1246,10 @@
     "el-Ahmer",
     "al-Ahmar"
    ],
+   "الاحمري": [
+    "el-Ahmerî",
+    "al-Ahmari"
+   ],
    "الاحمسي": [
     "el-Ahmesî",
     "al-Ahmasi"
@@ -1354,6 +1362,10 @@
     "el-Emevî",
     "al-Umawi"
    ],
+   "الانباري": [
+    "el-Enbârî",
+    "al-Anbari"
+   ],
    "الانصاري": [
     "el-Ensârî",
     "al-Ansari"
@@ -1418,6 +1430,10 @@
     "el-Bezantî",
     "al-Bazanti"
    ],
+   "البزوفري": [
+    "el-Bezevferî",
+    "al-Bazawfari"
+   ],
    "البصري": [
     "el-Basrî",
     "al-Basri"
@@ -1461,6 +1477,10 @@
    "التفليسي": [
     "et-Tiflîsî",
     "al-Tiflisi"
+   ],
+   "التلعكبري": [
+    "et-Tel'ukberî",
+    "al-Tal'ukbari"
    ],
    "التميمي": [
     "et-Temîmî",
@@ -1554,6 +1574,10 @@
     "el-Hârisî",
     "al-Harithi"
    ],
+   "الحاشر": [
+    "el-Hâşir",
+    "al-Hashir"
+   ],
    "الحافظ": [
     "el-Hâfız",
     "al-Hafiz"
@@ -1581,6 +1605,10 @@
    "الحسين": [
     "el-Hüseyin",
     "al-Husayn"
+   ],
+   "الحسيني": [
+    "el-Hüseynî",
+    "al-Husayni"
    ],
    "الحصيب": [
     "el-Husayb",
@@ -1810,6 +1838,10 @@
     "eş-Şeybânî",
     "al-Shaybani"
    ],
+   "الشيخ": [
+    "eş-Şeyh",
+    "al-Shaykh"
+   ],
    "الصامت": [
     "es-Sâmit",
     "al-Samit"
@@ -1858,6 +1890,10 @@
     "ed-Darîr",
     "al-Darir"
    ],
+   "الطاطري": [
+    "et-Tâtarî",
+    "al-Tatari"
+   ],
    "الطايفي": [
     "et-Tâifî",
     "al-Ta'ifi"
@@ -1865,6 +1901,10 @@
    "الطايي": [
     "et-Tâî",
     "al-Ta'i"
+   ],
+   "الطبري": [
+    "et-Taberî",
+    "al-Tabari"
    ],
    "الطفيل": [
     "et-Tufeyl",
@@ -1941,6 +1981,10 @@
    "العلاء": [
     "el-Alâ",
     "al-Ala'"
+   ],
+   "العلوي": [
+    "el-Alevî",
+    "al-Alawi"
    ],
    "العمركي": [
     "el-Amrekî",
@@ -2657,6 +2701,10 @@
    "جويريه": [
     "Cüveyriye",
     "Juwayriya"
+   ],
+   "جيد": [
+    "Cîd",
+    "Jid"
    ],
    "حاتم": [
     "Hâtim",
@@ -3510,6 +3558,10 @@
     "Abde",
     "Abda"
    ],
+   "عبدون": [
+    "Abdûn",
+    "Abdun"
+   ],
    "عبسه": [
     "Abese",
     "Abasa"
@@ -3706,6 +3758,10 @@
     "Gâlib",
     "Ghalib"
    ],
+   "غانم": [
+    "Gânim",
+    "Ghanim"
+   ],
    "غزوان": [
     "Gazvân",
     "Ghazwan"
@@ -3825,6 +3881,10 @@
    "قعنب": [
     "Ka'neb",
     "Qa'nab"
+   ],
+   "قولويه": [
+    "Kûleveyh",
+    "Qulawayh"
    ],
    "قيس": [
     "Kays",
@@ -3989,6 +4049,10 @@
    "مدرك": [
     "Müdrik",
     "Mudrik"
+   ],
+   "مرار": [
+    "Merrâr",
+    "Marrar"
    ],
    "مرازم": [
     "Murâzim",

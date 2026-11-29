@@ -2054,6 +2054,7 @@
 "no rank in the Taqrib": "Takrîb'de derecesi yok",
 "no — {p}": "hayır — {p}",
 "no — χ² {chi2:.0f}, {p}": "hayır — χ² {chi2:.0f}, {p}",
+"no. {number}": "nr. {number}",
 "none found": "bulunamadı",
 "none imported yet": "henüz içe aktarılmadı",
 "not available (search scans instead)": "yok (arama tarayarak yapılır)",

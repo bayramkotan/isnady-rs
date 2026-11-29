@@ -355,6 +355,15 @@ CASES = [
     # 0.8.6: al-Tusi's roads from his Mashyakha (via al-Kulayni; al-Husayn b. Sa'id by his next road)
     ["chain", "istibsar", "1:1004"],
     ["chain", "istibsar", "1:1010"],
+    # 0.8.6: the common link over a whole book; a book without one, a book not imported
+    ["common-link", "faqih"],
+    ["common-link", "istibsar"],
+    ["common-link", "nawawi"],
+    ["common-link", "nosuch"],
+    # 0.8.6: a Companion's entries in al-Isaba and Usd al-Ghaba; "ابن" inside a name is "b."; al-Ghada'iri
+    ["life", "مالك بن صعصعة", "--limit", "2"],
+    ["life", "عقبة بن عمرو بن ثعلبة", "--limit", "3"],
+    ["chain", "istibsar", "1:1018"],
 ]
 
 TIME = re.compile(r" in \d+ ms")

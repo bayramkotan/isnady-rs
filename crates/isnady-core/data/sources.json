@@ -3884,6 +3884,62 @@
 "entries": "tadhkira",
 "size": 3033818,
 "sha256": "b7d5740bf357700439fbe4ce8509e0893240839a1a62cc8ae39d320a9cd81d69"
+},
+{
+"id": "al_isaba_fi_tamyiz_al_sahaba_ibn_hajar",
+"aliases": [
+"isaba"
+],
+"kind": "tabaqat",
+"category": "tabaqat",
+"format": "openiti-work",
+"title": "al-Isaba fi Tamyiz al-Sahaba — Ibn Hajar",
+"title_ar": "الإصابة في تمييز الصحابة",
+"tradition": "sunni",
+"location": "tabaqat/sunni/al_isaba_fi_tamyiz_al_sahaba_ibn_hajar.md",
+"book": "al_isaba_fi_tamyiz_al_sahaba_ibn_hajar",
+"license": null,
+"compiler": "Ibn Hajar al-'Asqalani (d. 852)",
+"description": "Compiled by Ibn Hajar al-'Asqalani (d. 852). The Companions, letter by letter, each letter in four parts (those whose companionship is established, those born in the Prophet's lifetime, the mukhadramun, those counted among them by mistake) — 12,303 entries; the source beside a Companion's life.",
+"origin": {
+"name": "OpenITI corpus",
+"url": "https://github.com/OpenITI"
+},
+"fallback": {
+"format": "openiti-work",
+"location": "https://raw.githubusercontent.com/OpenITI/0875AH/master/data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.IsabaFiTamyiz/0852IbnHajarCasqalani.IsabaFiTamyiz.JK000533-ara1.mARkdown"
+},
+"entries": "isaba",
+"size": 9762988,
+"sha256": "bc9db8134c8278973967c91c00324531833f643fc0fb2c8ebe318c9ed4469eea"
+},
+{
+"id": "usd_al_ghaba_ibn_al_athir",
+"aliases": [
+"usd"
+],
+"kind": "tabaqat",
+"category": "tabaqat",
+"format": "openiti-work",
+"title": "Usd al-Ghaba — Ibn al-Athir",
+"title_ar": "أسد الغابة في معرفة الصحابة",
+"tradition": "sunni",
+"location": "tabaqat/sunni/usd_al_ghaba_ibn_al_athir.md",
+"book": "usd_al_ghaba_ibn_al_athir",
+"license": null,
+"compiler": "Ibn al-Athir (d. 630)",
+"description": "Compiled by Ibn al-Athir (d. 630). The Companions, from the books of Ibn Manda, Abu Nu'aym, Ibn 'Abd al-Barr and Abu Musa, whose marks (ب د ع س) stand at each entry — 7,715 entries; the source beside a Companion's life.",
+"origin": {
+"name": "OpenITI corpus",
+"url": "https://github.com/OpenITI"
+},
+"fallback": {
+"format": "openiti-work",
+"location": "https://raw.githubusercontent.com/OpenITI/0650AH/master/data/0630IbnAthirCizzDin/0630IbnAthirCizzDin.UsdGhaba/0630IbnAthirCizzDin.UsdGhaba.Shamela0023700-ara1.completed"
+},
+"entries": "usd",
+"size": 8844733,
+"sha256": "58cef6825f4b8aedd893b332ec9711b5af2c6ea74f1768f3146ddae65d56378b"
 }
 ]
 },

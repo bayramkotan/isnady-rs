@@ -3,7 +3,7 @@
 <h1 align="center">isnady-rs — isnady in Rust</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/isnady--rs-v0.8.5-1D4777?style=for-the-badge&logo=rust" alt="version">
+  <img src="https://img.shields.io/badge/isnady--rs-v0.8.6-1D4777?style=for-the-badge&logo=rust" alt="version">
   <a href="https://crates.io/crates/isnady"><img src="https://img.shields.io/crates/v/isnady?style=for-the-badge&logo=rust&label=crates.io" alt="crates.io"></a>
   <a href="https://github.com/bayramkotan/isnady-rs/releases/latest"><img src="https://img.shields.io/github/v/release/bayramkotan/isnady-rs?style=for-the-badge&label=release" alt="release"></a>
   <img src="https://img.shields.io/badge/licence-MIT-5B6878?style=for-the-badge" alt="MIT">
@@ -13,7 +13,7 @@
 database, the same settings and the same version number, and it gives the same answers. That is why this README is
 isnady's own, word for word, below the line. The Rust command is `iy-rs` where the Python one is `iy`.
 
-**Version 0.8.5 — what isnady-rs does today: everything the Python isnady does.** Every command of `iy` is a command
+**Version 0.8.6 — what isnady-rs does today: everything the Python isnady does.** Every command of `iy` is a command
 of `iy-rs` with the same options and the same output, word for word; every page, menu, dialog, theme and language of the
 Python window is in the window `isnady-rs`. The two programs import the same books into the same rows, read the same
 chains, identify the same narrators, learn the same meaning index (array for array), export the same files and take the
@@ -44,12 +44,12 @@ download`): everything already read, in one download.
 
 <p align="center">
   <a href="https://pypi.org/project/isnady/">
-    <img src="https://img.shields.io/badge/PyPI-v0.8.5-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
+    <img src="https://img.shields.io/badge/PyPI-v0.8.6-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
   </a>
   <img src="https://img.shields.io/pypi/pyversions/isnady?style=for-the-badge&color=A47E24&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-5B6878?style=for-the-badge" alt="Platform">
   <a href="https://www.npmjs.com/package/isnady">
-    <img src="https://img.shields.io/badge/npm-v0.8.5-14304F?style=for-the-badge&logo=npm" alt="npm">
+    <img src="https://img.shields.io/badge/npm-v0.8.6-14304F?style=for-the-badge&logo=npm" alt="npm">
   </a>
   <a href="https://github.com/bayramkotan/isnady-data">
     <img src="https://img.shields.io/badge/data-isnady--data-2E6B4F?style=for-the-badge&logo=github" alt="isnady-data">
@@ -84,7 +84,7 @@ download`): everything already read, in one download.
   <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/search-arabic.png" alt="Searching النيات finds بالنيات in Sahih al-Bukhari 1, with the chain above the text" width="850">
 </p>
 
-> **Pre-alpha (0.8.5).** Search, chains of transmission, narrators, books, scholars, statistics and
+> **Pre-alpha (0.8.6).** Search, chains of transmission, narrators, books, scholars, statistics and
 > the glossary work today, Sunni and Shia, on data you import in one click. Everything is built in
 > the open, one piece at a time.
 
@@ -97,7 +97,7 @@ isnady is two repositories that work as one:
 | | [**bayramkotan/isnady**](https://github.com/bayramkotan/isnady) — the application | [**bayramkotan/isnady-data**](https://github.com/bayramkotan/isnady-data) — the data |
 |---|---|---|
 | **What it is** | The program: a desktop window and a command line on one engine | Every book isnady reads — the Qur'an, the hadith, the sira, the lives of the scholars, the rijal — in one format |
-| **What is in it** | Search, the chain reader (Sunni and Shia), narrator identification, books, scholars, statistics, the glossary, meaning search | **The Qur'an** with 60 translations in 18 languages · **17 Sunni and 19 Shia hadith collections — 125,146 hadith** — in Arabic and up to eight translations, with their grades · **Ibn Hisham's *Sira*** · **al-Dhahabi's *Siyar* and *Tadhkira*** · **Ibn Hajar's *Taqrib*** (8,824 narrators), **al-Najashi's *Rijal*** (1,269) and **al-Tusi's *Fihrist* and *Rijal*** (910 and 6,429) |
+| **What is in it** | Search, the chain reader (Sunni and Shia), narrator identification, books, scholars, statistics, the glossary, meaning search | **The Qur'an** with 60 translations in 18 languages · **17 Sunni and 19 Shia hadith collections — 125,146 hadith** — in Arabic and up to eight translations, with their grades · **Ibn Hisham's *Sira*** · **al-Dhahabi's *Siyar* and *Tadhkira*** · **Ibn Hajar's *al-Isaba* and Ibn al-Athir's *Usd al-Ghaba*** · **Ibn Hajar's *Taqrib*** (8,824 narrators), **al-Najashi's *Rijal*** (1,269) and **al-Tusi's *Fihrist* and *Rijal*** (910 and 6,429) |
 | **How you get it** | [PyPI](https://pypi.org/project/isnady/) (`pip install isnady`), the desktop applications of the [Releases](https://github.com/bayramkotan/isnady/releases/latest), or the one-line installers | Nothing to download by hand: isnady lists its books in **Data sources** and imports them in one click — or clone it and read it offline, or take a whole [ready database](https://github.com/bayramkotan/isnady-data/releases) |
 | **Licence** | MIT | each book its own, recorded with it (Help → Licences) |
 
@@ -309,7 +309,7 @@ repository added to a book that you read in your other books. Nothing else is re
 | 📚 **Hadith** | 17 Sunni and 19 Shia collections — 125,146 hadith (below) | Search, Books, Isnad Chains, Statistics |
 | 📜 **Written sources** | 6 Sunni (the Sahifa of Hammam b. Munabbih 138, al-Sahifa al-Sadiqa 253, the sahifa of 'Ali, Abu Bakr's letter on zakat, the letter for 'Amr b. Hazm, writing in the chains) and 4 Shia (the Book of 'Ali, al-Jami'a, Mushaf Fatima as the Shia books relate it, the letters to the Imams) — each a list of where its hadith stand in the collections | Books, as a book of its own; Written sources |
 | 🕌 **Sira** | Ibn Hisham, *al-Sira al-Nabawiyya* (from Ibn Ishaq) — 264 chapters, 2,109 sections | Books, chapter by chapter |
-| 👥 **Tabaqat** | al-Dhahabi, *Siyar A'lam al-Nubala'* (5,851 lives) and *Tadhkirat al-Huffaz* (1,176 huffaz in 21 generations) | Books; the text beside a narrator's written life; Hadith Scholars → Huffaz |
+| 👥 **Tabaqat** | al-Dhahabi, *Siyar A'lam al-Nubala'* (5,851 lives) and *Tadhkirat al-Huffaz* (1,176 huffaz in 21 generations) · Ibn Hajar, *al-Isaba fi Tamyiz al-Sahaba* (12,303 entries) and Ibn al-Athir, *Usd al-Ghaba* (7,715), the Companions | Books; the text beside a narrator's written life; a Companion's entries beside his life; Hadith Scholars → Huffaz |
 | ⚖ **Rijal** | Ibn Hajar, *Taqrib al-Tahdhib* (8,824) · al-Najashi, *Rijal* (1,269) · al-Tusi, *al-Fihrist* (910) and *Rijal* (6,429) · al-Kashshi, *Ikhtiyar Ma'rifat al-Rijal* (498 men) | Narrators, and every chain's narrators identified |
 
 The hadith collections, Sunni and Shia apart:
@@ -430,7 +430,7 @@ repository with an isnady catalog, a Hugging Face dataset, a URL or a folder (`i
 | [LK Hadith Corpus](https://github.com/ShathaTm/LK-Hadith-Corpus) | the six books, isnad and matn marked apart | not stated |
 | [meeAtif/hadith_datasets](https://huggingface.co/datasets/meeAtif/hadith_datasets) (Hugging Face) | the six books, Arabic + English | MIT (as declared) |
 | [Hadith-Data-Sets](https://github.com/abdelrahmaan/Hadith-Data-Sets) | the nine books, Arabic | not stated |
-| [OpenITI](https://github.com/OpenITI) | al-Saduq's Faqih, al-Tusi's Tahdhib and Istibsar; the Taqrib, al-Najashi's Rijal, al-Tusi's Fihrist and Rijal, al-Kashshi's Ikhtiyar | not stated |
+| [OpenITI](https://github.com/OpenITI) | al-Saduq's Faqih, al-Tusi's Tahdhib and Istibsar; the Taqrib, al-Najashi's Rijal, al-Tusi's Fihrist and Rijal, al-Kashshi's Ikhtiyar; Ibn Hajar's Isaba, Ibn al-Athir's Usd al-Ghaba | not stated |
 | [lib.eshia.ir](https://lib.eshia.ir) | al-Tusi's Mashyakha of al-Tahdhib and al-Istibsar, from the printed edition (in isnady-data beside each book) | not stated |
 
 Every source records a licence **tier** — **A** may be redistributed, **B** under its conditions,
@@ -682,7 +682,9 @@ The **Narrators** page lists every narrator of the imported rijal works — **Al
 - **the entry of the classical work beside the life written for isnady**: for 109 of the written lives, al-Dhahabi's
   *Siyar A'lam al-Nubala'* in its own words — "vol. 2, no. 126" for Abu Hurayra — downloaded once on request (about
   22 MB, from OpenITI) and kept in your data folder; the Prophet's life ﷺ points to Ibn Hisham's *Sira* and to
-  al-Tirmidhi's *al-Shama'il* in isnady;
+  al-Tirmidhi's *al-Shama'il* in isnady; for a Companion of the *Taqrib*, his entries in Ibn Hajar's *al-Isaba* and
+  Ibn al-Athir's *Usd al-Ghaba* in their own words (190 and 202 Companions: his name and his father's, as far as both
+  books give his nasab, one entry and one Companion only — `iy life NAME --source`);
 - tabaqa and death year, the books his hadith appear in (Ibn Hajar's marks);
 - **whom he narrates from and who narrates from him** in the imported chains, and the compilers who
   narrate from him directly;
@@ -1380,6 +1382,8 @@ iy chain bukhari 1 --lang tr,en      # the chain said in Turkish and English
 iy chain bukhari --chapter 3         # the hadith of chapter 3 with the start of their text and how far each chain
                                      # was read — to choose one without knowing its number
 iy tahric bukhari 1                  # the other narrations of the same hadith in the imported books (takhrij)
+iy common-link istibsar 1:302        # where their chains meet: the common link (madar), the partial ones
+iy common-link faqih                 # … over a whole book: how often there is one, and who it is most often
 ```
 
 ```console
@@ -1603,8 +1607,7 @@ iy reset settings                    # back to zero: settings, books or all (--y
 ## 🗺️ Roadmap
 
 - **Shia narrators, further** — a Sunni–Shia comparison.
-- **More in isnady-data** — al-Hakim's *Mustadrak*, al-Bayhaqi's *Sunan*, the *Mu'jam*s; Ibn Hajar's *al-Isaba*
-  and Ibn al-Athir's *Usd al-Ghaba* for the Companions.
+- **More in isnady-data** — al-Hakim's *Mustadrak*, al-Bayhaqi's *Sunan*, the *Mu'jam*s.
 - **Narrators** — the other half of the names identified through teachers and students (al-Mizzi's
   *Tahdhib al-Kamal*), the verdicts of other critics beside Ibn Hajar's, and whether each link could
   have met the next; fuller, richer lives of narrators and scholars.

@@ -28,7 +28,12 @@ struct Data {
     huffaz: HashMap<String, (i64, i64)>,
     /// Taqrib key → (volume, number) of al-Dhahabi's Siyar (BIO2b)
     siyar: HashMap<String, (i64, i64)>,
+    /// work ("isaba", "usd") → Taqrib key → (volume, number) of a Companion's entry (0.8.6)
+    companions: HashMap<String, HashMap<String, (i64, i64)>>,
 }
+
+/// The two books of the Companions (`source_entries.COMPANION_WORKS`).
+pub const COMPANION_WORKS: [&str; 2] = ["isaba", "usd"];
 
 fn data() -> &'static Data {
     static DATA: OnceLock<Data> = OnceLock::new();
@@ -69,6 +74,24 @@ fn data() -> &'static Data {
                     .collect()
             })
             .unwrap_or_default();
+        let companions = v["companions"]
+            .as_object()
+            .map(|o| {
+                o.iter()
+                    .map(|(w, rows)| {
+                        let m = rows
+                            .as_array()
+                            .into_iter()
+                            .flatten()
+                            .filter_map(|h| {
+                                Some((h[0].as_str()?.to_string(), (h[1].as_i64()?, h[2].as_i64()?)))
+                            })
+                            .collect();
+                        (w.clone(), m)
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
         let siyar = v["siyar"]
             .as_array()
             .map(|a| {
@@ -95,6 +118,7 @@ fn data() -> &'static Data {
             huffaz_work: v["huffaz_work"].as_str().unwrap_or("tadhkira").to_string(),
             huffaz,
             siyar,
+            companions,
         }
     })
 }
@@ -240,6 +264,22 @@ pub fn hafiz_of(key: &str) -> Option<(i64, i64)> {
     data().huffaz.get(key).copied()
 }
 
+/// A Companion's entry in al-Isaba ("isaba") or Usd al-Ghaba ("usd"), by his Taqrib key
+/// (`source_entries.companion_of_key`): (volume, number).
+pub fn companion_of(work: &str, key: &str) -> Option<(i64, i64)> {
+    data().companions.get(work)?.get(key).copied()
+}
+
+fn companion_entry(work: &str, volume: i64, number: i64, lang: &str) -> Entry {
+    Entry {
+        work: work.to_string(),
+        volume,
+        number,
+        title: work_title(work, lang),
+        place: i18n::t(lang, "no. {number}", &[("number", number.to_string())]),
+    }
+}
+
 /// The entry of al-Dhahabi's Siyar of a narrator, by his Taqrib key (`source_entries.siyar_of_key`): (volume, number).
 pub fn siyar_of(key: &str) -> Option<(i64, i64)> {
     if key.is_empty() {
@@ -325,6 +365,18 @@ pub fn view(life: &Value, lang: &str) -> Life {
                         ],
                     ),
                 });
+            }
+        }
+    }
+    // the life's man in al-Isaba and Usd al-Ghaba (0.8.6: `lives._companion_entries`)
+    for work in COMPANION_WORKS {
+        if d.entries.get(work).is_some_and(|m| m.contains_key(&id)) {
+            continue;
+        }
+        for key in life["persons"].as_array().into_iter().flatten() {
+            if let Some((volume, number)) = companion_of(work, key.as_str().unwrap_or("")) {
+                entries.push(companion_entry(work, volume, number, lang));
+                break;
             }
         }
     }
@@ -596,6 +648,13 @@ pub fn read(conn: &Connection, person_id: i64, langs: Langs) -> Option<Life> {
                 ),
             });
         }
+        // a Companion's entries in the two books of the Companions (0.8.6)
+        for work in COMPANION_WORKS {
+            if let Some((volume, number)) = companion_of(work, &who.key) {
+                sources.push(source_name(work, lang));
+                entries.push(companion_entry(work, volume, number, lang));
+            }
+        }
         if let Some((n, tabaqa)) = hafiz_of(&who.key) {
             facts.push((
                 fact("known"),
@@ -738,6 +797,14 @@ fn corpus_url(work: &str) -> Option<&'static str> {
         "tadhkira" => Some(
             "https://raw.githubusercontent.com/OpenITI/0750AH/master/data/0748Dhahabi/0748Dhahabi.TadhkiratHuffaz/\
              0748Dhahabi.TadhkiratHuffaz.JK000532-ara1.mARkdown",
+        ),
+        "isaba" => Some(
+            "https://raw.githubusercontent.com/OpenITI/0875AH/master/data/0852IbnHajarCasqalani/\
+             0852IbnHajarCasqalani.IsabaFiTamyiz/0852IbnHajarCasqalani.IsabaFiTamyiz.JK000533-ara1.mARkdown",
+        ),
+        "usd" => Some(
+            "https://raw.githubusercontent.com/OpenITI/0650AH/master/data/0630IbnAthirCizzDin/\
+             0630IbnAthirCizzDin.UsdGhaba/0630IbnAthirCizzDin.UsdGhaba.Shamela0023700-ara1.completed",
         ),
         _ => None,
     }

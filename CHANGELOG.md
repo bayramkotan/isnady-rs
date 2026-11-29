@@ -3,7 +3,26 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
-## [Unreleased]
+## [0.8.6] — 2026-11-29
+
+- **As the Python isnady — al-Isaba and Usd al-Ghaba (the TODO).** A Companion's life card shows, beside al-Dhahabi's Siyar, his
+  entries in Ibn Hajar's *al-Isaba fi Tamyiz al-Sahaba* (12,303 entries) and Ibn al-Athir's *Usd al-Ghaba* (7,715), in
+  their authors' own words, downloaded once on request (`iy life NAME --source`): 190 and 202 Companions of the Taqrib,
+  tied by `tools/build_companions.py` (assets/sources/isaba.json, usd.json) — his name and his father's as the Taqrib
+  gives them, the entry's nasab the same as far as both go, one entry and one Companion only, the nisba too when the two
+  give no more than the man and his father; a man known by his kunya alone is left out. isnady-data keeps both works
+  (`tabaqat/sunni/`), readable in Books like the Siyar.
+- **The common link over a whole book.** `iy common-link BOOK`, without a number: of the book's hadith with another
+  narration of the same text, how many have two chains or more read and identified at their top, how many of those a
+  common link (madar), and the narrators most often the common link (al-Faqih: 124 of 266, al-Hasan b. Mahbub first).
+- **Names in Latin letters.** "الشيخ" is "al-Shaykh" (eş-Şeyh), "ابن" inside a name "b." ("الحسين ابن سعيد" al-Husayn
+  b. Sa'id) and at its head "Ibn" (İbn Ebî Umeyr), and the words of al-Tusi's roads are in the word list (Qulawayh,
+  'Abdun, al-Tal'ukbari …): no more "al-Shikh", "Abn Sa'id".
+- **al-Ghada'iri at the head of al-Tusi's roads.** "الحسين بن عبيد الله" there is al-Husayn b. 'Ubayd Allah
+  al-Ghada'iri: of the men of that name al-Tusi says of him alone, in his Rijal, "سمعنا منه وأجاز لنا بجميع رواياته"
+  (traditions.COMPILER_TEACHERS); Ibn Abi Jid has no entry in the rijal works and stays unidentified. The narrators are
+  identified again (isnady-narrators-24): on the full isnady-data with the guesses off, al-Tahdhib 58.2 percent of its
+  links identified (44,626), al-Istibsar 63.4 (22,090); in all 482,254 of 888,959 links.
 
 - **As the Python isnady — al-Tusi's roads from his Mashyakha (Bayram, 2026-11-29: "Tusi nin Mesyehasini nereden bulacagiz??????").** al-Tusi
   begins most hadith of *al-Tahdhib* and *al-Istibsar* with the man he took them from ("محمد بن يعقوب عن …", "الحسين

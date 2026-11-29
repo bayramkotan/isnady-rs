@@ -7,8 +7,8 @@ use crate::py;
 use crate::tables;
 
 const SHADDA: char = '\u{0651}';
-const DANGLING: [&str; 9] = [
-    "b.", "bint", "Ebû", "Abu", "Abi", "Ümmü", "Umm", "Ebâ", "Aba",
+const DANGLING: [&str; 11] = [
+    "b.", "bint", "Ebû", "Abu", "Abi", "Ümmü", "Umm", "Ebâ", "Aba", "İbn", "Ibn",
 ];
 
 fn punctuation_to_space(name: &str) -> String {
@@ -60,7 +60,10 @@ fn word_at(
         if let Some(v) = t.names.compounds.get(&pair) {
             let mut word = pick(v, tr);
             if let Some(rest) = word.strip_prefix("Ebû ") {
-                if out.last().is_some_and(|w| w == "b." || w == "bint") {
+                if out
+                    .last()
+                    .is_some_and(|w| w == "b." || w == "bint" || w == "İbn")
+                {
                     word = format!("Ebî {rest}");
                 }
             }
@@ -69,8 +72,14 @@ fn word_at(
     }
     if let Some(v) = t.names.words.get(&k) {
         let mut word = pick(v, tr);
-        if word == "Ebû" && out.last().is_some_and(|w| w == "b." || w == "bint") {
+        if word == "Ebû"
+            && out
+                .last()
+                .is_some_and(|w| w == "b." || w == "bint" || w == "İbn")
+        {
             word = "Ebî".into();
+        } else if k == "ابن" && !out.is_empty() {
+            word = "b.".into(); // "محمد ابن يعقوب" is "Muhammad b. Ya'qub"; "ابن أبي عمير" Ibn Abi Umayr
         }
         return Ok(Some((word, 1)));
     }

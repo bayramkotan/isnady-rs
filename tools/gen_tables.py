@@ -335,6 +335,9 @@ def lives() -> str:
         "huffaz": [[h["taqrib"], h["n"], h["tabaqa"]] for h in huffaz.index() if h["taqrib"]],
         # al-Dhahabi's Siyar by the Taqrib key (BIO2b: assets/sources/siyar.json)
         "siyar": [[k, v, n] for k, (v, n) in sorted(source_entries._siyar_index().items())],
+        # 0.8.6: al-Isaba and Usd al-Ghaba by the Taqrib key of a Companion (assets/sources/isaba.json, usd.json)
+        "companions": {w: [[k, v, n] for k, (v, n) in sorted(source_entries._companion_index(w).items())]
+                       for w in source_entries.COMPANION_WORKS},
     }
     return _json.dumps(out, ensure_ascii=False, indent=0, sort_keys=True) + "\n"
 

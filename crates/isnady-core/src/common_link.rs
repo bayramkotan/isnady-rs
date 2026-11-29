@@ -216,3 +216,69 @@ pub fn analyse(conn: &Connection, hadith_id: i64, lang: &str) -> Analysis {
         .collect();
     out
 }
+
+#[derive(Debug, Clone, Serialize)]
+pub struct Often {
+    pub id: i64,
+    pub name: String,
+    pub hadith: usize,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct BookSummary {
+    pub method: String,
+    pub book: String,
+    pub with_other: usize,
+    pub with_chains: usize,
+    pub common_link: usize,
+    pub top: Vec<Often>,
+}
+
+/// `book_summary` (0.8.6): the common link over a whole book — of its hadith with another narration of the same
+/// text, how many have two chains or more read and identified at their top, how many of those a common link, and the
+/// narrators most often the common link.
+pub fn book_summary(conn: &Connection, book: &str, top: usize) -> BookSummary {
+    let rows: Vec<i64> = conn
+        .prepare(
+            "SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id
+             WHERE c.key = ? AND EXISTS (SELECT 1 FROM hadith_relations r WHERE r.kind = 'same'
+                                         AND (r.hadith_a = h.id OR r.hadith_b = h.id))
+             ORDER BY h.number_sort, h.id",
+        )
+        .and_then(|mut st| {
+            st.query_map(params![book], |r| r.get(0))?
+                .collect::<Result<Vec<_>, _>>()
+        })
+        .unwrap_or_default();
+    let (mut with_chains, mut found) = (0usize, 0usize);
+    let mut by: HashMap<i64, usize> = HashMap::new();
+    for hid in &rows {
+        let a = analyse(conn, *hid, "en");
+        if a.chains < 2 {
+            continue;
+        }
+        with_chains += 1;
+        if let Some(cl) = a.common_link {
+            found += 1;
+            *by.entry(cl.id).or_insert(0) += 1;
+        }
+    }
+    let mut best: Vec<(i64, usize)> = by.into_iter().collect();
+    best.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+    best.truncate(top);
+    BookSummary {
+        method: METHOD_ID.to_string(),
+        book: book.to_string(),
+        with_other: rows.len(),
+        with_chains,
+        common_link: found,
+        top: best
+            .into_iter()
+            .map(|(id, n)| Often {
+                id,
+                name: name(conn, id),
+                hadith: n,
+            })
+            .collect(),
+    }
+}

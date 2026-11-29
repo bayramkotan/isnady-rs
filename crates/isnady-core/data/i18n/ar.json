@@ -2054,6 +2054,7 @@
 "no rank in the Taqrib": "لا مرتبة في التقريب",
 "no — {p}": "لا — {p}",
 "no — χ² {chi2:.0f}, {p}": "لا — χ² {chi2:.0f}، {p}",
+"no. {number}": "رقم {number}",
 "none found": "لا شيء",
 "none imported yet": "لم يُستورد شيء بعد",
 "not available (search scans instead)": "غير متاح (يمسح البحث النصوص بدلًا من ذلك)",

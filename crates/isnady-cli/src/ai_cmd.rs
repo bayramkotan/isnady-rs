@@ -19,7 +19,8 @@ pub struct AiArgs {
 #[derive(Args)]
 pub struct CommonLinkArgs {
     book: String,
-    number: String,
+    /// without a number, over the whole book
+    number: Option<String>,
 }
 
 #[derive(Args)]
@@ -148,30 +149,13 @@ pub fn tahric_cmd(a: TahricArgs) -> ExitCode {
 }
 
 /// iy-rs common-link BOOK NUMBER (ST7-L, `cli.cmd_common_link`): where the chains of a hadith's narrations meet.
-pub fn common_link_cmd(a: CommonLinkArgs) -> ExitCode {
-    let conn = match crate::open() {
-        Ok(c) => c,
-        Err(code) => return code,
-    };
-    let Some(hid) = isnad::hadith_id(&conn, &a.book, &a.number) else {
-        match isnad::number_range(&conn, &a.book).ok().flatten() {
-            Some(rng) => eprintln!(
-                "No hadith {} in '{}'. Its numbers run from {} to {}; the nearest is {}.",
-                a.number,
-                a.book,
-                rng.first,
-                rng.last,
-                isnad::nearest_number(&conn, &a.book, &a.number).unwrap_or_else(|| "None".into())
-            ),
-            None => eprintln!("No hadith {} in '{}'. See: iy book", a.number, a.book),
-        }
-        return ExitCode::from(1);
-    };
-    if !isnad::isnads_ready(&conn) || (narrators::loaded(&conn) && !narrators::links_ready(&conn)) {
+/// The chains read and the narrators identified, as far as they are not yet (`ensure_isnads`, `link_narrators`).
+fn chains_ready(conn: &crate::rusqlite_conn::Connection) -> Result<(), ExitCode> {
+    if !isnad::isnads_ready(conn) || (narrators::loaded(conn) && !narrators::links_ready(conn)) {
         if let Ok(rw) = isnady_core::sources::store::connect_rw(None) {
             if let Err(e) = isnady_core::reader::store::ensure_isnads(&rw, &|_| {}, false) {
                 eprintln!("{e}");
-                return ExitCode::from(1);
+                return Err(ExitCode::from(1));
             }
             if narrators::loaded(&rw) {
                 if let Err(e) = isnady_core::reader::matcher::link_narrators(&rw, &|_| {}, false) {
@@ -179,6 +163,82 @@ pub fn common_link_cmd(a: CommonLinkArgs) -> ExitCode {
                 }
             }
         }
+    }
+    Ok(())
+}
+
+/// iy-rs common-link BOOK (0.8.6): the common link over the whole book (`cli._common_link_book`).
+fn common_link_book(conn: &crate::rusqlite_conn::Connection, book: &str) -> ExitCode {
+    let known: bool = conn
+        .query_row(
+            "SELECT 1 FROM collections WHERE key = ?",
+            [book],
+            |_| Ok(()),
+        )
+        .is_ok();
+    if !known {
+        println!("No book '{book}'. See: iy book");
+        return ExitCode::from(1);
+    }
+    if let Err(code) = chains_ready(conn) {
+        return code;
+    }
+    let s = common_link::book_summary(conn, book, 10);
+    if s.with_other == 0 {
+        println!(
+            "{book}: no hadith with another narration of the same text (or not built yet: iy ai build)."
+        );
+        return ExitCode::SUCCESS;
+    }
+    let th = |n: usize| isnady_core::py::thousands(n as i64);
+    println!(
+        "{book}: {} hadith with another narration of the same text; {} of them with two chains or more read and \
+         identified at their top",
+        th(s.with_other),
+        th(s.with_chains)
+    );
+    if s.with_chains == 0 {
+        return ExitCode::SUCCESS;
+    }
+    println!(
+        "  a common link (madar): {} ({:.1}%); none: {}",
+        th(s.common_link),
+        100.0 * s.common_link as f64 / s.with_chains as f64,
+        th(s.with_chains - s.common_link)
+    );
+    if !s.top.is_empty() {
+        println!("  the narrators most often the common link:");
+        for t in &s.top {
+            println!("    {}: {}", t.name, th(t.hadith));
+        }
+    }
+    ExitCode::SUCCESS
+}
+
+pub fn common_link_cmd(a: CommonLinkArgs) -> ExitCode {
+    let conn = match crate::open() {
+        Ok(c) => c,
+        Err(code) => return code,
+    };
+    let Some(number) = a.number.clone() else {
+        return common_link_book(&conn, &a.book);
+    };
+    let Some(hid) = isnad::hadith_id(&conn, &a.book, &number) else {
+        match isnad::number_range(&conn, &a.book).ok().flatten() {
+            Some(rng) => eprintln!(
+                "No hadith {} in '{}'. Its numbers run from {} to {}; the nearest is {}.",
+                number,
+                a.book,
+                rng.first,
+                rng.last,
+                isnad::nearest_number(&conn, &a.book, &number).unwrap_or_else(|| "None".into())
+            ),
+            None => eprintln!("No hadith {} in '{}'. See: iy book", number, a.book),
+        }
+        return ExitCode::from(1);
+    };
+    if let Err(code) = chains_ready(&conn) {
+        return code;
     }
     let found = common_link::analyse(&conn, hid, &isnady_core::i18n::ui_language());
     if found.narrations.len() < 2 {
@@ -188,7 +248,7 @@ pub fn common_link_cmd(a: CommonLinkArgs) -> ExitCode {
     println!(
         "{} {}: {} narrations of the same text, {} of them with a chain read and identified at its top",
         a.book,
-        a.number,
+        number,
         found.narrations.len(),
         found.chains
     );

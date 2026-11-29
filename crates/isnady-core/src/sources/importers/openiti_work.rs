@@ -327,7 +327,7 @@ pub fn run(
 
 // ------------------------------------------------------------------ the entries the written lives quote
 /// The works whose entries the written lives quote (`source_entries.WORKS`).
-pub const WORKS: [&str; 2] = ["siyar", "tadhkira"];
+pub const WORKS: [&str; 4] = ["siyar", "tadhkira", "isaba", "usd"];
 
 /// (volume, number, heading, text) of every entry "### $ N - heading" (`source_entries.split`).
 pub fn split(text: &str, whole: bool) -> Vec<(i64, i64, String, String)> {
@@ -370,7 +370,8 @@ pub fn split(text: &str, whole: bool) -> Vec<(i64, i64, String, String)> {
 
 /// Keep the entries of a work's text; how many (`source_entries.store`).
 pub fn store(work: &str, text: &str, location: &str) -> rusqlite::Result<usize> {
-    let entries = split(text, work == "tadhkira");
+    // numbered through the whole work (`source_entries.WORKS[…]["numbered"] == "whole"`)
+    let entries = split(text, matches!(work, "tadhkira" | "isaba" | "usd"));
     let path = crate::paths::data_dir()
         .join("sources")
         .join(format!("{work}.db"));

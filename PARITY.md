@@ -5,13 +5,13 @@ folder, the database, the settings, the recent searches and the version number. 
 of isnady-rs with the same number. This table says what the Rust one does so far. Whatever it does not do yet, the
 Python `iy` does on the same data.
 
-**Version 0.8.5** · ✅ the same as the Python isnady (checked by `tools/parity.py`, word for word) · ⏳ not yet: use `iy`
+**Version 0.8.6** · ✅ the same as the Python isnady (checked by `tools/parity.py`, word for word) · ⏳ not yet: use `iy`
 
 ## Command line
 
 | Command (Python `iy …`) | isnady-rs (`iy-rs …`) | Notes |
 |---|---|---|
-| `iy -V`, `iy version` | ✅ | prints `isnady 0.8.5 (Rust)` |
+| `iy -V`, `iy version` | ✅ | prints `isnady 0.8.6 (Rust)` |
 | `iy datadir` (show) | ✅ | `ISNADY_DATA_DIR`, a portable `isnady-data` folder, `location.json`, the platform default. Same order as Python. |
 | `iy datadir PATH` (move) | ✅ | `--as-is`, `--default`; the data copied there (the old folder kept) and location.json written as Python writes it |
 | `iy config list, get, set, reset` | ✅ | every setting with its default; validated as `config.validate` validates it; settings.json written as Python writes it |
@@ -52,7 +52,10 @@ Python `iy` does on the same data.
 | BIO2b: a narrator's entry in al-Dhahabi's Siyar, by the rule of the huffaz (0.8.4) | ✅ | the same 800 narrators, `iy life NAME` |
 | ST7-L: the common link of a hadith's narrations (0.8.4) | ✅ | `iy common-link BOOK NUMBER`, the Isnad Chains page |
 | The compilers' own teachers at the head of their chains: al-Saduq's father in al-Faqih, al-Mufid in al-Tahdhib and al-Istibsar (0.8.5) | ✅ | the same narrators on the full isnady-data |
-| al-Tusi's roads from his Mashyakha at the head of the chains of al-Tahdhib and al-Istibsar (isnady-isnad-18, after 0.8.5; the text in isnady-data beside each book) | ✅ | the same chains and narrators on the full isnady-data, `iy chain istibsar 1:1004` |
+| al-Tusi's roads from his Mashyakha at the head of the chains of al-Tahdhib and al-Istibsar (isnady-isnad-18, 0.8.6; the text in isnady-data beside each book) | ✅ | the same chains and narrators on the full isnady-data, `iy chain istibsar 1:1004` |
+| A Companion's entries in al-Isaba and Usd al-Ghaba on his life card (0.8.6) | ✅ | the same 190 and 202 Companions, `iy life NAME` |
+| `iy common-link BOOK`: the common link over a whole book (0.8.6) | ✅ | the same counts and narrators |
+| Names in Latin letters: "الشيخ", "ابن" inside a name, the words of al-Tusi's roads (0.8.6) | ✅ | the same English and Turkish chains |
 | `iy catalog list, updates, languages, remove, add, delete` | ✅ | each book by kind and road with what of it is imported; what is new or changed in the repository (the same imported.json); a language taken out of every book; user_sources.json written as Python writes it |
 | `iy catalog import [ID \| --all]`, `update`, `languages add`, `iy import FORMAT LOCATION`, `iy quran download`, `iy quran editions` | ✅ every format: `isnady`, `isnady-sahifa`, `taqrib`, `najashi`, `openiti-work` (with the entries the written lives quote, sources/siyar.db and tadhkira.db), `isnady-quran` (sources/quran.db), `fawazahmed0`, `table` (CSV or JSON, in parts) | with `--language`, `--repo`, the credentials (asked, never stored), the repository's moved book and the origin when its copy cannot be read, the books downloaded ahead, the note of an import cut short; then the search index, the chains and the narrators once (the years of death read again when the rule changed, `rijal.fix_death_years`). Imported by both into empty folders, every table is the same row for row, the databases beside it too, and imported.json (`tools/parity_db.py --import`): the whole of isnady-data in Arabic (49 sources, 371,319 of 524,826 links identified), books of fawazahmed0, hadith-json, Thaqalayn, LK and Open-Hadith-Data |
 | `iy bookmark list, folders, add, remove, export, import` | ✅ | `--folder`, `--title`, `--note`; the same bookmarks.json |
