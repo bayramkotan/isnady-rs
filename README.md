@@ -18,7 +18,7 @@ of `iy-rs` with the same options and the same output, word for word; every page,
 Python window is in the window `isnady-rs`. The two programs import the same books into the same rows, read the same
 chains, identify the same narrators, learn the same meaning index (array for array), export the same files and take the
 same ready database. `tools/parity.py`, `parity_db.py`, `parity_export.py`, `parity_ai.py` and `parity_ready.py`
-compare them on every push and before every release; [PARITY.md](PARITY.md) lists each part. A search takes about
+compare them before every release (in its one Release run) and on a pull request; [PARITY.md](PARITY.md) lists each part. A search takes about
 3 ms, a chain about 30 ms.
 
 **Get it:**
@@ -118,7 +118,7 @@ a new book in isnady-data reaches every isnady at once, without a new version of
 written again in Rust: `iy-rs` on the command line and the window `isnady-rs`. It uses the same data folder, the same
 database and the same settings, and it carries **the same version number** — every release of isnady is a release of
 isnady-rs, on the same day. Every command and every page is ported and gives the same answers, word for word;
-parity tests compare the two programs on every push (its
+parity tests compare the two programs before every release (its
 [PARITY.md](https://github.com/bayramkotan/isnady-rs/blob/main/PARITY.md)). Get it from
 [crates.io](https://crates.io/crates/isnady) (`cargo install isnady` for `iy-rs`, `cargo install isnady-gui` for the
 window) or ready to run from its [Releases](https://github.com/bayramkotan/isnady-rs/releases/latest) (see
@@ -430,7 +430,8 @@ repository with an isnady catalog, a Hugging Face dataset, a URL or a folder (`i
 | [LK Hadith Corpus](https://github.com/ShathaTm/LK-Hadith-Corpus) | the six books, isnad and matn marked apart | not stated |
 | [meeAtif/hadith_datasets](https://huggingface.co/datasets/meeAtif/hadith_datasets) (Hugging Face) | the six books, Arabic + English | MIT (as declared) |
 | [Hadith-Data-Sets](https://github.com/abdelrahmaan/Hadith-Data-Sets) | the nine books, Arabic | not stated |
-| [OpenITI](https://github.com/OpenITI) | the Taqrib, al-Najashi's Rijal, al-Tusi's Fihrist and Rijal, al-Kashshi's Ikhtiyar | not stated |
+| [OpenITI](https://github.com/OpenITI) | al-Saduq's Faqih, al-Tusi's Tahdhib and Istibsar; the Taqrib, al-Najashi's Rijal, al-Tusi's Fihrist and Rijal, al-Kashshi's Ikhtiyar | not stated |
+| [lib.eshia.ir](https://lib.eshia.ir) | al-Tusi's Mashyakha of al-Tahdhib and al-Istibsar, from the printed edition (in isnady-data beside each book) | not stated |
 
 Every source records a licence **tier** — **A** may be redistributed, **B** under its conditions,
 **C** may not — and **Help → Licences** lists them all. Any CSV or JSON table of hadith can be read
@@ -635,6 +636,7 @@ isnady derives is reached along the road of the book's own tradition.
 | How a chain opens | a transmission term on every link (حدثنا، أخبرنا، عن …) | al-Kulayni names his teacher without a term (علي بن إبراهيم عن أبيه …) |
 | Groups and joined roads | two narrators at one link (qiran) | "عدة من أصحابنا" — al-Kulayni's groups, shown with the teachers he said they stand for; "… جميعاً عن …", two roads joined; "رفعه"; "عن رجل"; "عنه" |
 | Where it ends | the Prophet ﷺ | one of the Fourteen Ma'sumun: the Prophet ﷺ or an Imam, most often by his kunya — أبو عبد الله is Ja'far al-Sadiq, أبو جعفر al-Baqir, أبو الحسن al-Kazim or al-Rida; "سألته" is *mudmar* |
+| The compiler's own road | in the chain itself | al-Saduq (*al-Faqih*) and al-Tusi (*al-Tahdhib*, *al-Istibsar*) name only the man they took a hadith from and give their road to him in their *Mashyakha* at the end of the book; isnady draws it at the head of the chain ("رويته عن") — al-Saduq's from his book, al-Tusi's from the printed edition (isnady-data keeps it beside each book, `mashyakha.json`) |
 | Who identifies its narrators | Ibn Hajar's *Taqrib al-Tahdhib* | only the Shia rijal works: al-Najashi's *Rijal*, then al-Tusi's *Fihrist* and *Rijal*, then al-Kashshi's *Ikhtiyar* |
 | How a narrator is judged | Ibn Hajar's twelve ranks | the Imami critics' own terms — **reliability** (*thiqa*; praised — *jalil*, *wajh*, *'ayn*; weak) and **creed** (Imami, or Waqifi, Fathi, Zaydi, *'ammi* …): an Imami *thiqa*, a praised narrator (*mamduh*), a *thiqa* of another school (*muwaththaq*), a weak one |
 | Whose grades | al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i … | al-Majlisi (*Mir'at al-'Uqul*), al-Behbudi (*Sahih al-Kafi*) … |
@@ -1370,8 +1372,9 @@ Sahih al-Bukhari 1
 ```bash
 iy chain bukhari                     # the book's numbers, first to last, with an example
 iy chain kafi 5:1740                 # al-Kafi and 'Uyun number volume:hadith
-iy chain faqih 6                     # al-Faqih: the one man al-Saduq names, then the Imam
+iy chain faqih 6                     # al-Faqih: al-Saduq's road from his Mashyakha, the man he names, the Imam
 iy chain istibsar 1:4                # al-Tusi's "فأما ما رواه …": the chain from the book he cites
+iy chain istibsar 1:1004             # al-Tusi's road from his Mashyakha: al-Mufid, Ibn Qulawayh, al-Kulayni …
 iy chain bukhari 1 --raw             # also the chain as written
 iy chain bukhari 1 --lang tr,en      # the chain said in Turkish and English
 iy chain bukhari --chapter 3         # the hadith of chapter 3 with the start of their text and how far each chain
@@ -1599,10 +1602,9 @@ iy reset settings                    # back to zero: settings, books or all (--y
 
 ## 🗺️ Roadmap
 
-- **Shia narrators, further** — the same man across al-Najashi, al-Tusi and al-Kashshi side by side; a Sunni–Shia
-  comparison.
-- **More in isnady-data** — al-Tusi's *Tahdhib al-Ahkam* and *al-Istibsar*, al-Saduq's *Man la
-  yahduruhu al-faqih*; al-Hakim's *Mustadrak*, al-Bayhaqi's *Sunan*, the *Mu'jam*s.
+- **Shia narrators, further** — a Sunni–Shia comparison.
+- **More in isnady-data** — al-Hakim's *Mustadrak*, al-Bayhaqi's *Sunan*, the *Mu'jam*s; Ibn Hajar's *al-Isaba*
+  and Ibn al-Athir's *Usd al-Ghaba* for the Companions.
 - **Narrators** — the other half of the names identified through teachers and students (al-Mizzi's
   *Tahdhib al-Kamal*), the verdicts of other critics beside Ibn Hajar's, and whether each link could
   have met the next; fuller, richer lives of narrators and scholars.

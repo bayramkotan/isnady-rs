@@ -18,7 +18,7 @@ of `iy-rs` with the same options and the same output, word for word; every page,
 Python window is in the window `isnady-rs`. The two programs import the same books into the same rows, read the same
 chains, identify the same narrators, learn the same meaning index (array for array), export the same files and take the
 same ready database. `tools/parity.py`, `parity_db.py`, `parity_export.py`, `parity_ai.py` and `parity_ready.py`
-compare them on every push and before every release; [PARITY.md](PARITY.md) lists each part. A search takes about
+compare them before every release (in its one Release run) and on a pull request; [PARITY.md](PARITY.md) lists each part. A search takes about
 3 ms, a chain about 30 ms.
 
 **Get it:**

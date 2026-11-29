@@ -52,6 +52,7 @@ Python `iy` does on the same data.
 | BIO2b: a narrator's entry in al-Dhahabi's Siyar, by the rule of the huffaz (0.8.4) | ✅ | the same 800 narrators, `iy life NAME` |
 | ST7-L: the common link of a hadith's narrations (0.8.4) | ✅ | `iy common-link BOOK NUMBER`, the Isnad Chains page |
 | The compilers' own teachers at the head of their chains: al-Saduq's father in al-Faqih, al-Mufid in al-Tahdhib and al-Istibsar (0.8.5) | ✅ | the same narrators on the full isnady-data |
+| al-Tusi's roads from his Mashyakha at the head of the chains of al-Tahdhib and al-Istibsar (isnady-isnad-18, after 0.8.5; the text in isnady-data beside each book) | ✅ | the same chains and narrators on the full isnady-data, `iy chain istibsar 1:1004` |
 | `iy catalog list, updates, languages, remove, add, delete` | ✅ | each book by kind and road with what of it is imported; what is new or changed in the repository (the same imported.json); a language taken out of every book; user_sources.json written as Python writes it |
 | `iy catalog import [ID \| --all]`, `update`, `languages add`, `iy import FORMAT LOCATION`, `iy quran download`, `iy quran editions` | ✅ every format: `isnady`, `isnady-sahifa`, `taqrib`, `najashi`, `openiti-work` (with the entries the written lives quote, sources/siyar.db and tadhkira.db), `isnady-quran` (sources/quran.db), `fawazahmed0`, `table` (CSV or JSON, in parts) | with `--language`, `--repo`, the credentials (asked, never stored), the repository's moved book and the origin when its copy cannot be read, the books downloaded ahead, the note of an import cut short; then the search index, the chains and the narrators once (the years of death read again when the rule changed, `rijal.fix_death_years`). Imported by both into empty folders, every table is the same row for row, the databases beside it too, and imported.json (`tools/parity_db.py --import`): the whole of isnady-data in Arabic (49 sources, 371,319 of 524,826 links identified), books of fawazahmed0, hadith-json, Thaqalayn, LK and Open-Hadith-Data |
 | `iy bookmark list, folders, add, remove, export, import` | ✅ | `--folder`, `--title`, `--note`; the same bookmarks.json |
@@ -131,8 +132,8 @@ Python `iy` does on the same data.
 - **The same number.** `tools/bump_version.py X.Y.Z` here and `tools/bump_version.py X.Y.Z` in isnady, in the same
   release. The tag `vX.Y.Z` is pushed to both repositories.
 - **The same answer.** `tools/parity.py` runs every case with both programs on the same data and compares what they
-  print. Only the time a search took is left out. The **Parity** workflow does it on every push and before every
-  release. It imports a few books with the Python isnady of the same tag, then compares. A release is not built when
+  print. Only the time a search took is left out. The **Parity** job of the one Release run does it before every
+  release (and CI on a pull request). It imports a few books with the Python isnady of the same tag, then compares. A release is not built when
   they differ.
 - **One rule, two places.** A rule changed in one isnady is changed in the other in the same release. Where Python
   left a choice open, both now make it the same way (0.7.4: spellings of equal frequency are ordered by the word,
@@ -147,7 +148,7 @@ Python `iy` does on the same data.
   isnady-rs is on crates.io (`isnady-core`, `isnady` → `iy-rs`, `isnady-gui` → the window) and in its GitHub Releases:
   the window's installers and portable copies for Windows (-setup.exe, .msi, portable .exe), Linux (AppImage, .deb)
   and macOS (.dmg, the .app zipped; Apple silicon and Intel), `iy-rs` for each, `SHA256SUMS.txt`. Both are published
-  by their workflows for every tag, only when every build succeeded; CI bundles the window on the three systems on
-  every push, so a release never meets a broken bundler first.
+  by their workflows for every tag, only when every build succeeded; CI bundles the window on the three systems for a
+  pull request or when run by hand, and the Release run builds every bundle before it publishes anything.
 - **The same ready database.** `tools/parity_ready.py` makes a ready database and wrong ones beside it, and both
   programs download them into empty folders: the same words, exit codes and databases.

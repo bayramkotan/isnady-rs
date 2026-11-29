@@ -69,6 +69,11 @@
 "title": "Fada'il al-Shi'a — al-Saduq",
 "title_ar": "فضائل الشيعة"
 },
+"faqih": {
+"id": "man_la_yahduruhu_al_faqih_al_shaykh_al_saduq",
+"title": "Man La Yahduruhu al-Faqih — al-Saduq",
+"title_ar": "من لا يحضره الفقيه"
+},
 "ghayba-numani": {
 "id": "kitab_al_ghayba_ibn_abi_zaynab_al_numani",
 "title": "Kitab al-Ghayba — al-Nu'mani",
@@ -84,6 +89,11 @@
 "title": "Sunan Ibn Majah",
 "title_ar": "سنن ابن ماجه"
 },
+"istibsar": {
+"id": "al_istibsar_al_shaykh_al_tusi",
+"title": "al-Istibsar — al-Tusi",
+"title_ar": "الاستبصار"
+},
 "kafi": {
 "id": "al_kafi_al_kulayni",
 "title": "al-Kafi — al-Kulayni",
@@ -93,6 +103,11 @@
 "id": "kamil_al_ziyarat_ibn_qulawayh_al_qummi",
 "title": "Kamil al-Ziyarat — Ibn Qulawayh",
 "title_ar": "كامل الزيارات"
+},
+"kashshi": {
+"id": "akhbar_al_rijal_al_kashshi",
+"title": "Ikhtiyar Ma'rifat al-Rijal (its reports) — al-Kashshi",
+"title_ar": "اختيار معرفة الرجال (أخباره)"
 },
 "khisal": {
 "id": "al_khisal_al_shaykh_al_saduq",
@@ -158,6 +173,11 @@
 "id": "sifat_al_shia_al_shaykh_al_saduq",
 "title": "Sifat al-Shi'a — al-Saduq",
 "title_ar": "صفات الشيعة"
+},
+"tahdhib": {
+"id": "tahdhib_al_ahkam_al_shaykh_al_tusi",
+"title": "Tahdhib al-Ahkam — al-Tusi",
+"title_ar": "تهذيب الأحكام"
 },
 "tawhid": {
 "id": "al_tawhid_al_shaykh_al_saduq",

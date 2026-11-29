@@ -26,6 +26,20 @@ is a release of the other. The text of each GitHub Release is taken from its sec
   percent of its links identified (44,139; 30,097 before), al-Istibsar 62.6 (21,803; 13,072 before); in all 481,480 of
   888,959 links (459,778 before).
 
+- **As the Python isnady — isnady-data keeps al-Tusi's Mashyakha (Bayram, 2026-11-29: "isnady-data yi düzenli tut!").** His text is now
+  beside each of his two books, `hadith/shia/tahdhib_al_ahkam_al_shaykh_al_tusi/mashyakha.json` and
+  `hadith/shia/al_istibsar_al_shaykh_al_tusi/mashyakha.json` (`isnady-mashyakha/1`: the book, the title, the edition,
+  its pages and al-Tusi's words), and isnady's copy is made from there (`tools/build_mashyakha.py PAGES ISNADY_DATA`,
+  or `--from-data ISNADY_DATA`); the text is the same, so are the roads. The catalog says so in the two books'
+  descriptions and carries their new fingerprints (Get updates offers the two books once). The catalog shipped with
+  isnady is isnady-data's again: it had not had al-Faqih, al-Tahdhib, al-Istibsar, al-Kashshi's reports and al-Tusi's
+  Rijal and Fihrist.
+- **The READMEs.** isnady-data's README is written again by `build_data_repo.py` as it stands (the Four Books, the Shia
+  rijal works and their credits were only in the hand-edited copy), with the Mashyakha, its format and its credit;
+  isnady's README names the compiler's own road among the two roads, the example `iy chain istibsar 1:1004`, the
+  credits of OpenITI and lib.eshia.ir, and a roadmap without what is done (the Four Books, the Shia rijal works side by
+  side). The parity tests run before every release, not on every push, as the READMEs now say.
+
 ## [0.8.5] — 2026-11-29
 
 - **As the Python isnady — al-Saduq's father and al-Tusi's shaykh identified (Bayram, 2026-11-29: "baba sabit … kesin olduğuna inanıyorsan
