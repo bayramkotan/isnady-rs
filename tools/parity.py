@@ -349,6 +349,9 @@ CASES = [
     ["common-link", "faqih", "140"],
     ["common-link", "kashshi", "208"],
     ["common-link", "istibsar", "1:302"],
+    # 0.8.5: al-Mufid at the head of al-Tusi's chains ("أخبرني الشيخ أيده الله"); al-Saduq's father in al-Faqih (case 8)
+    ["chain", "istibsar", "1:1"],
+    ["chain", "istibsar", "1:14"],
 ]
 
 TIME = re.compile(r" in \d+ ms")

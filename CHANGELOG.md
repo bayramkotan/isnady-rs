@@ -3,6 +3,17 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.5] — 2026-11-29
+
+- **As the Python isnady — al-Saduq's father and al-Tusi's shaykh identified (Bayram, 2026-11-29: "baba sabit … kesin olduğuna inanıyorsan
+  sana bırakıyorum").** In *al-Faqih* the "أبي" that heads al-Saduq's roads from his Mashyakha is his father, 'Ali b.
+  al-Husayn b. Musa b. Babawayh (al-Najashi 684), as in al-Saduq's other books since 0.7.6: al-Saduq names himself
+  at the head of the Mashyakha. In *al-Tahdhib* and *al-Istibsar* "أخبرني الشيخ أيده الله" ("رحمه الله"; "الشيخ أبو
+  عبد الله") at the head of al-Tusi's chains is al-Mufid (al-Najashi 1067), his teacher, on whose *al-Muqni'a* the
+  Tahdhib is built. Both are the compilers' own teachers at the head of their chains (traditions.COMPILER_TEACHERS),
+  not a guess; al-Kulayni's teachers after "محمد بن يعقوب", which could be several, are left as they are. The
+  narrators are identified again (isnady-narrators-22).
+
 ## [0.8.4] — 2026-11-29
 
 - **As the Python isnady — Home on the Isnad Chains page (Bayram, 2026-11-29: "isnad chain de neden bir home butonu eklemedin?").** A
