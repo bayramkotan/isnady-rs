@@ -24,6 +24,8 @@ function chainsBuild() {
   page.innerHTML = `<div class="cp">
       <div class="cp-top">
         <div class="cp-row">
+          <button class="quiet" id="c-home" disabled data-tip="${esc(t("Back to the overview of every book's chains"))}">⌂  ${esc(t("Home"))}</button>
+          <span class="cp-gap"></span>
           <span class="flabel">${esc(t("Book"))}</span>
           <button class="combo cp-book" id="c-book"><span class="lb"></span><i class="chev"></i></button>
           <span class="cp-gap"></span>
@@ -38,6 +40,8 @@ function chainsBuild() {
   $("c-book").onclick = bookPopup;
   $("c-random").onclick = chainRandom;
   $("c-contents").onclick = fromContents;
+  // back to the overview of every book's chains from a chain shown (Bayram, 2026-11-28: "home")
+  $("c-home").onclick = () => { CH.current = null; CH.nav.field.value = ""; showOverview(); };
 }
 
 // the page is shown the first time (main_window._lazy: refresh): the books, then the hadith shown or the overview;
@@ -156,6 +160,7 @@ async function chainGo() {
 
 async function showOverview() {
   const body = $("c-body");
+  $("c-home").disabled = true;
   await CH.nav.ready;
   $("c-nav").querySelector(".hn-prev").disabled = true;
   $("c-nav").querySelector(".hn-next").disabled = true;
@@ -221,6 +226,7 @@ async function showHadith(hid) {
   }
   const info = d.info;
   CH.current = info;
+  $("c-home").disabled = false;
   if (info.book !== CH.book) {
     CH.book = info.book;
     $("c-book").querySelector(".lb").textContent = bookName(info.book);
@@ -268,6 +274,8 @@ async function showHadith(hid) {
   });
   html += '<div class="sp4"></div>';
   if (d.text) html += textCard(d, chain, drawn, P);
+  // ST7-L: where the chains of its narrations meet (when the takhrij is built and two chains are read)
+  if (d.common_link && d.common_link.chains >= 2) html += '<div class="sp14"></div>' + commonLinkCard(d.common_link);
   const body = $("c-body");
   body.innerHTML = html;
   body.scrollTop = 0;
@@ -492,6 +500,25 @@ function drawGutters(root) {
 }
 
 // the Arabic text with the chain in lighter ink, and the chain in words under it (isnad_page._text_card)
+// the common link (madar) of a hadith's narrations, the strand above him and the partial common links
+// (isnad_page._common_link_card)
+function commonLinkCard(f) {
+  let html = `<div class="c-card"><div class="c-card-title">${esc(t("Where the chains of its narrations meet"))}</div>
+    <div class="lead">${esc(t("{n} narrations of the same text (takhrij), {chains} of them with a chain read and identified at its top: {books}.", { n: f.narrations.length, chains: f.chains, books: f.narrations.map((x) => x.book_name + " " + x.number).join("; ") }))}</div>`;
+  const cl = f.common_link;
+  if (cl) {
+    html += `<div class="lead">${t("<b>Common link (madar):</b> {name} — every chain passes through him, and below him they part ({students} students).", { name: esc(cl.name), students: cl.students })}</div>`;
+    if (f.strand.length) html += `<div class="caption">${esc(t("Above him the chains are one strand: {names}.", { names: f.strand.map((x) => x.name).join(" → ") }))}</div>`;
+  } else {
+    html += `<div class="lead">${esc(t("No common link: no narrator through whom every chain passes and below whom they part."))}</div>`;
+  }
+  if (f.partial.length) {
+    html += `<div class="caption">${esc(t("Partial common links: {names}.", { names: f.partial.map((x) => t("{name} ({chains} chains, {students} students)", { name: x.name, chains: x.chains, students: x.students })).join("; ") }))}</div>`;
+  }
+  html += `<div class="caption">${esc(t("Counted from the chains as they are read and identified here (a chain counts above its first unidentified narrator); no judgment on the hadith is drawn from it."))}</div></div>`;
+  return html;
+}
+
 function textCard(d, chain, drawn, P) {
   const splitKnown = !!(chain && chain.links.length && !chain.problem);
   let isnadPart = "", matn = d.text;

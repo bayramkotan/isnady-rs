@@ -3,6 +3,28 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.4] — 2026-11-29
+
+- **As the Python isnady — Home on the Isnad Chains page (Bayram, 2026-11-29: "isnad chain de neden bir home butonu eklemedin?").** A
+  "⌂ Home" button beside the book list goes back from a chain shown to the overview of every book's chains.
+- **The same name in the other Shia rijal works, side by side (SR4).** A Shia narrator's page shows, under what his
+  own critic says, the entries of al-Najashi, al-Tusi's Rijal and Fihrist and al-Kashshi that bear his name — the man
+  and his father, and his grandfather when both entries give him — each with its own words; `iy narrator NAME
+  --limit 1` prints them too. isnady's match by name, not the works' words: no narrator of a chain is identified by
+  it; an entry another man of the same work (of a different name) also bears is left out.
+- **al-Kashshi's reports read as chains.** isnady-data gains *Ikhtiyar Ma'rifat al-Rijal (its reports)* (key
+  `kashshi`): the 1,162 numbered reports of al-Kashshi's book of men, from the same OpenITI file as the rijal work,
+  each under the man it is about. Its chains are read the Shia way and their narrators identified like any Shia
+  book's; al-Kashshi is among the Hadith Scholars, the compiler of the book.
+- **A narrator's entry in al-Dhahabi's Siyar (BIO2b).** The life card of a narrator of the Taqrib shows his entry in
+  the *Siyar A'lam al-Nubala'*, in al-Dhahabi's own words on request, for 800 narrators tied by the rule already
+  used for the huffaz: the name and the father (and grandfather) as the entry gives them, the years of death within
+  three years (ten with the grandfather), one candidate only (tools/build_siyar.py; nothing else guessed).
+- **The common link (ST7-L).** For a hadith whose other narrations the takhrij has found (`iy ai build`), the Isnad
+  Chains page and `iy common-link BOOK NUMBER` show where their chains meet: the common link (madar) — the narrator
+  every chain passes through and below whom they part —, the single strand above him and the partial common links
+  (two chains or more, two students or more). Counted from the chains as read and identified; no judgment drawn.
+
 ## [0.8.3] — 2026-11-28
 
 - **As the Python isnady — al-Saduq's roads from his Mashyakha (Bayram, 2026-11-28: "Meşyeha").** In *al-Faqih* al-Saduq names only the

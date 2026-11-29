@@ -5,7 +5,7 @@ use clap::Args;
 use std::process::ExitCode;
 
 use isnady_core::py::thousands;
-use isnady_core::{isnad, semantic, takhrij};
+use isnady_core::{common_link, isnad, narrators, semantic, takhrij};
 
 #[derive(Args)]
 pub struct AiArgs {
@@ -14,6 +14,12 @@ pub struct AiArgs {
     /// build: number of concepts (default 200)
     #[arg(long, default_value_t = 200)]
     dims: usize,
+}
+
+#[derive(Args)]
+pub struct CommonLinkArgs {
+    book: String,
+    number: String,
 }
 
 #[derive(Args)]
@@ -137,6 +143,84 @@ pub fn tahric_cmd(a: TahricArgs) -> ExitCode {
             "  {:22} {:>6}   overlap {:.2}   {level}",
             r.book_name, r.number, r.score
         );
+    }
+    ExitCode::SUCCESS
+}
+
+/// iy-rs common-link BOOK NUMBER (ST7-L, `cli.cmd_common_link`): where the chains of a hadith's narrations meet.
+pub fn common_link_cmd(a: CommonLinkArgs) -> ExitCode {
+    let conn = match crate::open() {
+        Ok(c) => c,
+        Err(code) => return code,
+    };
+    let Some(hid) = isnad::hadith_id(&conn, &a.book, &a.number) else {
+        match isnad::number_range(&conn, &a.book).ok().flatten() {
+            Some(rng) => eprintln!(
+                "No hadith {} in '{}'. Its numbers run from {} to {}; the nearest is {}.",
+                a.number,
+                a.book,
+                rng.first,
+                rng.last,
+                isnad::nearest_number(&conn, &a.book, &a.number).unwrap_or_else(|| "None".into())
+            ),
+            None => eprintln!("No hadith {} in '{}'. See: iy book", a.number, a.book),
+        }
+        return ExitCode::from(1);
+    };
+    if !isnad::isnads_ready(&conn) || (narrators::loaded(&conn) && !narrators::links_ready(&conn)) {
+        if let Ok(rw) = isnady_core::sources::store::connect_rw(None) {
+            if let Err(e) = isnady_core::reader::store::ensure_isnads(&rw, &|_| {}, false) {
+                eprintln!("{e}");
+                return ExitCode::from(1);
+            }
+            if narrators::loaded(&rw) {
+                if let Err(e) = isnady_core::reader::matcher::link_narrators(&rw, &|_| {}, false) {
+                    eprintln!("{e}");
+                }
+            }
+        }
+    }
+    let found = common_link::analyse(&conn, hid, &isnady_core::i18n::ui_language());
+    if found.narrations.len() < 2 {
+        println!("No other narration found (or not built yet: iy ai build).");
+        return ExitCode::SUCCESS;
+    }
+    println!(
+        "{} {}: {} narrations of the same text, {} of them with a chain read and identified at its top",
+        a.book,
+        a.number,
+        found.narrations.len(),
+        found.chains
+    );
+    for n in &found.narrations {
+        println!(
+            "  {} {}: {} narrators identified from the top",
+            n.book_name,
+            n.number,
+            n.chain.len()
+        );
+    }
+    if let Some(cl) = &found.common_link {
+        println!(
+            "  common link (madar): {} — through all {} chains, {} students below him",
+            cl.name, cl.chains, cl.students
+        );
+        if !found.strand.is_empty() {
+            let s: Vec<&str> = found.strand.iter().map(|s| s.name.as_str()).collect();
+            println!("  the single strand above him: {}", s.join(" → "));
+        }
+    } else if found.chains >= 2 {
+        println!(
+            "  no common link: no narrator through whom every chain passes and below whom they part"
+        );
+    }
+    if !found.partial.is_empty() {
+        let p: Vec<String> = found
+            .partial
+            .iter()
+            .map(|p| format!("{} ({} chains, {} students)", p.name, p.chains, p.students))
+            .collect();
+        println!("  partial common links: {}", p.join("; "));
     }
     ExitCode::SUCCESS
 }

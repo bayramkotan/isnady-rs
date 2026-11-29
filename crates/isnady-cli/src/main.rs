@@ -162,6 +162,8 @@ enum Command {
     Ai(ai_cmd::AiArgs),
     /// Other narrations of a hadith in the imported books (takhrij)
     Tahric(ai_cmd::TahricArgs),
+    /// Where the chains of a hadith's narrations meet: the common link (madar) and the partial common links (needs: iy ai build)
+    CommonLink(ai_cmd::CommonLinkArgs),
     /// Every copy of isnady-rs, which one each command starts, and what is out of date
     Doctor(doctor_cmd::DoctorArgs),
     /// Update every copy of isnady-rs where it is installed (crates.io or its clone)
@@ -634,6 +636,7 @@ fn run(command: Option<Command>) -> ExitCode {
         Some(Command::ImportData(a)) => export_cmd::import_data_cmd(a),
         Some(Command::Ai(a)) => ai_cmd::ai_cmd(a),
         Some(Command::Tahric(a)) => ai_cmd::tahric_cmd(a),
+        Some(Command::CommonLink(a)) => ai_cmd::common_link_cmd(a),
         Some(Command::Doctor(a)) => doctor_cmd::doctor_cmd(a),
         Some(Command::Update(a)) => doctor_cmd::update_cmd(a),
         Some(Command::Term(a)) => term_cmd(a),
@@ -3752,6 +3755,30 @@ fn famous_list(conn: &db::Connection, tradition: Option<&str>) -> rusqlite_conn:
     Ok(ExitCode::SUCCESS)
 }
 
+/// `_verdict_text`: one critic's words on a narrator, with his rank or the Imami terms.
+fn verdict_text(v: &people::FullVerdict) -> String {
+    let rank = if v.rank_scheme.as_deref() == Some("shia") {
+        if v.rank.is_some_and(|r| r != 0) {
+            format!(
+                "  {}{}",
+                v.rank_label,
+                if v.madhhab_label.is_empty() {
+                    String::new()
+                } else {
+                    format!(", {}", v.madhhab_label)
+                }
+            )
+        } else {
+            "  no judgment in these words".to_string()
+        }
+    } else if let Some(r) = v.rank.filter(|r| *r != 0) {
+        format!("  rank {r}: {}", v.rank_label)
+    } else {
+        String::new()
+    };
+    format!("{}, {}: {}{rank}", v.critic_name, v.work, v.phrase)
+}
+
 fn narrator_shown(conn: &db::Connection, a: &NarratorArgs) -> rusqlite_conn::Result<ExitCode> {
     let road = match a.tradition.as_deref() {
         Some("all") => None,
@@ -3812,26 +3839,7 @@ fn narrator_shown(conn: &db::Connection, a: &NarratorArgs) -> rusqlite_conn::Res
             );
         }
         for v in &who.verdicts {
-            let rank = if v.rank_scheme.as_deref() == Some("shia") {
-                if v.rank.is_some_and(|r| r != 0) {
-                    format!(
-                        "  {}{}",
-                        v.rank_label,
-                        if v.madhhab_label.is_empty() {
-                            String::new()
-                        } else {
-                            format!(", {}", v.madhhab_label)
-                        }
-                    )
-                } else {
-                    "  no judgment in these words".to_string()
-                }
-            } else if let Some(r) = v.rank.filter(|r| *r != 0) {
-                format!("  rank {r}: {}", v.rank_label)
-            } else {
-                String::new()
-            };
-            println!("  {}, {}: {}{rank}", v.critic_name, v.work, v.phrase);
+            println!("  {}", verdict_text(v));
         }
         if !who.marks.is_empty() {
             let m: Vec<String> = who
@@ -3847,6 +3855,17 @@ fn narrator_shown(conn: &db::Connection, a: &NarratorArgs) -> rusqlite_conn::Res
             if who.in_chains != 1 { "s" } else { "" }
         );
         if a.limit == 1 || n_found == 1 {
+            // SR4: the same name in the other Shia rijal works, their words side by side
+            let others = people::same_name_elsewhere(conn, *pid);
+            if !others.is_empty() {
+                println!("  the same name in the other rijal works (isnady's match by name, not the works' words):");
+                for o in &others {
+                    println!("    {}  ({})", o.display_name, o.source);
+                    for v in &o.verdicts {
+                        println!("      {}", verdict_text(v));
+                    }
+                }
+            }
             let rel = people::relations(conn, *pid, 8)?;
             if !rel.teachers.is_empty() {
                 let t: Vec<String> = rel

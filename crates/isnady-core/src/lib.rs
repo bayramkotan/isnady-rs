@@ -7,6 +7,7 @@
 pub mod bookmarks;
 pub mod books;
 pub mod cache;
+pub mod common_link;
 pub mod config;
 pub mod db;
 pub mod difflib;

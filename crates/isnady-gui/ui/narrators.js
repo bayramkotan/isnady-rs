@@ -477,10 +477,41 @@ async function fillEntries(life, root) {
   }
 }
 
+// one critic's words on a narrator, with his rank or the Imami terms (narrators_page._verdict_line)
+function verdictLine(v) {
+  const terms = (WIN.narrator_terms || {})[APP.ui_language] || (WIN.narrator_terms || {}).en || {};
+  const ar = scriptOf("arabic");
+  let rank;
+  if (v.shia) {
+    rank = v.rank ? `&nbsp;&nbsp;<span style="color:${rankColor(SHIA_DOT[v.rank])}">●</span> ${esc(v.label)}`
+      : "&nbsp;&nbsp;<i>" + esc(t("no judgment in these words")) + "</i>";
+    if (v.madhhab) rank += "&nbsp;·&nbsp;" + esc(t("creed: {creed}", { creed: v.madhhab }));
+  } else {
+    rank = v.rank ? `&nbsp;&nbsp;<span style="color:${rankColor(v.rank)}">●</span> <span class="dotted">${esc(t("rank {rank} of 12", { rank: v.rank }))}</span>: ${esc(v.label)}` : "";
+  }
+  let tip = "";
+  if (v.shia) {
+    const term = { 1: "thiqa", 2: "mamduh", 3: "muwaththaq", 4: "daif_narrator" }[v.rank];
+    if (term) tip = (terms[term] || "") + (v.madhhab ? "\n\n" + (terms.imami || "") : "");
+  } else if (v.rank) tip = terms.rank || "";
+  return `<div class="n-verdict"${tip ? ` data-tip="${esc(tip)}"` : ""}><b>${esc(v.critic)}</b>, <i>${esc(v.work)}</i>:&nbsp; <span style="font-family:${esc(ar.family)};font-size:${(ar.size * 0.75).toFixed(1)}pt">${esc(v.phrase)}</span>${rank}</div>`;
+}
+
+// SR4: the same name in the other Shia rijal works, their words side by side (narrators_page.show_person)
+function elsewhereCard(d) {
+  if (!d.elsewhere || !d.elsewhere.length) return "";
+  let html = `<div class="caption">${esc(t("The entries of al-Najashi, al-Tusi's Rijal and Fihrist and al-Kashshi that bear his name: the man and his father, and his grandfather when both give him. isnady's match by name, not the works' own words: no narrator of a chain is identified by it."))}</div>`;
+  for (const o of d.elsewhere) {
+    html += `<div><button class="nlink wide" data-person="${o.id}" data-tip="${esc(t("Open this entry"))}">${esc(o.display_name + "  ·  " + o.source)}</button></div>`;
+    for (const v of o.verdicts) html += verdictLine(v);
+    html += `<div class="sp6"></div>`;
+  }
+  return nCard(t("The same name in the other rijal works"), html);
+}
+
 function critics(d) {
   const P = WIN.people;
   const shia = d.tradition === "shia";
-  const terms = (WIN.narrator_terms || {})[APP.ui_language] || (WIN.narrator_terms || {}).en || {};
   let html = `<div class="nc-tags"><span class="${shia ? "tag-gold" : "tag-muted"}" data-tip="${esc(t(shia
     ? "A narrator of the Shia rijal works, judged in the Imami terms of his own critics and identified in the chains of the Shia books"
     : "A narrator of the Sunni rijal works, ranked on Ibn Hajar's scale and identified in the chains of the Sunni books"))}">${esc(t(shia ? "Shia narrator" : "Sunni narrator"))}</span>
@@ -489,23 +520,7 @@ function critics(d) {
     html += `<div><button class="nlink" id="n-entry-toggle">${esc(t("Show the entry as the critic wrote it"))}</button></div>
       <div id="n-entry" class="n-entry" hidden>${arabicSpan(d.name_ar, 0.62, "muted")}</div>`;
   }
-  const ar = scriptOf("arabic");
-  for (const v of d.verdicts) {
-    let rank;
-    if (v.shia) {
-      rank = v.rank ? `&nbsp;&nbsp;<span style="color:${rankColor(SHIA_DOT[v.rank])}">●</span> ${esc(v.label)}`
-        : "&nbsp;&nbsp;<i>" + esc(t("no judgment in these words")) + "</i>";
-      if (v.madhhab) rank += "&nbsp;·&nbsp;" + esc(t("creed: {creed}", { creed: v.madhhab }));
-    } else {
-      rank = v.rank ? `&nbsp;&nbsp;<span style="color:${rankColor(v.rank)}">●</span> <span class="dotted">${esc(t("rank {rank} of 12", { rank: v.rank }))}</span>: ${esc(v.label)}` : "";
-    }
-    let tip = "";
-    if (v.shia) {
-      const term = { 1: "thiqa", 2: "mamduh", 3: "muwaththaq", 4: "daif_narrator" }[v.rank];
-      if (term) tip = (terms[term] || "") + (v.madhhab ? "\n\n" + (terms.imami || "") : "");
-    } else if (v.rank) tip = terms.rank || "";
-    html += `<div class="n-verdict"${tip ? ` data-tip="${esc(tip)}"` : ""}><b>${esc(v.critic)}</b>, <i>${esc(v.work)}</i>:&nbsp; <span style="font-family:${esc(ar.family)};font-size:${(ar.size * 0.75).toFixed(1)}pt">${esc(v.phrase)}</span>${rank}</div>`;
-  }
+  for (const v of d.verdicts) html += verdictLine(v);
   if (!d.verdicts.length) html += `<div class="caption">${esc(t("No verdict recorded."))}</div>`;
   const facts = [];
   if (d.tabaqa) facts.push("<b>" + esc(t("Tabaqa {tabaqa}", { tabaqa: d.tabaqa })) + `</b>: ${esc(d.tabaqa_label)}`);
@@ -573,7 +588,7 @@ async function openNarrator(id, quiet) {
     <button class="nlink" data-tree="learning" data-tip="${esc(t("His teachers above him and his students below him, from the imported chains"))}">${esc(t("his line of learning"))}</button>
     ${tree ? `<button class="nlink" data-tree="${esc(tree)}" data-tip="${esc(t("The family of Quraysh as the genealogists give it, with him in it"))}">${esc(t("his place in the tree of Quraysh"))}</button>` : ""}</div>`;
   if (d.life && (d.written || d.life.paragraphs.length)) html += lifeCard(d.life, d.written);
-  html += critics(d) + relationsCard(d) + hadithCard(d);
+  html += critics(d) + elsewhereCard(d) + relationsCard(d) + hadithCard(d);
   const view = $("n-view");
   view.innerHTML = html;
   view.scrollTop = 0;

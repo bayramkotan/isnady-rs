@@ -1579,6 +1579,8 @@ fn chain_page(state: tauri::State<Data>, id: i64) -> Result<Value, String> {
             "tradition": tradition, "chains": out, "text": isnad::arabic_text(conn, id), "words": words,
             "problems": {"borrowed": t.isnad.borrowed, "direct": t.isnad.direct, "note": t.isnad.note,
                          "continued": t.isnad.continued, "no_chain": t.isnad.no_chain, "no_term": t.isnad.no_term},
+            // ST7-L: where the chains of its narrations meet (isnad_page._common_link_card)
+            "common_link": isnady_core::common_link::analyse(conn, id, &lang),
         }))
     })
 }
@@ -2253,6 +2255,16 @@ fn narrator_names(state: tauri::State<Data>, id: i64) -> Result<Value, String> {
     })
 }
 
+/// One critic's words as the Narrators page shows them (narrators_page._verdict_line).
+fn verdict_json(v: &people::FullVerdict, lang: &str) -> Value {
+    json!({
+        "critic": i18n::t(lang, &v.critic_name, &[]), "work": v.work, "phrase": v.phrase, "rank": v.rank,
+        "shia": v.rank_scheme.as_deref() == Some("shia"),
+        "label": if v.rank_label.is_empty() { String::new() } else { i18n::t(lang, &v.rank_label, &[]) },
+        "madhhab": if v.madhhab_label.is_empty() { String::new() } else { i18n::t(lang, &v.madhhab_label, &[]) },
+    })
+}
+
 /// Narrators: everything the right side shows of one narrator (narrators_page.show_person): his name laid out, his
 /// life, what the critics say, Ibn Hajar's marks, teachers and students, the hadith.
 #[tauri::command]
@@ -2312,12 +2324,14 @@ fn narrator_page(state: tauri::State<Data>, id: i64) -> Result<Value, String> {
             "source": d.source, "name_ar": d.person.name_ar, "display_name": d.person.display_name,
             "tabaqa": d.person.tabaqa, "tabaqa_label": i18n::t(&lang, &d.tabaqa_label, &[]),
             "death": d.person.death_year_ah, "death_note": d.death_year_note,
-            "verdicts": d.verdicts.iter().map(|v| json!({
-                "critic": i18n::t(&lang, &v.critic_name, &[]), "work": v.work, "phrase": v.phrase, "rank": v.rank,
-                "shia": v.rank_scheme.as_deref() == Some("shia"),
-                "label": if v.rank_label.is_empty() { String::new() } else { i18n::t(&lang, &v.rank_label, &[]) },
-                "madhhab": if v.madhhab_label.is_empty() { String::new() } else { i18n::t(&lang, &v.madhhab_label, &[]) },
-            })).collect::<Vec<_>>(),
+            "verdicts": d.verdicts.iter().map(|v| verdict_json(v, &lang)).collect::<Vec<_>>(),
+            // SR4: the same name in the other Shia rijal works, their words side by side
+            "elsewhere": if d.tradition == "shia" {
+                people::same_name_elsewhere(conn, id).iter().map(|o| json!({
+                    "id": o.id, "source": o.source, "display_name": o.display_name,
+                    "verdicts": o.verdicts.iter().map(|v| verdict_json(v, &lang)).collect::<Vec<_>>(),
+                })).collect::<Vec<_>>()
+            } else { vec![] },
             "marks": marks,
             "life": life, "written": written,
             "life_id": own,

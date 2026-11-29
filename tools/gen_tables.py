@@ -333,6 +333,8 @@ def lives() -> str:
         "works": {k: {"title": v["title"], "size_mb": v["size_mb"]} for k, v in source_entries.WORKS.items()},
         "huffaz_work": huffaz.WORK,
         "huffaz": [[h["taqrib"], h["n"], h["tabaqa"]] for h in huffaz.index() if h["taqrib"]],
+        # al-Dhahabi's Siyar by the Taqrib key (BIO2b: assets/sources/siyar.json)
+        "siyar": [[k, v, n] for k, (v, n) in sorted(source_entries._siyar_index().items())],
     }
     return _json.dumps(out, ensure_ascii=False, indent=0, sort_keys=True) + "\n"
 

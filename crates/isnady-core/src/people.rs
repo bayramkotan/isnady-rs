@@ -527,6 +527,113 @@ pub(crate) fn link_counts(conn: &Connection) -> rusqlite::Result<HashMap<i64, i6
     Ok(m)
 }
 
+// ------------------------------------------------------------------ SR4: the same name in the other rijal works
+
+const KUNYA_WORDS: [&str; 5] = ["ابي", "ابو", "ابا", "ام", "عبد"];
+
+/// `narrators._nasab`: the man and his fathers as a rijal work begins his entry.
+fn nasab(name: &str) -> Vec<String> {
+    let n = normalize(name).replace(['،', ',', '.'], " ");
+    let words = py::words(&n);
+    if words.is_empty() {
+        return vec![];
+    }
+    let first = if KUNYA_WORDS.contains(&words[0]) && words.len() > 1 {
+        2
+    } else {
+        1
+    };
+    let mut out = vec![words[..first].join(" ")];
+    let mut i = first;
+    while i + 1 < words.len() && (words[i] == "بن" || words[i] == "ابن") {
+        // "بن أبي سارة", "بن عبد الله": a father named by his kunya or a compound name is one name
+        if KUNYA_WORDS.contains(&words[i + 1]) && i + 2 < words.len() {
+            out.push(format!("{} {}", words[i + 1], words[i + 2]));
+            i += 3;
+        } else {
+            out.push(words[i + 1].to_string());
+            i += 2;
+        }
+    }
+    out
+}
+
+/// `narrators._same_nasab`: the same man and father, and grandfather when both give him.
+fn same_nasab(a: &[String], b: &[String]) -> bool {
+    a.len() >= 2 && b.len() >= 2 && a.iter().zip(b.iter()).all(|(x, y)| x == y)
+}
+
+/// One entry of another rijal work beside this one.
+#[derive(Debug, Clone)]
+pub struct Elsewhere {
+    pub id: i64,
+    pub source: String,
+    pub display_name: String,
+    pub verdicts: Vec<FullVerdict>,
+}
+
+/// `narrators.same_name_elsewhere` (SR4): the entries of the other Shia rijal works bearing the same name — isnady's
+/// match by name, not the works' own words; nothing in a chain is identified by it.
+pub fn same_name_elsewhere(conn: &Connection, person_id: i64) -> Vec<Elsewhere> {
+    let row: Option<(Option<String>, Option<String>, Option<i64>)> = conn
+        .query_row(
+            "SELECT name_ar, tradition, source_id FROM persons WHERE id = ?",
+            params![person_id],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+        )
+        .optional()
+        .ok()
+        .flatten();
+    let Some((name, tradition, Some(source_id))) = row else {
+        return vec![];
+    };
+    if tradition.as_deref() != Some("shia") {
+        return vec![];
+    }
+    let mine = nasab(name.as_deref().unwrap_or(""));
+    if mine.len() < 2 {
+        return vec![];
+    }
+    let rows: Vec<(i64, Option<String>, i64)> = conn
+        .prepare(
+            "SELECT id, name_ar, source_id FROM persons WHERE tradition = 'shia' \
+             AND source_id IS NOT NULL ORDER BY source_id, id",
+        )
+        .and_then(|mut st| {
+            st.query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
+                .collect::<Result<Vec<_>, _>>()
+        })
+        .unwrap_or_default();
+    let rows: Vec<(i64, Vec<String>, i64)> = rows
+        .into_iter()
+        .map(|(id, n, s)| (id, nasab(n.as_deref().unwrap_or("")), s))
+        .filter(|(_, n, _)| n.first() == mine.first())
+        .collect();
+    let own: Vec<&Vec<String>> = rows
+        .iter()
+        .filter(|(id, _, s)| *s == source_id && *id != person_id)
+        .map(|(_, n, _)| n)
+        .collect();
+    let mut out = vec![];
+    for (id, theirs, s) in &rows {
+        if *s == source_id || !same_nasab(&mine, theirs) {
+            continue;
+        }
+        if own.iter().any(|n| **n != mine && same_nasab(n, theirs)) {
+            continue;
+        }
+        if let Some(who) = describe(conn, *id) {
+            out.push(Elsewhere {
+                id: *id,
+                source: who.source.clone().unwrap_or_default(),
+                display_name: who.person.display_name.clone(),
+                verdicts: who.verdicts,
+            });
+        }
+    }
+    out
+}
+
 // ------------------------------------------------------------------ the whole description
 
 #[derive(Debug, Clone)]

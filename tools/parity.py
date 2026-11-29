@@ -337,6 +337,18 @@ CASES = [
     ["chain", "faqih", "24"],
     ["chain", "faqih", "137"],
     ["chain", "faqih", "140"],
+    # SR4 (0.8.4): the same name in the other Shia rijal works, their words side by side
+    ["narrator", "زرارة بن أعين", "--tradition", "shia", "--limit", "1"],
+    ["narrator", "محمد بن مسلم", "--tradition", "shia", "--limit", "1"],
+    # BIO2b (0.8.4): a narrator's entry in al-Dhahabi's Siyar beside his read life; al-Kashshi's reports read as chains
+    ["life", "سلم بن قتيبة"],
+    ["life", "نافع بن عمر الجمحي"],
+    ["chain", "kashshi", "208"],
+    ["chain", "kashshi", "1"],
+    # ST7-L (0.8.4): where the chains of a hadith's narrations meet (with the takhrij built; without it, the same line)
+    ["common-link", "faqih", "140"],
+    ["common-link", "kashshi", "208"],
+    ["common-link", "istibsar", "1:302"],
 ]
 
 TIME = re.compile(r" in \d+ ms")

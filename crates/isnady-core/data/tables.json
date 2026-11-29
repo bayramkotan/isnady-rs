@@ -9766,6 +9766,23 @@
     ]
    },
    {
+    "arabic": "محمد بن عمر بن عبد العزيز الكشي",
+    "compiler_of": [
+     "kashshi"
+    ],
+    "dates": "4th century AH",
+    "full": "Muhammad b. 'Umar b. 'Abd al-'Aziz al-Kashshi",
+    "id": "kashshi",
+    "known_ar": "الكشي",
+    "najashi": "محمد بن عمر بن عبد العزيز الكشي",
+    "name": "al-Kashshi",
+    "tr": "Keşşî",
+    "tradition": "shia",
+    "works": [
+     "Ma'rifat al-Rijal (al-Tusi's selection: Ikhtiyar Ma'rifat al-Rijal)"
+    ]
+   },
+   {
     "arabic": "الحسين بن سعيد بن حماد الأهوازي",
     "compiler_of": [
      "mumin",

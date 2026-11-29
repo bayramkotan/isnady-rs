@@ -26,6 +26,8 @@ struct Data {
     huffaz_work: String,
     /// Taqrib key → (number, generation)
     huffaz: HashMap<String, (i64, i64)>,
+    /// Taqrib key → (volume, number) of al-Dhahabi's Siyar (BIO2b)
+    siyar: HashMap<String, (i64, i64)>,
 }
 
 fn data() -> &'static Data {
@@ -67,6 +69,16 @@ fn data() -> &'static Data {
                     .collect()
             })
             .unwrap_or_default();
+        let siyar = v["siyar"]
+            .as_array()
+            .map(|a| {
+                a.iter()
+                    .filter_map(|h| {
+                        Some((h[0].as_str()?.to_string(), (h[1].as_i64()?, h[2].as_i64()?)))
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
         Data {
             lives: v["lives"].as_array().cloned().unwrap_or_default(),
             kinds: map("kinds"),
@@ -82,6 +94,7 @@ fn data() -> &'static Data {
                 .unwrap_or_default(),
             huffaz_work: v["huffaz_work"].as_str().unwrap_or("tadhkira").to_string(),
             huffaz,
+            siyar,
         }
     })
 }
@@ -225,6 +238,14 @@ pub fn hafiz_of(key: &str) -> Option<(i64, i64)> {
         return None;
     }
     data().huffaz.get(key).copied()
+}
+
+/// The entry of al-Dhahabi's Siyar of a narrator, by his Taqrib key (`source_entries.siyar_of_key`): (volume, number).
+pub fn siyar_of(key: &str) -> Option<(i64, i64)> {
+    if key.is_empty() {
+        return None;
+    }
+    data().siyar.get(key).copied()
 }
 
 fn hafiz_entry(n: i64, tabaqa: i64, lang: &str) -> Entry {
@@ -557,6 +578,24 @@ pub fn read(conn: &Connection, person_id: i64, langs: Langs) -> Option<Life> {
     ];
     let mut entries = Vec::new();
     if !shia {
+        // his entry in al-Dhahabi's Siyar (BIO2b), the same man by the rule of the huffaz
+        if let Some((volume, number)) = siyar_of(&who.key) {
+            sources.push(source_name("siyar", lang));
+            entries.push(Entry {
+                work: "siyar".to_string(),
+                volume,
+                number,
+                title: work_title("siyar", lang),
+                place: i18n::t(
+                    lang,
+                    "vol. {volume}, no. {number}",
+                    &[
+                        ("volume", volume.to_string()),
+                        ("number", number.to_string()),
+                    ],
+                ),
+            });
+        }
         if let Some((n, tabaqa)) = hafiz_of(&who.key) {
             facts.push((
                 fact("known"),
