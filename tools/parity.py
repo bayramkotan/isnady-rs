@@ -364,6 +364,12 @@ CASES = [
     ["life", "مالك بن صعصعة", "--limit", "2"],
     ["life", "عقبة بن عمرو بن ثعلبة", "--limit", "3"],
     ["chain", "istibsar", "1:1018"],
+    # 0.8.7: "عنه" / "وعنه" at the head of al-Tusi's chains is the man the hadith before began with (his road after
+    # him); a chapter whose heading line held a chain; Companions known by their kunya in al-Isaba and Usd al-Ghaba
+    ["chain", "istibsar", "1:23"],
+    ["chain", "istibsar", "1:33"],
+    ["book", "istibsar", "301", "--limit", "2"],
+    ["life", "أبو حميد الساعدي", "--limit", "1"],
 ]
 
 TIME = re.compile(r" in \d+ ms")

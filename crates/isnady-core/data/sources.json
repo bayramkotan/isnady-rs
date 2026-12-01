@@ -2395,12 +2395,12 @@
 "ara"
 ],
 "license": null,
-"hadith": 13927,
+"hadith": 13932,
 "source_name": "isnady-data: Tahdhib al-Ahkam — al-Tusi",
 "source_key": "isnady-tahdhib",
 "description": "Compiled by al-Tusi (d. 460): al-Mufid's al-Muqni'a with the hadith for each of its rulings. Arabic, as the OpenITI corpus has it; 10 volumes, numbered volume:hadith as the edition numbers them; al-Mufid's and al-Tusi's own words kept in their places. al-Tusi's Mashyakha, his roads to the men he begins the hadith with, is beside it (mashyakha.json, from the printed edition).",
-"sha256": "32cd09527cdba8ca0323c6d67e3b01108583b53cc7ce40cc285565bbe64d1aa4",
-"size": 8727185
+"sha256": "24a8a2e668405487c17fa8734a5a2b49f00abefb3286b79d2f72cc0b5c52ccdb",
+"size": 8729434
 },
 {
 "id": "al_istibsar_al_shaykh_al_tusi",
@@ -2415,12 +2415,12 @@
 "ara"
 ],
 "license": null,
-"hadith": 5506,
+"hadith": 5514,
 "source_name": "isnady-data: al-Istibsar — al-Tusi",
 "source_key": "isnady-istibsar",
 "description": "Compiled by al-Tusi (d. 460): the hadith that seem to differ, each chapter with the way al-Tusi reconciles them. Arabic, as the OpenITI corpus has it; 4 volumes, numbered volume:hadith in the order of the edition; al-Tusi's own words kept in their places. al-Tusi's Mashyakha, his roads to the men he begins the hadith with, is beside it (mashyakha.json, from the printed edition).",
-"sha256": "f68bf54272d3c21017edd85ae84ba9158e5d5fba83bfa385d541cc8db551f837",
-"size": 3461718
+"sha256": "856cf18c7f1667a34c324c47d9036a33038e07f505e3b2ae2db07f8a5d8ddc7f",
+"size": 3462159
 },
 {
 "id": "akhbar_al_rijal_al_kashshi",

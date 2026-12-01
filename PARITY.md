@@ -5,13 +5,13 @@ folder, the database, the settings, the recent searches and the version number. 
 of isnady-rs with the same number. This table says what the Rust one does so far. Whatever it does not do yet, the
 Python `iy` does on the same data.
 
-**Version 0.8.6** · ✅ the same as the Python isnady (checked by `tools/parity.py`, word for word) · ⏳ not yet: use `iy`
+**Version 0.8.7** · ✅ the same as the Python isnady (checked by `tools/parity.py`, word for word) · ⏳ not yet: use `iy`
 
 ## Command line
 
 | Command (Python `iy …`) | isnady-rs (`iy-rs …`) | Notes |
 |---|---|---|
-| `iy -V`, `iy version` | ✅ | prints `isnady 0.8.6 (Rust)` |
+| `iy -V`, `iy version` | ✅ | prints `isnady 0.8.7 (Rust)` |
 | `iy datadir` (show) | ✅ | `ISNADY_DATA_DIR`, a portable `isnady-data` folder, `location.json`, the platform default. Same order as Python. |
 | `iy datadir PATH` (move) | ✅ | `--as-is`, `--default`; the data copied there (the old folder kept) and location.json written as Python writes it |
 | `iy config list, get, set, reset` | ✅ | every setting with its default; validated as `config.validate` validates it; settings.json written as Python writes it |
@@ -53,6 +53,7 @@ Python `iy` does on the same data.
 | ST7-L: the common link of a hadith's narrations (0.8.4) | ✅ | `iy common-link BOOK NUMBER`, the Isnad Chains page |
 | The compilers' own teachers at the head of their chains: al-Saduq's father in al-Faqih, al-Mufid in al-Tahdhib and al-Istibsar (0.8.5) | ✅ | the same narrators on the full isnady-data |
 | al-Tusi's roads from his Mashyakha at the head of the chains of al-Tahdhib and al-Istibsar (isnady-isnad-18, 0.8.6; the text in isnady-data beside each book) | ✅ | the same chains and narrators on the full isnady-data, `iy chain istibsar 1:1004` |
+| "عنه" at the head of al-Tusi's chains: the man the hadith before began with, his road after him (isnady-isnad-19, 0.8.7) | ✅ | the same chains and narrators on the full isnady-data, `iy chain istibsar 1:23` |
 | A Companion's entries in al-Isaba and Usd al-Ghaba on his life card (0.8.6) | ✅ | the same 190 and 202 Companions, `iy life NAME` |
 | `iy common-link BOOK`: the common link over a whole book (0.8.6) | ✅ | the same counts and narrators |
 | Names in Latin letters: "الشيخ", "ابن" inside a name, the words of al-Tusi's roads (0.8.6) | ✅ | the same English and Turkish chains |

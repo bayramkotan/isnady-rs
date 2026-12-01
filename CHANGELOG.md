@@ -3,6 +3,29 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.7] — 2026-12-01
+
+- **As the Python isnady — "عنه" at the head of al-Tusi's chains (Bayram, 2026-12-01: "sana bırakıyorum").** al-Tusi copies a man's book
+  hadith after hadith: "الحسين بن سعيد عن …", then "عنه عن …" / "وعنه عن …" — from him, the man the hadith before began
+  with. That link is now drawn with his name, and his Mashyakha road after it (isnady-isnad-19; in the same chapter
+  only, never from a group such as "عدة من أصحابنا", not in al-Kafi, where after "عدة من أصحابنا عن أحمد بن محمد" the
+  word does not say which man). al-Tahdhib, al-Istibsar and al-Tusi's Kitab al-Ghayba: 5,109 such links named; on the
+  full isnady-data with the guesses off, the Shia links identified go from 59.2 to 61.8 percent (al-Tahdhib 55,093 of
+  85,535, al-Istibsar 25,028 of 37,411). An older database reads only al-Tusi's three books again.
+- **As the Python isnady — Companions known by their kunya in al-Isaba and Usd al-Ghaba.** A Companion the Taqrib names by his kunya ("أبو
+  هريرة الدوسي", "أبو حميد الساعدي") is tied to the entry that begins with that kunya, when the book has one such entry
+  only and the Taqrib one such Companion only, the Taqrib's nisba in the entry's first words when it gives one
+  (`tools/build_companions.py`): al-Isaba 190 → 211 Companions, Usd al-Ghaba 202 → 233. Abu Dharr, with two entries in
+  al-Isaba, is not tied there.
+- **As the Python isnady — Chapter headings of al-Tahdhib and al-Istibsar without the text the corpus left on them.** The OpenITI files put
+  al-Mufid's words, al-Tusi's own, Qur'an verses, ziyarat and even chains on the heading line of a chapter ("باب زكاة
+  الخيل علي بن الحسن بن فضال عن …"); isnady-data's two books are read again (`tools/build_data_repo.py`): the marks of
+  the page and the manuscript no longer hide "قال الشيخ" ("قال ms0017 الشيخ"), a number before the chapter's name no
+  longer hides the words after it, and "قال الله تعالى", "يدل على ذلك", "اختلف أصحابنا", "فإذا أردت" or a man with his
+  father followed by "عن" begin the text. 15 headings of al-Tahdhib and 13 of al-Istibsar are their chapter's name
+  again; their words are the chapter's first item (al-Tahdhib 13,927 → 13,932 items, al-Istibsar 5,506 → 5,514, no
+  number moved, no word lost). A heading whose OCR lost the chain's beginning ("جعفر ع قال:") stays as it is.
+
 ## [0.8.6] — 2026-11-29
 
 - **As the Python isnady — al-Isaba and Usd al-Ghaba (the TODO).** A Companion's life card shows, beside al-Dhahabi's Siyar, his

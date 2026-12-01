@@ -50,6 +50,7 @@ pub struct Stats {
     pub links: i64,
     pub problems: BTreeMap<String, i64>,
     pub borrowed: i64,
+    pub from_him: i64,
     pub mashyakha: i64,
 }
 
@@ -289,6 +290,14 @@ fn read_all(conn: &Connection, say: &dyn Fn(&str), rebuild: bool) -> rusqlite::R
     }
     no_links.sort();
     stats.borrowed = borrow_previous(&tx, &no_links)?;
+    let mut tusi: Vec<i64> = todo
+        .iter()
+        .filter(|t| super::mashyakha::FROM_HIM_BOOKS.contains(&t.4.as_str()))
+        .map(|t| t.5)
+        .collect();
+    tusi.sort();
+    tusi.dedup();
+    stats.from_him = super::mashyakha::from_him(&tx, &tusi)?;
     stats.mashyakha = super::mashyakha::apply_mashyakha(&tx)?;
     tx.commit()?;
     crate::log::info(

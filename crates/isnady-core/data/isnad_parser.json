@@ -1,6 +1,6 @@
 {
 "about": "Written by tools/gen_tables.py from the Python isnady; do not edit by hand.",
-"parser_id": "isnady-isnad-18",
+"parser_id": "isnady-isnad-19",
 "patterns": {
 "_ABOUT_RE": "[\\s،,\\-]*(?:(?:قال|قالت)\\s+)?(?:وكان|وكانت|وهو|وهي|في (?:بيت|مسجد|سنه|مجلس|منزل|دار|قول)\\S*|من اهل)\\s(?:[^،,.:\\-](?!(?:حدثنا|حدثني|اخبرنا|اخبرني|سمعت|عن)(?!\\w))){2,70}?[\\s،,\\-]*(?:يقول|قال)?[\\s،,]*(?=(?<!\\w)(?:حدثنا|حدثني|اخبرنا|اخبرني|انبانا|سمعت|عن)\\s+\\S)",
 "_ALL_RE": "[\\s،,؛]*جميعا(?!\\w)",
@@ -650,7 +650,8 @@
 "isnady-isnad-6": "problem IS NOT NULL",
 "isnady-isnad-7": "problem IS NOT NULL",
 "isnady-isnad-16": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('faqih', 'tahdhib', 'istibsar'))",
-"isnady-isnad-17": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('faqih', 'tahdhib', 'istibsar'))"
+"isnady-isnad-17": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('faqih', 'tahdhib', 'istibsar'))",
+"isnady-isnad-18": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('tahdhib', 'istibsar', 'ghayba-tusi'))"
 },
 "shia_lead": "[\\s\\d\\-–.:()\\[\\]/{}]*",
 "citing_books": [
