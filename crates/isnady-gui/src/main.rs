@@ -1581,6 +1581,8 @@ fn chain_page(state: tauri::State<Data>, id: i64) -> Result<Value, String> {
                          "continued": t.isnad.continued, "no_chain": t.isnad.no_chain, "no_term": t.isnad.no_term},
             // ST7-L: where the chains of its narrations meet (isnad_page._common_link_card)
             "common_link": isnady_core::common_link::analyse(conn, id, &lang),
+            // 0.8.8: gharib, aziz, mashhur by the count of the roads; mutawatir where al-Kattani says (_turuq_card)
+            "turuq": isnady_core::turuq::classify(conn, id, true),
         }))
     })
 }

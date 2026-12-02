@@ -370,6 +370,21 @@ CASES = [
     ["chain", "istibsar", "1:33"],
     ["book", "istibsar", "301", "--limit", "2"],
     ["life", "أبو حميد الساعدي", "--limit", "1"],
+    # 0.8.8: gharib, aziz, mashhur by the count of the roads, mutawatir where al-Kattani's Nazm al-mutanathir says it;
+    # a whole book; a book not imported
+    ["turuq", "nawawi", "1"],
+    ["turuq", "nawawi", "5"],
+    ["turuq", "riyad", "1"],
+    ["turuq", "riyad", "1380"],
+    ["turuq", "faqih", "140"],
+    ["turuq", "riyad"],
+    ["turuq", "faqih"],
+    ["turuq", "nosuch"],
+    # 0.8.8: al-Hakim's al-Mustadrak (isnady-data, from the OpenITI corpus): its chains, his word on a hadith as its grade
+    ["chain", "mustadrak", "1"],
+    ["chain", "mustadrak", "4000"],
+    ["book", "mustadrak", "2", "--limit", "1"],
+    ["turuq", "mustadrak", "1"],
 ]
 
 TIME = re.compile(r" in \d+ ms")

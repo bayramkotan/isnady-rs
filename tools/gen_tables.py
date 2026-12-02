@@ -621,11 +621,29 @@ def parser() -> str:
     return _json.dumps(out, ensure_ascii=False, indent=0) + "\n"
 
 
+MUTANATHIR = os.path.join(HERE, "..", "crates", "isnady-core", "data", "mutanathir.json")
+
+
+def mutanathir() -> str:
+    """al-Kattani's Nazm al-mutanathir as the Python isnady keeps it (assets/sources/mutanathir.json, 0.8.8): what
+    core::turuq needs to say a hadith is mutawatir only where a scholar said it."""
+    _import()
+    import json as _json
+
+    from isnady.core import turuq
+
+    path = os.path.join(os.path.dirname(turuq.__file__), "..", "assets", "sources", "mutanathir.json")
+    with open(path, encoding="utf-8") as f:
+        data = _json.load(f)
+    data["about"] = "Written by tools/gen_tables.py from the Python isnady; do not edit by hand."
+    return _json.dumps(data, ensure_ascii=False, indent=0) + "\n"
+
+
 def outputs() -> dict:
     files = {OUT: text(), BOOKS: books(), WINDOW: window(), LIVES: lives(), HUFFAZ: huffaz_index(),
              SAHABA: sahaba(), SIRA: sira(),
              GENEALOGY: genealogy(), LEARN: learn_data(), SAHIFA: sahifa(), SETTINGS: settings(),
-             SOURCES: sources(), PARSER: parser()}
+             SOURCES: sources(), PARSER: parser(), MUTANATHIR: mutanathir()}
     for code, body in catalogs().items():
         files[os.path.join(I18N, f"{code}.json")] = body
     return files

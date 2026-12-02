@@ -2342,6 +2342,26 @@
 "size": 4998599
 },
 {
+"id": "al_mustadrak_ala_al_sahihayn_al_hakim",
+"title": "al-Mustadrak 'ala al-Sahihayn",
+"title_ar": "المستدرك على الصحيحين",
+"kind": "hadith",
+"tradition": "sunni",
+"format": "isnady",
+"location": "hadith/sunni/al_mustadrak_ala_al_sahihayn_al_hakim/book.json",
+"book": "mustadrak",
+"languages": [
+"ara"
+],
+"license": null,
+"hadith": 8855,
+"source_name": "isnady-data: al-Mustadrak 'ala al-Sahihayn",
+"source_key": "isnady-mustadrak",
+"description": "Compiled by al-Hakim al-Naysaburi (d. 405): the hadith he held sound by the conditions of al-Bukhari and Muslim, or sound in their chain, that the two did not give. Arabic, as the OpenITI corpus has it ('Ata's edition); numbered as the edition numbers them; al-Hakim's own word on each hadith (\"هذا حديث صحيح على شرط الشيخين ولم يخرجاه\") kept in its text and as its grade.",
+"sha256": "a2e6d381afed6d3d1e578f77d19e9861adc125cc649b638ee8524bad4a54406e",
+"size": 8013842
+},
+{
 "id": "al_kafi_al_kulayni",
 "title": "al-Kafi — al-Kulayni",
 "title_ar": "الكافي",

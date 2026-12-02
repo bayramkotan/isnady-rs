@@ -61,6 +61,7 @@ pub mod stats;
 pub mod tables;
 pub mod takhrij;
 pub mod transfer;
+pub mod turuq;
 pub mod works;
 
 /// The version, the same number as the Python isnady's.

@@ -24,6 +24,13 @@ pub struct CommonLinkArgs {
 }
 
 #[derive(Args)]
+pub struct TuruqArgs {
+    book: String,
+    /// without a number, over the whole book
+    number: Option<String>,
+}
+
+#[derive(Args)]
 pub struct TahricArgs {
     book: String,
     number: String,
@@ -282,5 +289,106 @@ pub fn common_link_cmd(a: CommonLinkArgs) -> ExitCode {
             .collect();
         println!("  partial common links: {}", p.join("; "));
     }
+    ExitCode::SUCCESS
+}
+
+fn kind_words(kind: &str) -> &'static str {
+    match kind {
+        "gharib" => "gharib (غريب): one narrator alone at some place of the chain",
+        "aziz" => "aziz (عزيز): never fewer than two",
+        _ => "mashhur (مشهور): more than two at every place",
+    }
+}
+
+/// iy-rs turuq BOOK [NUMBER] (0.8.8, `cli.cmd_turuq`): gharib, aziz, mashhur by the count of the roads; mutawatir
+/// where al-Kattani says.
+pub fn turuq_cmd(a: TuruqArgs) -> ExitCode {
+    use isnady_core::turuq;
+    let conn = match crate::open() {
+        Ok(c) => c,
+        Err(code) => return code,
+    };
+    let known = conn
+        .query_row("SELECT 1 FROM collections WHERE key = ?", [&a.book], |_| {
+            Ok(())
+        })
+        .is_ok();
+    if !known {
+        println!("No book '{}'. See: iy book", a.book);
+        return ExitCode::from(1);
+    }
+    if let Err(code) = chains_ready(&conn) {
+        return code;
+    }
+    let th = |n: usize| isnady_core::py::thousands(n as i64);
+    let Some(number) = a.number.clone() else {
+        let s = turuq::book_summary(&conn, &a.book);
+        println!("{}: {} hadith", a.book, th(s.hadith));
+        if !s.takhrij {
+            println!("  the roads are counted over the takhrij, not built yet: iy ai build");
+        } else {
+            println!("  counted (a chain read at its top): {}", th(s.counted));
+            for (k, v) in [
+                ("gharib", s.gharib),
+                ("aziz", s.aziz),
+                ("mashhur", s.mashhur),
+            ] {
+                println!("    {}: {}", kind_words(k), th(v));
+            }
+        }
+        println!(
+            "  mutawatir by al-Kattani's Nazm al-mutanathir: {}",
+            th(s.mutawatir)
+        );
+        return ExitCode::SUCCESS;
+    };
+    let Some(hid) = isnad::hadith_id(&conn, &a.book, &number) else {
+        match isnad::number_range(&conn, &a.book).ok().flatten() {
+            Some(rng) => eprintln!(
+                "No hadith {} in '{}'. Its numbers run from {} to {}; the nearest is {}.",
+                number,
+                a.book,
+                rng.first,
+                rng.last,
+                isnad::nearest_number(&conn, &a.book, &number).unwrap_or_else(|| "None".into())
+            ),
+            None => eprintln!("No hadith {} in '{}'. See: iy book", number, a.book),
+        }
+        return ExitCode::from(1);
+    };
+    let found = turuq::classify(&conn, hid, true);
+    println!(
+        "{} {}: {} narration(s) of the same text, {} chain(s) read at their top",
+        a.book, number, found.narrations, found.chains
+    );
+    if let Some(m) = &found.mutawatir {
+        println!(
+            "  mutawatir: al-Kattani, Nazm al-mutanathir no. {} ({}): «{}»",
+            m.n, m.chapter, m.words
+        );
+        println!("    {}", m.said);
+    }
+    if !found.takhrij {
+        println!("  the roads are counted over the takhrij, not built yet: iy ai build");
+        return ExitCode::SUCCESS;
+    }
+    let Some(kind) = found.kind.as_deref() else {
+        println!("  no chain read and identified at its top: nothing to count");
+        return ExitCode::SUCCESS;
+    };
+    let counts: Vec<String> = found
+        .places
+        .iter()
+        .map(|p| format!("{}: {}", p.place, p.count))
+        .collect();
+    println!(
+        "  narrators at each place, from the top: {}",
+        counts.join(", ")
+    );
+    println!("  {}", kind_words(kind));
+    if let Some(al) = &found.alone {
+        println!("  alone at place {}: {}", al.place, al.name);
+    }
+    println!("  counted over the imported books and the identified narrators only");
     ExitCode::SUCCESS
 }

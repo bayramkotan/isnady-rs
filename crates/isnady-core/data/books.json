@@ -144,6 +144,11 @@
 "title": "Sahih Muslim",
 "title_ar": "صحيح مسلم"
 },
+"mustadrak": {
+"id": "al_mustadrak_ala_al_sahihayn_al_hakim",
+"title": "al-Mustadrak 'ala al-Sahihayn",
+"title_ar": "المستدرك على الصحيحين"
+},
 "nasai": {
 "id": "sunan_al_nasai",
 "title": "Sunan al-Nasa'i",
@@ -18911,6 +18916,7 @@
 "mumin": "كتاب المؤمن",
 "mushaf_fatima_fi_al_kutub_al_shiiyya": "مصحف فاطمة كما ترويه الكتب الشيعية",
 "muslim": "صحيح مسلم",
+"mustadrak": "المستدرك على الصحيحين",
 "nasai": "سنن النسائي",
 "nawawi": "الأربعون النووية",
 "qudsi": "الأربعون القدسية",
@@ -19608,6 +19614,7 @@
 "mumin": "Kitâbü'l-Mü'min",
 "mushaf_fatima_fi_al_kutub_al_shiiyya": "Mushaf-ı Fâtıma (Şiî kitapların anlattığı)",
 "muslim": "Sahîh-i Müslim",
+"mustadrak": "el-Müstedrek ale's-Sahîhayn",
 "nasai": "Sünen-i Nesâî",
 "nawawi": "Nevevî'nin Kırk Hadisi",
 "qudsi": "Kırk Kudsî Hadis",

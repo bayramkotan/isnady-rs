@@ -72,7 +72,7 @@ fn path(conn: &Connection, hadith_id: i64) -> Vec<i64> {
 }
 
 /// `_name`: his name as the entry begins it, at most five words, not ending on "b." or "Abu".
-fn name(conn: &Connection, person_id: i64) -> String {
+pub fn short_name(conn: &Connection, person_id: i64) -> String {
     let row: Option<Option<String>> = conn
         .query_row(
             "SELECT name_ar FROM persons WHERE id = ?",
@@ -175,7 +175,7 @@ pub fn analyse(conn: &Connection, hadith_id: i64, lang: &str) -> Analysis {
     if let Some(c) = common {
         out.common_link = Some(Node {
             id: c,
-            name: name(conn, c),
+            name: short_name(conn, c),
             students: n_students(c),
             chains: through[&c],
         });
@@ -183,7 +183,7 @@ pub fn analyse(conn: &Connection, hadith_id: i64, lang: &str) -> Analysis {
             .iter()
             .map(|pid| Named {
                 id: *pid,
-                name: name(conn, *pid),
+                name: short_name(conn, *pid),
             })
             .collect();
     }
@@ -209,7 +209,7 @@ pub fn analyse(conn: &Connection, hadith_id: i64, lang: &str) -> Analysis {
         .iter()
         .map(|pid| Node {
             id: *pid,
-            name: name(conn, *pid),
+            name: short_name(conn, *pid),
             students: n_students(*pid),
             chains: through[pid],
         })
@@ -276,7 +276,7 @@ pub fn book_summary(conn: &Connection, book: &str, top: usize) -> BookSummary {
             .into_iter()
             .map(|(id, n)| Often {
                 id,
-                name: name(conn, id),
+                name: short_name(conn, id),
                 hadith: n,
             })
             .collect(),

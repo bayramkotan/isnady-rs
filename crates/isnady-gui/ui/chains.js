@@ -276,6 +276,8 @@ async function showHadith(hid) {
   if (d.text) html += textCard(d, chain, drawn, P);
   // ST7-L: where the chains of its narrations meet (when the takhrij is built and two chains are read)
   if (d.common_link && d.common_link.chains >= 2) html += '<div class="sp14"></div>' + commonLinkCard(d.common_link);
+  // 0.8.8: the number of its roads (when al-Kattani names it, or the takhrij is built and a chain is read)
+  if (d.turuq && (d.turuq.mutawatir || d.turuq.kind)) html += '<div class="sp14"></div>' + turuqCard(d.turuq);
   const body = $("c-body");
   body.innerHTML = html;
   body.scrollTop = 0;
@@ -517,6 +519,28 @@ function commonLinkCard(f) {
   }
   html += `<div class="caption">${esc(t("Counted from the chains as they are read and identified here (a chain counts above its first unidentified narrator); no judgment on the hadith is drawn from it."))}</div></div>`;
   return html;
+}
+
+// gharib, aziz or mashhur by the count of the roads; mutawatir where al-Kattani says (isnad_page._turuq_card)
+function turuqCard(r) {
+  let html = `<div class="c-card"><div class="c-card-title">${esc(t("The number of its roads"))}</div>`;
+  const m = r.mutawatir;
+  if (m) {
+    html += `<div class="lead">${t("<b>Mutawatir</b> — al-Kattani counts it so in his Nazm al-mutanathir (no. {n}, {chapter}).", { n: m.n, chapter: esc(m.chapter) })}</div>`;
+    html += `<div class="caption rtl" dir="rtl" style="${esc(scriptStyle("arabic"))};font-size:0.8em">${esc(m.said)}</div>`;
+  }
+  if (r.kind) {
+    const words = {
+      gharib: "<b>Gharib</b> (غريب): one narrator alone at some place of the chain.",
+      aziz: "<b>Aziz</b> (عزيز): never fewer than two narrators at any place of the chain.",
+      mashhur: "<b>Mashhur</b> (مشهور): more than two narrators at every place of the chain.",
+    };
+    html += `<div class="lead">${t(words[r.kind])}</div>`;
+    html += `<div class="caption">${esc(t("Narrators at each place of the chain, from the top: {counts}.", { counts: r.places.map((p) => p.place + ": " + p.count).join(", ") }))}</div>`;
+    if (r.alone) html += `<div class="caption">${esc(t("Alone at place {place}: {name}.", { place: r.alone.place, name: r.alone.name }))}</div>`;
+    html += `<div class="caption">${esc(t("Counted over {n} narrations of the same text and their {chains} chains read at their top, in the imported books and with the identified narrators only (Ibn Hajar's division; tawatur is not a number, it is said only where a scholar said it).", { n: r.narrations, chains: r.chains }))}</div>`;
+  }
+  return html + "</div>";
 }
 
 function textCard(d, chain, drawn, P) {

@@ -3,6 +3,21 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.8] — 2026-12-02
+
+- **As the Python isnady — gharib, aziz, mashhur, and mutawatir where a scholar said it (Bayram, 2026-12-02: "büyük
+  problemlerin hepsini çöz").** `isnady-core/src/turuq.rs` counts a hadith's roads as the Python `core/turuq.py` does
+  (isnady-turuq-1): its chains and those of its other narrations (the takhrij), read from the top; the fewest narrators
+  at a place gives gharib, aziz or mashhur (Ibn Hajar); mutawatir only where al-Kattani's Nazm al-mutanathir names it
+  (`data/mutanathir.json`, written by gen_tables from the Python isnady). `iy-rs turuq BOOK [NUMBER]`; the Isnad Chains
+  page has the card "The number of its roads".
+- **al-Hakim's al-Mustadrak** is in isnady-data and in the shipped catalog (8,855 hadith, al-Hakim's own word on a
+  hadith as its grade); isnady-rs imports it as any book of isnady's format.
+- **isnady-isnad-20** (from the Python isnady through gen_tables): "قال عبد الله وسمعته أنا من ابن أبي شيبة" read as an
+  aside, a name ends before "بلغه"; an older database reads only the Musnad and the Mishkat again.
+- Parity: the new cases (gharib, aziz, mashhur and mutawatir by hadith and by book, al-Mustadrak's chains) give the
+  same output in both programs.
+
 ## [0.8.7] — 2026-12-01
 
 - **As the Python isnady — "عنه" at the head of al-Tusi's chains (Bayram, 2026-12-01: "sana bırakıyorum").** al-Tusi copies a man's book

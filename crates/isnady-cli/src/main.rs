@@ -164,6 +164,8 @@ enum Command {
     Tahric(ai_cmd::TahricArgs),
     /// Where the chains of a hadith's narrations meet: the common link (madar) and the partial common links (needs: iy ai build)
     CommonLink(ai_cmd::CommonLinkArgs),
+    /// Gharib, aziz or mashhur by the count of a hadith's roads (needs: iy ai build), mutawatir where al-Kattani's Nazm al-mutanathir says; without a number, the book
+    Turuq(ai_cmd::TuruqArgs),
     /// Every copy of isnady-rs, which one each command starts, and what is out of date
     Doctor(doctor_cmd::DoctorArgs),
     /// Update every copy of isnady-rs where it is installed (crates.io or its clone)
@@ -637,6 +639,7 @@ fn run(command: Option<Command>) -> ExitCode {
         Some(Command::Ai(a)) => ai_cmd::ai_cmd(a),
         Some(Command::Tahric(a)) => ai_cmd::tahric_cmd(a),
         Some(Command::CommonLink(a)) => ai_cmd::common_link_cmd(a),
+        Some(Command::Turuq(a)) => ai_cmd::turuq_cmd(a),
         Some(Command::Doctor(a)) => doctor_cmd::doctor_cmd(a),
         Some(Command::Update(a)) => doctor_cmd::update_cmd(a),
         Some(Command::Term(a)) => term_cmd(a),
