@@ -2772,7 +2772,7 @@ fn genealogy_view(
         let tree = genealogy::written(&key, &lang).ok_or("no tree")?;
         return Ok(json!({"key": key, "tree": tree_json(&tree, &lang)}));
     }
-    if key == "seyyid" {
+    if key == "seyyid" && isnady_core::seyyid::OPEN {
         // SEY1: the lineages downloaded from isnady.net, under the Prophet ﷺ, Fatima, al-Hasan and al-Husayn
         let lineages = isnady_core::seyyid::load(None);
         let whole = lineages

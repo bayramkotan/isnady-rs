@@ -385,7 +385,7 @@ CASES = [
     ["chain", "mustadrak", "4000"],
     ["book", "mustadrak", "2", "--limit", "1"],
     ["turuq", "mustadrak", "1"],
-    # SEY1: seyyid lineages proven by archive documents — a made-up lineage checked, a broken one, none kept here yet
+    # SEY1: seyyid lineages proven by archive documents — closed for now (seyyid::OPEN): every one says so alike
     ["seyyid", "check", "tools/fixtures/seyyid_test.json"],
     ["seyyid", "check", "tools/fixtures/seyyid_bad.json"],
     ["seyyid", "check", "/nonexistent/x.json"],

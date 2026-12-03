@@ -145,7 +145,8 @@ enum Command {
     Sahifa(SahifaArgs),
     /// Genealogies: the prophets, Quraysh, a narrator's family, his line of learning
     Tree(TreeArgs),
-    /// Seyyid lineages proven by archive documents (BOA): list, show, check, update
+    /// Seyyid lineages proven by archive documents (BOA): closed until opened (seyyid::OPEN), not in the help
+    #[command(hide = true)]
     Seyyid {
         #[arg(default_value = "list", value_parser = ["list", "show", "check", "update"])]
         action: String,
@@ -939,6 +940,10 @@ fn sira_cmd(a: SiraArgs) -> ExitCode {
 /// document (SEY1).
 fn seyyid_cmd(action: &str, what: Option<&str>) -> ExitCode {
     use isnady_core::seyyid;
+    if !seyyid::OPEN {
+        println!("Seyyid lineages are not open yet.");
+        return ExitCode::from(1);
+    }
     match action {
         "check" => {
             let Some(file) = what else {

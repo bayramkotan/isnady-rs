@@ -12,6 +12,8 @@ is a release of the other. The text of each GitHub Release is taken from its sec
   Genealogies → Seyyid lineages (a proven link green, a claim gold and dashed, the documents of each link in the side
   panel, the download from isnady.net); `iy-rs seyyid` list, show, check, update. Parity: five new cases on a
   made-up lineage kept in `tools/fixtures/` (no real person, no real document).
+- **Closed for now**, as the Python isnady (Bayram, 2026-12-03): `seyyid::OPEN = false` — no Genealogies view,
+  `iy-rs seyyid` hidden from the help and saying they are not open yet; the code stays, ready to be opened.
 
 ## [0.8.8] — 2026-12-02
 

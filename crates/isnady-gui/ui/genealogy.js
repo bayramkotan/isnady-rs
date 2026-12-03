@@ -16,7 +16,9 @@ const GT_KIND = { prophet: ["#F6E7BF", "#A47E24"], caliph: ["#DCE7F5", "#1D4777"
   narrator: ["#FFFFFF", "#8A97A8"], person: ["#F3F5F8", "#8A97A8"] };
 const GT_KIND_NAMES = { prophet: "prophet", caliph: "caliph", imam: "Imam", narrator: "narrator", person: "person" };
 const GT_VIEWS = [["prophets", "The prophets"], ["quraysh", "Quraysh and the Prophet's family"],
-  ["family", "A narrator's family"], ["learning", "A narrator's line of learning"], ["seyyid", "Seyyid lineages"]];
+  ["family", "A narrator's family"], ["learning", "A narrator's line of learning"]];
+// ["seyyid", "Seyyid lineages"] joins the views once Bayram opens it (isnady-core seyyid::OPEN; 2026-12-03: "şimdilik
+// kapalı kalsın")
 // SEY1: a seyyid lineage's link proven by a document (green, whole) and a claim with no document (gold, dashed)
 const GT_PROVEN = "#2E7D5B", GT_CLAIM = "#B8860B";
 const GT_WRITTEN = ["prophets", "quraysh"];

@@ -11,6 +11,10 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{json, Value};
 
+/// Closed until Bayram opens it (2026-12-03: "seyyid şecereleri şimdilik kapalı kalsın"), as `core.seyyid.OPEN`:
+/// no Genealogies view, `iy-rs seyyid` says so.
+pub const OPEN: bool = false;
+
 pub const FORMAT: &str = "isnady-seyyid-1";
 pub const EXPORT_URL: &str = "https://isnady.net/seyyid/export.json";
 pub const KINDS: [&str; 6] = ["nakib", "secere", "huccet", "defter", "berat", "other"];
