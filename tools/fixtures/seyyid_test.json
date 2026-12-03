@@ -1,0 +1,10 @@
+{"format": "isnady-seyyid-1", "id": "s-20260101-00000000", "line": "husayn", "note": "A made-up lineage for the parity test only: no real person, no real document.",
+ "people": [
+  {"name": "Test Descendant", "name_ar": "اختبار", "place": "Bursa", "died": "1300",
+   "proofs": [{"archive": "BOA", "fond": "C.ADL.", "dosya": "1", "gomlek": "2", "date": "1290", "kind": "nakib"},
+              {"archive": "BOA", "fond": "C.ADL."}]},
+  {"name": "Test Father", "proofs": [{"archive": "BOA", "defter": "10", "sayfa": "3", "hukum": "7", "kind": "defter",
+                                      "image": "https://example.org/x.jpg"}]},
+  {"name": "Test Grandfather"},
+  {"name_ar": "جد", "proofs": [{"archive": "", "image": "https://example.org/y.jpg"}]}
+ ]}

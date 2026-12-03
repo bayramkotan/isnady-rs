@@ -16,8 +16,11 @@ const GT_KIND = { prophet: ["#F6E7BF", "#A47E24"], caliph: ["#DCE7F5", "#1D4777"
   narrator: ["#FFFFFF", "#8A97A8"], person: ["#F3F5F8", "#8A97A8"] };
 const GT_KIND_NAMES = { prophet: "prophet", caliph: "caliph", imam: "Imam", narrator: "narrator", person: "person" };
 const GT_VIEWS = [["prophets", "The prophets"], ["quraysh", "Quraysh and the Prophet's family"],
-  ["family", "A narrator's family"], ["learning", "A narrator's line of learning"]];
+  ["family", "A narrator's family"], ["learning", "A narrator's line of learning"], ["seyyid", "Seyyid lineages"]];
+// SEY1: a seyyid lineage's link proven by a document (green, whole) and a claim with no document (gold, dashed)
+const GT_PROVEN = "#2E7D5B", GT_CLAIM = "#B8860B";
 const GT_WRITTEN = ["prophets", "quraysh"];
+const GT_TREES = [...GT_WRITTEN, "seyyid"];     // the trees drawn whole, found in by name
 
 function genealogyBuild() {
   if (GT.built) return;
@@ -164,7 +167,8 @@ function drawTree(focus) {
     const ax = a[0] + GT_W / 2, ay = a[1] + (upward ? 0 : GT_H);
     const bx = b[0] + GT_W / 2, by = b[1] + (upward ? GT_H : 0);
     const mid = (ay + by) / 2;
-    lines += `<path d="M${ax},${ay} L${ax},${mid} L${bx},${mid} L${bx},${by}" class="${node.gap ? "gt-gap" : "gt-edge"}"/>`;
+    const cls = node.lineage ? (node.claim ? "gt-claim" : "gt-proven") : node.gap ? "gt-gap" : "gt-edge";
+    lines += `<path d="M${ax},${ay} L${ax},${mid} L${bx},${mid} L${bx},${by}" class="${cls}"/>`;
   }
   for (const [id, p] of Object.entries(pos)) {
     const node = tree.nodes[id];
@@ -176,7 +180,10 @@ function drawTree(focus) {
     if (node.gap) tip.push(t("The generations between him and the one above are not known (dashed line)."));
     if (node.disputed) tip.push(t("Disputed: {note}", { note: node.disputed }));
     if (node.note) tip.push(node.note);
-    let inner = `<rect width="${GT_W}" height="${GT_H}" rx="10" fill="${fillC}" stroke="${border}" stroke-width="${node.kind !== "narrator" ? 2.2 : 1.2}"${node.disputed ? ' stroke-dasharray="6 4"' : ""}/>`;
+    if (node.lineage) tip.push(node.claim ? t("A claim: no document was given for this link (dashed).") : t("Proven by {n} document(s).", { n: (node.proofs || []).length }));
+    const stroke = node.lineage ? (node.claim ? GT_CLAIM : GT_PROVEN) : border;
+    const dashed = node.disputed || node.claim;
+    let inner = `<rect width="${GT_W}" height="${GT_H}" rx="10" fill="${fillC}" stroke="${stroke}" stroke-width="${node.kind !== "narrator" || node.lineage ? 2.2 : 1.2}"${dashed ? ' stroke-dasharray="6 4"' : ""}/>`;
     inner += `<rect class="gt-sel" x="-2" y="-2" width="${GT_W + 4}" height="${GT_H + 4}" rx="12"/>`;
     inner += `<text x="${GT_W / 2}" y="20" class="gt-name" style="font:${esc(heading)}">${esc(elide(node.name, heading, GT_W - 14))}</text>`;
     if (node.arabic && node.arabic !== node.name) {
@@ -248,6 +255,7 @@ async function showTreeView(key, person, focus) {
   if (person !== undefined && person !== null) GT.person = person;
   for (const b of document.querySelectorAll(".gt-top [data-view]")) b.classList.toggle("on", b.dataset.view === key);
   $("gt-results").hidden = true;
+  if (key === "seyyid") return showSeyyid(focus);
   const written = GT_WRITTEN.includes(key);
   $("gt-q").placeholder = written ? t("Find in this tree: Ibrahim, Musa, Hashim, Ali …") : t("A narrator: name, kunya or nisba — Arabic or Latin letters");
   $("gt-famous").hidden = written;
@@ -328,6 +336,7 @@ async function showTreeNode(id) {
     if (kids.length) h += `<div class="lead">${esc(t("Children shown: {names}", { names: kids.join(", ") }))}</div>`;
     if (line.length > 1) h += `<div class="caption">${esc(t("{n} generations from {root}", { n: line.length - 1, root: line[0].name }))}</div>`;
   }
+  if (node.lineage) h += seyyidNode(node);
   if (node.note) h += `<div class="lead">${esc(node.note)}</div>`;
   if (node.disputed) h += `<div class="lead gt-disputed">⚠ ${esc(node.disputed)}</div>`;
   if (node.count) h += `<div class="caption">${esc(t("{n:,} links in the imported chains", { n: node.count }))}</div>`;
@@ -392,11 +401,64 @@ function genealogySideClick(e) {
   if (a.dataset.url) return invoke("open_url", { url: a.dataset.url });
 }
 
+// ------------------------------------------------------------------ seyyid lineages (SEY1)
+
+// the lineages downloaded from isnady.net, under the Prophet ﷺ, Fatima, al-Hasan and al-Husayn (_show_seyyid)
+async function showSeyyid(focus, note) {
+  for (const b of document.querySelectorAll(".gt-top [data-view]")) b.classList.toggle("on", b.dataset.view === "seyyid");
+  $("gt-q").placeholder = t("Find in the lineages: a name");
+  $("gt-famous").hidden = true;
+  const seq = ++GT.seq;
+  const d = await invoke("genealogy_view", { key: "seyyid", person: null });
+  if (seq !== GT.seq) return;
+  GT.none = false;
+  GT.tree = d.tree;
+  drawTree(focus || "fatima");
+  $("gt-caption").innerHTML = `<span style="color:${GT_PROVEN}">━</span> ${esc(t("proven by a document of the archives"))} &nbsp; `
+    + `<span style="color:${GT_CLAIM}">╌</span> ${esc(t("a claim: no document given"))}<br>`
+    + esc(t("Each link of a lineage is proven only by a document that can be found again: its archive and its place there — the Ottoman Archive's fond, dosya and gömlek, or a register and its page — or its picture. A lineage reaches the Prophet ﷺ by documents only when every link is proven. Lineages are added with their documents on isnady.net and published once they are looked at."));
+  const lead = d.count ? t("{n} lineage(s) here, {k} of them proven by documents in every link.", { n: d.count, k: d.whole })
+    : t("No seyyid lineage here yet: download the approved ones from isnady.net.");
+  treeSide(`<div class="gt-name-big">${esc(t("Seyyid lineages"))}</div><div class="lead">${esc(lead)}</div>`
+    + (note ? `<div class="caption">${esc(note)}</div>` : "")
+    + `<div class="gt-links"><button class="primary" id="gt-sy-update">${esc(t("Download the approved lineages from isnady.net"))}</button>
+       <a class="linkbtn" data-url="https://isnady.net/seyyid/add">${esc(t("Add a lineage with its documents on isnady.net"))}</a></div>`);
+  $("gt-sy-update").onclick = async (e) => {
+    const b = e.currentTarget;
+    b.disabled = true;
+    b.textContent = t("Downloading…");
+    let said;
+    try {
+      said = t("{n} lineage(s) downloaded.", { n: await invoke("seyyid_update") });
+    } catch (err) {
+      said = t("Could not download: {error}", { error: String(err) });
+    }
+    if (GT.key === "seyyid") showSeyyid(null, said);
+  };
+}
+
+// a person of a lineage: his father in it and the documents that prove the link, or that none was given
+function seyyidNode(node) {
+  const parent = node.parent && GT.tree.nodes[node.parent];
+  let h = parent ? `<div class="lead">${esc(t("Son of {parent}", { parent: parent.name }))}</div>` : "";
+  if (node.claim) return h + `<div class="lead" style="color:${GT_CLAIM}">╌ ${esc(t("A claim: no document was given for this link. It is not shown as proven."))}</div>`;
+  h += `<div class="lead" style="color:${GT_PROVEN}"><b>━ ${esc(t("Proven by a document of the archives"))}</b></div>`;
+  for (const d of node.proofs || []) {
+    const lines = [`<b>${esc(d.ref)}</b>`];
+    if (d.date) lines.push(esc(t("Date: {date}", { date: d.date })));
+    if (d.kind) lines.push(esc(d.kind));
+    if (d.note) lines.push(`<i>${esc(d.note)}</i>`);
+    if (d.image) lines.push(`<a class="linkbtn" data-url="${esc(d.image)}">${esc(t("See the document"))}</a>`);
+    h += `<div class="caption" style="border-inline-start:3px solid ${GT_PROVEN};padding:4px 8px;margin:4px 0">${lines.join("<br>")}</div>`;
+  }
+  return h;
+}
+
 // ------------------------------------------------------------------ finding
 
 async function treeFindLive() {
   const text = $("gt-q").value.trim();
-  if (!GT_WRITTEN.includes(GT.key) || !GT.tree || text.length < 2) return;
+  if (!GT_TREES.includes(GT.key) || !GT.tree || text.length < 2) return;
   const hits = await invoke("genealogy_find_in_tree", { key: GT.key, text });
   if (hits.length && $("gt-q").value.trim() === text) treeCentre(hits[0]);
 }
@@ -404,7 +466,7 @@ async function treeFindLive() {
 async function treeFind() {
   const text = $("gt-q").value.trim();
   if (!text) return;
-  if (GT_WRITTEN.includes(GT.key) && GT.tree) {
+  if (GT_TREES.includes(GT.key) && GT.tree) {
     const hits = await invoke("genealogy_find_in_tree", { key: GT.key, text });
     if (hits.length) {
       treeCentre(hits[0]);

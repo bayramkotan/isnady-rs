@@ -145,6 +145,13 @@ enum Command {
     Sahifa(SahifaArgs),
     /// Genealogies: the prophets, Quraysh, a narrator's family, his line of learning
     Tree(TreeArgs),
+    /// Seyyid lineages proven by archive documents (BOA): list, show, check, update
+    Seyyid {
+        #[arg(default_value = "list", value_parser = ["list", "show", "check", "update"])]
+        action: String,
+        /// show: a lineage's id or a word of the name; check: a lineage file; update: another export address
+        what: Option<String>,
+    },
     /// Bookmarks in folders: list, folders, add, remove, export, import
     Bookmark(BookmarkArgs),
     /// The glossary: a term of hadith and its sciences, or a search
@@ -633,6 +640,7 @@ fn run(command: Option<Command>) -> ExitCode {
         Some(Command::Sahifa(a)) => sahifa_cmd(a),
         Some(Command::Quran(a)) => quran_cmd(a),
         Some(Command::Tree(a)) => tree_cmd(a),
+        Some(Command::Seyyid { action, what }) => seyyid_cmd(&action, what.as_deref()),
         Some(Command::Bookmark(a)) => bookmark_cmd(a),
         Some(Command::Export(a)) => export_cmd::export_cmd(a),
         Some(Command::ImportData(a)) => export_cmd::import_data_cmd(a),
@@ -925,6 +933,108 @@ fn sira_cmd(a: SiraArgs) -> ExitCode {
         );
     }
     ExitCode::SUCCESS
+}
+
+/// iy-rs seyyid list|show|check|update (`cli.cmd_seyyid`): seyyid lineages, each link proven by an archive's
+/// document (SEY1).
+fn seyyid_cmd(action: &str, what: Option<&str>) -> ExitCode {
+    use isnady_core::seyyid;
+    match action {
+        "check" => {
+            let Some(file) = what else {
+                eprintln!("Give a lineage file: iy seyyid check FILE.json");
+                return ExitCode::from(2);
+            };
+            let lineage: serde_json::Value = match std::fs::read_to_string(file)
+                .map_err(|e| e.to_string())
+                .and_then(|t| serde_json::from_str(&t).map_err(|e| e.to_string()))
+            {
+                Ok(v) => v,
+                Err(e) => {
+                    eprintln!("Cannot read {file}: {e}");
+                    return ExitCode::from(1);
+                }
+            };
+            let found = seyyid::problems(&lineage);
+            if !found.is_empty() {
+                for x in found {
+                    println!("  {x}");
+                }
+                return ExitCode::from(1);
+            }
+            println!("{}", seyyid::as_text(&lineage));
+            ExitCode::SUCCESS
+        }
+        "update" => {
+            let url = what.unwrap_or(seyyid::EXPORT_URL);
+            match seyyid::update(url) {
+                Ok(n) => {
+                    println!(
+                        "{n} lineage(s) from {url} → {}",
+                        seyyid::store_path().display()
+                    );
+                    ExitCode::SUCCESS
+                }
+                Err(e) => {
+                    eprintln!("Could not update: {e}");
+                    ExitCode::from(1)
+                }
+            }
+        }
+        _ => {
+            let lineages = seyyid::load(None);
+            if action == "show" {
+                let Some(key) = what else {
+                    eprintln!("Give a lineage: iy seyyid show ID (or a word of the name)");
+                    return ExitCode::from(2);
+                };
+                return match seyyid::find(&lineages, key) {
+                    Some(x) => {
+                        println!("{}", seyyid::as_text(x));
+                        ExitCode::SUCCESS
+                    }
+                    None => {
+                        eprintln!("No lineage '{key}'. See: iy seyyid");
+                        ExitCode::from(1)
+                    }
+                };
+            }
+            if lineages.is_empty() {
+                println!(
+                    "No seyyid lineage here yet. Download the approved ones: iy seyyid update\nAdd one, with its documents: https://isnady.net/seyyid/add"
+                );
+                return ExitCode::SUCCESS;
+            }
+            println!(
+                "{} seyyid lineage(s) ({}):",
+                lineages.len(),
+                seyyid::store_path().display()
+            );
+            for x in &lineages {
+                let s = seyyid::summary(x);
+                let line = x["line"].as_str().unwrap_or("");
+                let mut c = line.chars();
+                let line = c
+                    .next()
+                    .map(|f| f.to_uppercase().collect::<String>() + c.as_str())
+                    .unwrap_or_default();
+                println!(
+                    "  {}  {} — al-{line}, {} generation(s), {} proven, {} claim(s){}",
+                    x["id"].as_str().unwrap_or(""),
+                    seyyid::person_name(&x["people"][0], "en"),
+                    s.generations,
+                    s.proven,
+                    s.claims,
+                    if s.whole {
+                        " — reaches the Prophet by documents"
+                    } else {
+                        ""
+                    }
+                );
+            }
+            ExitCode::SUCCESS
+        }
+    }
 }
 
 /// iy-rs cache info|clear (`cli.cmd_cache`): the folder of the kept counts.

@@ -1387,6 +1387,9 @@ iy common-link faqih                 # … over a whole book: how often there is
 iy turuq bukhari 1                   # the number of its roads: gharib, aziz or mashhur (Ibn Hajar), counted over
                                      # the takhrij; mutawatir only where al-Kattani's Nazm al-mutanathir says it
 iy turuq bukhari                     # … how the hadith of a whole book divide
+iy seyyid update                     # the seyyid lineages published on isnady.net, each link with its archive
+                                     # documents (BOA fond/dosya/gömlek); a link with none is a claim
+iy seyyid show "Mehmed"              # … one lineage up to the Prophet ﷺ, document by document
 ```
 
 ```console

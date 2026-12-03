@@ -35,6 +35,12 @@ pub struct Node {
     /// how often (teacher / student links)
     pub count: Option<i64>,
     pub children: Vec<String>,
+    /// a seyyid lineage's link with no document (SEY1): drawn dashed, never "proven"
+    pub claim: bool,
+    /// a seyyid lineage's documents for the link to the parent (SEY1)
+    pub proofs: Option<Vec<Value>>,
+    /// the seyyid lineage the node belongs to (SEY1)
+    pub lineage: Option<String>,
 }
 
 impl Node {
@@ -188,6 +194,9 @@ pub fn written(key: &str, lang: &str) -> Option<Tree> {
             person_id: None,
             count: None,
             children: vec![],
+            claim: false,
+            proofs: None,
+            lineage: None,
         });
     }
     for id in tree.order.clone() {
@@ -198,6 +207,135 @@ pub fn written(key: &str, lang: &str) -> Option<Tree> {
         }
     }
     Some(tree)
+}
+
+/// The seyyid lineages (SEY1) as one tree: the Prophet ﷺ, Fatima al-Zahra', al-Hasan and al-Husayn from the Quraysh
+/// tree, and under them each lineage from its first ancestor down to its descendant; a link with no document is a
+/// claim (`genealogy.seyyid`).
+pub fn seyyid(lineages: &[Value], lang: &str) -> Tree {
+    use crate::seyyid as sey;
+    let q = &data().trees["quraysh"];
+    let titles = [
+        ("en", "Seyyid lineages"),
+        ("tr", "Seyyid şecereleri"),
+        ("ar", "أنساب السادة"),
+    ];
+    let mut tree = Tree {
+        key: "seyyid".into(),
+        title: titles
+            .iter()
+            .find(|(c, _)| *c == lang)
+            .unwrap_or(&titles[0])
+            .1
+            .into(),
+        root: "muhammad".into(),
+        nodes: HashMap::new(),
+        order: vec![],
+        up: None,
+    };
+    let blank =
+        |id: &str, names: HashMap<String, String>, kind: &str, parent: Option<String>| Node {
+            id: id.into(),
+            names,
+            kind: kind.into(),
+            parent,
+            gap: false,
+            disputed: None,
+            note: None,
+            person_id: None,
+            count: None,
+            children: vec![],
+            claim: false,
+            proofs: None,
+            lineage: None,
+        };
+    for (key, parent, kind) in [
+        ("muhammad", None, "prophet"),
+        ("fatima", Some("muhammad"), "person"),
+        ("hasan", Some("fatima"), "imam"),
+        ("husayn", Some("fatima"), "imam"),
+    ] {
+        let x = q.nodes.iter().find(|n| n.id == key).expect("quraysh node");
+        let names = [("en", &x.en), ("tr", &x.tr), ("ar", &x.ar)]
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+        let mut node = blank(key, names, kind, parent.map(String::from));
+        if key == "hasan" || key == "husayn" {
+            node.note = Some(
+                [
+                    (
+                        "en",
+                        "Son of 'Ali b. Abi Talib and Fatima al-Zahra', daughter of the Prophet ﷺ.",
+                    ),
+                    (
+                        "tr",
+                        "Ali b. Ebî Tâlib ile Hz. Peygamber'in ﷺ kızı Fâtımatü'z-Zehrâ'nın oğlu.",
+                    ),
+                    ("ar", "ابن علي بن أبي طالب وفاطمة الزهراء بنت رسول الله ﷺ."),
+                ]
+                .iter()
+                .map(|(k, v)| (k.to_string(), v.to_string()))
+                .collect(),
+            );
+        }
+        tree.add(node);
+    }
+    for lin in lineages {
+        let mut parent = lin["line"].as_str().unwrap_or("husayn").to_string();
+        let people = lin["people"].as_array().cloned().unwrap_or_default();
+        let lid = lin["id"].as_str().unwrap_or("").to_string();
+        for k in (0..people.len()).rev() {
+            let p = &people[k];
+            let nid = format!("s:{lid}:{k}");
+            let good: Vec<Value> = p["proofs"]
+                .as_array()
+                .map(|v| v.iter().filter(|d| sey::proof_ok(d)).cloned().collect())
+                .unwrap_or_default();
+            let place = sey::squash(p["place"].as_str().unwrap_or(""));
+            let died = sey::squash(p["died"].as_str().unwrap_or(""));
+            let note: HashMap<String, String> = [("en", "d."), ("tr", "v."), ("ar", "ت")]
+                .iter()
+                .map(|(c, w)| {
+                    let d = if died.is_empty() {
+                        String::new()
+                    } else {
+                        format!("{w} {died}")
+                    };
+                    let parts: Vec<&str> = [place.as_str(), d.as_str()]
+                        .into_iter()
+                        .filter(|x| !x.is_empty())
+                        .collect();
+                    (c.to_string(), parts.join(", "))
+                })
+                .collect();
+            let names = [
+                ("en", sey::person_name(p, "en")),
+                ("tr", sey::person_name(p, "en")),
+                ("ar", sey::squash(p["name_ar"].as_str().unwrap_or(""))),
+            ]
+            .into_iter()
+            .map(|(k, v)| (k.to_string(), v))
+            .collect();
+            let mut node = blank(&nid, names, "person", Some(parent.clone()));
+            if !note["en"].is_empty() {
+                node.note = Some(note);
+            }
+            node.claim = good.is_empty();
+            node.proofs = Some(good);
+            node.lineage = Some(lid.clone());
+            tree.add(node);
+            parent = nid;
+        }
+    }
+    for id in tree.order.clone() {
+        if let Some(p) = tree.nodes[&id].parent.clone() {
+            if let Some(parent) = tree.nodes.get_mut(&p) {
+                parent.children.push(id);
+            }
+        }
+    }
+    tree
 }
 
 /// The line from the root down to a node.
@@ -379,6 +517,9 @@ fn person_node(
         person_id: Some(pid),
         count,
         children: vec![],
+        claim: false,
+        proofs: None,
+        lineage: None,
     }
 }
 

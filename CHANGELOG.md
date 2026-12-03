@@ -3,6 +3,16 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [Unreleased]
+
+- **As the Python isnady — seyyid lineages proven by the archives' documents (SEY1).** `isnady-core/src/seyyid.rs`
+  reads, checks and downloads lineages of the format isnady-seyyid-1 as `core/seyyid.py` does: a link is proven only
+  by a document that can be found again (its archive and its fond, dosya and gömlek, or its register and page, or its
+  picture), else it is a claim. `genealogy::seyyid` draws them under the Prophet ﷺ, Fatima, al-Hasan and al-Husayn;
+  Genealogies → Seyyid lineages (a proven link green, a claim gold and dashed, the documents of each link in the side
+  panel, the download from isnady.net); `iy-rs seyyid` list, show, check, update. Parity: five new cases on a
+  made-up lineage kept in `tools/fixtures/` (no real person, no real document).
+
 ## [0.8.8] — 2026-12-02
 
 - **As the Python isnady — gharib, aziz, mashhur, and mutawatir where a scholar said it (Bayram, 2026-12-02: "büyük

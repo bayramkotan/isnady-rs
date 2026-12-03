@@ -742,6 +742,8 @@ button.pf-danger { color: white; border: none; border-radius: 6px; padding: 6px 
 .gt-board svg { width: 100%; height: 100%; display: block; user-select: none; }
 .gt-edge { fill: none; stroke: var(--muted); stroke-width: 1.4; }
 .gt-gap { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.gt-proven { fill: none; stroke: #2E7D5B; stroke-width: 2; }
+.gt-claim { fill: none; stroke: #B8860B; stroke-width: 2; stroke-dasharray: 6 4; }
 .gt-box { cursor: pointer; }
 .gt-sel { fill: none; stroke: none; }
 .gt-box.on .gt-sel { stroke: var(--lapis); stroke-width: 3.2; }

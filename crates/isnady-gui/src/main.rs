@@ -2737,7 +2737,14 @@ fn tree_json(tree: &genealogy::Tree, lang: &str) -> Value {
                 "en": n.names.get("en"), "tr": n.names.get("tr"),
                 "kind": n.kind, "parent": n.parent, "gap": n.gap, "disputed": n.disputed.is_some().then(|| n.text("disputed", lang)),
                 "note": n.note.is_some().then(|| n.text("note", lang)), "person": n.person_id, "count": n.count,
-                "children": n.children}))
+                "children": n.children, "lineage": n.lineage, "claim": n.claim,
+                // SEY1: each document of the link as where it is, its date, its kind, its note, its picture
+                "proofs": n.proofs.as_ref().map(|v| v.iter().map(|d| json!({
+                    "ref": isnady_core::seyyid::proof_ref(d),
+                    "date": d["date"].as_str().map(isnady_core::seyyid::squash).unwrap_or_default(),
+                    "kind": isnady_core::seyyid::KIND_NAMES.iter().find(|(k, _)| Some(*k) == d["kind"].as_str())
+                        .map(|(_, name)| i18n::t(lang, name, &[])),
+                    "note": d["note"].as_str().unwrap_or(""), "image": d["image"].as_str().unwrap_or("")})).collect::<Vec<_>>())}))
         })
         .collect();
     json!({"key": tree.key, "title": tree.title, "root": tree.root, "up": tree.up, "nodes": nodes})
@@ -2764,6 +2771,18 @@ fn genealogy_view(
     if genealogy::is_written(&key) {
         let tree = genealogy::written(&key, &lang).ok_or("no tree")?;
         return Ok(json!({"key": key, "tree": tree_json(&tree, &lang)}));
+    }
+    if key == "seyyid" {
+        // SEY1: the lineages downloaded from isnady.net, under the Prophet ﷺ, Fatima, al-Hasan and al-Husayn
+        let lineages = isnady_core::seyyid::load(None);
+        let whole = lineages
+            .iter()
+            .filter(|x| isnady_core::seyyid::summary(x).whole)
+            .count();
+        let tree = genealogy::seyyid(&lineages, &lang);
+        return Ok(
+            json!({"key": key, "tree": tree_json(&tree, &lang), "count": lineages.len(), "whole": whole}),
+        );
     }
     with_db(&state, |conn| {
         let langs = page_langs(&lang);
@@ -2879,14 +2898,28 @@ fn genealogy_place_of(state: tauri::State<Data>, person: i64) -> Result<Value, S
 /// Genealogies: the boxes of a written tree whose names hold every word, the closest name first.
 #[tauri::command]
 fn genealogy_find_in_tree(key: String, text: String) -> Vec<String> {
-    genealogy::written(&key, "en")
-        .map(|t| {
-            genealogy::find(&t, &text)
-                .iter()
-                .map(|n| n.id.clone())
-                .collect()
-        })
-        .unwrap_or_default()
+    let tree = if key == "seyyid" {
+        Some(genealogy::seyyid(&isnady_core::seyyid::load(None), "en"))
+    } else {
+        genealogy::written(&key, "en")
+    };
+    tree.map(|t| {
+        genealogy::find(&t, &text)
+            .iter()
+            .map(|n| n.id.clone())
+            .collect()
+    })
+    .unwrap_or_default()
+}
+
+/// Seyyid lineages (SEY1): isnady.net's approved lineages downloaded, away from the window; how many came.
+#[tauri::command]
+async fn seyyid_update() -> Result<usize, String> {
+    tauri::async_runtime::spawn_blocking(|| {
+        isnady_core::seyyid::update(isnady_core::seyyid::EXPORT_URL)
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 
 /// Genealogies: the narrators found for the words typed (the family and learning views).
@@ -3480,6 +3513,7 @@ fn main() {
             learn_article,
             learn_block,
             genealogy_view,
+            seyyid_update,
             genealogy_node,
             genealogy_place_of,
             genealogy_find_narrators,

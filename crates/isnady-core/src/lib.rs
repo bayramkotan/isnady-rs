@@ -47,6 +47,7 @@ pub mod sahifa;
 pub mod scholars;
 pub mod search;
 pub mod semantic;
+pub mod seyyid;
 pub mod shortcut;
 pub mod sira;
 pub mod sources;
