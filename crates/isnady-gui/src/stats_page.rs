@@ -2,7 +2,7 @@
 //! of their own (stats_jobs, PERF2): the window is never held while they run, and their steps can be asked for.
 
 use isnady_core::stats::{self, corpus, graders, lab, models, pyjson, words};
-use isnady_core::{books, db, i18n, lives, log, paths, scholars, works};
+use isnady_core::{books, compare, db, i18n, isnad_tree, lives, log, paths, scholars, works};
 use serde_json::{json, Map, Value};
 use std::sync::Mutex;
 
@@ -191,6 +191,38 @@ fn logged(what: &str, path: &str) {
 pub fn stats_write(path: String, text: String, what: String) -> Result<String, String> {
     write(&path, &text)?;
     logged(&what, &path);
+    Ok(paths::expand_user(&path).display().to_string())
+}
+
+/// Two books side by side (0.8.9; statistics_page._compare): core::compare, or null when either is not imported.
+#[tauri::command]
+pub fn stats_compare(state: tauri::State<Data>, a: String, b: String) -> Result<Value, String> {
+    let lang = i18n::ui_language();
+    with_db(&state, |conn| {
+        Ok(match compare::compare(conn, &a, &b, 15, &lang) {
+            Some(c) => serde_json::to_value(&c).map_err(err)?,
+            None => Value::Null,
+        })
+    })
+}
+
+/// The isnad tree of a hadith written to an SVG file (0.8.9; isnad_page._save_tree).
+#[tauri::command]
+pub fn isnad_tree_save(
+    state: tauri::State<Data>,
+    hadith_id: i64,
+    title: String,
+    path: String,
+) -> Result<String, String> {
+    let lang = i18n::ui_language();
+    let picture = with_db(&state, |conn| {
+        Ok(isnad_tree::svg(
+            &isnad_tree::build(conn, hadith_id, &lang),
+            &title,
+        ))
+    })?;
+    write(&path, &picture)?;
+    logged("svg", &path);
     Ok(paths::expand_user(&path).display().to_string())
 }
 

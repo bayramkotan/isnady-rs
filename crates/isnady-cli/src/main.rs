@@ -172,6 +172,11 @@ enum Command {
     Tahric(ai_cmd::TahricArgs),
     /// Where the chains of a hadith's narrations meet: the common link (madar) and the partial common links (needs: iy ai build)
     CommonLink(ai_cmd::CommonLinkArgs),
+    /// The chains of a hadith and of its other narrations of the same text as one tree from the top, as SVG (the others need: iy ai build)
+    #[command(name = "isnad-tree")]
+    IsnadTree(ai_cmd::IsnadTreeArgs),
+    /// Two books side by side: their hadith, chains, identified links, narrators, and the narrators they share
+    Compare(ai_cmd::CompareArgs),
     /// Gharib, aziz or mashhur by the count of a hadith's roads (needs: iy ai build), mutawatir where al-Kattani's Nazm al-mutanathir says; without a number, the book
     Turuq(ai_cmd::TuruqArgs),
     /// Every copy of isnady-rs, which one each command starts, and what is out of date
@@ -648,6 +653,8 @@ fn run(command: Option<Command>) -> ExitCode {
         Some(Command::Ai(a)) => ai_cmd::ai_cmd(a),
         Some(Command::Tahric(a)) => ai_cmd::tahric_cmd(a),
         Some(Command::CommonLink(a)) => ai_cmd::common_link_cmd(a),
+        Some(Command::IsnadTree(a)) => ai_cmd::isnad_tree_cmd(a),
+        Some(Command::Compare(a)) => ai_cmd::compare_cmd(a),
         Some(Command::Turuq(a)) => ai_cmd::turuq_cmd(a),
         Some(Command::Doctor(a)) => doctor_cmd::doctor_cmd(a),
         Some(Command::Update(a)) => doctor_cmd::update_cmd(a),

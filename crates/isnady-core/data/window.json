@@ -477,6 +477,36 @@
    "tr": "Dârimî",
    "en": "al-Darimi"
   },
+  "musannaf-abd-al-razzaq": {
+   "arabic": "عبد الرزاق",
+   "tr": "Abdürrezzâk es-San'ânî",
+   "en": "'Abd al-Razzaq"
+  },
+  "musannaf-ibn-abi-shayba": {
+   "arabic": "ابن أبي شيبة",
+   "tr": "Ebû Bekir b. Ebî Şeybe",
+   "en": "Ibn Abi Shayba"
+  },
+  "ibn-khuzayma": {
+   "arabic": "ابن خزيمة",
+   "tr": "İbn Huzeyme",
+   "en": "Ibn Khuzayma"
+  },
+  "tabarani-kabir": {
+   "arabic": "الطبراني",
+   "tr": "Taberânî",
+   "en": "al-Tabarani"
+  },
+  "mustadrak": {
+   "arabic": "الحاكم",
+   "tr": "Hâkim en-Nîsâbûrî",
+   "en": "al-Hakim al-Naysaburi"
+  },
+  "sunan-kubra": {
+   "arabic": "البيهقي",
+   "tr": "Beyhakî",
+   "en": "al-Bayhaqi"
+  },
   "nawawi": {
    "arabic": "النووي",
    "tr": "Nevevî",

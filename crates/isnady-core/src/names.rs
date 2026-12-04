@@ -80,6 +80,9 @@ fn word_at(
             word = "Ebî".into();
         } else if k == "ابن" && !out.is_empty() {
             word = "b.".into(); // "محمد ابن يعقوب" is "Muhammad b. Ya'qub"; "ابن أبي عمير" Ibn Abi Umayr
+        } else if k == "بن" && out.is_empty() {
+            // "ابن" without its alif at the head of a name ("عن بن عباس"): Ibn 'Abbas, not "B. Abbas" (0.8.9)
+            word = if tr { "İbn" } else { "Ibn" }.into();
         }
         return Ok(Some((word, 1)));
     }

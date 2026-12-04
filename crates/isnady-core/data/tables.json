@@ -3474,6 +3474,10 @@
     "Tâlib",
     "Talib"
    ],
+   "طاهر": [
+    "Tâhir",
+    "Tahir"
+   ],
    "طاوس": [
     "Tâvûs",
     "Tawus"
@@ -9378,7 +9382,7 @@
    "zaydi": "Zaydi"
   }
  },
- "parser_id": "isnady-isnad-20",
+ "parser_id": "isnady-isnad-21",
  "rijal": {
   "note_start": "^[بو]?(?:بتقديم|بتأخير|تقديم|تأخير|بالضم|بالفتح|بالكسر|بالسكون|الضم|الفتح|الكسر|همزة|بهمزة|الهمزة|ياء|فتح|ضم|كسر|سكون|تشديد|تخفيف|التشديد|التخفيف|تثقيل|التثقيل|الموحدة|موحدة|المعجمة|معجمة|معجمتين|المهملة|مهملة|مهملتين|مهملات|التحتانية|تحتانية|الفوقانية|فوقانية|المثناة|مثناة|المثلثة|مثلثة|نون|النون|راء|الراء|زاي|الزاي|فاء|الفاء|قاف|القاف|جيم|الجيم|حاء|خاء|دال|ذال|سين|شين|صاد|ضاد|طاء|ظاء|عين|غين|كاف|لام|ميم|هاء|واو|ياء|مصغر|مصغرا|مكبر|بالتصغير|بالتكبير|بوزن|بلفظ|وزن)$",
   "note_words": "^(?:و|ثم|بعدها|قبلها|آخره|وآخره|أوله|ثانيه|ثالثه|الأولى|الثانية|خفيفة|ثقيلة|مفتوحة|مضمومة|مكسورة|ساكنة|بعد|على|المشهور|الصحيح|وقيل|ويقال|أو|مثلها|كذلك|مخففة|مشددة|المضمومة|المفتوحة|المكسورة|الساكنة|الخفيفة|الثقيلة|المشددة|المخففة|المثقلة|الأخيرة|الأخرى|مضمومة|مفتوحة|مكسورة|مثقلة)$",
@@ -9566,6 +9570,108 @@
     "tr": "Dârimî",
     "works": [
      "al-Sunan"
+    ]
+   },
+   {
+    "arabic": "عبد الرزاق بن همام الصنعاني",
+    "compiler_of": [
+     "musannaf-abd-al-razzaq"
+    ],
+    "dates": "126–211 AH (744–827 CE)",
+    "full": "'Abd al-Razzaq b. Hammam al-San'ani",
+    "id": "abdalrazzaq",
+    "known_ar": "عبد الرزاق",
+    "name": "'Abd al-Razzaq",
+    "taqrib": "عبد الرزاق بن همام بن نافع",
+    "tr": "Abdürrezzâk es-San'ânî",
+    "works": [
+     "al-Musannaf"
+    ]
+   },
+   {
+    "arabic": "عبد الله بن محمد بن أبي شيبة",
+    "compiler_of": [
+     "musannaf-ibn-abi-shayba"
+    ],
+    "dates": "159–235 AH (776–849 CE)",
+    "full": "Abu Bakr 'Abd Allah b. Muhammad Ibn Abi Shayba",
+    "id": "ibnabishayba",
+    "known_ar": "ابن أبي شيبة",
+    "name": "Ibn Abi Shayba",
+    "taqrib": "عبد الله بن محمد بن أبي شيبة",
+    "tr": "Ebû Bekir b. Ebî Şeybe",
+    "works": [
+     "al-Musannaf",
+     "al-Musnad"
+    ]
+   },
+   {
+    "arabic": "محمد بن إسحاق بن خزيمة النيسابوري",
+    "compiler_of": [
+     "ibn-khuzayma"
+    ],
+    "dates": "223–311 AH (838–924 CE)",
+    "full": "Muhammad b. Ishaq Ibn Khuzayma al-Naysaburi",
+    "id": "ibnkhuzayma",
+    "known_ar": "ابن خزيمة",
+    "name": "Ibn Khuzayma",
+    "tr": "İbn Huzeyme",
+    "works": [
+     "al-Sahih",
+     "Kitab al-Tawhid"
+    ]
+   },
+   {
+    "arabic": "سليمان بن أحمد الطبراني",
+    "compiler_of": [
+     "tabarani-kabir"
+    ],
+    "dates": "260–360 AH (873–971 CE)",
+    "full": "Sulayman b. Ahmad al-Tabarani",
+    "id": "tabarani",
+    "known_ar": "الطبراني",
+    "name": "al-Tabarani",
+    "tr": "Taberânî",
+    "works": [
+     "al-Mu'jam al-Kabir",
+     "al-Mu'jam al-Awsat",
+     "al-Mu'jam al-Saghir"
+    ]
+   },
+   {
+    "arabic": "محمد بن عبد الله الحاكم النيسابوري",
+    "compiler_of": [
+     "mustadrak"
+    ],
+    "dates": "321–405 AH (933–1014 CE)",
+    "full": "Abu 'Abd Allah Muhammad b. 'Abd Allah al-Hakim al-Naysaburi",
+    "grader_names": [
+     "al-Hakim (his own words)"
+    ],
+    "id": "hakim",
+    "known_ar": "الحاكم",
+    "name": "al-Hakim al-Naysaburi",
+    "tr": "Hâkim en-Nîsâbûrî",
+    "works": [
+     "al-Mustadrak 'ala al-Sahihayn",
+     "Ma'rifat 'Ulum al-Hadith"
+    ]
+   },
+   {
+    "arabic": "أحمد بن الحسين البيهقي",
+    "compiler_of": [
+     "sunan-kubra"
+    ],
+    "dates": "384–458 AH (994–1066 CE)",
+    "full": "Abu Bakr Ahmad b. al-Husayn al-Bayhaqi",
+    "id": "bayhaqi",
+    "known_ar": "البيهقي",
+    "name": "al-Bayhaqi",
+    "tr": "Beyhakî",
+    "works": [
+     "al-Sunan al-Kubra",
+     "Shu'ab al-Iman",
+     "Dala'il al-Nubuwwa"
     ]
    },
    {
@@ -9961,6 +10067,7 @@
    "behbudi": "Behbûdî",
    "bukhari": "Buhârî",
    "dehlawi": "Dihlevî",
+   "hakim": "Hâkim",
    "ibnhajar": "İbn Hacer",
    "ibnmajah": "İbn Mâce",
    "ibnqulawayh": "İbn Kûleveyh",

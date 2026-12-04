@@ -69,7 +69,7 @@ pub fn chains_of(
     before: Option<&Parsed>,
 ) -> (Vec<Parsed>, Option<Parsed>) {
     let shia = tradition == "shia";
-    let mut chains = parse_all(text, Some(tradition));
+    let mut chains = parse_all_of(text, Some(tradition), book_key);
     let mut whole = None;
     if !shia {
         complete_from_before(&mut chains, text, before);

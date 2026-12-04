@@ -5,7 +5,7 @@ use clap::Args;
 use std::process::ExitCode;
 
 use isnady_core::py::thousands;
-use isnady_core::{common_link, isnad, narrators, semantic, takhrij};
+use isnady_core::{common_link, compare, isnad, isnad_tree, narrators, semantic, takhrij};
 
 #[derive(Args)]
 pub struct AiArgs {
@@ -21,6 +21,27 @@ pub struct CommonLinkArgs {
     book: String,
     /// without a number, over the whole book
     number: Option<String>,
+}
+
+#[derive(Args)]
+pub struct IsnadTreeArgs {
+    book: String,
+    number: String,
+    /// write the SVG to this file (without it, to the screen)
+    #[arg(short, long)]
+    output: Option<String>,
+}
+
+#[derive(Args)]
+pub struct CompareArgs {
+    a: String,
+    b: String,
+    /// how many of the shared narrators to list (15)
+    #[arg(long, default_value_t = 15)]
+    top: usize,
+    /// the figures as JSON
+    #[arg(long)]
+    json: bool,
 }
 
 #[derive(Args)]
@@ -390,5 +411,138 @@ pub fn turuq_cmd(a: TuruqArgs) -> ExitCode {
         println!("  alone at place {}: {}", al.place, al.name);
     }
     println!("  counted over the imported books and the identified narrators only");
+    ExitCode::SUCCESS
+}
+
+fn no_number(conn: &crate::rusqlite_conn::Connection, book: &str, number: &str) {
+    match isnad::number_range(conn, book).ok().flatten() {
+        Some(rng) => eprintln!(
+            "No hadith {} in '{}'. Its numbers run from {} to {}; the nearest is {}.",
+            number,
+            book,
+            rng.first,
+            rng.last,
+            isnad::nearest_number(conn, book, number).unwrap_or_else(|| "None".into())
+        ),
+        None => eprintln!("No hadith {} in '{}'. See: iy book", number, book),
+    }
+}
+
+/// iy-rs isnad-tree BOOK NUMBER [-o FILE] (0.8.9), as the Python isnady's `cmd_isnad_tree`.
+pub fn isnad_tree_cmd(a: IsnadTreeArgs) -> ExitCode {
+    let conn = match crate::open() {
+        Ok(c) => c,
+        Err(code) => return code,
+    };
+    let Some(hid) = isnad::hadith_id(&conn, &a.book, &a.number) else {
+        no_number(&conn, &a.book, &a.number);
+        return ExitCode::from(1);
+    };
+    if let Err(code) = chains_ready(&conn) {
+        return code;
+    }
+    let tree = isnad_tree::build(&conn, hid, &isnady_core::i18n::ui_language());
+    if tree.nodes.is_empty() {
+        println!("No chain read for this hadith.");
+        return ExitCode::from(1);
+    }
+    let picture = isnad_tree::svg(&tree, &format!("{} {}", a.book, a.number));
+    let Some(path) = a.output else {
+        print!("{picture}");
+        return ExitCode::SUCCESS;
+    };
+    if let Err(e) = std::fs::write(&path, picture) {
+        eprintln!("{path}: {e}");
+        return ExitCode::from(1);
+    }
+    let knots = tree
+        .nodes
+        .iter()
+        .filter(|n| n.kind == "narrator" || n.kind == "unread")
+        .count();
+    println!(
+        "{path}: {} narration(s), {knots} narrator knots (the others of the same text need: iy ai build)",
+        tree.narrations
+    );
+    ExitCode::SUCCESS
+}
+
+/// iy-rs compare A B [--json] (0.8.9), as the Python isnady's `cmd_compare`.
+pub fn compare_cmd(a: CompareArgs) -> ExitCode {
+    let conn = match crate::open() {
+        Ok(c) => c,
+        Err(code) => return code,
+    };
+    if let Err(code) = chains_ready(&conn) {
+        return code;
+    }
+    let Some(found) = compare::compare(&conn, &a.a, &a.b, a.top, &isnady_core::i18n::ui_language())
+    else {
+        println!(
+            "Not both imported: {}, {} (iy book lists the imported books)",
+            a.a, a.b
+        );
+        return ExitCode::from(1);
+    };
+    if a.json {
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&found).unwrap_or_default()
+        );
+        return ExitCode::SUCCESS;
+    }
+    let (x, y) = (&found.books[0], &found.books[1]);
+    let pct = |n: i64, t: i64| format!("{} ({}%)", thousands(n), compare::tenths(t));
+    let rows: Vec<(&str, String, String)> = vec![
+        ("hadith", thousands(x.hadith), thousands(y.hadith)),
+        ("chains read", thousands(x.chains), thousands(y.chains)),
+        (
+            "narrators a chain, on average",
+            compare::hundredths(x.mean_length_hundredths),
+            compare::hundredths(y.mean_length_hundredths),
+        ),
+        (
+            "links naming a known narrator",
+            pct(x.identified, x.identified_tenths),
+            pct(y.identified, y.identified_tenths),
+        ),
+        (
+            "chains reaching the Prophet",
+            pct(x.reaches, x.reaches_tenths),
+            pct(y.reaches, y.reaches_tenths),
+        ),
+        ("narrators", thousands(x.narrators), thousands(y.narrators)),
+        (
+            "hadith with a grade",
+            thousands(x.graded),
+            thousands(y.graded),
+        ),
+    ];
+    let w0 = rows.iter().map(|r| r.0.chars().count()).max().unwrap_or(0);
+    let w1 = rows
+        .iter()
+        .map(|r| r.1.chars().count())
+        .chain(std::iter::once(x.title.chars().count()))
+        .max()
+        .unwrap_or(0);
+    println!("{:w0$}  {:w1$}  {}", "", x.title, y.title);
+    for (label, p, q) in &rows {
+        println!("{label:w0$}  {p:w1$}  {q}");
+    }
+    println!(
+        "\nnarrators in both: {} (only in the first: {}; only in the second: {})",
+        thousands(found.shared),
+        thousands(found.only_a),
+        thousands(found.only_b)
+    );
+    for (i, p) in found.top.iter().enumerate() {
+        println!(
+            "  {:2}. {} — {} / {} links",
+            i + 1,
+            p.name,
+            thousands(p.a),
+            thousands(p.b)
+        );
+    }
     ExitCode::SUCCESS
 }

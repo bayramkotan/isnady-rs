@@ -385,6 +385,21 @@ CASES = [
     ["chain", "mustadrak", "4000"],
     ["book", "mustadrak", "2", "--limit", "1"],
     ["turuq", "mustadrak", "1"],
+    # 0.8.9: the great collections from the OpenITI corpus (Ibn Khuzayma's Sahih here: "نا", "أنا" as words of
+    # hearing, isnady-isnad-21; his copy's transmitter "أبو طاهر" not taken for another), al-Mustadrak read again
+    ["chain", "ibn-khuzayma", "95"],
+    ["chain", "ibn-khuzayma", "1"],
+    ["chain", "ibn-khuzayma", "3079"],
+    ["chain", "mustadrak", "10"],
+    ["book", "ibn-khuzayma", "2", "--limit", "1"],
+    # 0.8.9: two books side by side; the isnad tree of a hadith's narrations as SVG
+    ["compare", "nawawi", "riyad"],
+    ["compare", "ibn-khuzayma", "mustadrak", "--top", "5"],
+    ["compare", "nawawi", "nosuch"],
+    ["isnad-tree", "nawawi", "1"],
+    ["isnad-tree", "riyad", "1"],
+    ["isnad-tree", "faqih", "140"],
+    ["isnad-tree", "nawawi", "999"],
     # SEY1: seyyid lineages proven by archive documents — closed for now (seyyid::OPEN): every one says so alike
     ["seyyid", "check", "tools/fixtures/seyyid_test.json"],
     ["seyyid", "check", "tools/fixtures/seyyid_bad.json"],

@@ -281,6 +281,8 @@ async function showHadith(hid) {
   const body = $("c-body");
   body.innerHTML = html;
   body.scrollTop = 0;
+  const tree = $("c-tree");
+  if (tree) tree.onclick = () => saveIsnadTree(tree);
   requestAnimationFrame(() => {
     squareBoxes(body, ".tag-gold");
     drawGutters(body);
@@ -517,8 +519,29 @@ function commonLinkCard(f) {
   if (f.partial.length) {
     html += `<div class="caption">${esc(t("Partial common links: {names}.", { names: f.partial.map((x) => t("{name} ({chains} chains, {students} students)", { name: x.name, chains: x.chains, students: x.students })).join("; ") }))}</div>`;
   }
-  html += `<div class="caption">${esc(t("Counted from the chains as they are read and identified here (a chain counts above its first unidentified narrator); no judgment on the hadith is drawn from it."))}</div></div>`;
-  return html;
+  html += `<div class="caption">${esc(t("Counted from the chains as they are read and identified here (a chain counts above its first unidentified narrator); no judgment on the hadith is drawn from it."))}</div>`;
+  // 0.8.9: the same chains as one tree from the top, kept as a picture (isnad_page._save_tree, iy isnad-tree)
+  const first = f.narrations[0];
+  if (first) {
+    html += `<div class="row"><button class="quiet" id="c-tree" data-hadith="${first.hadith_id}" data-title="${esc(first.book + " " + first.number)}"
+      data-tip="${esc(t("Every narration's chain as one tree from the top, the Prophet ﷺ and the Companion down to the book and its number, where they part and where they meet"))}">${esc(t("Save the isnad tree (SVG)…"))}</button></div>`;
+  }
+  return html + "</div>";
+}
+
+// the isnad tree as an SVG file (isnad_page._save_tree)
+async function saveIsnadTree(btn) {
+  const title = btn.dataset.title;
+  const safe = title.replace(/[^\p{L}\p{N}]/gu, "-");
+  const home = await invoke("stats_home");
+  const sep = home.includes("\\") ? "\\" : "/";
+  const [path] = await choosePath("save", t("Save the isnad tree (SVG)…"), home + sep + `isnad-tree-${safe}.svg`, [["SVG", ["svg"]]]);
+  if (!path) return;
+  try {
+    await invoke("isnad_tree_save", { hadithId: Number(btn.dataset.hadith), title, path });
+  } catch (e) {
+    infoDialog(t("Save the isnad tree (SVG)…"), `<p>${esc(String(e))}</p>`);
+  }
 }
 
 // gharib, aziz or mashhur by the count of the roads; mutawatir where al-Kattani says (isnad_page._turuq_card)

@@ -571,6 +571,7 @@ def parser() -> str:
         "compiler_teachers": list(isnad.COMPILER_TEACHERS),
         "description_words": list(isnad._DESCRIPTION_WORDS),
         "partial_upgrades": isnad.PARTIAL_UPGRADES,
+        "abbreviating_books": sorted(isnad.ABBREVIATING_BOOKS),
         "shia_lead": isnad._SHIA_LEAD,
         "citing_books": sorted(isnad.CITING_BOOKS),
         "direct_books": sorted(isnad.DIRECT_BOOKS),

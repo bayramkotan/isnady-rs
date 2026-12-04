@@ -676,7 +676,8 @@ pub fn match_chain(
         }
         let (mut toks, how) = name_tokens(raw, previous.as_deref(), after_father);
         after_father = how == "father of the previous narrator";
-        if shia && *position == 1 {
+        // 0.8.9: also the books of the great collections given in compiler_teachers (Ibn Abi Shayba, Ibn Khuzayma)
+        if *position == 1 && (shia || m().compiler_teachers.contains_key(collection)) {
             let fuller = teacher_name(collection, raw);
             if !fuller.is_empty() {
                 toks = tokens(&fuller);

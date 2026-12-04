@@ -2362,6 +2362,106 @@
 "size": 8013842
 },
 {
+"id": "al_sunan_al_kubra_al_bayhaqi",
+"title": "al-Sunan al-Kubra — al-Bayhaqi",
+"title_ar": "السنن الكبرى",
+"kind": "hadith",
+"tradition": "sunni",
+"format": "isnady",
+"location": "hadith/sunni/al_sunan_al_kubra_al_bayhaqi/book.json",
+"book": "sunan-kubra",
+"languages": [
+"ara"
+],
+"license": null,
+"hadith": 22008,
+"source_name": "isnady-data: al-Sunan al-Kubra — al-Bayhaqi",
+"source_key": "isnady-sunan-kubra",
+"description": "Compiled by al-Bayhaqi (d. 458): the hadith of the rulings, chapter by chapter, with his chains and his words on them. Arabic, as the OpenITI corpus has it; numbered as the edition numbers them.",
+"sha256": "28338343dde532ab991aea849d6d4dbb9be3d55a2c3e3419ee82b327a5657a2b",
+"size": 19010132
+},
+{
+"id": "al_musannaf_ibn_abi_shayba",
+"title": "al-Musannaf — Ibn Abi Shayba",
+"title_ar": "المصنف",
+"kind": "hadith",
+"tradition": "sunni",
+"format": "isnady",
+"location": "hadith/sunni/al_musannaf_ibn_abi_shayba/book.json",
+"book": "musannaf-ibn-abi-shayba",
+"languages": [
+"ara"
+],
+"license": null,
+"hadith": 37862,
+"source_name": "isnady-data: al-Musannaf — Ibn Abi Shayba",
+"source_key": "isnady-musannaf-ibn-abi-shayba",
+"description": "Compiled by Abu Bakr Ibn Abi Shayba (d. 235): the hadith and the words of the Companions and the Followers, chapter by chapter. Arabic, as the OpenITI corpus has it; numbered as the edition numbers them.",
+"sha256": "a4eeb8dffc028b11b9c7f50972dd3c56c75bffd101d9f2ddc1e0ebde7574bfb3",
+"size": 12767819
+},
+{
+"id": "al_musannaf_abd_al_razzaq",
+"title": "al-Musannaf — 'Abd al-Razzaq",
+"title_ar": "المصنف",
+"kind": "hadith",
+"tradition": "sunni",
+"format": "isnady",
+"location": "hadith/sunni/al_musannaf_abd_al_razzaq/book.json",
+"book": "musannaf-abd-al-razzaq",
+"languages": [
+"ara"
+],
+"license": null,
+"hadith": 21056,
+"source_name": "isnady-data: al-Musannaf — 'Abd al-Razzaq",
+"source_key": "isnady-musannaf-abd-al-razzaq",
+"description": "Compiled by 'Abd al-Razzaq al-San'ani (d. 211): the hadith and the words of the Companions and the Followers, chapter by chapter. Arabic, as the OpenITI corpus has it; numbered as the edition numbers them.",
+"sha256": "cc4045eb57ea3021d31aa8a43eae3e552b0e710d342422a1f8dc105619e9a83b",
+"size": 8234050
+},
+{
+"id": "sahih_ibn_khuzayma",
+"title": "Sahih Ibn Khuzayma",
+"title_ar": "صحيح ابن خزيمة",
+"kind": "hadith",
+"tradition": "sunni",
+"format": "isnady",
+"location": "hadith/sunni/sahih_ibn_khuzayma/book.json",
+"book": "ibn-khuzayma",
+"languages": [
+"ara"
+],
+"license": null,
+"hadith": 3069,
+"source_name": "isnady-data: Sahih Ibn Khuzayma",
+"source_key": "isnady-ibn-khuzayma",
+"description": "Compiled by Ibn Khuzayma (d. 311), the hadith he held sound, under his long chapter headings. Arabic, as the OpenITI corpus has it (the copy of his grandson Abu Tahir); numbered as the edition numbers them; his own words kept in their places.",
+"sha256": "f5b6ebeeb907148dfb487c3356eefcd8f6c44e7e42b37fbe2b4899e0b6cd011a",
+"size": 2848929
+},
+{
+"id": "al_mujam_al_kabir_al_tabarani",
+"title": "al-Mu'jam al-Kabir — al-Tabarani",
+"title_ar": "المعجم الكبير",
+"kind": "hadith",
+"tradition": "sunni",
+"format": "isnady",
+"location": "hadith/sunni/al_mujam_al_kabir_al_tabarani/book.json",
+"book": "tabarani-kabir",
+"languages": [
+"ara"
+],
+"license": null,
+"hadith": 22051,
+"source_name": "isnady-data: al-Mu'jam al-Kabir — al-Tabarani",
+"source_key": "isnady-tabarani-kabir",
+"description": "Compiled by al-Tabarani (d. 360): the hadith ordered by the Companions who narrate them, each under his name. Arabic, as the OpenITI corpus has it; numbered volume:hadith as the edition numbers them (its volumes 13-16 and 21 are lost).",
+"sha256": "9ce0dc47b97475516625a88b0110504f6c989e6ab049e43edb72e4a11bad3e33",
+"size": 14107998
+},
+{
 "id": "al_kafi_al_kulayni",
 "title": "al-Kafi — al-Kulayni",
 "title_ar": "الكافي",

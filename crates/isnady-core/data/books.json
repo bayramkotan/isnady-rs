@@ -84,6 +84,11 @@
 "title": "Kitab al-Ghayba — al-Tusi",
 "title_ar": "كتاب الغيبة (الطوسي)"
 },
+"ibn-khuzayma": {
+"id": "sahih_ibn_khuzayma",
+"title": "Sahih Ibn Khuzayma",
+"title_ar": "صحيح ابن خزيمة"
+},
 "ibnmajah": {
 "id": "sunan_ibn_majah",
 "title": "Sunan Ibn Majah",
@@ -139,6 +144,16 @@
 "title": "Kitab al-Mu'min — al-Ahwazi",
 "title_ar": "كتاب المؤمن"
 },
+"musannaf-abd-al-razzaq": {
+"id": "al_musannaf_abd_al_razzaq",
+"title": "al-Musannaf — 'Abd al-Razzaq",
+"title_ar": "المصنف"
+},
+"musannaf-ibn-abi-shayba": {
+"id": "al_musannaf_ibn_abi_shayba",
+"title": "al-Musannaf — Ibn Abi Shayba",
+"title_ar": "المصنف"
+},
 "muslim": {
 "id": "sahih_muslim",
 "title": "Sahih Muslim",
@@ -178,6 +193,16 @@
 "id": "sifat_al_shia_al_shaykh_al_saduq",
 "title": "Sifat al-Shi'a — al-Saduq",
 "title_ar": "صفات الشيعة"
+},
+"sunan-kubra": {
+"id": "al_sunan_al_kubra_al_bayhaqi",
+"title": "al-Sunan al-Kubra — al-Bayhaqi",
+"title_ar": "السنن الكبرى"
+},
+"tabarani-kabir": {
+"id": "al_mujam_al_kabir_al_tabarani",
+"title": "al-Mu'jam al-Kabir — al-Tabarani",
+"title_ar": "المعجم الكبير"
 },
 "tahdhib": {
 "id": "tahdhib_al_ahkam_al_shaykh_al_tusi",
@@ -18902,6 +18927,7 @@
 "fadail-shia": "فضائل الشيعة",
 "ghayba-numani": "كتاب الغيبة (النعماني)",
 "ghayba-tusi": "كتاب الغيبة (الطوسي)",
+"ibn-khuzayma": "صحيح ابن خزيمة",
 "ibnmajah": "سنن ابن ماجه",
 "kafi": "الكافي",
 "kamil-ziyarat": "كامل الزيارات",
@@ -18914,6 +18940,8 @@
 "mishkat": "مشكاة المصابيح",
 "mujam-mutabara": "معجم الأحاديث المعتبرة",
 "mumin": "كتاب المؤمن",
+"musannaf-abd-al-razzaq": "المصنف لعبد الرزاق",
+"musannaf-ibn-abi-shayba": "المصنف لابن أبي شيبة",
 "mushaf_fatima_fi_al_kutub_al_shiiyya": "مصحف فاطمة كما ترويه الكتب الشيعية",
 "muslim": "صحيح مسلم",
 "mustadrak": "المستدرك على الصحيحين",
@@ -18927,6 +18955,8 @@
 "shamail": "الشمائل المحمدية",
 "sifat-shia": "صفات الشيعة",
 "siyar_alam_al_nubala_al_dhahabi": "سير أعلام النبلاء للذهبي",
+"sunan-kubra": "السنن الكبرى للبيهقي",
+"tabarani-kabir": "المعجم الكبير للطبراني",
 "tadhkirat_al_huffaz_al_dhahabi": "تذكرة الحفاظ للذهبي",
 "taqrib_al_tahdhib_ibn_hajar_al_asqalani": "تقريب التهذيب لابن حجر",
 "tawhid": "التوحيد",
@@ -19600,6 +19630,7 @@
 "fadail-shia": "Fezâilü'ş-Şîa",
 "ghayba-numani": "Kitâbü'l-Gaybe (Nu'mânî)",
 "ghayba-tusi": "Kitâbü'l-Gaybe (Tûsî)",
+"ibn-khuzayma": "Sahîh-i İbn Huzeyme",
 "ibnmajah": "Sünen-i İbn Mâce",
 "kafi": "el-Kâfî",
 "kamil-ziyarat": "Kâmilü'z-Ziyârât",
@@ -19612,6 +19643,8 @@
 "mishkat": "Mişkâtü'l-Mesâbîh",
 "mujam-mutabara": "Mu'cemü'l-Ehâdîsi'l-Mu'tebere",
 "mumin": "Kitâbü'l-Mü'min",
+"musannaf-abd-al-razzaq": "el-Musannef (Abdürrezzâk)",
+"musannaf-ibn-abi-shayba": "el-Musannef (İbn Ebî Şeybe)",
 "mushaf_fatima_fi_al_kutub_al_shiiyya": "Mushaf-ı Fâtıma (Şiî kitapların anlattığı)",
 "muslim": "Sahîh-i Müslim",
 "mustadrak": "el-Müstedrek ale's-Sahîhayn",
@@ -19625,6 +19658,8 @@
 "shamail": "Şemâil-i Muhammediyye",
 "sifat-shia": "Sıfâtü'ş-Şîa",
 "siyar_alam_al_nubala_al_dhahabi": "Zehebî, Siyeru a'lâmi'n-nübelâ",
+"sunan-kubra": "es-Sünenü'l-Kübrâ (Beyhakî)",
+"tabarani-kabir": "el-Mu'cemü'l-Kebîr (Taberânî)",
 "tadhkirat_al_huffaz_al_dhahabi": "Zehebî, Tezkiretü'l-huffâz",
 "taqrib_al_tahdhib_ibn_hajar_al_asqalani": "İbn Hacer, Takrîbü't-Tehzîb",
 "tawhid": "et-Tevhîd",

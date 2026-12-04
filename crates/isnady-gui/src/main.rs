@@ -3586,6 +3586,8 @@ fn main() {
             stats_page::stats_home,
             stats_page::stats_write,
             stats_page::stats_csv,
+            stats_page::stats_compare,
+            stats_page::isnad_tree_save,
             stats_page::stats_xlsx,
             stats_page::stats_workbook,
             stats_page::stats_picture,

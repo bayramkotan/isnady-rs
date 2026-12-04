@@ -3,7 +3,16 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
-## [Unreleased]
+## [0.8.9] — 2026-12-04
+
+- **As the Python isnady 0.8.9 — five great collections, their words of hearing, two books side by side, the isnad
+  tree.** al-Bayhaqi's al-Sunan al-Kubra, the two Musannafs (Ibn Abi Shayba, 'Abd al-Razzaq), Ibn Khuzayma's Sahih and
+  al-Tabarani's al-Mu'jam al-Kabir are in isnady-data and read here as there. isnady-isnad-21: "نا", "أنا", "أنبأ" are
+  words of hearing in al-Mustadrak and these five only (`reader::parse_all_of`, the table `abbreviating_books`);
+  al-Mustadrak read again. The men at the head of their copies (Ibn Abi Shayba as "أبو بكر", Ibn Khuzayma's grandson
+  "أبو طاهر") from `compiler_teachers`. `iy-rs compare A B` and Statistics → Two books (`isnady-core/src/compare.rs`);
+  `iy-rs isnad-tree BOOK NUMBER [-o FILE]` and Isnad Chains → Save the isnad tree (SVG)… (`isnad_tree.rs`), the same
+  SVG as the Python isnady's to the byte. Their compilers on the Scholars page; "بن عباس" reads Ibn Abbas.
 
 - **As the Python isnady — seyyid lineages proven by the archives' documents (SEY1).** `isnady-core/src/seyyid.rs`
   reads, checks and downloads lineages of the format isnady-seyyid-1 as `core/seyyid.py` does: a link is proven only

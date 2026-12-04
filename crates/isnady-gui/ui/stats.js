@@ -21,6 +21,8 @@ const ST_SECTIONS = [
   ["model", "The hadith model", "what a scholar's grade follows"],
   ["lab", "Correlations and tests", "what goes with what, and is it real"],
   ["books", "Books", "the books compared"],
+  // 0.8.9: two books chosen, side by side (statistics_page._compare_section)
+  ["compare", "Two books", "side by side, and the narrators they share"],
   ["graders", "Graders", "the scholars who graded"],
   ["terms", "Terms explained", "every measure in plain words"],
 ];
@@ -299,7 +301,10 @@ function statsBuild() {
         ? `<div class="st-section" data-key="graders" hidden><div class="st-gbar"><span class="np-ftitle" id="st-gtitle">${esc(t("Book (two or more graders)"))}</span><select id="st-gbook"></select>
             <button class="quiet" id="st-grecompute" data-tip="${esc(t("The graders' results are kept in a file and reused while the grades are unchanged"))}">${esc(t("Recompute graders"))}</button>
             <span class="caption grow" id="st-gstatus"></span></div><div class="st-box" id="st-box-graders"></div></div>`
-        : `<div class="st-section" data-key="${k}" hidden><div class="st-box" id="st-box-${k}"></div></div>`).join("")}</div></div>`;
+        : k === "compare"
+          ? `<div class="st-section" data-key="compare" hidden><div class="st-gbar"><span class="np-ftitle">${esc(t("First book"))}</span><select id="st-ca"></select>
+              <span class="np-ftitle">${esc(t("Second book"))}</span><select id="st-cb"></select><span class="grow"></span></div><div class="st-box" id="st-box-compare"></div></div>`
+          : `<div class="st-section" data-key="${k}" hidden><div class="st-box" id="st-box-${k}"></div></div>`).join("")}</div></div>`;
   $("st-rail").onclick = (e) => {
     const it = e.target.closest(".st-ritem");
     if (it) statsSection(Number(it.dataset.i));
@@ -324,6 +329,8 @@ function statsBuild() {
     statsGraders(false);
   };
   $("st-grecompute").onclick = () => statsGraders(true);
+  $("st-ca").onchange = statsCompare;
+  $("st-cb").onchange = statsCompare;
   $("st-stack").addEventListener("click", statsClick);
   $("st-stack").addEventListener("dblclick", (e) => {
     const row = e.target.closest("tr[data-hadith], tr[data-narr2]");
@@ -339,6 +346,48 @@ function statsSection(i) {
   ST.section = i;
   for (const r of $("st-rail").children) r.classList.toggle("on", Number(r.dataset.i) === i);
   for (const s of $("st-stack").children) s.hidden = s.dataset.key !== ST_SECTIONS[i][0];
+  if (ST_SECTIONS[i][0] === "compare") statsCompareShown();
+}
+
+// ------------------------------------------------------------------ two books side by side (0.8.9)
+// The books are listed when the section is first opened, the two largest chosen (statistics_page._compare_shown)
+function statsCompareShown() {
+  if (ST.compareFilled || !ST.groups) return;
+  ST.compareFilled = true;
+  const books = ST.groups.flatMap((g) => g.books).slice().sort((a, b) => b.count - a.count || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  const opts = books.map((b) => `<option value="${esc(b.key)}">${esc(b.name)}</option>`).join("");
+  $("st-ca").innerHTML = opts;
+  $("st-cb").innerHTML = opts;
+  if (books.length > 1) $("st-cb").value = books[1].key;
+  statsCompare();
+}
+
+async function statsCompare() {
+  const box = $("st-box-compare");
+  const a = $("st-ca").value, b = $("st-cb").value;
+  box.innerHTML = "";
+  if (!a || !b) return;
+  const f = await invoke("stats_compare", { a, b });
+  if (!f) return;
+  const [x, y] = f.books;
+  const ten = (v) => `${Math.floor(v / 10)}.${v % 10}`;
+  const hun = (v) => `${Math.floor(v / 100)}.${String(v % 100).padStart(2, "0")}`;
+  const rows = [
+    [t("Hadith"), stTh(x.hadith), stTh(y.hadith)],
+    [t("Chains read"), stTh(x.chains), stTh(y.chains)],
+    [t("Narrators a chain, on average"), hun(x.mean_length_hundredths), hun(y.mean_length_hundredths)],
+    [t("Links naming a known narrator"), `${stTh(x.identified)} (${ten(x.identified_tenths)}%)`, `${stTh(y.identified)} (${ten(y.identified_tenths)}%)`],
+    [t("Chains reaching the Prophet ﷺ"), `${stTh(x.reaches)} (${ten(x.reaches_tenths)}%)`, `${stTh(y.reaches)} (${ten(y.reaches_tenths)}%)`],
+    [t("Narrators"), stTh(x.narrators), stTh(y.narrators)],
+    [t("Hadith with a grade"), stTh(x.graded), stTh(y.graded)],
+  ];
+  const table = (head, body) => `<table class="st-table"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body
+    .map((r) => `<tr>${r.map((c) => `<td>${esc(String(c))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  box.innerHTML = `<div class="st-card"><div class="st-headline">${esc(t("{a} and {b}", { a: x.title, b: y.title }))}</div>${table(["", x.title, y.title], rows)}
+      <div class="caption">${esc(t("Counted from the books as they are imported and read here; a link names a known narrator when it is identified in the rijal works."))}</div></div>
+    <div class="st-card"><div class="st-headline">${esc(t("The narrators they share"))}</div>
+      <div class="lead">${esc(t("{n} narrators are in both books; {a} only in the first, {b} only in the second. Those most often in both:", { n: stTh(f.shared), a: stTh(f.only_a), b: stTh(f.only_b) }))}</div>
+      ${table([t("Narrator"), x.title, y.title], f.top.map((p) => [p.name, stTh(p.a), stTh(p.b)]))}</div>`;
 }
 
 function statsOpenNarrator(id) {
@@ -1345,7 +1394,7 @@ async function statsGraders(recompute) {
 }
 
 function stCard(title, body) {
-  return `<div class="st-card st-gcard" data-name="${esc(title)}">${title ? `<div class="st-ctitle">${esc(title)}</div>` : ""}${body}</div>`;
+  return `<div class="st-card st-gcard" data-name="${esc(title)}">${title ? `<div class="st-headline">${esc(title)}</div>` : ""}${body}</div>`;
 }
 function stHow(text) { return `<div class="caption">${t("<b>How to read it</b> — ")}${text}</div>`; }
 

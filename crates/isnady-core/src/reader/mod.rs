@@ -34,6 +34,9 @@ pub struct Tables {
     pub compiler_teachers: Vec<String>,
     pub description_words: Vec<String>,
     pub partial_upgrades: HashMap<String, String>,
+    /// 0.8.9 (isnady-isnad-21): the books that write the words of hearing abbreviated ("نا", "أنا", "أنبأ")
+    #[serde(default)]
+    pub abbreviating_books: HashSet<String>,
     pub shia_lead: String,
     pub citing_books: HashSet<String>,
     pub direct_books: HashSet<String>,
@@ -55,8 +58,18 @@ pub fn tables() -> &'static Tables {
     })
 }
 
+thread_local! {
+    /// set while a book of `abbreviating_books` is read: "_TERM_RE" is then "_TERM_ABBR_RE" (isnady-isnad-21)
+    static ABBREVIATING: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
 /// One of the module's patterns, by its Python name ("_TERM_RE").
 pub fn p(name: &str) -> &'static Re {
+    let name = if name == "_TERM_RE" && ABBREVIATING.with(|a| a.get()) {
+        "_TERM_ABBR_RE"
+    } else {
+        name
+    };
     static ALL: OnceLock<HashMap<String, Re>> = OnceLock::new();
     let all = ALL.get_or_init(|| {
         tables()
@@ -443,6 +456,17 @@ pub fn parse(text: &str, tradition: Option<&str>) -> Parsed {
         return shia::parse_shia(text);
     }
     sunni::parse_all_sunni(text, 0).remove(0)
+}
+
+/// `parse_all` of a book: a book of `abbreviating_books` is read with its abbreviated words of hearing.
+pub fn parse_all_of(text: &str, tradition: Option<&str>, book: &str) -> Vec<Parsed> {
+    if tradition != Some("shia") && tables().abbreviating_books.contains(book) {
+        ABBREVIATING.with(|a| a.set(true));
+        let out = parse_all(text, tradition);
+        ABBREVIATING.with(|a| a.set(false));
+        return out;
+    }
+    parse_all(text, tradition)
 }
 
 /// `parse_all`: every chain at the head of the text.
