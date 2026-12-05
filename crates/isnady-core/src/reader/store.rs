@@ -298,6 +298,14 @@ fn read_all(conn: &Connection, say: &dyn Fn(&str), rebuild: bool) -> rusqlite::R
     tusi.sort();
     tusi.dedup();
     stats.from_him = super::mashyakha::from_him(&tx, &tusi)?;
+    let mut kafi: Vec<i64> = todo
+        .iter()
+        .filter(|t| super::mashyakha::SAME_ROAD_BOOKS.contains(&t.4.as_str()))
+        .map(|t| t.5)
+        .collect();
+    kafi.sort();
+    kafi.dedup();
+    stats.from_him += super::mashyakha::from_him_same_road(&tx, &kafi)?;
     stats.mashyakha = super::mashyakha::apply_mashyakha(&tx)?;
     tx.commit()?;
     crate::log::info(

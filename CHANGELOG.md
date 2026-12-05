@@ -3,6 +3,17 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.10] — 2026-12-05
+
+- **As the Python isnady 0.8.10 — al-Hakim's "he told it to us", two roads meeting at "بن X", al-Kafi's "عنه" on the
+  same road (isnady-isnad-22).** "فحدثناه", "أخبرناه", "أخبرنيه", "أنبأناه" are words of hearing (the tables written by
+  gen_tables); "كما حدثناه" at the head of a chain (`_AS_HE_TOLD_RE` in `reader::parse_all`); "بن X" at the head of a
+  name is "ابن X" where two roads meet (`reader::name_key`); al-Kafi's "عنه" named only where the next man is the
+  second man of the chain before (`mashyakha::from_him_same_road`, `SAME_ROAD_BOOKS`). The books where these are
+  written are read again on the first start (`partial_upgrades`).
+- Parity: the new cases (al-Mustadrak 28, 2854, 4991, 7722; Ibn Khuzayma 2637; al-Kafi 2:1986, 2:1991, 2:2002) give
+  the same output in both programs.
+
 ## [0.8.9] — 2026-12-04
 
 - **As the Python isnady 0.8.9 — five great collections, their words of hearing, two books side by side, the isnad

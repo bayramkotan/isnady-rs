@@ -216,6 +216,11 @@ pub(crate) fn words(name: &str) -> usize {
 pub(crate) fn name_key(raw: &str) -> String {
     let name = norm_name(raw);
     let name = p("_JOINED_RE").sub(&name, " ");
+    // "عن بن عجلان": ibn without its alif at the head is "ابن" (isnady-isnad-22)
+    let name = match name.strip_prefix("بن") {
+        Some(rest) if rest.starts_with(char::is_whitespace) => format!("ابن{rest}"),
+        _ => name,
+    };
     let name = name.replace('،', " ").replace(',', " ");
     split(&name).join(" ")
 }
@@ -477,6 +482,11 @@ pub fn parse_all(text: &str, tradition: Option<&str>) -> Vec<Parsed> {
         let mut out = vec![first];
         out.extend(others);
         return out;
+    }
+    // "كما حدثناه …" (al-Hakim: "as … told it to us"): the chain begins at the word of hearing (22)
+    if let Some(m) = p("_AS_HE_TOLD_RE").match_(text) {
+        let rest = pyre::from(text, m.end()).to_string();
+        return sunni::parse_all_sunni(&rest, 0);
     }
     sunni::parse_all_sunni(text, 0)
 }

@@ -1,6 +1,6 @@
 {
 "about": "Written by tools/gen_tables.py from the Python isnady; do not edit by hand.",
-"parser_id": "isnady-isnad-21",
+"parser_id": "isnady-isnad-22",
 "patterns": {
 "_ABOUT_RE": "[\\s،,\\-]*(?:(?:قال|قالت)\\s+)?(?:وكان|وكانت|وهو|وهي|في (?:بيت|مسجد|سنه|مجلس|منزل|دار|قول)\\S*|من اهل)\\s(?:[^،,.:\\-](?!(?:حدثنا|حدثني|اخبرنا|اخبرني|سمعت|عن)(?!\\w))){2,70}?[\\s،,\\-]*(?:يقول|قال)?[\\s،,]*(?=(?<!\\w)(?:حدثنا|حدثني|اخبرنا|اخبرني|انبانا|سمعت|عن)\\s+\\S)",
 "_ALL_RE": "[\\s،,؛]*جميعا(?!\\w)",
@@ -10,6 +10,7 @@
 "_ASIDE_RE": "[\\s،,]*-\\s*(?:و?قال|و?اللفظ|ولفظ|لفظ|و?هذا (?:حديث|لفظ)|وتقاربا|وتقاربوا|و?في روايه|و?المعني)[^-]{0,160}-|[\\s،,]*-\\s*(?!(?:حدثنا|حدثني|اخبرنا|اخبرني|انبانا|عن|سمعت|ح)(?!\\w))[^-]{1,80}-(?=[\\s،,]*(?:و?قال[\\s،,]*)?(?:حدثنا|حدثني|اخبرنا|اخبرني|انبانا|عن|سمعت|ان|قالا|قالوا|كلاهما|جميعا|ح)(?!\\w))",
 "_ASKED_RE": "((?:سالت|سالنا|سيل|سيلت|سال)(?=\\s)|قلت\\s+ل(?=[^\\s،,]+(?:\\s+[^\\s،,]+){0,4}?[\\s،,:]+ا?(?:حدثكم|اخبركم|حدثك|اخبرك|اخبرني|اخبريني|حدثني|حدثيني)(?!\\w)))\\s*",
 "_ASKED_STOP_RE": "[،,.:]|(?<!\\w)(?:عن|عما|فقال|فقالت|قال|قالت|هل|ما|كيف|في|اي|متي|اين|لم|ماذا|من|وهو|وهي|وانا|او|فقلت|قلت|رضي الله|حدثكم|اخبركم|احدثكم|اخبرك|حدثك|حدثني|اخبرني|حدثنا|اخبرنا|فحدثنا|فحدثني|فاخبرني|فقال|وهما|وهم|رجل|يوم|اخبريني|حدثيني|يا)(?!\\w)",
+"_AS_HE_TOLD_RE": "^\\s*كما\\s+(?=(?:حدثن|أخبرن|اخبرن|أنبأن|انبان))",
 "_BARE_KUNYA_RE": "^(?:ابا|ابو|ابي) القاسم$",
 "_BLANK_RE": "(?<!\\w)هذا ما(?=\\s+حدثنا(?!\\w))|-?[\\s\\u200f\\u200e]*فيما (?:قري|قرا|قريت) عليه[\\s\\u200f\\u200e]*-?|(?<!\\w)قراءه عليه(?:\\s+وانا اسمع)?(?!\\w)|(?<!\\w)وانا اسمع(?!\\w)|[{}]|(?<!\\w)بخط يده(?!\\w)|(?<!\\w)قال (?:عبد الله|ابو عبد الرحمن)(?: بن احمد)? وسمعته انا (?:منه|من [^،,\\-]{2,60}?)(?: مثله سواء)?(?=[\\s،,]*(?:مثله|حدثنا|حدثني|اخبرنا|اخبرني|انبانا|عن|قال)(?!\\w))|(?<!\\w)(?:سمعته وحدي|مضروب عليه|سمعته منه)(?!\\w)|(?<!\\w)(?:سمعته|سمعتها) (?:يقول|يحدث|يذكر|تقول|تحدث)(?!\\w)|(?:-[\\s،,]*)?(?<!\\w)واللفظ[\\s،,]*(?:له|لها|لهما)(?!\\w)(?:[\\s،,]*-)?|(?<!\\w)وذكر[\\s،,]*اخر(?:\\s+قبله)?(?!\\w)|(?<!\\w)او\\s+(?:قال\\s+)?(?:حدثني|حدثنا|اخبرني|اخبرنا|سمعت)(?!\\w)|-\\s*او [^-]{1,30}-|(?<!\\w)يزيد احدهما علي صاحبه(?!\\w)|(?<!\\w)من كتابه(?=[\\s،,]*(?:حدثنا|اخبرنا|اخبرني|حدثني)(?!\\w))|(?<!\\w)(?:في حديثه|لم يسمه|لم يسمها|غير مره|مرارا|وكان ثقه|ثقه)(?=[\\s،,:]*(?:قال[\\s،,:]*)?(?:حدثنا|حدثني|اخبرنا|اخبرني|انبانا|عن|سمعت)(?!\\w))",
 "_BLESSING_DASHES_RE": "-(\\s*(?:صلي الله عليه و?سلم|رضي الله (?:تعالي )?عن(?:هما|هم|ها|ه)|عليه السلام)\\s*)-",
@@ -92,8 +93,8 @@
 "_SUNNI_PREAMBLE_RE": "^[\\s{}\\[\\]().،,\\\"'\\u200f\\u200e\\-]*(?:\\d+\\s*[-ـ.)]?\\s*)?(?:و\\s+(?=(?:حدثنا|حدثني|اخبرنا|اخبرني|قال|عن)(?!\\w)))?(?:و?قال\\s*:?\\s*(?=و?(?:حدثنا|حدثني|اخبرنا|اخبرني|انبانا|انباني|سمعت|قرات علي|قري علي|عن)(?!\\w)))?",
 "_TAHWIL_RE": "(?<!\\w)ح(?!\\w)",
 "_TATWEEL_DASH_RE": "(?<=\\s)\\u0640(?=\\s)",
-"_TERM_ABBR_RE": "(?<!\\w)(?:و|ف(?=(?:حدثنا|حدثني|اخبرنا|اخبرني|سمعت)(?!\\w)))?(حدثناه|حدثنيه|حدثنا|حدثني|ثنا|حدثتنا|حدثتني|اخبرتنا|اخبرتني|اخبرنا|اخبرني|انبانا|انباني|سمعت|سمعا|سمعوا|سمعه من|سمعته من|سمعها من|سمع|قرات علي|قري علي|وجدت في كتابي عن|وجدت في كتاب|وجدت هذا الحديث في كتاب|كتب الي|كتب الينا|عمن|انه بلغه عن|انه بلغه ان|اخبرت عن|نبيت عن|حفظناه من|احدثكم|حدثكم|اخبركم|حدثك|اخبرك|بلغه عن|بلغني عن|بلغنا عن|نا|انا|انبا|ابنا|زعم|عن|ان)(?!\\w)",
-"_TERM_RE": "(?<!\\w)(?:و|ف(?=(?:حدثنا|حدثني|اخبرنا|اخبرني|سمعت)(?!\\w)))?(حدثناه|حدثنيه|حدثنا|حدثني|ثنا|حدثتنا|حدثتني|اخبرتنا|اخبرتني|اخبرنا|اخبرني|انبانا|انباني|سمعت|سمعا|سمعوا|سمعه من|سمعته من|سمعها من|سمع|قرات علي|قري علي|وجدت في كتابي عن|وجدت في كتاب|وجدت هذا الحديث في كتاب|كتب الي|كتب الينا|عمن|انه بلغه عن|انه بلغه ان|اخبرت عن|نبيت عن|حفظناه من|احدثكم|حدثكم|اخبركم|حدثك|اخبرك|بلغه عن|بلغني عن|بلغنا عن|زعم|عن|ان)(?!\\w)",
+"_TERM_ABBR_RE": "(?<!\\w)(?:و|ف(?=(?:حدثناه|حدثنيه|اخبرناه|اخبرنيه|حدثنا|حدثني|اخبرنا|اخبرني|سمعت)(?!\\w)))?(حدثناه|حدثنيه|حدثنا|حدثني|ثنا|حدثتنا|حدثتني|اخبرتنا|اخبرتني|اخبرناه|اخبرنيه|انباناه|اخبرنا|اخبرني|انبانا|انباني|سمعت|سمعا|سمعوا|سمعه من|سمعته من|سمعها من|سمع|قرات علي|قري علي|وجدت في كتابي عن|وجدت في كتاب|وجدت هذا الحديث في كتاب|كتب الي|كتب الينا|عمن|انه بلغه عن|انه بلغه ان|اخبرت عن|نبيت عن|حفظناه من|احدثكم|حدثكم|اخبركم|حدثك|اخبرك|بلغه عن|بلغني عن|بلغنا عن|نا|انا|انبا|ابنا|زعم|عن|ان)(?!\\w)",
+"_TERM_RE": "(?<!\\w)(?:و|ف(?=(?:حدثناه|حدثنيه|اخبرناه|اخبرنيه|حدثنا|حدثني|اخبرنا|اخبرني|سمعت)(?!\\w)))?(حدثناه|حدثنيه|حدثنا|حدثني|ثنا|حدثتنا|حدثتني|اخبرتنا|اخبرتني|اخبرناه|اخبرنيه|انباناه|اخبرنا|اخبرني|انبانا|انباني|سمعت|سمعا|سمعوا|سمعه من|سمعته من|سمعها من|سمع|قرات علي|قري علي|وجدت في كتابي عن|وجدت في كتاب|وجدت هذا الحديث في كتاب|كتب الي|كتب الينا|عمن|انه بلغه عن|انه بلغه ان|اخبرت عن|نبيت عن|حفظناه من|احدثكم|حدثكم|اخبركم|حدثك|اخبرك|بلغه عن|بلغني عن|بلغنا عن|زعم|عن|ان)(?!\\w)",
 "_UNNAMED_COMPANION_RE": "(?:من|رجل|رجلا|بعض)\\s+(?:(?:من\\s+)?(?:اصحاب|ولد|اهل|القوم الذين|ال)\\S*\\s+)?(?:(?:شهد|صلي مع|راي|صحب|سمع|ادرك|غزا مع)\\s+(?:النبي|رسول الله|نبي الله)|سالوا\\s+\\S+(?: بن \\S+)?)(?:\\s*(?:صل[يى] الله عليه و?سلم|ﷺ))?",
 "_WORDING_RE": "[\\s،,\\-]*و?قال[\\s،,]*([^،,.:\\-]{1,30}?)(?:[\\s،,]+(?:وهو|وهي|يعني)\\s[^،,.:\\-]{1,60}?)?[\\s،,:]*(?=(?:حدثنا|حدثني|اخبرنا|اخبرني|انبانا|انباني|سمعت|عن)(?!\\w))"
 },
@@ -133,6 +134,18 @@
 [
 "اخبرتني",
 "akhbarani"
+],
+[
+"اخبرناه",
+"akhbarana"
+],
+[
+"اخبرنيه",
+"akhbarani"
+],
+[
+"انباناه",
+"anba'ana"
 ],
 [
 "اخبرنا",
@@ -303,6 +316,9 @@
 "حدثتني": "haddathani",
 "اخبرتنا": "akhbarana",
 "اخبرتني": "akhbarani",
+"اخبرناه": "akhbarana",
+"اخبرنيه": "akhbarani",
+"انباناه": "anba'ana",
 "اخبرنا": "akhbarana",
 "اخبرني": "akhbarani",
 "انبانا": "anba'ana",
@@ -654,11 +670,12 @@
 "partial_upgrades": {
 "isnady-isnad-6": "problem IS NOT NULL",
 "isnady-isnad-7": "problem IS NOT NULL",
-"isnady-isnad-16": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('faqih', 'tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak'))",
-"isnady-isnad-17": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('faqih', 'tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak'))",
-"isnady-isnad-18": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak'))",
-"isnady-isnad-19": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('ahmad', 'mishkat', 'mustadrak'))",
-"isnady-isnad-20": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('mustadrak'))"
+"isnady-isnad-16": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('faqih', 'tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak', 'ahmad', 'darimi', 'ibn-khuzayma', 'ibnmajah', 'ibnmajah-lk', 'kafi', 'musannaf-abd-al-razzaq', 'musannaf-ibn-abi-shayba', 'muslim', 'muslim-lk', 'mustadrak', 'nasai', 'nasai-lk', 'sunan-kubra', 'tabarani-kabir'))",
+"isnady-isnad-17": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('faqih', 'tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak', 'ahmad', 'darimi', 'ibn-khuzayma', 'ibnmajah', 'ibnmajah-lk', 'kafi', 'musannaf-abd-al-razzaq', 'musannaf-ibn-abi-shayba', 'muslim', 'muslim-lk', 'mustadrak', 'nasai', 'nasai-lk', 'sunan-kubra', 'tabarani-kabir'))",
+"isnady-isnad-18": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('tahdhib', 'istibsar', 'ghayba-tusi', 'ahmad', 'mishkat', 'mustadrak', 'ahmad', 'darimi', 'ibn-khuzayma', 'ibnmajah', 'ibnmajah-lk', 'kafi', 'musannaf-abd-al-razzaq', 'musannaf-ibn-abi-shayba', 'muslim', 'muslim-lk', 'mustadrak', 'nasai', 'nasai-lk', 'sunan-kubra', 'tabarani-kabir'))",
+"isnady-isnad-19": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('ahmad', 'mishkat', 'mustadrak', 'ahmad', 'darimi', 'ibn-khuzayma', 'ibnmajah', 'ibnmajah-lk', 'kafi', 'musannaf-abd-al-razzaq', 'musannaf-ibn-abi-shayba', 'muslim', 'muslim-lk', 'mustadrak', 'nasai', 'nasai-lk', 'sunan-kubra', 'tabarani-kabir'))",
+"isnady-isnad-20": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('mustadrak', 'ahmad', 'darimi', 'ibn-khuzayma', 'ibnmajah', 'ibnmajah-lk', 'kafi', 'musannaf-abd-al-razzaq', 'musannaf-ibn-abi-shayba', 'muslim', 'muslim-lk', 'mustadrak', 'nasai', 'nasai-lk', 'sunan-kubra', 'tabarani-kabir'))",
+"isnady-isnad-21": "hadith_id IN (SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id WHERE c.key IN ('ahmad', 'darimi', 'ibn-khuzayma', 'ibnmajah', 'ibnmajah-lk', 'kafi', 'musannaf-abd-al-razzaq', 'musannaf-ibn-abi-shayba', 'muslim', 'muslim-lk', 'mustadrak', 'nasai', 'nasai-lk', 'sunan-kubra', 'tabarani-kabir'))"
 },
 "abbreviating_books": [
 "ibn-khuzayma",

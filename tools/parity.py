@@ -392,6 +392,16 @@ CASES = [
     ["chain", "ibn-khuzayma", "3079"],
     ["chain", "mustadrak", "10"],
     ["book", "ibn-khuzayma", "2", "--limit", "1"],
+    # 0.8.10 (isnady-isnad-22): a word of hearing with "it" ("فحدثناه", "أخبرناه"), "كما حدثناه" at the head, "بن X"
+    # where two roads meet; al-Kafi's "عنه" named where the road is the same (2:1991, 2:2002), else not (2:1986)
+    ["chain", "mustadrak", "2854"],
+    ["chain", "mustadrak", "7722"],
+    ["chain", "mustadrak", "28"],
+    ["chain", "mustadrak", "4991"],
+    ["chain", "ibn-khuzayma", "2637"],
+    ["chain", "kafi", "2:1991"],
+    ["chain", "kafi", "2:2002"],
+    ["chain", "kafi", "2:1986"],
     # 0.8.9: two books side by side; the isnad tree of a hadith's narrations as SVG
     ["compare", "nawawi", "riyad"],
     ["compare", "ibn-khuzayma", "mustadrak", "--top", "5"],

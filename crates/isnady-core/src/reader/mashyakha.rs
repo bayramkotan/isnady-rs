@@ -316,6 +316,70 @@ pub fn from_him(conn: &Connection, collection_ids: &[i64]) -> rusqlite::Result<i
     Ok(done)
 }
 
+/// al-Kafi, where "عنه" at the head of a chain is named only where the road is the same (isnady-isnad-22).
+pub const SAME_ROAD_BOOKS: [&str; 1] = ["kafi"];
+
+/// `_from_him_same_road`: "عنه عن X" after a chain whose second man is X as written there is the man that chain
+/// began with; how many were named.
+pub fn from_him_same_road(conn: &Connection, collection_ids: &[i64]) -> rusqlite::Result<i64> {
+    let mut done = 0;
+    for collection_id in collection_ids {
+        let chains: Vec<(i64, Option<String>)> = {
+            let mut st = conn.prepare(
+                "SELECT i.id, h.section_number FROM hadiths h JOIN isnads i ON i.hadith_id = h.id
+                 WHERE h.collection_id = ? AND i.ordinal = 1 ORDER BY h.number_sort, h.id",
+            )?;
+            let rows = st.query_map([collection_id], |r| {
+                Ok((
+                    r.get(0)?,
+                    r.get::<_, Option<rusqlite::types::Value>>(1)?
+                        .map(|v| match v {
+                            rusqlite::types::Value::Integer(i) => i.to_string(),
+                            rusqlite::types::Value::Real(f) => f.to_string(),
+                            rusqlite::types::Value::Text(t) => t,
+                            _ => String::new(),
+                        }),
+                ))
+            })?;
+            rows.collect::<Result<_, _>>()?
+        };
+        let mut two_st = conn.prepare(
+            "SELECT position, raw_name FROM isnad_links WHERE isnad_id = ? ORDER BY position LIMIT 2",
+        )?;
+        let mut set = conn
+            .prepare("UPDATE isnad_links SET raw_name = ? WHERE isnad_id = ? AND position = ?")?;
+        // (first man, second man, chapter) of the chain before
+        let mut before: Option<(String, String, Option<String>)> = None;
+        for (isnad_id, section) in chains {
+            let two: Vec<(i64, String)> = two_st
+                .query_map([isnad_id], |r| Ok((r.get(0)?, r.get(1)?)))?
+                .collect::<Result<_, _>>()?;
+            if two.is_empty() {
+                continue;
+            }
+            if FROM_HIM_HEADS.contains(&two[0].1.as_str()) {
+                if let Some((man, second, chapter)) = &before {
+                    if *chapter == section
+                        && two.len() == 2
+                        && norm_name(&two[1].1) == norm_name(second)
+                    {
+                        set.execute(params![man, isnad_id, two[0].0])?;
+                        done += 1;
+                    }
+                }
+                before = None;
+                continue;
+            }
+            before = if is_group(&two[0].1) || two.len() < 2 {
+                None
+            } else {
+                Some((two[0].1.clone(), two[1].1.clone(), section))
+            };
+        }
+    }
+    Ok(done)
+}
+
 /// `_apply_mashyakha`: the compiler's road drawn at the head of each chain of a book with a Mashyakha; how many
 /// chains were drawn whole.
 pub fn apply_mashyakha(conn: &Connection) -> rusqlite::Result<i64> {
