@@ -37,7 +37,10 @@ pub struct ExportArgs {
     /// search: only hadith of this grade, as iy search --grade (repeatable)
     #[arg(long = "grade", value_name = "GRADE", value_parser = clap::builder::PossibleValuesParser::new(grades::filter_codes()))]
     grade: Vec<String>,
-    /// search: every grade among those chosen
+    /// search: also the hadith whose graders differ
+    #[arg(long)]
+    differ: bool,
+    /// search: every grade among those chosen (the default)
     #[arg(long)]
     every_grader: bool,
     /// search: al-Bukhari's and Muslim's not counted sahih
@@ -158,7 +161,7 @@ pub fn export_cmd(a: ExportArgs) -> ExitCode {
             collections: books,
             languages: a.language.clone(),
             grades: a.grade.clone(),
-            every_grader: a.every_grader,
+            every_grader: !a.differ,
             sahihayn: !a.no_sahihayn,
             chapters: chapters.iter().map(|c| c.1.id).collect(),
         });

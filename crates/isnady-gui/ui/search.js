@@ -28,7 +28,8 @@ const SHIA_COLOR = { 1: 2, 2: 4, 3: 5, 4: 9 };
 const SEARCH = {
   kind: "hadith", mode: "all", whole: false, tradition: "",
   books: null,            // null: every book; else the keys chosen
-  grades: [], every: false, sahihayn: true,
+  // the graders agree (GR-HEAD, 0.8.11): a "da'if" search found hadith another grader called sahih
+  grades: [], every: true, sahihayn: true,
   languages: [],          // []: every language
   chapters: [],           // [{id, book, title}] (SRCH-SEC1)
   groups: [], allLanguages: [], moreLanguages: [], hadith: 0, persons: true,
@@ -189,7 +190,8 @@ function gradesWords(wanted, every) {
     if (names.length) parts.push(`${names.join(", ")} (${t(road)})`);
   }
   const text = parts.join(" · ");
-  return text + (every && parts.length ? " — " + t("every grader agrees") : "");
+  // the graders agreeing is the rule (GR-HEAD, 0.8.11); said only when the hadith they differ on are taken too
+  return text + (!every && parts.length ? " — " + t("also where the graders differ") : "");
 }
 
 // a QComboBox's list: the choices under the box, the current one marked
@@ -301,7 +303,7 @@ function openGradePicker() {
   const tree = heads.map(([title, filters]) => `<div class="pgroup">${checkRow(title, false, "", true)}
       <div class="pkids">${filters.map(([code, label]) => checkRow(t(label), SEARCH.grades.includes(code), `data-code="${code}"`)).join("")}</div></div>`).join("");
   pickerPopup($("s-grades"), `<div class="ptree grades">${tree}</div>
-    ${checkRow(t("Every grader agrees"), SEARCH.every, `data-every data-tip="${esc(t("Off: a hadith is found when one of its graders gave a grade ticked.\nOn: only when every grade it was given is among those ticked."))}"`)}
+    ${checkRow(t("Also the hadith the graders differ on"), !SEARCH.every, `data-differ data-tip="${esc(t("Off: a hadith is found when every grade its graders gave is among those ticked.\nOn: also when only one of its graders gave a grade ticked and another graded it otherwise."))}"`)}
     ${checkRow(t("Count al-Bukhari's and Muslim's hadith as sahih"), SEARCH.sahihayn, `data-sahihayn data-tip="${esc(t("No grader grades the hadith of the two Sahihs: they are sahih by their compiler's condition and by the community's acceptance of the two books. This is the rule of hadith science, not a grader's grade; each such hadith says so."))}"`)}
     <div class="caption">${esc(t("The grades are those the graders gave, word for word, grouped; a grade given to the chain alone (\"its isnad is hasan\") is counted with its group and shown as written."))}</div>
     <div class="row"><button class="quiet" data-quick="good">${esc(t("Sahih and hasan"))}</button><button class="quiet" data-quick="none">${esc(t("None"))}</button>
@@ -316,7 +318,7 @@ function openGradePicker() {
     }
     el.querySelector("[data-done]").onclick = () => {
       const picked = [...el.querySelectorAll("[data-code]")].filter((c) => c.querySelector("input").checked).map((c) => c.dataset.code).sort();
-      const every = el.querySelector("[data-every] input").checked;
+      const every = !el.querySelector("[data-differ] input").checked;
       const sahihayn = el.querySelector("[data-sahihayn] input").checked;
       close();
       if (JSON.stringify([picked, every, sahihayn]) !== JSON.stringify([SEARCH.grades, SEARCH.every, SEARCH.sahihayn])) {
@@ -378,7 +380,7 @@ function searchFor(text, kind) {
 
 // the page as it opens (NAV1): no words, every filter at its default, the welcome with the recent searches
 function goHome() {
-  Object.assign(SEARCH, { mode: "all", tradition: "", whole: false, books: null, grades: [], every: false, sahihayn: true, chapters: [] });
+  Object.assign(SEARCH, { mode: "all", tradition: "", whole: false, books: null, grades: [], every: true, sahihayn: true, chapters: [] });
   $("whole").checked = false;
   $("whole").disabled = false;
   $("s-chapter").hidden = true;
@@ -509,6 +511,10 @@ async function showStart() {
       body += `<div class="recent-head"><span class="ftitle">${esc(t("Recent searches"))}</span><button class="quiet" id="s-clear-recent">${esc(t("Clear recent searches"))}</button></div>
         <div class="recent">${rows.map((r) => `<button class="example small" data-word="${esc(r.text)}" data-kind="${esc(r.kind)}">${esc(r.kind === "hadith" ? r.text : `${r.text}  · ${t(names[r.kind] || r.kind)}`)}</button>`).join("")}</div>`;
     }
+  }
+  // how many hadith of each grade (GR-HEAD, 0.8.11)
+  if (kind === "hadith" && SEARCH.hadith && !SEARCH.error) {
+    try { body += gradeCountsHtml(await invoke("grade_counts")); } catch { /* the start page is drawn without it */ }
   }
   $("s-body").innerHTML = `<div class="hero">
       <div class="hero-arabic" lang="ar">وَمَا يَنْطِقُ عَنِ الْهَوَى</div>
@@ -842,6 +848,50 @@ function textHtml(x) {
   return `<div class="translation"><div class="tb" style="${esc(style)}">${body}</div></div>${caption}`;
 }
 
+// ------------------------------------------------------------------ the grade at the head of a hadith (GR-HEAD, 0.8.11)
+// Bayram, 2026-12-10: "Hadisin başında sahih, hasen … olduğu belirtilsin … desktop edition'da da aynı strateji olacak."
+// One pill per grade its graders gave (soundest first) in the colours of the Statistics page, and a note when they
+// differ or when the hadith is al-Bukhari's or Muslim's (gui/grade_band.py).
+const GV_SUNNI = ["sahih", "hasan", "daif", "very-weak", "fabricated"];
+const GV_SHIA = ["imami-sahih", "imami-hasan", "muwaththaq", "imami-daif"];
+const GV_COLORS = {
+  sunni: { false: ["#1E4A8A", "#8DB4DE", "#E4997A", "#C8564A", "#8E2A25"], true: ["#6E9FE0", "#2E5A92", "#B4543F", "#D86A55", "#F08A75"] },
+  shia: { false: ["#1E4A8A", "#8DB4DE", "#C9C6C0", "#C8564A"], true: ["#6E9FE0", "#2E5A92", "#55534F", "#D86A55"] },
+};
+const GV_LABELS = Object.fromEntries([...SUNNI_FILTERS, ...SHIA_FILTERS].map(([c, l]) => [c, l]));
+function gradeColor(code) {
+  if (GV_SUNNI.includes(code)) return GV_COLORS.sunni[!!DARK][GV_SUNNI.indexOf(code)];
+  if (GV_SHIA.includes(code)) return GV_COLORS.shia[!!DARK][GV_SHIA.indexOf(code)];
+  return "var(--muted)";
+}
+function verdictHtml(v) {
+  if (!v) return "";
+  const pills = v.codes.length ? v.codes.map((c) => `<span class="vpill" style="--g:${gradeColor(c)}">${esc(t(GV_LABELS[c] || c))}</span>`).join("")
+    : `<span class="vpill" style="--g:var(--muted)">${esc(t("not graded"))}</span>`;
+  const notes = [v.differ ? t("the graders differ") : "", v.condition ? t("sahih by its compiler's condition") : "", v.shia ? t("Imami scale") : ""].filter(Boolean);
+  const tip = v.condition ? t("No grader grades the hadith of the two Sahihs: they are sahih by their compiler's condition and by the community's acceptance of the two books. This is the rule of hadith science, not a grader's grade; each such hadith says so.")
+    : v.differ ? t("Its graders gave more than one grade: each is shown, and the hadith is found by a grade only when every grade is among those chosen, unless the search takes the hadith the graders differ on too.")
+      : t("What its graders said, each grade of its scale once. Each grader's own words are under the chain.");
+  return `<div class="verdict${v.differ ? " differ" : ""}" data-tip="${esc(tip)}">${pills}${notes.length ? `<span class="vnote">${esc(notes.join(" · "))}</span>` : ""}</div>`;
+}
+// how many hadith of each grade, the Sunni books and the Shia books apart (grade_band.GradeCounts)
+function gradeCountsHtml(c) {
+  const road = (key, title, codes) => {
+    const r = (c || {})[key] || {};
+    if (!r.total) return "";
+    const none = key === "shia" ? "imami-ungraded" : "ungraded";
+    const rows = codes.map((x) => [x, t(GV_LABELS[x]), gradeColor(x)]).concat([["differ", t("the graders differ"), ""], [none, t("not graded"), "var(--border)"]])
+      .map(([x, l, col]) => [x, l, col, r[x] || 0]).filter((x) => x[3]);
+    const pct = (k) => { const p = (100 * k) / r.total; return p >= 10 ? `${Math.round(p)}%` : p >= 1 ? `${p.toFixed(1)}%` : "<1%"; };
+    return `<div class="gc-road"><div class="gc-head"><b>${esc(title)}</b><span>${esc(t("{n:,} hadith", { n: r.total }))}</span></div>
+      <div class="gc-bar">${rows.map(([x, l, col, k]) => `<i class="${x === "differ" ? "hatch" : ""}" style="flex:${k};${col ? `background:${col}` : ""}" data-tip="${esc(l)}"></i>`).join("")}</div>
+      <div class="gc-rows">${rows.map(([x, l, col, k]) => `<div><i class="${x === "differ" ? "hatch" : ""}" style="${col ? `background:${col}` : ""}"></i><span class="grow">${esc(l)}</span><b>${k.toLocaleString()}</b><small>${pct(k)}</small></div>`).join("")}</div></div>`;
+  };
+  const body = road("sunni", t("Sunni books"), GV_SUNNI) + road("shia", t("Shia books (Imami scale)"), GV_SHIA);
+  return body ? `<div class="gcount"><div class="gc-title">${esc(t("Grades of the hadith"))}</div>${body}
+    <div class="caption">${esc(t("Each hadith once: under its grade when its graders agree. al-Bukhari's and Muslim's are sahih by their compiler's condition."))}</div></div>` : "";
+}
+
 function card(r) {
   const el = document.createElement("div");
   el.className = "hcard";
@@ -853,7 +903,7 @@ function card(r) {
       <button class="qlink" data-act="export" data-tip="${esc(t("Write this hadith to a file: PDF, Word, Markdown, JSON, Excel …"))}">${esc(t("Export"))}</button>
       ${r.in_book ? "" : `<button class="qlink" data-act="book" data-tip="${esc(t("Read this hadith where it stands in its book, among the hadith of its chapter"))}">${esc(t("In its book"))}</button>`}
       <button class="qlink" data-act="chain" data-tip="${esc(t("Open this hadith's chain of transmission"))}">${esc(t("View chain"))}</button>
-    </div>`;
+    </div>${verdictHtml(r.verdict)}`;
   if (r.related.length) {
     // other narrations of the same hadith (YZ2, takhrij); each number opens that hadith's chain
     const groups = new Map();
@@ -881,9 +931,8 @@ function card(r) {
       const meaning = group === null ? "" : ((WIN.grade_terms[APP.ui_language] || WIN.grade_terms.en)[group] || "");
       return `<span class="pill" data-tip="${esc(t("{grader} graded this hadith: {grade}", { grader: g, grade: v }) + (meaning ? "\n\n" + meaning : ""))}">${esc(g)}: <b>${esc(v)}</b></span>`;
     }).join("")}</div><div class="space4"></div>`;
-  } else if (r.key === "bukhari" || r.key === "muslim") {
-    html += `<div class="pills"><span class="pill" data-tip="${esc(t("No grader grades the hadith of the two Sahihs: they are sahih by their compiler's condition and by the community's acceptance of the two books. This is the rule of hadith science, not a grader's grade; each such hadith says so."))}">${t("In the Sahihayn: <b>sahih</b> by its compiler's condition")}</span></div><div class="space4"></div>`;
   }
+  // al-Bukhari's and Muslim's own: the band at the head says "sahih by its compiler's condition" (GR-HEAD, 0.8.11)
   html += r.texts.map(textHtml).join("");
   const settings = `<button class="qlink" data-act="languages" data-tip="${esc(t("Choose the languages the hadith are shown in (Settings → Books and languages)"))}">${esc(t("Language settings"))}</button>`;
   if (r.folded.length) {

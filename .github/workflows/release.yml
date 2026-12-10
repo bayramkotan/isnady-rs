@@ -151,8 +151,10 @@ jobs:
               --title "isnady-rs ${TAG#v}" --notes-file artifacts/release-notes/release-notes.md
           fi
 
+  # crates.io only from bayramkotan/isnady-rs (2026-12-10): the Kotan Tech mirror builds and makes its own GitHub
+  # Release, and publishes nothing
   crates:
     needs: release
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && github.repository_owner == 'bayramkotan'
     uses: ./.github/workflows/publish.yml
     secrets: inherit

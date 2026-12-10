@@ -3,6 +3,17 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.11] — 2026-12-11
+
+- **As the Python isnady 0.8.11 — the grade at the head of every hadith, a grade chosen is the grade the graders give
+  it, how many hadith of each grade (GR-HEAD).** `grades::verdict`, `verdict_label`, `tradition_of`, `counts`;
+  `SearchQuery::every_grader` is true by default; `iy-rs search --differ` / `iy-rs export --differ` take the hadith the
+  graders differ on too, and `iy-rs search` prints a "grade:" line under each hadith. The window: each card begins with
+  its grade pills (the Statistics colours), "Also the hadith the graders differ on" in the Grade list, and the Search
+  page's start shows the hadith of each grade, the Sunni and the Shia books apart (`grade_counts`).
+- **crates.io only from bayramkotan/isnady-rs.** The release workflow and `publish.yml` publish only there; the Kotan
+  Tech mirror builds the applications and makes its own GitHub Release, and publishes nothing.
+
 ## [0.8.10] — 2026-12-05
 
 - **As the Python isnady 0.8.10 — al-Hakim's "he told it to us", two roads meeting at "بن X", al-Kafi's "عنه" on the

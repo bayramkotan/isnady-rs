@@ -646,6 +646,17 @@ fn search_start(state: tauri::State<Data>) -> Result<Value, String> {
     })
 }
 
+/// How many hadith of each grade, the Sunni books and the Shia books apart (GR-HEAD, 0.8.11): the Search page's
+/// start shows them (grades.counts).
+#[tauri::command]
+fn grade_counts(state: tauri::State<Data>) -> Result<Value, String> {
+    with_db(&state, |conn| {
+        isnady_core::grades::counts(conn)
+            .map(|c| json!(c))
+            .map_err(|e| e.to_string())
+    })
+}
+
 /// The recent searches (S4), the newest first; and forgetting them.
 #[tauri::command]
 fn recent_searches() -> Vec<Value> {
@@ -1050,6 +1061,10 @@ fn card_json(
         .map(|x| x.text.split_whitespace().collect::<Vec<_>>().join(" "))
         .unwrap_or_default();
     let reference = format!("{}:{}", r.collection_key, r.number);
+    // what its graders said, at the head of the card (GR-HEAD, 0.8.11)
+    let words: Vec<&str> = r.grades.iter().map(|(_, v)| v.as_str()).collect();
+    let tradition = isnady_core::grades::tradition_of(conn, &r.collection_key);
+    let verdict = isnady_core::grades::verdict(&words, Some(&tradition), &r.collection_key);
     Ok(json!({
         "hadith_id": r.hadith_id,
         "key": r.collection_key,
@@ -1058,6 +1073,7 @@ fn card_json(
         "texts": texts.iter().map(|t| text_json(t, of_language)).collect::<Vec<_>>(),
         "folded": folded.iter().map(|t| text_json(t, of_language)).collect::<Vec<_>>(),
         "grades": r.grades.iter().map(|(g, v)| json!([g, v, isnady_core::grades::group(v)])).collect::<Vec<_>>(),
+        "verdict": verdict,
         "related": isnady_core::takhrij::related(conn, r.hadith_id, lang).iter().map(|x| json!({
             "hadith_id": x.hadith_id, "kind": x.kind, "book": x.book, "book_name": x.book_name,
             "number": x.number,
@@ -3488,6 +3504,7 @@ fn main() {
         .manage(Cites(Mutex::new(None)))
         .invoke_handler(tauri::generate_handler![
             start,
+            grade_counts,
             narrator_guesses_on,
             narrator_rules_state,
             save_narrator_rules,

@@ -21,6 +21,8 @@ concurrency:
 
 jobs:
   publish:
+    # never from the Kotan Tech mirror, even by hand (2026-12-10)
+    if: github.repository_owner == 'bayramkotan'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:

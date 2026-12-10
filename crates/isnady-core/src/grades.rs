@@ -244,6 +244,155 @@ fn count_allowed(
     Ok(out)
 }
 
+// ------------------------------------------------------------------ the grade at the head of a hadith (GR-HEAD, 0.8.11)
+// Bayram, 2026-12-10 (isnady-mobile 0.3.5, then the desktop): "Zayıf hadis aradım, çıkanlardan baktım sahih
+// duruyordu? … Hadisin başında sahih, hasen … olduğu belirtilsin … desktop edition'da da aynı strateji olacak." A hadith
+// is read by what its graders said, each grade of its road's scale once, the soundest first; when they gave more than
+// one it says they differ, and a search by grade keeps to the hadith whose graders agree unless asked otherwise.
+
+/// What the graders said of one hadith (`grades.verdict`).
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+pub struct Verdict {
+    /// the filter codes of the grades given, each once, the soundest first
+    pub codes: Vec<&'static str>,
+    /// more than one grade: the graders differ
+    pub differ: bool,
+    /// al-Bukhari's or Muslim's own, which no grader grades: sahih by its compiler's condition
+    pub condition: bool,
+    /// the Imami scale (a Shia book)
+    pub shia: bool,
+}
+
+/// The verdict of a hadith of `book` (its key) with these grades, as worded by the graders (`grades.verdict`).
+pub fn verdict(given: &[&str], tradition: Option<&str>, book: &str) -> Verdict {
+    let shia = tradition.unwrap_or("sunni") == "shia";
+    let order: Vec<&str> = SUNNI_FILTERS
+        .iter()
+        .chain(SHIA_FILTERS.iter())
+        .map(|(c, _, _)| *c)
+        .collect();
+    let mut codes: Vec<&'static str> = vec![];
+    for g in given {
+        if let Some(c) = code_of(g, tradition) {
+            if !codes.contains(&c) {
+                codes.push(c);
+            }
+        }
+    }
+    codes.sort_by_key(|c| order.iter().position(|o| o == c).unwrap_or(99));
+    let condition = given.is_empty() && !shia && SAHIHAYN.contains(&book);
+    if condition {
+        codes = vec!["sahih"];
+    }
+    Verdict {
+        differ: codes.len() > 1,
+        codes,
+        condition,
+        shia,
+    }
+}
+
+/// "sahih", "sahih, da'if — the graders differ", "sahih — by its compiler's condition", "not graded"
+/// (`grades.verdict_label`), each word through tr.
+pub fn verdict_label(v: &Verdict, tr: &dyn Fn(&str) -> String) -> String {
+    if v.codes.is_empty() {
+        return tr("not graded");
+    }
+    let label = |c: &str| {
+        SUNNI_FILTERS
+            .iter()
+            .chain(SHIA_FILTERS.iter())
+            .find(|(x, _, _)| *x == c)
+            .map(|(_, _, l)| tr(l))
+            .unwrap_or_else(|| c.to_string())
+    };
+    let mut text = v
+        .codes
+        .iter()
+        .map(|c| label(c))
+        .collect::<Vec<_>>()
+        .join(", ");
+    if v.differ {
+        text = format!("{text} — {}", tr("the graders differ"));
+    } else if v.condition {
+        text = format!("{text} — {}", tr("by its compiler's condition"));
+    }
+    text
+}
+
+/// A book's road ("sunni" / "shia") by its key (`grades.tradition_of`).
+pub fn tradition_of(conn: &Connection, key: &str) -> String {
+    conn.query_row(
+        "SELECT COALESCE(tradition, 'sunni') FROM collections WHERE key = ?",
+        [key],
+        |r| r.get(0),
+    )
+    .unwrap_or_else(|_| "sunni".into())
+}
+
+/// How many hadith of each grade, each road on its own scale (`grades.counts`): {"sunni": {code: n, "differ": n,
+/// "total": n}, "shia": {…}} — a hadith counts under its grade when its graders agree, under "differ" when they do
+/// not, "ungraded" / "imami-ungraded" when none graded it; al-Bukhari's and Muslim's are sahih by their condition.
+pub fn counts(
+    conn: &Connection,
+) -> rusqlite::Result<std::collections::BTreeMap<String, std::collections::BTreeMap<String, i64>>> {
+    crate::cache::kept(conn, "grade-counts", || {
+        let mut given: HashMap<i64, Vec<String>> = HashMap::new();
+        let mut stmt = conn.prepare("SELECT hadith_id, grade FROM grades")?;
+        let rows = stmt.query_map([], |r| {
+            Ok((r.get::<_, i64>(0)?, r.get::<_, Option<String>>(1)?))
+        })?;
+        for row in rows {
+            let (hid, grade) = row?;
+            given
+                .entry(hid)
+                .or_default()
+                .push(grade.unwrap_or_default());
+        }
+        let mut out: std::collections::BTreeMap<String, std::collections::BTreeMap<String, i64>> =
+            Default::default();
+        let mut stmt = conn.prepare(
+            "SELECT h.id, c.key, COALESCE(c.tradition, 'sunni') FROM hadiths h \
+             JOIN collections c ON c.id = h.collection_id",
+        )?;
+        let rows = stmt.query_map([], |r| {
+            Ok((
+                r.get::<_, i64>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, String>(2)?,
+            ))
+        })?;
+        let none: Vec<String> = vec![];
+        for row in rows {
+            let (hid, key, tradition) = row?;
+            let words: Vec<&str> = given
+                .get(&hid)
+                .unwrap_or(&none)
+                .iter()
+                .map(String::as_str)
+                .collect();
+            let v = verdict(&words, Some(&tradition), &key);
+            let what = match v.codes.len() {
+                0 => {
+                    if v.shia {
+                        "imami-ungraded"
+                    } else {
+                        "ungraded"
+                    }
+                }
+                1 => v.codes[0],
+                _ => "differ",
+            };
+            let road = out
+                .entry(if v.shia { "shia" } else { "sunni" }.to_string())
+                .or_default();
+            *road.entry(what.to_string()).or_insert(0) += 1;
+            *road.entry("total".to_string()).or_insert(0) += 1;
+        }
+        Ok(out)
+    })
+}
+
 /// "sahih, hasan (Sunni) · sahih (Shia)" — the choice in words (`grades.describe_choice`), each word through tr.
 pub fn describe_choice(wanted: &[String], every: bool, tr: &dyn Fn(&str) -> String) -> String {
     let mut parts = vec![];
@@ -258,8 +407,9 @@ pub fn describe_choice(wanted: &[String], every: bool, tr: &dyn Fn(&str) -> Stri
         }
     }
     let text = parts.join(" · ");
-    if every && !parts.is_empty() {
-        format!("{text} — {}", tr("every grader agrees"))
+    // the graders agreeing is the rule (GR-HEAD, 0.8.11); said only when the hadith they differ on are taken too
+    if !every && !parts.is_empty() {
+        format!("{text} — {}", tr("also where the graders differ"))
     } else {
         text
     }
@@ -268,6 +418,32 @@ pub fn describe_choice(wanted: &[String], every: bool, tr: &dyn Fn(&str) -> Stri
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn verdicts() {
+        let v = verdict(
+            &["Sahih", "Daif", "Isnaad Sahih"],
+            Some("sunni"),
+            "abudawud",
+        );
+        assert_eq!(v.codes, vec!["sahih", "daif"]);
+        assert!(v.differ && !v.condition && !v.shia);
+        assert_eq!(
+            verdict_label(&v, &|s| s.to_string()),
+            "sahih, da'if — the graders differ"
+        );
+        let v = verdict(&[], Some("sunni"), "bukhari");
+        assert_eq!(v.codes, vec!["sahih"]);
+        assert!(v.condition && !v.differ);
+        assert_eq!(
+            verdict_label(&v, &|s| s.to_string()),
+            "sahih — by its compiler's condition"
+        );
+        assert!(verdict(&[], Some("sunni"), "tirmidhi").codes.is_empty());
+        let v = verdict(&["موثق", "ضعيف"], Some("shia"), "kafi");
+        assert_eq!(v.codes, vec!["muwaththaq", "imami-daif"]);
+        assert!(v.shia && v.differ);
+    }
 
     #[test]
     fn sunni_groups() {
@@ -323,7 +499,11 @@ mod tests {
                 true,
                 &|s| s.to_string()
             ),
-            "sahih, hasan (Sunni) · muwaththaq (Shia) — every grader agrees"
+            "sahih, hasan (Sunni) · muwaththaq (Shia)"
+        );
+        assert_eq!(
+            describe_choice(&["daif".into()], false, &|s| s.to_string()),
+            "da'if (Sunni) — also where the graders differ"
         );
     }
 }

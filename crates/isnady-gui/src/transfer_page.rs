@@ -132,7 +132,7 @@ fn filters(v: &Value) -> Option<SearchFilters> {
         collections: strings(&get("collections")),
         languages: strings(&get("languages")),
         grades: strings(&get("grades")),
-        every_grader: get("every_grader").as_bool().unwrap_or(false),
+        every_grader: get("every_grader").as_bool().unwrap_or(true),
         sahihayn: get("sahihayn").as_bool().unwrap_or(true),
         chapters: get("chapters")
             .as_array()

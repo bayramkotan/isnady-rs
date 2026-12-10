@@ -45,7 +45,8 @@ impl SearchQuery {
             collections: vec![],
             languages: vec![],
             grades: vec![],
-            every_grader: false,
+            // the graders agree (GR-HEAD, 0.8.11): a "da'if" search found hadith another grader called sahih
+            every_grader: true,
             sahihayn: true,
             chapters: vec![],
             limit: 25,

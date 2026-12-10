@@ -523,10 +523,13 @@ struct SearchArgs {
     tradition: Option<String>,
     /// Only hadith of this grade (repeatable: --grade sahih --grade hasan). Sunni books: sahih, hasan, daif,
     /// very-weak, fabricated, ungraded. Shia books, in their own scale: imami-sahih, imami-hasan, muwaththaq,
-    /// imami-daif, imami-ungraded. A hadith passes when one of its graders gave a grade chosen
+    /// imami-daif, imami-ungraded. A hadith passes when every grade its graders gave is among those chosen
     #[arg(long = "grade", value_name = "GRADE", value_parser = clap::builder::PossibleValuesParser::new(grades::filter_codes()))]
     grade: Vec<String>,
-    /// With --grade: only when every grade the hadith was given is among those chosen
+    /// With --grade: also the hadith whose graders differ (one of its grades chosen is enough)
+    #[arg(long)]
+    differ: bool,
+    /// With --grade: every grade among those chosen (the default since 0.8.11; kept for old scripts)
     #[arg(long)]
     every_grader: bool,
     /// With --grade sahih: leave out the hadith of al-Bukhari and Muslim, which no grader grades (by default they
@@ -2745,7 +2748,7 @@ fn search_meaning(a: &SearchArgs, text: &str) -> ExitCode {
     q.limit = a.limit;
     q.offset = a.offset;
     q.grades = a.grade.clone();
-    q.every_grader = a.every_grader;
+    q.every_grader = !a.differ;
     q.sahihayn = !a.no_sahihayn;
     let Some(chapters) = chapters_given(&conn, &a.chapter) else {
         return ExitCode::from(1);
@@ -2858,7 +2861,7 @@ fn search_cmd(a: SearchArgs) -> ExitCode {
     q.limit = a.limit;
     q.offset = a.offset;
     q.grades = a.grade.clone();
-    q.every_grader = a.every_grader;
+    q.every_grader = !a.differ;
     q.sahihayn = !a.no_sahihayn;
     let Some(chapters) = chapters_given(&conn, &a.chapter) else {
         return ExitCode::from(1);
@@ -2920,6 +2923,11 @@ fn search_cmd(a: SearchArgs) -> ExitCode {
     }
     for r in &page.results {
         println!("\n{} #{}", r.collection_name, r.number);
+        // what the graders said of the hadith, at its head (GR-HEAD, 0.8.11)
+        let words: Vec<&str> = r.grades.iter().map(|(_, v)| v.as_str()).collect();
+        let tradition = grades::tradition_of(&conn, &r.collection_key);
+        let v = grades::verdict(&words, Some(&tradition), &r.collection_key);
+        println!("  grade: {}", grades::verdict_label(&v, &|s| s.to_string()));
         if !r.grades.is_empty() {
             let g: Vec<String> = r.grades.iter().map(|(g, v)| format!("{g}: {v}")).collect();
             println!("  grades: {}", g.join("; "));
