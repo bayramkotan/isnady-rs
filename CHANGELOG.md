@@ -3,6 +3,22 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.13] — 2026-12-12
+
+- **As the Python isnady 0.8.13 — Learn: why there is no Islam without the Prophet and his hadith, how the hadith were
+  kept by memory and by writing side by side, the kinds of hadith in diagrams.** `learn::diagram` and
+  `learn::diagram_lines` (the same text as the Python iy, word for word); `iy-rs learn <id>` prints the diagrams; the
+  window draws them (trees, flows with their failing grades, lanes of a timeline, chains with their gaps), right to
+  left in Arabic and stacked on a narrow window.
+- **As the Python isnady 0.8.12 — books as prepared packs.** `sources::packs`: a hadith book comes as the pack cut from
+  the ready database, its chains split and its narrators identified; an empty database or one of the same packs takes
+  the rows with their ids, any other gets them matched by key under its own ids (the chains only for hadith that have
+  none, the narrators looked for here when this computer would find them otherwise). Import all, a single book and
+  Add a language use the packs; reading a raw book forgets the packs' ids. Settings → Data sources → How the books
+  come (prepared packs, the default, or raw books; `iy-rs config set sources.fetch raw`).
+- **Kotan Tech as the author:** LICENSE, the crates' author, the installers' publisher and the About line.
+- The tables and catalogs written again from the Python isnady by gen_tables.
+
 ## [0.8.11] — 2026-12-11
 
 - **As the Python isnady 0.8.11 — the grade at the head of every hadith, a grade chosen is the grade the graders give

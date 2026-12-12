@@ -2175,7 +2175,15 @@ fn learn_cmd(a: LearnArgs) -> ExitCode {
             println!();
             para(&p, "  ");
         }
-        if let Some(kind) = sec["block"].as_str() {
+        if let Some(id) = sec["block"]
+            .as_str()
+            .and_then(|k| k.strip_prefix("diagram:"))
+        {
+            println!();
+            for line in learn::diagram_lines(id, &lang, a.width) {
+                println!("{line}");
+            }
+        } else if let Some(kind) = sec["block"].as_str() {
             if conn.is_none() && kind != "timeline" {
                 conn = match open() {
                     Ok(c) => Some(c),

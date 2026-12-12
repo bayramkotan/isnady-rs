@@ -102,8 +102,12 @@ pub fn forget_interrupted() {
 }
 
 // ------------------------------------------------------------------ importing
-/// What comes after the importers, once (`run_import`, `run_many`): cleanup, the search index, the chains, the
-/// narrators.
+/// What comes after the importers, once (`run_import`, `run_many`, the packs): cleanup, the search index, the
+/// chains, the narrators (`imports.finish`).
+pub fn finish(conn: &Connection, say: &dyn Fn(&str)) -> Result<Narrators, String> {
+    bring_up_to_date(conn, say)
+}
+
 fn bring_up_to_date(conn: &Connection, say: &dyn Fn(&str)) -> Result<Narrators, String> {
     store::cleanup(conn).map_err(|e| e.to_string())?;
     crate::search::ensure_index(conn, say).map_err(|e| e.to_string())?;
@@ -139,6 +143,7 @@ pub fn run_import(
             },
         )?
     };
+    super::packs::forget(conn); // read here: the database no longer has the packs' ids alone
     let narrators = bring_up_to_date(conn, say).map_err(ImportError::Resource)?;
     Ok((report, narrators))
 }
@@ -210,6 +215,9 @@ pub fn run_many(
     result?;
     for (label, why) in &failed {
         crate::log::warning("import", &format!("⚠ {label}: {why}"));
+    }
+    if !imported.is_empty() {
+        super::packs::forget(conn);
     }
     let narrators = bring_up_to_date(conn, say)?;
     Ok((imported, failed, narrators))

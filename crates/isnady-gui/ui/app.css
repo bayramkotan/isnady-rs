@@ -1201,3 +1201,56 @@ table.st-table.first-fit td:first-child { white-space: nowrap; }
 .gc-rows b { font-variant-numeric: tabular-nums; }
 .gc-rows small { color: var(--muted); min-width: 3.4em; text-align: end; font-variant-numeric: tabular-nums; }
 .gc-rows .grow { flex: 1; min-width: 0; }
+
+/* the diagrams of Learn's articles (0.8.13; gui/learn_diagram.py) */
+.dg-frame { padding: 16px 18px; }
+.dg { display: flex; flex-direction: column; gap: 0; --fail: #C9483F; --ok: #2E8B61; }
+.dg-title { color: var(--muted); font-weight: 700; margin-bottom: 12px; }
+.dg-box { position: relative; border: 1px solid color-mix(in srgb, var(--c) 60%, var(--surface)); background: color-mix(in srgb, var(--c) 9%, var(--surface)); border-radius: 9px; padding: 9px 12px 10px 15px; display: flex; flex-direction: column; gap: 3px; }
+.dg-box::before { content: ""; position: absolute; inset-inline-start: 2px; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: var(--c); }
+.dg-box b { color: var(--ink); }
+.dg-box span { color: var(--muted); }
+.dg-box.root { background: color-mix(in srgb, var(--c) 16%, var(--surface)); }
+.dg-box.root span, .dg-box.step span { color: var(--ink); }
+.dg-down { width: 2px; height: 20px; background: var(--muted); margin: 0 auto; position: relative; }
+.dg-down::after { content: ""; position: absolute; bottom: -2px; left: -4px; border: 5px solid transparent; border-top: 6px solid var(--muted); border-bottom: 0; }
+.dg-down.left { margin: 0; margin-inline-start: calc(28% - 1px); }
+.dg-kids { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding-top: 10px; border-top: 2px solid color-mix(in srgb, var(--muted) 45%, transparent); }
+.dg-kid { display: flex; flex-direction: column; gap: 8px; }
+.dg-sub { display: flex; flex-direction: column; gap: 8px; margin-inline-start: 10px; padding-inline-start: 10px; border-inline-start: 2px solid color-mix(in srgb, var(--c) 55%, transparent); }
+.dg-step { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.dg-step.with-fail { grid-template-columns: 56% 26px 1fr; align-items: center; gap: 0; }
+.dg-to-fail { height: 2px; background: var(--fail); position: relative; }
+.dg-to-fail::after { content: ""; position: absolute; inset-inline-end: -1px; top: -4px; border: 5px solid transparent; border-inline-start: 6px solid var(--fail); border-inline-end: 0; }
+.dg-fail { border: 1.2px dashed var(--fail); color: var(--fail); background: color-mix(in srgb, var(--fail) 7%, var(--surface)); border-radius: 8px; padding: 7px 10px; font-size: 0.92em; }
+.dg-end { align-self: center; background: var(--ok); color: white; font-weight: 700; border-radius: 20px; padding: 9px 26px; }
+.dg-end.left { align-self: flex-start; margin-inline-start: calc(28% - 70px); }
+.dg-lanes { display: grid; grid-template-columns: 128px repeat(var(--n), minmax(0, 1fr)); gap: 8px 10px; }
+.dg-head { background: var(--c); color: white; font-weight: 700; border-radius: 8px; padding: 6px 8px; text-align: center; }
+.dg-when { color: var(--dg); font-weight: 700; padding-top: 6px; }
+.dg-cell { border: 1px solid color-mix(in srgb, var(--c) 55%, var(--surface)); background: color-mix(in srgb, var(--c) 8%, var(--surface)); border-radius: 8px; padding: 8px 10px; color: var(--ink); }
+.dg-cell i { display: none; font-style: normal; font-weight: 700; color: var(--c); }
+.dg-chainrow { display: grid; grid-template-columns: 112px 1fr; column-gap: 10px; row-gap: 4px; margin-bottom: 14px; align-items: center; }
+.dg-chainlabel { font-weight: 700; color: var(--ink); }
+.dg-chain { display: flex; align-items: center; min-width: 0; }
+.dg-node { flex: 1 1 0; min-width: 0; text-align: center; border: 1.2px solid color-mix(in srgb, var(--dg) 60%, var(--surface)); background: color-mix(in srgb, var(--dg) 8%, var(--surface)); border-radius: 999px; padding: 6px 4px; font-size: 0.86em; color: var(--ink); overflow-wrap: anywhere; }
+.dg-node.gap { border: 1.4px dashed var(--fail); background: none; color: var(--fail); font-weight: 700; }
+.dg-node.hidden { border: 1.4px dotted #C98A12; background: none; color: #C98A12; font-weight: 700; }
+.dg-link { flex: 0 0 12px; height: 2px; background: var(--muted); }
+.dg-link.broken { background: repeating-linear-gradient(90deg, var(--fail) 0 4px, transparent 4px 7px); }
+.dg-note { grid-column: 2; color: var(--muted); font-size: 0.9em; }
+@media (max-width: 760px) {
+  .dg-lanes { grid-template-columns: 1fr; }
+  .dg-corner, .dg-head { display: none; }
+  .dg-when { padding-top: 12px; }
+  .dg-cell i { display: inline; margin-inline-end: 6px; }
+  .dg-step.with-fail { grid-template-columns: 1fr; gap: 6px; }
+  .dg-to-fail { display: none; }
+  .dg-fail { margin-inline-start: 22px; }
+  .dg-down.left { margin-inline-start: 50%; }
+  .dg-end.left { align-self: center; margin: 0; }
+  .dg-chainrow { grid-template-columns: 1fr; }
+  .dg-note { grid-column: 1; }
+}
+.src-way { display: block; padding: 6px 0 4px; cursor: pointer; }
+.src-way .caption { margin: 2px 0 0 24px; }

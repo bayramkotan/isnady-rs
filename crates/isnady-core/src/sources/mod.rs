@@ -10,6 +10,7 @@
 pub mod catalog;
 pub mod importers;
 pub mod imports;
+pub mod packs;
 pub mod repos;
 pub mod store;
 

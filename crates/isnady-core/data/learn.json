@@ -2192,6 +2192,11 @@
 "en": "No book imported yet: import books in Data Sources to see the numbers.",
 "tr": "Henüz kitap yok: rakamları görmek için Veri Kaynakları'ndan kitap aktarın.",
 "ar": "لا كتب بعد: استورد الكتب من مصادر البيانات لترى الأرقام."
+},
+"diagram": {
+"tr": "Şema",
+"en": "Diagram",
+"ar": "رسم"
 }
 },
 "timeline": [
@@ -2287,6 +2292,343 @@
 }
 ],
 "articles": [
+{
+"id": "sunnah",
+"title": {
+"tr": "Neden hadissiz ve Peygambersiz İslam olmaz",
+"en": "Why there is no Islam without the hadith and the Prophet ﷺ",
+"ar": "لماذا لا إسلام بلا سنة ولا رسول"
+},
+"lead": {
+"tr": "Kur'an Peygamber'e ﷺ itaati emreder, onu Kur'an'ın açıklayıcısı kılar; namaz, zekât, oruç ve hac gibi temel ibadetlerin nasıl yapılacağı ancak onun sünnetinden öğrenilir. Kur'an'ı bize ulaştıran da sünneti ulaştıran da aynı nesillerdir. Aşağıdaki her adım âyeti ve hadisiyle verilmiştir.",
+"en": "The Qur'an commands obedience to the Prophet ﷺ and makes him its explainer; how the prayer, the zakat, the fast and the pilgrimage are done is learnt only from his Sunnah. The generations that handed down the Qur'an are the very ones that handed down the Sunnah. Every step below is given with its verse and its hadith.",
+"ar": "يأمر القرآن بطاعة الرسول ﷺ ويجعله مبيّنًا له، ولا تُعرف كيفية الصلاة والزكاة والصيام والحج إلا من سنته. والأجيال التي نقلت القرآن هي نفسها التي نقلت السنة. وكل خطوة أدناه مذكورة بآيتها وحديثها."
+},
+"sections": [
+{
+"heading": {
+"tr": "Kur'an Peygamber'e itaati emreder",
+"en": "The Qur'an commands obedience to the Prophet ﷺ",
+"ar": "القرآن يأمر بطاعة الرسول ﷺ"
+},
+"text": {
+"tr": [
+"\"Ey iman edenler! Allah'a itaat edin, Peygamber'e itaat edin… Bir şeyde anlaşmazlığa düşerseniz onu Allah'a ve Peygamber'e götürün\" (Nisâ 4:59). Âyet itaati Allah'a ve Peygamber'e ayrı ayrı söyler: Peygamber'e itaat, Kur'an'da yazanı okumaktan öte, onun emrine uymaktır.",
+"\"Kim Peygamber'e itaat ederse Allah'a itaat etmiş olur\" (Nisâ 4:80). \"Peygamber size ne verdiyse onu alın, neyi yasakladıysa ondan sakının\" (Haşr 59:7). \"De ki: Allah'ı seviyorsanız bana uyun ki Allah da sizi sevsin\" (Âl-i İmrân 3:31). \"Andolsun, Allah'ın Resûlü'nde sizin için güzel bir örnek vardır\" (Ahzâb 33:21).",
+"Kur'an onun hükmünü kabulü imanın şartı sayar: \"Rabbine andolsun ki aralarında çıkan anlaşmazlıkta seni hakem kılıp verdiğin hükümden içlerinde bir sıkıntı duymadan tam teslim olmadıkça iman etmiş olmazlar\" (Nisâ 4:65); \"Allah ve Resûlü bir işe hüküm verdiğinde mümin erkeğe de mümin kadına da o işte seçme hakkı yoktur\" (Ahzâb 33:36); \"Onun emrine aykırı davrananlar sakınsın\" (Nûr 24:63)."
+],
+"en": [
+"\"O you who believe, obey God and obey the Messenger … and if you dispute over anything, refer it to God and the Messenger\" (al-Nisa' 4:59). The verse names obedience to God and to the Messenger separately: obeying the Messenger is following his command, beyond reading what the Qur'an says.",
+"\"Whoever obeys the Messenger has obeyed God\" (al-Nisa' 4:80). \"Whatever the Messenger gives you, take it, and whatever he forbids you, refrain from it\" (al-Hashr 59:7). \"Say: if you love God, follow me and God will love you\" (Al 'Imran 3:31). \"In the Messenger of God you have a fine example\" (al-Ahzab 33:21).",
+"The Qur'an makes accepting his judgement a condition of faith: \"By your Lord, they do not believe until they make you judge in what they dispute, then find in themselves no resistance to what you decide, and submit fully\" (al-Nisa' 4:65); \"When God and His Messenger have decided a matter, no believing man or woman has a choice in it\" (al-Ahzab 33:36); \"Let those who go against his command beware\" (al-Nur 24:63)."
+],
+"ar": [
+"﴿يا أيها الذين آمنوا أطيعوا الله وأطيعوا الرسول … فإن تنازعتم في شيء فردوه إلى الله والرسول﴾ (النساء 59). أفردت الآية طاعة الرسول بالذكر، فطاعته اتباع أمره لا مجرد قراءة ما في القرآن.",
+"﴿من يطع الرسول فقد أطاع الله﴾ (النساء 80). ﴿وما آتاكم الرسول فخذوه وما نهاكم عنه فانتهوا﴾ (الحشر 7). ﴿قل إن كنتم تحبون الله فاتبعوني يحببكم الله﴾ (آل عمران 31). ﴿لقد كان لكم في رسول الله أسوة حسنة﴾ (الأحزاب 21).",
+"وجعل القرآن قبول حكمه شرطًا للإيمان: ﴿فلا وربك لا يؤمنون حتى يحكموك فيما شجر بينهم ثم لا يجدوا في أنفسهم حرجًا مما قضيت ويسلموا تسليمًا﴾ (النساء 65)؛ ﴿وما كان لمؤمن ولا مؤمنة إذا قضى الله ورسوله أمرًا أن يكون لهم الخيرة من أمرهم﴾ (الأحزاب 36)؛ ﴿فليحذر الذين يخالفون عن أمره﴾ (النور 63)."
+]
+}
+},
+{
+"heading": {
+"tr": "Kur'an'ı açıklama görevi ona verildi",
+"en": "Explaining the Qur'an was given to him",
+"ar": "إليه أُسند بيان القرآن"
+},
+"text": {
+"tr": [
+"\"Sana da bu Zikr'i indirdik ki insanlara kendilerine indirileni açıklayasın\" (Nahl 16:44; ayrıca 16:64). Açıklama, Kur'an'ın metninden ayrı bir şeydir: metin indirildi, açıklaması Peygamber'e bırakıldı.",
+"Kur'an onun kitapla birlikte \"hikmeti\" de öğrettiğini söyler (Bakara 2:151; Cuma 62:2) ve ona kitapla birlikte hikmetin indirildiğini bildirir (Nisâ 4:113). İmam Şâfiî er-Risâle'de Kur'an'ın kitabın yanında andığı bu hikmetin Resûlullah'ın sünneti olduğunu söyler.",
+"\"O, hevâsından konuşmaz; o ancak vahyolunan bir vahiydir\" (Necm 53:3–4)."
+],
+"en": [
+"\"And We sent down to you the Reminder, that you may make clear to people what was sent down to them\" (al-Nahl 16:44; also 16:64). The explaining is something apart from the text: the text was sent down, its explanation left to the Messenger.",
+"The Qur'an says he taught \"the wisdom\" together with the Book (al-Baqara 2:151; al-Jumu'a 62:2) and that the wisdom was sent down to him with the Book (al-Nisa' 4:113). Imam al-Shafi'i says in al-Risala that this wisdom, named beside the Book, is the Sunnah of the Messenger of God.",
+"\"Nor does he speak from his own desire; it is nothing but a revelation revealed\" (al-Najm 53:3–4)."
+],
+"ar": [
+"﴿وأنزلنا إليك الذكر لتبين للناس ما نزل إليهم﴾ (النحل 44؛ وانظر 64). والبيان غير النص: نزل النص ووُكل بيانه إلى الرسول.",
+"وذكر القرآن أنه يعلّم الكتاب «والحكمة» (البقرة 151؛ الجمعة 2)، وأن الله أنزل عليه الكتاب والحكمة (النساء 113). قال الإمام الشافعي في الرسالة: الحكمة المقرونة بالكتاب هي سنة رسول الله.",
+"﴿وما ينطق عن الهوى إن هو إلا وحي يوحى﴾ (النجم 3–4)."
+]
+},
+"block": "diagram:authority"
+},
+{
+"heading": {
+"tr": "Sünnet olmadan yapılamayan ibadetler",
+"en": "Worship that cannot be done without the Sunnah",
+"ar": "عبادات لا تُؤدّى إلا بالسنة"
+},
+"text": {
+"tr": [
+"Kur'an \"Namazı kılın\" der, ama günde kaç vakit, hangi saatlerde, kaç rekât ve nasıl kılınacağını söylemez; bunları Resûlullah ﷺ kılarak gösterdi ve \"Beni nasıl namaz kılarken gördüyseniz öyle kılın\" buyurdu (Buhârî 631). Zekâtın hangi mallardan, hangi nisabla ve hangi oranla verileceği, orucun neyle bozulacağı, haccın menâsiki de böyledir: \"Hac menâsikinizi benden alın\" (Müslim 1297).",
+"Yalnız Kur'an'la yetinmek isteyen biri, Kur'an'ın açıkça emrettiği bu ibadetleri yerine getiremez. Bu yüzden âlimler sünneti Kur'an'ın mücmelini (genel ifadesini) açıklayan, mutlakını kayıtlayan ve âmmını tahsis eden ikinci kaynak saymıştır."
+],
+"en": [
+"The Qur'an says \"Establish the prayer\" but does not say how many times a day, at what hours, how many rak'as or how; the Prophet ﷺ showed this by praying and said \"Pray as you have seen me pray\" (al-Bukhari 631). So too which wealth zakat is due on, at what threshold and rate, what breaks the fast, and the rites of the pilgrimage: \"Take your rites from me\" (Muslim 1297).",
+"One who would make do with the Qur'an alone cannot carry out these acts of worship that the Qur'an plainly commands. This is why the scholars count the Sunnah as the second source, which explains the Qur'an's general words, qualifies its unqualified ones and particularises its general ones."
+],
+"ar": [
+"يقول القرآن ﴿أقيموا الصلاة﴾ ولا يذكر عددها في اليوم ولا أوقاتها ولا ركعاتها ولا كيفيتها؛ وقد بيّنها رسول الله ﷺ بفعله وقال: «صلوا كما رأيتموني أصلي» (البخاري 631). وكذلك أموال الزكاة ونصابها ومقدارها، ومفسدات الصيام، ومناسك الحج: «لتأخذوا مناسككم» (مسلم 1297).",
+"فمن أراد الاكتفاء بالقرآن وحده لم يستطع أداء هذه العبادات التي أمر بها القرآن صراحة. ولذلك عدّ العلماء السنة المصدر الثاني، تبيّن مجمل القرآن وتقيّد مطلقه وتخصّص عامّه."
+]
+},
+"block": "diagram:sunnah_explains"
+},
+{
+"heading": {
+"tr": "Kur'an'ı ulaştıranlar sünneti de ulaştırdı",
+"en": "Those who handed down the Qur'an handed down the Sunnah",
+"ar": "من نقلوا القرآن نقلوا السنة"
+},
+"text": {
+"tr": [
+"Kur'an'ı tebliğ eden, âyetleri yazdıran ve sûrelerdeki yerlerini gösteren Resûlullah'tır ﷺ; onu ezberleyip yazan ve sonraki nesillere aktaranlar sahâbedir. Kur'an'ı bu nesillerin naklini güvenilir bulup kabul ederken, aynı nesillerin aynı Peygamber'den naklettiği sünneti toptan reddetmek tutarlı değildir.",
+"Sahâbe de böyle davrandı: Hz. Ömer Hacerülesved'i öperken \"Senin bir taş olduğunu biliyorum; Resûlullah'ın seni öptüğünü görmeseydim öpmezdim\" dedi (Buhârî 1597). Hz. Ebû Bekir ninenin mirasını Kur'an'da bulamayınca sahâbeye sordu, Muğîre ve Muhammed b. Mesleme'nin bildirdiği sünnetle hükmetti (Ebû Dâvûd 2894). Hz. Ömer vebalı bölgeye girmekten Abdurrahman b. Avf'ın naklettiği hadis üzerine vazgeçti (Buhârî 5729)."
+],
+"en": [
+"It was the Prophet ﷺ who conveyed the Qur'an, had its verses written and showed their places in the suras; it was the Companions who memorised and wrote it and passed it to the generations after them. To accept the Qur'an because these generations handed it down reliably, while rejecting wholesale the Sunnah the same generations handed down from the same Prophet, is not consistent.",
+"The Companions acted so: 'Umar, kissing the Black Stone, said \"I know you are a stone; had I not seen the Messenger of God kiss you I would not kiss you\" (al-Bukhari 1597). Abu Bakr, finding the grandmother's share not in the Qur'an, asked the Companions and judged by the Sunnah al-Mughira and Muhammad b. Maslama reported (Abu Dawud 2894). 'Umar turned back from entering a land of plague on the hadith 'Abd al-Rahman b. 'Awf related (al-Bukhari 5729)."
+],
+"ar": [
+"رسول الله ﷺ هو الذي بلّغ القرآن وأمر بكتابة آياته وبيّن مواضعها من السور، والصحابة هم الذين حفظوه وكتبوه ونقلوه إلى من بعدهم. فقبول القرآن لثقة نقل هذه الأجيال، مع رد السنة التي نقلتها الأجيال نفسها عن النبي نفسه جملةً، غير متّسق.",
+"وهكذا فعل الصحابة: قال عمر وهو يقبّل الحجر الأسود: «إني أعلم أنك حجر … ولولا أني رأيت رسول الله ﷺ يقبّلك ما قبّلتك» (البخاري 1597). ولم يجد أبو بكر ميراث الجدة في القرآن فسأل الصحابة وقضى بما رواه المغيرة ومحمد بن مسلمة (أبو داود 2894). ورجع عمر عن دخول أرض الطاعون بحديث عبد الرحمن بن عوف (البخاري 5729)."
+]
+}
+},
+{
+"heading": {
+"tr": "Resûlullah'ın ﷺ kendi uyarısı",
+"en": "The Prophet's ﷺ own warning",
+"ar": "تحذير النبي ﷺ نفسه"
+},
+"text": {
+"tr": [
+"\"Dikkat edin! Bana Kitap ve onunla birlikte bir benzeri verildi. Dikkat edin! Karnı tok biri koltuğuna yaslanıp 'Size bu Kur'an yeter; onda helal bulduğunuzu helal, haram bulduğunuzu haram sayın' diyecek…\" (Ebû Dâvûd 4604; ayrıca Tirmizî 2664, İbn Mâce 12).",
+"\"Kim benim sünnetimden yüz çevirirse benden değildir\" (Buhârî 5063). Şîa'nın ve Ehl-i Sünnet'in birlikte rivayet ettiği Sekaleyn hadisinde Resûlullah ﷺ ümmetine Allah'ın Kitabı'nı ve Ehl-i Beyt'ini bıraktığını söyler (Müslim 2408; Tirmizî 3788): iki gelenek de dinin yalnız Kur'an'la kurulamayacağında birleşir."
+],
+"en": [
+"\"Indeed, I was given the Book and something like it with it. Indeed, a man with a full belly will recline on his couch and say: 'Keep to this Qur'an; what you find lawful in it, take as lawful, and what you find forbidden in it, take as forbidden'…\" (Abu Dawud 4604; also al-Tirmidhi 2664, Ibn Maja 12).",
+"\"Whoever turns away from my Sunnah is not of me\" (al-Bukhari 5063). In the hadith of the two weighty things, which the Shia and the Sunnis both narrate, the Prophet ﷺ says he leaves his community the Book of God and the people of his house (Muslim 2408; al-Tirmidhi 3788): both traditions agree that the religion cannot stand on the Qur'an alone."
+],
+"ar": [
+"«ألا إني أوتيت الكتاب ومثله معه، ألا يوشك رجل شبعان على أريكته يقول: عليكم بهذا القرآن، فما وجدتم فيه من حلال فأحلوه، وما وجدتم فيه من حرام فحرموه…» (أبو داود 4604؛ وانظر الترمذي 2664، ابن ماجه 12).",
+"«فمن رغب عن سنتي فليس مني» (البخاري 5063). وفي حديث الثقلين الذي يرويه الشيعة وأهل السنة يذكر النبي ﷺ أنه ترك في أمته كتاب الله وأهل بيته (مسلم 2408؛ الترمذي 3788): فالمدرستان متفقتان على أن الدين لا يقوم بالقرآن وحده."
+]
+}
+},
+{
+"heading": {
+"tr": "\"Yalnız Kur'an\" görüşünün savları ve âlimlerin cevapları",
+"en": "The case for \"the Qur'an alone\" and the scholars' answers",
+"ar": "حجج القائلين «بالقرآن وحده» وجواب العلماء"
+},
+"text": {
+"tr": [
+"Sav: \"Kur'an her şeyi açıklar\" (Nahl 16:89). Cevap: Kur'an'ın açıklamasının yollarından biri, Peygamber'e uyulmasını emretmesidir; aynı sûre birkaç âyet önce açıklamayı ona verir (16:44). \"Her şey\" dinin esaslarıdır; namazın rekâtları gibi ayrıntılar Kur'an'da değil sünnettedir.",
+"Sav: \"Hadisler Peygamber'den çok sonra yazıldı.\" Cevap: yazı onun hayatında başladı (bkz. \"Hadislerin yazılması ve toplanması\"); ezber ve isnad ile nakil hiç kesilmedi; büyük kitaplar bu yazılı ve sözlü birikimi derledi, sıfırdan üretmedi.",
+"Sav: \"Uydurma hadisler var.\" Cevap: âlimler uydurmayı bu yüzden ayıkladı; ricâl ve cerh-ta'dîl ilmi, isnad ve sahih-zayıf ayrımı tam da bunun için kuruldu. Sahte paranın varlığı paranın bütünüyle atılmasını değil, ayıklanmasını gerektirir.",
+"Hadislerin derecesi aynı değildir: Kur'an'ın her harfi tevâtürle gelmiştir; hadislerin bir kısmı mütevâtir, çoğu âhâddır ve sahih olanlarla amel edilir. Bunu isnady'deki dereceler ve \"Hadis çeşitleri\" makalesi gösterir."
+],
+"en": [
+"The case: \"The Qur'an explains everything\" (al-Nahl 16:89). The answer: one of the Qur'an's ways of explaining is to command that the Messenger be followed; the same sura, a few verses before, gives the explaining to him (16:44). \"Everything\" is the foundations of the religion; details such as the rak'as of the prayer are in the Sunnah, not the Qur'an.",
+"The case: \"The hadith were written long after the Prophet.\" The answer: writing began in his lifetime (see \"How the hadith were written down and gathered\"); passing on by memory and by isnad never stopped; the great books gathered this written and spoken store, they did not make it from nothing.",
+"The case: \"There are forged hadith.\" The answer: that is why the scholars sifted them; the science of men, of praise and blame, the isnad and the line between sahih and da'if were built for exactly this. Counterfeit coins call for sorting the money, not for throwing all of it away.",
+"The hadith are not of one degree: every letter of the Qur'an came by tawatur; some hadith are mutawatir, most are ahad, and the sahih among them are acted upon. The grades in isnady and the article \"Kinds of hadith\" show this."
+],
+"ar": [
+"الحجة: ﴿تبيانًا لكل شيء﴾ (النحل 89). الجواب: من بيان القرآن أمره باتباع الرسول، والسورة نفسها قبل آيات أسندت البيان إليه (النحل 44). و«كل شيء» أصول الدين، وأما التفاصيل كعدد ركعات الصلاة ففي السنة لا في القرآن.",
+"الحجة: «كُتبت الأحاديث بعد النبي بزمن طويل». الجواب: بدأت الكتابة في حياته (انظر «كتابة الحديث وتدوينه»)، ولم ينقطع النقل بالحفظ والإسناد، وإنما جمعت الكتب الكبرى هذا المخزون المكتوب والمحفوظ ولم تنشئه من العدم.",
+"الحجة: «في الأحاديث موضوعات». الجواب: لذلك ميّزها العلماء، فعلم الرجال والجرح والتعديل والإسناد والتفريق بين الصحيح والضعيف وُضعت لهذا بعينه. ووجود النقد الزائف يدعو إلى تمييز النقود لا إلى رميها كلها.",
+"وليست الأحاديث في درجة واحدة: نُقل القرآن كله بالتواتر حرفًا حرفًا، ومن الحديث متواتر وأكثره آحاد، ويُعمل بالصحيح منه. وتبيّن ذلك درجاتُ الأحاديث في isnady ومقالة «أنواع الحديث»."
+]
+}
+}
+],
+"sources": {
+"tr": "Kur'an-ı Kerîm (sûre:âyet); Buhârî, Müslim, Ebû Dâvûd, Tirmizî, İbn Mâce (yaygın numaralandırma; bu veritabanındaki nüsha farklı numaralayabilir); Şâfiî, er-Risâle; Hatîb el-Bağdâdî, el-Kifâye; İbn Hazm, el-İhkâm; Suyûtî, Miftâhu'l-cenne fi'l-ihticâc bi's-sünne.",
+"en": "The Qur'an (sura:verse); al-Bukhari, Muslim, Abu Dawud, al-Tirmidhi, Ibn Maja (common numbering; this database's edition may number otherwise); al-Shafi'i, al-Risala; al-Khatib al-Baghdadi, al-Kifaya; Ibn Hazm, al-Ihkam; al-Suyuti, Miftah al-Janna fi al-Ihtijaj bi al-Sunna.",
+"ar": "القرآن الكريم (السورة:الآية)؛ البخاري ومسلم وأبو داود والترمذي وابن ماجه (بالترقيم الشائع، وقد يختلف ترقيم النسخة في هذه القاعدة)؛ الشافعي، الرسالة؛ الخطيب البغدادي، الكفاية؛ ابن حزم، الإحكام؛ السيوطي، مفتاح الجنة في الاحتجاج بالسنة."
+}
+},
+{
+"id": "preservation",
+"title": {
+"tr": "Hadisler nasıl korundu: ezber ve yazı yan yana",
+"en": "How the hadith were kept: memory and writing side by side",
+"ar": "كيف حُفظ الحديث: الحفظ والكتابة جنبًا إلى جنب"
+},
+"lead": {
+"tr": "Kur'an gibi hadisler de iki yolla korundu: ezber ve dinlemeyle, bir de yazıyla. İki yol birbirini denetledi: yazılı nüsha hocadan dinlenerek okundu, ezber yazılı nüshayla karşılaştırıldı. Aşağıdaki şema Kur'an'ın ve hadisin korunmasını aynı dönemlerde yan yana gösterir.",
+"en": "Like the Qur'an, the hadith were kept in two ways: by memory and hearing, and by writing. Each way checked the other: a written copy was read out before the teacher, memory was set against the written copy. The diagram below shows the keeping of the Qur'an and of the hadith side by side, period by period.",
+"ar": "حُفظ الحديث كالقرآن بطريقين: بالحفظ والسماع، وبالكتابة. وكان كل طريق رقيبًا على الآخر: تُقرأ النسخة المكتوبة على الشيخ، ويُقابَل المحفوظ بالمكتوب. ويعرض الرسم أدناه حفظ القرآن والحديث جنبًا إلى جنب عبر العصور."
+},
+"sections": [
+{
+"heading": {
+"tr": "Dönem dönem: Kur'an, ezber, yazı",
+"en": "Period by period: the Qur'an, memory, writing",
+"ar": "عصرًا بعد عصر: القرآن والحفظ والكتابة"
+},
+"text": {
+"tr": [
+"Her satır bir dönemdir; sütunlar aynı dönemde Kur'an'ın, hadisin ezberle ve hadisin yazıyla nasıl taşındığını gösterir. Her bilgi kaynağıyla verilmiştir."
+],
+"en": [
+"Each row is a period; the columns show how, in the same period, the Qur'an, the hadith by memory and the hadith by writing were carried. Every item is given with its source."
+],
+"ar": [
+"كل صف عصر، والأعمدة تبيّن كيف حُمل في العصر نفسه القرآنُ، والحديثُ بالحفظ، والحديثُ بالكتابة. وكل معلومة مذكورة بمصدرها."
+]
+},
+"block": "diagram:preservation"
+},
+{
+"heading": {
+"tr": "Ezber: bir ilim olarak hafıza",
+"en": "Memory: memorising as a discipline",
+"ar": "الحفظ: الذاكرة علمًا"
+},
+"text": {
+"tr": [
+"Resûlullah ﷺ \"Benden bir söz işitip onu ezberleyen ve işittiği gibi başkasına ulaştıran kişinin yüzünü Allah ağartsın\" buyurdu (Tirmizî 2656; Ebû Dâvûd 3660). Sahâbe ve tâbiîn hadisi Kur'an gibi ezberleyip tekrar etti; Ebû Hüreyre'nin ezberini sınamak isteyen Mervân'ın bir yıl sonra sorduğu hadisleri harfi harfine aynı söylediği nakledilir (Hâkim, el-Müstedrek).",
+"Hadisçiler bir hadisi dinleme (semâ), hocaya okuma (kıraat/arz), izin (icâzet) ve yazışma (mükâtebe) gibi yolları ayırdı ve senette hangisiyle aldıklarını \"haddesenâ\", \"ahberanâ\", \"kataba ileyye\" gibi kelimelerle belirtti. isnady bu kelimeleri senetlerde tek tek okur."
+],
+"en": [
+"The Prophet ﷺ said \"May God make radiant the face of one who hears a word from me, memorises it and passes it on as he heard it\" (al-Tirmidhi 2656; Abu Dawud 3660). The Companions and the Successors memorised and repeated the hadith as they did the Qur'an; it is related that Marwan, testing Abu Hurayra, asked him a year later the hadith he had dictated and he repeated them letter for letter (al-Hakim, al-Mustadrak).",
+"The scholars of hadith told apart hearing (sama'), reading to the teacher (qira'a/'ard), licence (ijaza) and correspondence (mukataba), and in the chain said which way they took it by words such as \"haddathana\", \"akhbarana\", \"kataba ilayya\". isnady reads these words in the chains one by one."
+],
+"ar": [
+"قال رسول الله ﷺ: «نضّر الله امرأً سمع منا حديثًا فحفظه حتى يبلغه غيره» (الترمذي 2656؛ أبو داود 3660). وحفظ الصحابة والتابعون الحديث كما حفظوا القرآن وتدارسوه؛ ويُروى أن مروان امتحن أبا هريرة فسأله بعد سنة عما أملاه عليه فأعاده حرفًا حرفًا (الحاكم، المستدرك).",
+"وميّز المحدثون طرق التحمل: السماع، والقراءة على الشيخ (العرض)، والإجازة، والمكاتبة، وبيّنوا في الإسناد طريق أخذهم بألفاظ مثل «حدثنا» و«أخبرنا» و«كتب إليّ». ويقرأ isnady هذه الألفاظ في الأسانيد واحدًا واحدًا."
+]
+}
+},
+{
+"heading": {
+"tr": "Yazı: sahifelerden kitaplara",
+"en": "Writing: from sheets to books",
+"ar": "الكتابة: من الصحف إلى الكتب"
+},
+"text": {
+"tr": [
+"Yazı Resûlullah'ın ﷺ hayatında başladı ve hiç durmadı: sahâbîlerin sahifeleri tâbiîlerin derlemelerine, onlar da hicrî ikinci ve üçüncü asrın büyük eserlerine girdi. Hemmâm b. Münebbih'in Ebû Hüreyre'den yazdığı sahifenin el yazması bugün eldedir ve hadisleri Ahmed'in Müsned'inde aynı senetle bulunur; yazının sözlü nakille örtüştüğünün somut bir örneğidir. Ayrıntılar \"Hadislerin yazılması ve toplanması\" ve \"Yazıyla aktarım ve rakamları\" makalelerindedir.",
+"Ezber ile yazı arasındaki denetim iki yönlüydü: yazılı nüshası olan râvi ezberine güvenmeyip kitabından okuduğunda \"kitabından\" diye anıldı; hafızası zayıflayan râvinin kitabı yoksa münekkitler bunu kaydetti. Kur'an'ın da hem hâfızlarla hem mushaflarla korunması aynı ilkeye dayanır; fark, Kur'an'ın her harfinin tevâtürle, hadislerin çoğunun ise tek tek senetlerle gelmesidir."
+],
+"en": [
+"Writing began in the Prophet's ﷺ lifetime and never stopped: the Companions' sheets went into the Successors' collections, and those into the great works of the second and third centuries AH. The manuscript of the sheet Hammam b. Munabbih wrote from Abu Hurayra survives, and its hadith are in Ahmad's Musnad with the same chain: a plain example of writing agreeing with spoken transmission. More is in the articles \"How the hadith were written down and gathered\" and \"Transmission in writing\".",
+"The check between memory and writing went both ways: a narrator who read from his own written copy rather than trusting his memory was said to narrate \"from his book\"; when a narrator's memory failed and he had no book, the critics recorded it. The Qur'an too was kept both by its memorisers and by its copies on the same principle; the difference is that every letter of the Qur'an came by tawatur, while most hadith came by single chains."
+],
+"ar": [
+"بدأت الكتابة في حياة رسول الله ﷺ ولم تنقطع: دخلت صحف الصحابة في مجاميع التابعين، ودخلت هذه في المصنفات الكبرى في القرنين الثاني والثالث. ومخطوطة صحيفة همام بن منبه عن أبي هريرة باقية، وأحاديثها في مسند أحمد بالإسناد نفسه: مثال واضح على توافق المكتوب والمسموع. والتفصيل في مقالتي «كتابة الحديث وتدوينه» و«النقل بالكتابة وأرقامه».",
+"وكانت الرقابة بين الحفظ والكتابة متبادلة: الراوي الذي يحدّث من كتابه لا من حفظه قيل فيه «من كتابه»، والذي ساء حفظه ولا كتاب له سجّل النقاد ذلك عليه. وحُفظ القرآن كذلك بالحفاظ والمصاحف على المبدأ نفسه، والفرق أن القرآن نُقل كله بالتواتر حرفًا حرفًا، وأكثر الحديث نُقل بأسانيد آحاد."
+]
+}
+}
+],
+"sources": {
+"tr": "Buhârî, Müslim (Mukaddime), Ebû Dâvûd, Tirmizî (yaygın numaralandırma); Hâkim, el-Müstedrek; Hatîb el-Bağdâdî, Takyîdü'l-ilm ve el-Kifâye; İbnü's-Salâh, Mukaddime; M. Hamidullah, Sahîfe-i Hemmâm b. Münebbih (1953); M. M. el-A'zamî, Studies in Early Hadith Literature.",
+"en": "al-Bukhari, Muslim (Introduction), Abu Dawud, al-Tirmidhi (common numbering); al-Hakim, al-Mustadrak; al-Khatib al-Baghdadi, Taqyid al-'Ilm and al-Kifaya; Ibn al-Salah, Muqaddima; M. Hamidullah, Sahifa Hammam b. Munabbih (1953); M. M. al-A'zami, Studies in Early Hadith Literature.",
+"ar": "البخاري، مسلم (المقدمة)، أبو داود، الترمذي (بالترقيم الشائع)؛ الحاكم، المستدرك؛ الخطيب البغدادي، تقييد العلم والكفاية؛ ابن الصلاح، المقدمة؛ محمد حميد الله، صحيفة همام بن منبه (1953)؛ محمد مصطفى الأعظمي، دراسات في الحديث النبوي وتاريخ تدوينه."
+}
+},
+{
+"id": "kinds",
+"title": {
+"tr": "Hadis çeşitleri: şemalarla",
+"en": "Kinds of hadith, in diagrams",
+"ar": "أنواع الحديث بالرسوم"
+},
+"lead": {
+"tr": "Hadis âlimleri her rivayeti dört soruyla tartar: kaç kişi naklediyor, senet kesintisiz mi, râviler güvenilir mi, söz kime ulaşıyor. Aşağıdaki şemalar bu soruların cevaplarını ve cevaplara göre konan adları gösterir.",
+"en": "The scholars of hadith weigh every narration by four questions: how many carry it, is the chain unbroken, are the narrators reliable, whose word does it reach. The diagrams below show the answers and the names given by them.",
+"ar": "يزن المحدثون كل رواية بأربعة أسئلة: كم رواها، وهل اتصل سندها، وهل رواتها ثقات، وإلى من تنتهي. وتعرض الرسوم أدناه أجوبة هذه الأسئلة والأسماء المترتبة عليها."
+},
+"sections": [
+{
+"heading": {
+"tr": "Kaç kişi naklediyor",
+"en": "How many carry it",
+"ar": "كم رواه"
+},
+"text": {
+"tr": [
+"Râvi sayısı haberin verdiği bilginin derecesini belirler: mütevâtir kesin bilgi, âhâd ise sahih olduğunda amel edilen güçlü zan verir (İbn Hacer, Nuhbetü'l-fiker)."
+],
+"en": [
+"The number of narrators sets the degree of knowledge a report gives: mutawatir gives certainty, ahad, when sahih, a strong conviction that is acted upon (Ibn Hajar, Nukhbat al-Fikar)."
+],
+"ar": [
+"عدد الرواة يحدد درجة العلم الذي يفيده الخبر: المتواتر يفيد القطع، والآحاد إذا صح يفيد ظنًا راجحًا يُعمل به (ابن حجر، نخبة الفكر)."
+]
+},
+"block": "diagram:by_number"
+},
+{
+"heading": {
+"tr": "Sahih, hasen, zayıf",
+"en": "Sahih, hasan, da'if",
+"ar": "الصحيح والحسن والضعيف"
+},
+"text": {
+"tr": [
+"İbnü's-Salâh'ın tanımıyla sahih hadis beş şartı birden taşır; şartlardan biri eksik kaldığında hadisin adı ve derecesi değişir. Şemayı yukarıdan aşağı izleyin: her şartın yanında, şart yoksa hadisin ne olacağı yazılıdır."
+],
+"en": [
+"By Ibn al-Salah's definition a sahih hadith meets five conditions at once; when one is missing the hadith's name and degree change. Follow the diagram from top to bottom: beside each condition is what the hadith becomes without it."
+],
+"ar": [
+"الحديث الصحيح بتعريف ابن الصلاح ما اجتمعت فيه شروط خمسة، فإذا نقص شرط تغيّر اسمه ودرجته. تتبّع الرسم من أعلى إلى أسفل: بجانب كل شرط ما يصير إليه الحديث إن فُقد."
+]
+},
+"block": "diagram:sahih_gates"
+},
+{
+"heading": {
+"tr": "Senet kesintisiz mi",
+"en": "Is the chain unbroken",
+"ar": "هل اتصل السند"
+},
+"text": {
+"tr": [
+"Senet Resûlullah'tan ﷺ musannife uzanan halkalardır. Bir halka düştüğünde düştüğü yere göre hadis farklı adlar alır; tedlîste ise kopukluk görünmez, râvi işitmiş gibi aktarır. isnady senetleri okurken bu kopuklukları da kaydeder."
+],
+"en": [
+"A chain is the links running from the Prophet ﷺ to the compiler. When a link drops, the hadith takes a different name by where it dropped; in tadlis the break is not seen, the narrator passes it on as if he had heard it. isnady records these breaks as it reads the chains."
+],
+"ar": [
+"الإسناد حلقات تمتد من النبي ﷺ إلى المصنف، فإذا سقطت حلقة تسمّى الحديث باسم بحسب موضع السقط؛ وفي التدليس يخفى السقط ويروي الراوي موهمًا السماع. ويسجّل isnady هذا السقط وهو يقرأ الأسانيد."
+]
+},
+"block": "diagram:breaks"
+},
+{
+"heading": {
+"tr": "Söz kime ulaşıyor",
+"en": "Whose word it reaches",
+"ar": "إلى من ينتهي"
+},
+"text": {
+"tr": [
+"Senedin sonunda söz Resûlullah'a ﷺ, bir sahâbîye ya da bir tâbiîye ait olabilir; yalnız birincisi hadis-i şerif anlamında Peygamber sözüdür, diğerleri onu anlamaya yardım eden rivayetlerdir."
+],
+"en": [
+"At the end of the chain the word may belong to the Prophet ﷺ, to a Companion or to a Successor; only the first is the Prophet's word in the full sense, the others are narrations that help to understand it."
+],
+"ar": [
+"قد ينتهي الإسناد إلى النبي ﷺ أو إلى صحابي أو إلى تابعي؛ والأول وحده كلام النبي، والآخران آثار تعين على فهمه."
+]
+},
+"block": "diagram:by_whom"
+}
+],
+"sources": {
+"tr": "İbnü's-Salâh, Mukaddime; İbn Hacer, Nuhbetü'l-fiker ve Nüzhetü'n-nazar; Suyûtî, Tedrîbü'r-râvî; Buhârî, Müslim (yaygın numaralandırma).",
+"en": "Ibn al-Salah, Muqaddima; Ibn Hajar, Nukhbat al-Fikar and Nuzhat al-Nazar; al-Suyuti, Tadrib al-Rawi; al-Bukhari, Muslim (common numbering).",
+"ar": "ابن الصلاح، المقدمة؛ ابن حجر، نخبة الفكر ونزهة النظر؛ السيوطي، تدريب الراوي؛ البخاري ومسلم (بالترقيم الشائع)."
+}
+},
 {
 "id": "tadwin",
 "title": {
@@ -2723,7 +3065,693 @@
 "ar": "هذه القاعدة: الكتب المستوردة، وتقريب التهذيب لابن حجر (رواة أهل السنة)، ورجال النجاشي (رواة الشيعة)، وأحكام المحكّمين الواردة مع الكتب."
 }
 }
+],
+"diagrams": {
+"sunnah_explains": {
+"kind": "tree",
+"title": {
+"tr": "Kur'an emreder, sünnet nasıl yapılacağını gösterir",
+"en": "The Qur'an commands, the Sunnah shows how",
+"ar": "القرآن يأمر والسنة تبيّن الكيفية"
+},
+"root": {
+"label": {
+"tr": "Kur'an: \"Namazı kılın, zekâtı verin\" (Bakara 2:43) · \"Oruç size farz kılındı\" (2:183) · \"Haccetmek … Allah'ın insanlar üzerindeki hakkıdır\" (Âl-i İmrân 3:97)",
+"en": "The Qur'an: \"Establish the prayer and give the zakat\" (al-Baqara 2:43) · \"Fasting is prescribed for you\" (2:183) · \"Pilgrimage to the House is a duty owed to God\" (Al 'Imran 3:97)",
+"ar": "القرآن: ﴿وأقيموا الصلاة وآتوا الزكاة﴾ (البقرة 43) · ﴿كُتب عليكم الصيام﴾ (البقرة 183) · ﴿ولله على الناس حج البيت﴾ (آل عمران 97)"
+},
+"children": [
+{
+"label": {
+"tr": "Namaz",
+"en": "Prayer",
+"ar": "الصلاة"
+},
+"note": {
+"tr": "Beş vakit ve vakitleri, rekât sayıları, kıyam-rükû-secde sırası, okunacaklar — \"Beni nasıl namaz kılarken gördüyseniz öyle kılın\" (Buhârî 631)",
+"en": "The five prayers and their times, the number of rak'as, the order of standing, bowing and prostration, what is recited — \"Pray as you have seen me pray\" (al-Bukhari 631)",
+"ar": "الصلوات الخمس وأوقاتها، وعدد الركعات، وترتيب القيام والركوع والسجود، وما يُقرأ فيها — «صلوا كما رأيتموني أصلي» (البخاري 631)"
+}
+},
+{
+"label": {
+"tr": "Zekât",
+"en": "Zakat",
+"ar": "الزكاة"
+},
+"note": {
+"tr": "Hangi mallardan, nisab, oran (kırkta bir), develerin ve koyunların sayıları — Hz. Ebû Bekir'in Enes'e yazdığı talimat (Buhârî 1454)",
+"en": "Which wealth, the threshold (nisab), the rate (one in forty), the counts for camels and sheep — the written schedule Abu Bakr gave to Anas (al-Bukhari 1454)",
+"ar": "الأموال التي تجب فيها، والنصاب، والمقدار (ربع العشر)، وفرائض الإبل والغنم — كتاب أبي بكر لأنس (البخاري 1454)"
+}
+},
+{
+"label": {
+"tr": "Oruç",
+"en": "Fasting",
+"ar": "الصيام"
+},
+"note": {
+"tr": "Ne zaman başlayıp biter, neyle bozulur, kaza ve keffâret — Ramazan'da orucunu bozanın keffâreti (Buhârî 1936)",
+"en": "When it begins and ends, what breaks it, making up and expiation — the expiation of the man who broke his fast in Ramadan (al-Bukhari 1936)",
+"ar": "متى يبدأ وينتهي، وما يفسده، والقضاء والكفارة — كفارة من أفطر في رمضان (البخاري 1936)"
+}
+},
+{
+"label": {
+"tr": "Hac",
+"en": "Pilgrimage",
+"ar": "الحج"
+},
+"note": {
+"tr": "İhram, tavafın ve sa'yin sayısı, Arafat, Müzdelife, şeytan taşlama — \"Hac menâsikinizi benden alın\" (Müslim 1297)",
+"en": "Ihram, the number of circuits and runs, 'Arafa, Muzdalifa, the stoning — \"Take your rites from me\" (Muslim 1297)",
+"ar": "الإحرام، وعدد أشواط الطواف والسعي، وعرفة ومزدلفة ورمي الجمار — «لتأخذوا مناسككم» (مسلم 1297)"
+}
+}
 ]
+}
+},
+"authority": {
+"kind": "flow",
+"title": {
+"tr": "Din bize nasıl ulaştı",
+"en": "How the religion reached us",
+"ar": "كيف وصل إلينا الدين"
+},
+"steps": [
+{
+"label": {
+"tr": "Allah",
+"en": "God",
+"ar": "الله"
+},
+"note": {
+"tr": "Kur'an'ı indirdi ve Peygamber'ine uyulmasını emretti (Nisâ 4:59, 4:80; Haşr 59:7)",
+"en": "sent down the Qur'an and commanded that His Messenger be obeyed (al-Nisa' 4:59, 4:80; al-Hashr 59:7)",
+"ar": "أنزل القرآن وأمر بطاعة رسوله (النساء 59، 80؛ الحشر 7)"
+}
+},
+{
+"label": {
+"tr": "Resûlullah ﷺ",
+"en": "The Prophet ﷺ",
+"ar": "رسول الله ﷺ"
+},
+"note": {
+"tr": "Kur'an'ı tebliğ etti, yazdırdı ve açıkladı: \"İnsanlara indirileni açıklayasın diye\" (Nahl 16:44)",
+"en": "conveyed the Qur'an, had it written down and explained it: \"that you may make clear to people what was sent down to them\" (al-Nahl 16:44)",
+"ar": "بلّغ القرآن وأمر بكتابته وبيّنه: ﴿لتبين للناس ما نُزّل إليهم﴾ (النحل 44)"
+}
+},
+{
+"label": {
+"tr": "Sahâbe",
+"en": "The Companions",
+"ar": "الصحابة"
+},
+"note": {
+"tr": "Kur'an'ı da sünneti de aynı kişiden gördü, işitti; ezberledi ve yazdı",
+"en": "saw and heard both the Qur'an and the Sunnah from the same man; memorised and wrote",
+"ar": "تلقّوا القرآن والسنة من شخص واحد، فحفظوا وكتبوا"
+}
+},
+{
+"label": {
+"tr": "Nesilden nesile, isnad ile",
+"en": "Generation to generation, by isnad",
+"ar": "جيلًا بعد جيل بالإسناد"
+},
+"note": {
+"tr": "Her râvi kimden aldığını söyler; ricâl âlimleri her birini tartar",
+"en": "each narrator names whom he took it from; the scholars of men weigh each one",
+"ar": "يسمّي كل راوٍ من أخذ عنه، ويزن علماء الرجال كل واحد منهم"
+}
+},
+{
+"label": {
+"tr": "Bugünkü kitaplar",
+"en": "The books we hold",
+"ar": "الكتب التي بين أيدينا"
+},
+"note": {
+"tr": "Mushaf ve hadis kitapları — isnady'deki senetler bu zincirin kaydıdır",
+"en": "the Mushaf and the hadith books — the chains in isnady are the record of this line",
+"ar": "المصحف وكتب الحديث — والأسانيد في isnady سجلّ هذه السلسلة"
+}
+}
+]
+},
+"preservation": {
+"kind": "lanes",
+"title": {
+"tr": "Ezber ve yazı yan yana: Kur'an ve hadis nasıl korundu",
+"en": "Memory and writing side by side: how the Qur'an and the hadith were kept",
+"ar": "الحفظ والكتابة جنبًا إلى جنب: كيف حُفظ القرآن والحديث"
+},
+"lanes": [
+{
+"key": "quran",
+"name": {
+"tr": "Kur'an",
+"en": "The Qur'an",
+"ar": "القرآن"
+}
+},
+{
+"key": "oral",
+"name": {
+"tr": "Hadis — ezber ve dinleme",
+"en": "Hadith — memory and hearing",
+"ar": "الحديث — الحفظ والسماع"
+}
+},
+{
+"key": "written",
+"name": {
+"tr": "Hadis — yazı",
+"en": "Hadith — writing",
+"ar": "الحديث — الكتابة"
+}
+}
+],
+"rows": [
+{
+"when": {
+"tr": "h. 1–11 · Resûlullah ﷺ",
+"en": "1–11 AH · the Prophet ﷺ",
+"ar": "1–11 هـ · عهد النبي ﷺ"
+},
+"cells": {
+"quran": {
+"tr": "Vahiy kâtipleri (Zeyd b. Sâbit) yazar, sahâbe ezberler; Cebrâil ile her Ramazan karşılıklı okuma (Buhârî 4998)",
+"en": "the scribes of revelation (Zayd b. Thabit) write, the Companions memorise; read through with Gabriel every Ramadan (al-Bukhari 4998)",
+"ar": "كتّاب الوحي (زيد بن ثابت) يكتبون والصحابة يحفظون؛ معارضة جبريل كل رمضان (البخاري 4998)"
+},
+"oral": {
+"tr": "Mescidin halkaları; \"Burada bulunan bulunmayana tebliğ etsin\" (Buhârî 67)",
+"en": "the circles of the mosque; \"Let the one present convey it to the one absent\" (al-Bukhari 67)",
+"ar": "حلق المسجد؛ «ليبلّغ الشاهد الغائب» (البخاري 67)"
+},
+"written": {
+"tr": "Abdullah b. Amr'ın Sahîfe-i Sâdıka'sı (\"Yaz!\" Ebû Dâvûd 3646), Hz. Ali'nin sahifesi (Buhârî 111), \"Ebû Şâh'a yazın\" (Buhârî 2434), hükümdarlara mektuplar",
+"en": "'Abd Allah b. 'Amr's al-Sahifa al-Sadiqa (\"Write!\" Abu Dawud 3646), 'Ali's sheet (al-Bukhari 111), \"Write it for Abu Shah\" (al-Bukhari 2434), the letters to the rulers",
+"ar": "الصحيفة الصادقة لعبد الله بن عمرو («اكتب» أبو داود 3646)، وصحيفة علي (البخاري 111)، و«اكتبوا لأبي شاه» (البخاري 2434)، والكتب إلى الملوك"
+}
+}
+},
+{
+"when": {
+"tr": "h. 11–40 · Sahâbe",
+"en": "11–40 AH · the Companions",
+"ar": "11–40 هـ · الصحابة"
+},
+"cells": {
+"quran": {
+"tr": "Hz. Ebû Bekir mushafı bir araya getirtir (Buhârî 4986); Hz. Osman nüshaları çoğaltıp şehirlere gönderir (Buhârî 4987)",
+"en": "Abu Bakr has the Qur'an gathered into one copy (al-Bukhari 4986); 'Uthman has copies made and sent to the cities (al-Bukhari 4987)",
+"ar": "جمع أبو بكر القرآن (البخاري 4986)، ونسخ عثمان المصاحف وأرسلها إلى الأمصار (البخاري 4987)"
+},
+"oral": {
+"tr": "Tek bir hadis için yolculuk (rıhle): Câbir b. Abdullah bir aylık yoldan Abdullah b. Üneys'e (Buhârî, İlim 19)",
+"en": "travelling for a single hadith (rihla): Jabir b. 'Abd Allah rode a month to 'Abd Allah b. Unays (al-Bukhari, 'Ilm 19)",
+"ar": "الرحلة في الحديث الواحد: رحل جابر بن عبد الله شهرًا إلى عبد الله بن أنيس (البخاري، العلم 19)"
+},
+"written": {
+"tr": "Zekât talimatı Hz. Ebû Bekir'den Enes'e yazılı (Buhârî 1454); Semüre b. Cündeb'in ve diğer sahâbîlerin sahifeleri",
+"en": "the zakat schedule given in writing by Abu Bakr to Anas (al-Bukhari 1454); the sheets of Samura b. Jundab and other Companions",
+"ar": "كتاب الصدقة من أبي بكر لأنس (البخاري 1454)؛ وصحف سمرة بن جندب وغيره من الصحابة"
+}
+}
+},
+{
+"when": {
+"tr": "h. 40–100 · Tâbiîn",
+"en": "40–100 AH · the Successors",
+"ar": "40–100 هـ · التابعون"
+},
+"cells": {
+"quran": {
+"tr": "Mushafların harekelenmesi ve noktalanması; kıraat imamları",
+"en": "the copies given vowel signs and dots; the imams of recitation",
+"ar": "شكل المصاحف ونقطها؛ أئمة القراءة"
+},
+"oral": {
+"tr": "İsnad sorulur: \"Râvilerinizi bize adlandırın\" (İbn Sîrîn, Müslim, Mukaddime)",
+"en": "the chain is asked for: \"Name your men to us\" (Ibn Sirin, Muslim, Introduction)",
+"ar": "السؤال عن الإسناد: «سمّوا لنا رجالكم» (ابن سيرين، مقدمة مسلم)"
+},
+"written": {
+"tr": "Hemmâm b. Münebbih'in Ebû Hüreyre'den yazdığı sahife (138 hadis; nüshası bugün elde)",
+"en": "the sheet Hammam b. Munabbih wrote from Abu Hurayra (138 hadith; its manuscript survives)",
+"ar": "صحيفة همام بن منبه عن أبي هريرة (138 حديثًا؛ ومخطوطتها باقية)"
+}
+}
+},
+{
+"when": {
+"tr": "h. 99–150 · Resmî tedvin",
+"en": "99–150 AH · gathering by order",
+"ar": "99–150 هـ · التدوين الرسمي"
+},
+"cells": {
+"quran": {
+"tr": "Mushaf tektir; ezber ve okutma zinciri (icâzet) sürer",
+"en": "the Mushaf is one; the chain of memorising and teaching (ijaza) goes on",
+"ar": "المصحف واحد؛ وسلسلة الحفظ والإقراء (الإجازة) مستمرة"
+},
+"oral": {
+"tr": "Semâ (hocadan dinleme) ve kıraat/arz (hocaya okuma) usulleri yerleşir",
+"en": "the ways of hearing from the teacher (sama') and reading to him ('ard) take shape",
+"ar": "استقرار طرق التحمل: السماع من الشيخ والقراءة عليه (العرض)"
+},
+"written": {
+"tr": "Ömer b. Abdülazîz'in emri: \"Resûlullah'ın hadisini araştır ve yaz; ilmin yok olmasından korkuyorum\" (Buhârî, İlim 34); Zührî'nin (ö. 124) toplaması",
+"en": "'Umar b. 'Abd al-'Aziz's order: \"Look for the hadith of the Messenger of God and write it down, for I fear the loss of knowledge\" (al-Bukhari, 'Ilm 34); al-Zuhri's gathering (d. 124)",
+"ar": "أمر عمر بن عبد العزيز: «انظر ما كان من حديث رسول الله فاكتبه فإني خفت دروس العلم» (البخاري، العلم 34)؛ وتدوين الزهري (ت 124)"
+}
+}
+},
+{
+"when": {
+"tr": "h. 150–330 · Büyük eserler",
+"en": "150–330 AH · the great works",
+"ar": "150–330 هـ · المصنفات الكبرى"
+},
+"cells": {
+"quran": {
+"tr": "Kıraatler ilmi kitaplaşır (İbn Mücâhid, ö. 324)",
+"en": "the science of the readings is set down in books (Ibn Mujahid, d. 324)",
+"ar": "تدوين علم القراءات (ابن مجاهد، ت 324)"
+},
+"oral": {
+"tr": "Ricâl ve cerh-ta'dîl: her râvinin doğruluğu ve hafızası tartılır",
+"en": "the science of men and of praise and blame: each narrator's honesty and memory weighed",
+"ar": "علم الرجال والجرح والتعديل: وزن عدالة كل راوٍ وضبطه"
+},
+"written": {
+"tr": "Muvatta (Mâlik, ö. 179), Musannef'ler, Müsned (Ahmed, ö. 241), Buhârî (ö. 256), Müslim (ö. 261), Sünenler; Şîa'da dört yüz asıl (usûl) ve Kâfî (Küleynî, ö. 329)",
+"en": "the Muwatta' (Malik, d. 179), the Musannafs, the Musnad (Ahmad, d. 241), al-Bukhari (d. 256), Muslim (d. 261), the Sunans; for the Shia the four hundred usul and al-Kafi (al-Kulayni, d. 329)",
+"ar": "الموطأ (مالك، ت 179)، والمصنفات، والمسند (أحمد، ت 241)، والبخاري (ت 256)، ومسلم (ت 261)، والسنن؛ وعند الشيعة الأصول الأربعمئة والكافي (الكليني، ت 329)"
+}
+}
+},
+{
+"when": {
+"tr": "Sonrası · bugüne",
+"en": "After · to our day",
+"ar": "ما بعد ذلك · إلى يومنا"
+},
+"cells": {
+"quran": {
+"tr": "Hâfızlar ve icâzet zincirleri Resûlullah'a ﷺ kadar",
+"en": "the memorisers and their chains of ijaza back to the Prophet ﷺ",
+"ar": "الحفاظ وأسانيد الإجازة إلى النبي ﷺ"
+},
+"oral": {
+"tr": "Okutma ve dinleme kayıtları (semâ kayıtları) nüshaların kenarında",
+"en": "records of reading and hearing (sama' notes) in the margins of the copies",
+"ar": "طباق السماع على هوامش النسخ"
+},
+"written": {
+"tr": "Şerhler, el yazmaları, matbu baskılar ve bugün dijital veritabanları (isnady)",
+"en": "commentaries, manuscripts, printed editions and today digital databases (isnady)",
+"ar": "الشروح والمخطوطات والمطبوعات واليوم قواعد البيانات الرقمية (isnady)"
+}
+}
+}
+]
+},
+"by_number": {
+"kind": "tree",
+"title": {
+"tr": "Râvi sayısına göre",
+"en": "By the number of narrators",
+"ar": "باعتبار عدد الرواة"
+},
+"root": {
+"label": {
+"tr": "Haber (hadis)",
+"en": "Report (hadith)",
+"ar": "الخبر"
+},
+"children": [
+{
+"label": {
+"tr": "Mütevâtir",
+"en": "Mutawatir",
+"ar": "المتواتر"
+},
+"note": {
+"tr": "Her tabakada yalanda birleşmeleri imkânsız sayıda râvi; kesin bilgi verir. Lafzî (\"Kim bana bilerek yalan isnad ederse…\", Buhârî 110) ve mânevî (duada elleri kaldırmak)",
+"en": "in every generation so many narrators that their agreeing on a lie is inconceivable; gives certain knowledge. In wording (\"Whoever lies about me deliberately…\", al-Bukhari 110) or in meaning (raising the hands in supplication)",
+"ar": "رواه في كل طبقة جمع تحيل العادة تواطؤهم على الكذب؛ يفيد العلم القطعي. لفظي («من كذب علي متعمدًا…» البخاري 110) ومعنوي (رفع اليدين في الدعاء)"
+}
+},
+{
+"label": {
+"tr": "Âhâd",
+"en": "Ahad",
+"ar": "الآحاد"
+},
+"note": {
+"tr": "Mütevâtir sayısına ulaşmayan; sahih ise amel edilir",
+"en": "short of mutawatir; acted upon when sahih",
+"ar": "ما لم يبلغ حد التواتر؛ يُعمل به إذا صح"
+},
+"children": [
+{
+"label": {
+"tr": "Meşhur",
+"en": "Mashhur",
+"ar": "المشهور"
+},
+"note": {
+"tr": "Her tabakada en az üç râvi",
+"en": "at least three narrators in every generation",
+"ar": "ثلاثة فأكثر في كل طبقة"
+}
+},
+{
+"label": {
+"tr": "Azîz",
+"en": "'Aziz",
+"ar": "العزيز"
+},
+"note": {
+"tr": "Bir tabakada iki râvi — \"Sizden biri beni … daha çok sevmedikçe iman etmiş olmaz\" (Buhârî 15, Müslim 44)",
+"en": "two narrators in some generation — \"None of you believes until I am dearer to him…\" (al-Bukhari 15, Muslim 44)",
+"ar": "اثنان في طبقة ما — «لا يؤمن أحدكم حتى أكون أحب إليه…» (البخاري 15، مسلم 44)"
+}
+},
+{
+"label": {
+"tr": "Garîb",
+"en": "Gharib",
+"ar": "الغريب"
+},
+"note": {
+"tr": "Bir tabakada tek râvi — \"Ameller niyetlere göredir\" (Buhârî 1) ilk tabakalarda garîb, sonra meşhurdur",
+"en": "a single narrator in some generation — \"Deeds are by intentions\" (al-Bukhari 1) is gharib in its first generations, then mashhur",
+"ar": "راوٍ واحد في طبقة ما — «إنما الأعمال بالنيات» (البخاري 1) غريب في طبقاته الأولى ثم مشهور"
+}
+}
+]
+}
+]
+}
+},
+"sahih_gates": {
+"kind": "flow",
+"title": {
+"tr": "Bir hadis ne zaman sahih olur: beş şart",
+"en": "When a hadith is sahih: the five conditions",
+"ar": "متى يكون الحديث صحيحًا: الشروط الخمسة"
+},
+"steps": [
+{
+"label": {
+"tr": "İttisâl — senet kesintisiz",
+"en": "Ittisal — an unbroken chain",
+"ar": "اتصال السند"
+},
+"note": {
+"tr": "Her râvi hadisi bir öncekinden bizzat almış",
+"en": "each narrator took it from the one before him himself",
+"ar": "أخذه كل راوٍ عمن فوقه"
+},
+"fail": {
+"tr": "Yoksa: mürsel, munkatı, mu'dal, muallak → zayıf",
+"en": "otherwise: mursal, munqati', mu'dal, mu'allaq → da'if",
+"ar": "وإلا: مرسل أو منقطع أو معضل أو معلق ← ضعيف"
+}
+},
+{
+"label": {
+"tr": "Adâlet — râviler dürüst",
+"en": "'Adala — honest narrators",
+"ar": "عدالة الرواة"
+},
+"note": {
+"tr": "Dindar, yalanla ve fıskla tanınmamış",
+"en": "upright, not known for lying or wrongdoing",
+"ar": "مسلم عاقل سالم من الفسق وخوارم المروءة"
+},
+"fail": {
+"tr": "Yoksa: yalancı râvi → mevzû ya da çok zayıf",
+"en": "otherwise: a liar → mawdu' (forged) or very weak",
+"ar": "وإلا: راوٍ كذاب ← موضوع أو ضعيف جدًا"
+}
+},
+{
+"label": {
+"tr": "Zabt — hafıza tam",
+"en": "Dabt — sound memory",
+"ar": "ضبط الرواة"
+},
+"note": {
+"tr": "Ezberden ya da kitabından eksiksiz aktarır",
+"en": "passes it on whole, from memory or from his book",
+"ar": "يؤديه كما سمعه حفظًا أو كتابًا"
+},
+"fail": {
+"tr": "Hafiften eksikse → hasen; çok hatalıysa → zayıf",
+"en": "slightly short → hasan; often wrong → da'if",
+"ar": "إن خفّ ضبطه ← حسن، وإن كثر خطؤه ← ضعيف"
+}
+},
+{
+"label": {
+"tr": "Şâz değil",
+"en": "Not shadhdh",
+"ar": "عدم الشذوذ"
+},
+"note": {
+"tr": "Güvenilir râvi kendinden daha güvenilirlere aykırı değil",
+"en": "a reliable narrator does not go against more reliable ones",
+"ar": "لا يخالف الثقة من هو أوثق منه"
+},
+"fail": {
+"tr": "Yoksa → şâz",
+"en": "otherwise → shadhdh",
+"ar": "وإلا ← شاذ"
+}
+},
+{
+"label": {
+"tr": "İllet yok",
+"en": "No hidden defect ('illa)",
+"ar": "عدم العلة"
+},
+"note": {
+"tr": "Görünüşte sağlam senette gizli kusur bulunmamış",
+"en": "no hidden flaw found in a chain that looks sound",
+"ar": "سلامته من علة خفية قادحة"
+},
+"fail": {
+"tr": "Yoksa → muallel",
+"en": "otherwise → mu'allal",
+"ar": "وإلا ← معلّ"
+}
+}
+],
+"end": {
+"tr": "SAHİH",
+"en": "SAHIH",
+"ar": "صحيح"
+}
+},
+"by_whom": {
+"kind": "tree",
+"title": {
+"tr": "Söz kime ulaşıyor",
+"en": "Whose word it reaches",
+"ar": "باعتبار من يُضاف إليه"
+},
+"root": {
+"label": {
+"tr": "Rivayet",
+"en": "A narration",
+"ar": "الرواية"
+},
+"children": [
+{
+"label": {
+"tr": "Merfû",
+"en": "Marfu'",
+"ar": "المرفوع"
+},
+"note": {
+"tr": "Resûlullah'ın ﷺ sözü, fiili ya da onayı",
+"en": "the Prophet's ﷺ word, deed or approval",
+"ar": "ما أضيف إلى النبي ﷺ من قول أو فعل أو تقرير"
+}
+},
+{
+"label": {
+"tr": "Mevkûf",
+"en": "Mawquf",
+"ar": "الموقوف"
+},
+"note": {
+"tr": "Bir sahâbînin sözü ya da fiili",
+"en": "a Companion's word or deed",
+"ar": "ما أضيف إلى الصحابي"
+}
+},
+{
+"label": {
+"tr": "Maktû",
+"en": "Maqtu'",
+"ar": "المقطوع"
+},
+"note": {
+"tr": "Bir tâbiînin sözü ya da fiili",
+"en": "a Successor's word or deed",
+"ar": "ما أضيف إلى التابعي"
+}
+}
+]
+}
+},
+"breaks": {
+"kind": "chains",
+"title": {
+"tr": "Senette kopukluk nerede",
+"en": "Where the chain is broken",
+"ar": "أين يقع السقط في الإسناد"
+},
+"nodes": [
+{
+"tr": "Resûlullah ﷺ",
+"en": "The Prophet ﷺ",
+"ar": "النبي ﷺ"
+},
+{
+"tr": "Sahâbî",
+"en": "Companion",
+"ar": "صحابي"
+},
+{
+"tr": "Tâbiî",
+"en": "Successor",
+"ar": "تابعي"
+},
+{
+"tr": "Tebeu't-tâbiîn",
+"en": "Next generation",
+"ar": "تابع التابعي"
+},
+{
+"tr": "Şeyh",
+"en": "Teacher",
+"ar": "شيخ"
+},
+{
+"tr": "Musannif",
+"en": "Compiler",
+"ar": "المصنف"
+}
+],
+"rows": [
+{
+"label": {
+"tr": "Muttasıl",
+"en": "Muttasil",
+"ar": "المتصل"
+},
+"gaps": [],
+"hidden": [],
+"note": {
+"tr": "Hiçbir halka düşmemiş",
+"en": "no link dropped",
+"ar": "لم يسقط منه أحد"
+}
+},
+{
+"label": {
+"tr": "Muallak",
+"en": "Mu'allaq",
+"ar": "المعلّق"
+},
+"gaps": [
+4
+],
+"hidden": [],
+"note": {
+"tr": "Musannifin tarafında baştan bir ya da daha fazla râvi düşmüş (Buhârî'nin ta'lîkleri)",
+"en": "one or more narrators dropped at the compiler's end (al-Bukhari's ta'liqs)",
+"ar": "ما حُذف من مبدأ إسناده واحد فأكثر (تعليقات البخاري)"
+}
+},
+{
+"label": {
+"tr": "Mürsel",
+"en": "Mursal",
+"ar": "المرسل"
+},
+"gaps": [
+1
+],
+"hidden": [],
+"note": {
+"tr": "Tâbiî \"Resûlullah dedi\" der; sahâbî anılmamış",
+"en": "a Successor says \"The Prophet said\"; the Companion is not named",
+"ar": "قول التابعي: قال رسول الله ﷺ، دون ذكر الصحابي"
+}
+},
+{
+"label": {
+"tr": "Munkatı",
+"en": "Munqati'",
+"ar": "المنقطع"
+},
+"gaps": [
+3
+],
+"hidden": [],
+"note": {
+"tr": "Ortada bir yerde bir râvi düşmüş",
+"en": "one narrator dropped somewhere in the middle",
+"ar": "ما سقط من أثناء إسناده راوٍ واحد"
+}
+},
+{
+"label": {
+"tr": "Mu'dal",
+"en": "Mu'dal",
+"ar": "المعضل"
+},
+"gaps": [
+2,
+3
+],
+"hidden": [],
+"note": {
+"tr": "Art arda iki ya da daha fazla râvi düşmüş",
+"en": "two or more narrators dropped in a row",
+"ar": "ما سقط من إسناده اثنان فأكثر على التوالي"
+}
+},
+{
+"label": {
+"tr": "Müdelles",
+"en": "Mudallas",
+"ar": "المدلّس"
+},
+"gaps": [],
+"hidden": [
+3
+],
+"note": {
+"tr": "Râvi işitmediğini \"an (…den)\" diyerek işitmiş gibi aktarır; kopukluk gizlidir",
+"en": "a narrator passes on what he did not hear with \"from\", as if he had heard it; the break is hidden",
+"ar": "أن يروي الراوي عمن لقيه ما لم يسمعه منه بلفظ «عن» موهمًا السماع؛ والسقط خفي"
+}
+}
+]
+}
+}
 },
 "writing_forms": [
 [

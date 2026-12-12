@@ -228,6 +228,7 @@ fn page() -> Result<Value, String> {
                  "url": repo.url, "builtin": repo.builtin, "default": repo.default, "how": how, "how_error": how_error},
         "repos": repos::all_repositories().iter().map(|r| json!({"id": r.id, "name": r.name, "builtin": r.builtin})).collect::<Vec<_>>(),
         "default_id": sources::tables().default_id,
+        "fetch": sources::packs::mode(),
         "entries": cards, "entries_error": entries_error,
         "updates": updates.iter().map(|u| why_of(u, &lang)).collect::<Vec<_>>(),
         "languages": languages, "mine": mine,

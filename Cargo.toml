@@ -5,10 +5,10 @@ members = ["crates/isnady-core", "crates/isnady-cli", "crates/isnady-gui"]
 # One version for the whole workspace, always the same number as the Python isnady (Bayram, 2026-11-03:
 # "sürüm numaraları birebir aynı olsun"). tools/bump_version.py writes it.
 [workspace.package]
-version = "0.8.11"
+version = "0.8.13"
 edition = "2021"
 license = "MIT"
-authors = ["Bayram Kotan"]
+authors = ["Kotan Tech"]
 repository = "https://github.com/bayramkotan/isnady-rs"
 homepage = "https://github.com/bayramkotan/isnady"
 rust-version = "1.75"
@@ -33,7 +33,7 @@ rustybuzz = "0.20"
 unicode-bidi = "0.3"
 flate2 = "1"
 # the core, with the same version as the workspace (tools/bump_version.py writes both): crates.io needs the version
-isnady-core = { path = "crates/isnady-core", version = "=0.8.11" }
+isnady-core = { path = "crates/isnady-core", version = "=0.8.13" }
 
 [profile.release]
 lto = true

@@ -74,6 +74,16 @@ function srcRepoCard(d) {
     <div class="src-bar">${srcButton(t("Refresh"), "refresh")}${srcButton(t("A folder on this computer…"), "folder-repo")}${srcButton(t("Add a repository…"), "add-repo")}${srcButton(t("Remove from list"), "remove-repo", { allowed: !r.builtin })}${srcButton(t("Use the default"), "default-repo", { allowed: !r.default })}</div></div>`;
 }
 
+// How the books come (0.8.13; gui/sources_page.py _fetch_card): prepared packs, or the raw files read here
+function srcFetchCard(d) {
+  const ways = [
+    ["packs", t("Prepared packs (fast)"), t("Each book comes prepared by isnady-data: its chains read, its narrators identified. This computer only adds it — seconds, not minutes. Other repositories and your own files are still read here.")],
+    ["raw", t("Raw books, read on this computer"), t("Each book is read on this computer: its chains split and its narrators identified here. Slower; the same result.")],
+  ];
+  return `<div class="ncard pf-card"><div class="ncard-title">${esc(t("How the books come"))}</div>
+    ${ways.map(([v, label, note]) => `<label class="src-way"><input type="radio" name="src-fetch" value="${v}"${d.fetch === v ? " checked" : ""}${SRC.busy ? " disabled" : ""}> <b>${esc(label)}</b><div class="caption">${esc(note)}</div></label>`).join("")}</div>`;
+}
+
 function srcLanguagesCard(d) {
   const rows = d.languages.map((r) => `<b>${esc(t(r.label))}</b><span class="caption">${esc(t("in {have} of the {offered} books that have it", { have: r.imported, offered: r.offered }))}</span>
     ${srcButton(t("Add to every book"), "add-language", { allowed: r.imported < r.offered, args: { code: r.code, label: r.label } })}
@@ -164,6 +174,7 @@ function srcDraw() {
   const entries = d.entries;
   let html = `<div class="lead">${esc(t("isnady reads every book from a REPOSITORY: its own by default (isnady-data). Its books stand in one folder per kind — the Qur'an, hadith, written sources, sira, tabaqat, rijal — and in each the Sunni road and the Shia road have their own. This page shows them the same way: choose a kind, then a road. Every book has the same buttons and its languages. The same from the command line: iy repo, iy catalog."))}</div>`;
   html += srcRepoCard(d);
+  html += srcFetchCard(d);
   if (SRC.busy) html += `<div class="src-progress"><i></i></div>`;
   const status = SRC.status || (d.entries_error ? t("The repository cannot be read: {exc}", { exc: d.entries_error }) : "");
   html += `<div class="caption" id="src-status">${esc(status)}</div>`;
@@ -203,6 +214,9 @@ function srcDraw() {
   page.innerHTML = html;
   const sel = $("src-repo");
   if (sel) sel.onchange = () => srcAct("use-repo", { id: sel.value });
+  for (const r of page.querySelectorAll('input[name="src-fetch"]')) {
+    r.onchange = async () => { await invoke("set_setting", { key: "sources.fetch", value: r.value }); SRC.data.fetch = r.value; };
+  }
   page.onclick = (ev) => {
     const link = ev.target.closest("[data-link]");
     if (link) { ev.preventDefault(); invoke("open_url", { url: link.dataset.link }); return; }

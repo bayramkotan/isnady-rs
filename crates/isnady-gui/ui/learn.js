@@ -273,7 +273,10 @@ async function showArticle(id) {
   for (const sec of a.sections) {
     h += `<div class="ln-gap"></div>${lnHeading(sec.heading, bright)}`;
     for (const p of sec.text) h += `<div class="ln-long"${dir} style="${arabic ? `font-family:${esc(ar.family)}` : ""}">${esc(p)}</div>`;
-    if (sec.block) {
+    if (sec.block && sec.block.startsWith("diagram:")) {
+      const d = (a.diagrams || {})[sec.block.slice(8)];
+      if (d) h += `<div class="ln-numbers dg-frame" style="border-color:${lnSoft(colour, 0.45)}"${dir}>${diagramHtml(d, colour)}</div>`;
+    } else if (sec.block) {
       h += `<div class="ln-numbers" data-block="${esc(sec.block)}" style="border-color:${lnSoft(colour, 0.45)}"><div class="caption">⏳ ${esc(a.labels.counting)}</div></div>`;
       blocks.push(sec.block);
     }
@@ -322,4 +325,64 @@ function numbersHtml(rows, live, colour, labels) {
   h += "</div>";
   if (live) h += `<div class="caption">ⓘ ${esc(labels.live)}</div>`;
   return h;
+}
+
+// ------------------------------------------------------------------ the diagrams of the articles (0.8.13)
+// tree · flow · lanes · chains, drawn in HTML and CSS (gui/learn_diagram.py draws the same with QPainter)
+const DG_LANES = ["#B7862A", "#2F6FBF", "#2E8B61", "#8B4A2B"];
+
+function diagramHtml(d, colour) {
+  let h = `<div class="dg" style="--dg:${colour}">`;
+  if (d.title) h += `<div class="dg-title">${esc(d.title)}</div>`;
+  const box = (label, note, tone, c) => `<div class="dg-box ${tone || ""}" style="--c:${c || colour}"><b>${esc(label || "")}</b>${note ? `<span>${esc(note)}</span>` : ""}</div>`;
+  if (d.kind === "tree") {
+    const root = d.root || {};
+    h += box(root.label, root.note, "root");
+    const kids = root.children || [];
+    if (kids.length) {
+      h += `<div class="dg-down"></div><div class="dg-kids">`;
+      kids.forEach((k, i) => {
+        const c = kids.length > 1 ? DG_LANES[i % DG_LANES.length] : colour;
+        h += `<div class="dg-kid">${box(k.label, k.note, "branch", c)}`;
+        if ((k.children || []).length) h += `<div class="dg-sub" style="--c:${c}">${k.children.map((g) => box(g.label, g.note, "leaf", c)).join("")}</div>`;
+        h += `</div>`;
+      });
+      h += `</div>`;
+    }
+  } else if (d.kind === "flow") {
+    const steps = d.steps || [];
+    const fails = steps.some((s) => s.fail);
+    steps.forEach((s, i) => {
+      h += `<div class="dg-step${fails ? " with-fail" : ""}">${box((fails ? `${i + 1}. ` : "") + s.label, s.note, "step")}`;
+      if (s.fail) h += `<div class="dg-to-fail"></div><div class="dg-fail">✗ ${esc(s.fail)}</div>`;
+      h += `</div>`;
+      if (i < steps.length - 1 || d.end) h += `<div class="dg-down${fails ? " left" : ""}"></div>`;
+    });
+    if (d.end) h += `<div class="dg-end${fails ? " left" : ""}">✓ ${esc(d.end)}</div>`;
+  } else if (d.kind === "lanes") {
+    const lanes = d.lanes || [];
+    h += `<div class="dg-lanes" style="--n:${lanes.length}"><div class="dg-corner"></div>`;
+    lanes.forEach((l, i) => { h += `<div class="dg-head" style="--c:${DG_LANES[i % DG_LANES.length]}">${esc(l.name)}</div>`; });
+    for (const row of d.rows || []) {
+      h += `<div class="dg-when">${esc(row.when)}</div>`;
+      lanes.forEach((l, i) => {
+        const c = (row.cells || {})[l.key];
+        h += `<div class="dg-cell" style="--c:${DG_LANES[i % DG_LANES.length]}"><i>${esc(l.name)}</i>${esc(c || "")}</div>`;
+      });
+    }
+    h += `</div>`;
+  } else if (d.kind === "chains") {
+    const nodes = d.nodes || [];
+    for (const row of d.rows || []) {
+      const gaps = new Set(row.gaps || []), hidden = new Set(row.hidden || []);
+      h += `<div class="dg-chainrow"><div class="dg-chainlabel">${esc(row.label)}</div><div class="dg-chain">`;
+      nodes.forEach((n, i) => {
+        const st = gaps.has(i) ? "gap" : hidden.has(i) ? "hidden" : "";
+        if (i) h += `<div class="dg-link${st || gaps.has(i - 1) || hidden.has(i - 1) ? " broken" : ""}"></div>`;
+        h += `<div class="dg-node ${st}">${st === "gap" ? "✗" : st === "hidden" ? "?" : esc(n)}</div>`;
+      });
+      h += `</div>${row.note ? `<div class="dg-note">${esc(row.note)}</div>` : ""}</div>`;
+    }
+  }
+  return h + `</div>`;
 }

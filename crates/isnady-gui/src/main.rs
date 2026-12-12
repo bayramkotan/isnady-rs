@@ -3173,13 +3173,39 @@ fn learn_article(lang: Option<String>, id: String) -> Value {
         .map(|s| json!({"heading": learn::say_text(&s["heading"], &lang), "text": learn::say_list(&s["text"], &lang),
                         "block": s["block"]}))
         .collect();
+    // the diagrams its sections draw, in the reader's language (0.8.13)
+    let mut diagrams = serde_json::Map::new();
+    for sec in a["sections"].as_array().into_iter().flatten() {
+        if let Some(did) = sec["block"]
+            .as_str()
+            .and_then(|b| b.strip_prefix("diagram:"))
+        {
+            if let Some(d) = learn::diagram(did) {
+                diagrams.insert(did.to_string(), localized(d, &lang));
+            }
+        }
+    }
     json!({"id": id, "lang": lang, "title": learn::say_text(&a["title"], &lang), "lead": learn::say_text(&a["lead"], &lang),
-           "sections": sections, "sources": (!a["sources"].is_null()).then(|| learn::say_text(&a["sources"], &lang)),
+           "sections": sections, "diagrams": diagrams, "sources": (!a["sources"].is_null()).then(|| learn::say_text(&a["sources"], &lang)),
            "labels": {"history": learn::label("category", &lang), "sources": learn::label("sources", &lang),
                       "more": learn::label("more", &lang), "counting": learn::label("counting", &lang),
                       "no_data": learn::label("no_data", &lang), "live": learn::label("live", &lang)},
            "others": learn::articles().iter().filter(|x| x["id"] != a["id"])
                .map(|x| json!({"id": x["id"], "title": learn::say_text(&x["title"], &lang)})).collect::<Vec<_>>()})
+}
+
+/// A diagram with every text of the article's languages ({"en", "tr", "ar"}) said in one language.
+fn localized(v: &Value, lang: &str) -> Value {
+    match v {
+        Value::Object(o) if o.contains_key("en") => Value::from(learn::say_text(v, lang)),
+        Value::Object(o) => Value::Object(
+            o.iter()
+                .map(|(k, x)| (k.clone(), localized(x, lang)))
+                .collect(),
+        ),
+        Value::Array(a) => Value::Array(a.iter().map(|x| localized(x, lang)).collect()),
+        other => other.clone(),
+    }
 }
 
 /// Learn: one block of live numbers (counted once per change of the database, in a thread of its own).

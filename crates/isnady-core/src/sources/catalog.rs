@@ -983,6 +983,16 @@ pub fn import_entry(
         };
         return Ok((report, None));
     }
+    if let Some(plan) = super::packs::plan(entry, languages) {
+        // prepared on the publisher's computer (sources.fetch = packs)
+        let (done, _failed, _core) = super::packs::import_books(conn, &[plan], say);
+        if let Some((_label, report)) = done.into_iter().next() {
+            let narrators = super::imports::finish(conn, say).map_err(ImportError::Resource)?;
+            set_tradition(conn, entry)?;
+            remember(conn, std::slice::from_ref(entry)).map_err(ImportError::Resource)?;
+            return Ok((report, narrators));
+        }
+    }
     let mut entry = entry.clone();
     let first = match run_import(conn, &request_for(&entry, languages, auth, false), say) {
         Err(ImportError::Resource(e)) => match moved(&entry) {
@@ -1048,16 +1058,45 @@ pub fn import_all(
             .position(|k| *k == e.kind)
             .unwrap_or(KIND_ORDER.len())
     });
-    let requests: Vec<(String, ImportRequest)> = entries
+    let plans: Vec<super::packs::Plan> = entries
         .iter()
-        .map(|e| {
-            (
-                e.title.clone(),
-                request_for(e, languages.of(&e.id).as_deref(), None, false),
-            )
-        })
+        .filter_map(|e| super::packs::plan(e, languages.of(&e.id).as_deref()))
         .collect();
-    let (mut imported, mut failed, mut narrators) = run_many(conn, &requests, say)?;
+    let (mut imported, _failed_packs, core_added) = if plans.is_empty() {
+        (vec![], vec![], false)
+    } else {
+        super::packs::import_books(conn, &plans, say)
+    };
+    let by_packs: BTreeSet<String> = imported.iter().map(|(l, _)| l.clone()).collect();
+    let mut requests: Vec<(String, ImportRequest)> = vec![];
+    for e in &entries {
+        if by_packs.contains(&e.title) {
+            continue;
+        }
+        if core_added && e.kind != "hadith" && status(conn, e).map_err(|x| x.to_string())?.imported
+        {
+            // it came with the narrators
+            imported.push((
+                e.title.clone(),
+                ImportReport {
+                    source_key: e.source_key.clone(),
+                    ..Default::default()
+                },
+            ));
+            continue;
+        }
+        requests.push((
+            e.title.clone(),
+            request_for(e, languages.of(&e.id).as_deref(), None, false),
+        ));
+    }
+    let (mut failed, mut narrators) = if requests.is_empty() {
+        (vec![], super::imports::finish(conn, say)?)
+    } else {
+        let (more, failed, narrators) = run_many(conn, &requests, say)?;
+        imported.extend(more);
+        (failed, narrators)
+    };
     // a repository's own copy not reachable: the origin, once more
     let by_title: HashMap<&str, &Entry> = entries.iter().map(|e| (e.title.as_str(), e)).collect();
     let retry: Vec<(String, ImportRequest)> = failed
@@ -1138,7 +1177,7 @@ pub fn add_languages(
     say: &dyn Fn(&str),
 ) -> Result<(Imported, Failed, Narrators), String> {
     let entries = builtin_entries(None).map_err(|e| e.0)?;
-    let mut requests = vec![];
+    let mut asked: Vec<(&Entry, Vec<String>)> = vec![];
     for e in &entries {
         if e.kind != "hadith" || e.book.is_none() || e.languages.is_empty() {
             continue;
@@ -1152,15 +1191,36 @@ pub fn add_languages(
             .cloned()
             .collect();
         if !wanted.is_empty() {
-            requests.push((e.title.clone(), request_for(e, Some(&wanted), None, false)));
+            asked.push((e, wanted));
         }
     }
-    if requests.is_empty() {
+    if asked.is_empty() {
         return Ok((vec![], vec![], None));
     }
-    let result = run_many(conn, &requests, say)?;
+    let plans: Vec<super::packs::Plan> = asked
+        .iter()
+        .filter_map(|(e, w)| super::packs::plan(e, Some(w)))
+        .collect();
+    let (mut imported, _f, _c) = if plans.is_empty() {
+        (vec![], vec![], false)
+    } else {
+        super::packs::import_books(conn, &plans, say)
+    };
+    let by_packs: BTreeSet<String> = imported.iter().map(|(l, _)| l.clone()).collect();
+    let requests: Vec<(String, ImportRequest)> = asked
+        .iter()
+        .filter(|(e, _)| !by_packs.contains(&e.title))
+        .map(|(e, w)| (e.title.clone(), request_for(e, Some(w), None, false)))
+        .collect();
+    let (failed, narrators) = if requests.is_empty() {
+        (vec![], super::imports::finish(conn, say)?)
+    } else {
+        let (more, failed, narrators) = run_many(conn, &requests, say)?;
+        imported.extend(more);
+        (failed, narrators)
+    };
     for e in &entries {
         set_tradition(conn, e).map_err(|x| x.to_string())?;
     }
-    Ok(result)
+    Ok((imported, failed, narrators))
 }

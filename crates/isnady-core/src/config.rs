@@ -243,6 +243,14 @@ pub fn validate(key: &str, value: &Value) -> Result<Value, String> {
                 Err("view.other_languages must be fold or omit".into())
             };
         }
+        "sources.fetch" => {
+            let low = text.trim().to_lowercase();
+            return if low == "packs" || low == "raw" {
+                Ok(Value::from(low))
+            } else {
+                Err("sources.fetch is packs or raw".into())
+            };
+        }
         "sources.repository" => {
             let low = text.trim().to_lowercase();
             return Ok(Value::from(

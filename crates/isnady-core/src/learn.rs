@@ -207,6 +207,129 @@ pub fn label(key: &str, lang: &str) -> String {
     }
 }
 
+/// The diagrams of the articles (0.8.13, `learn_history.diagrams`): {id: {"kind", "title", …}}.
+pub fn diagram(id: &str) -> Option<&'static Value> {
+    data().articles["diagrams"].get(id)
+}
+
+/// A diagram as lines of text (`learn_history.diagram_lines`, word for word): a tree indented, a flow as numbered
+/// steps with what happens when a step fails, the lanes period by period, the chains with their breaks.
+pub fn diagram_lines(id: &str, lang: &str, width: usize) -> Vec<String> {
+    let Some(d) = diagram(id) else { return vec![] };
+    let fill = |text: &str, indent: &str| -> Vec<String> {
+        crate::py::fill(text, width, indent)
+            .split('\n')
+            .map(String::from)
+            .collect()
+    };
+    let mut out = vec![format!("  ◆ {}", say_text(&d["title"], lang))];
+    match s(&d["kind"]) {
+        "tree" => {
+            fn walk(
+                node: &Value,
+                depth: usize,
+                lang: &str,
+                out: &mut Vec<String>,
+                fill: &dyn Fn(&str, &str) -> Vec<String>,
+            ) {
+                let mut text = say_text(&node["label"], lang);
+                if !node["note"].is_null() {
+                    text += &format!(": {}", say_text(&node["note"], lang));
+                }
+                let prefix = if depth > 0 { "▸ " } else { "" };
+                out.extend(fill(
+                    &format!("{prefix}{text}"),
+                    &format!("    {}", "   ".repeat(depth)),
+                ));
+                for child in node["children"].as_array().into_iter().flatten() {
+                    walk(child, depth + 1, lang, out, fill);
+                }
+            }
+            walk(&d["root"], 0, lang, &mut out, &fill);
+        }
+        "flow" => {
+            let steps: Vec<&Value> = d["steps"].as_array().into_iter().flatten().collect();
+            let has_end = !d["end"].is_null();
+            for (i, step) in steps.iter().enumerate() {
+                let mut text = format!("{}. {}", i + 1, say_text(&step["label"], lang));
+                if !step["note"].is_null() {
+                    text += &format!(": {}", say_text(&step["note"], lang));
+                }
+                out.extend(fill(&text, "    "));
+                if !step["fail"].is_null() {
+                    out.extend(fill(
+                        &format!("✗ {}", say_text(&step["fail"], lang)),
+                        "       ",
+                    ));
+                }
+                if i + 1 < steps.len() || has_end {
+                    out.push("    ↓".into());
+                }
+            }
+            if has_end {
+                out.push(format!("    ✓ {}", say_text(&d["end"], lang)));
+            }
+        }
+        "lanes" => {
+            for row in d["rows"].as_array().into_iter().flatten() {
+                out.push(format!("    {}", say_text(&row["when"], lang)));
+                for lane in d["lanes"].as_array().into_iter().flatten() {
+                    let cell = &row["cells"][s(&lane["key"])];
+                    if !cell.is_null() {
+                        out.extend(fill(
+                            &format!(
+                                "{}: {}",
+                                say_text(&lane["name"], lang),
+                                say_text(cell, lang)
+                            ),
+                            "      ",
+                        ));
+                    }
+                }
+            }
+        }
+        "chains" => {
+            let nodes: Vec<String> = d["nodes"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .map(|n| say_text(n, lang))
+                .collect();
+            for row in d["rows"].as_array().into_iter().flatten() {
+                let has = |key: &str, i: usize| {
+                    row[key]
+                        .as_array()
+                        .into_iter()
+                        .flatten()
+                        .any(|v| v.as_u64() == Some(i as u64))
+                };
+                let parts: Vec<String> = nodes
+                    .iter()
+                    .enumerate()
+                    .map(|(i, name)| {
+                        if has("gaps", i) {
+                            "[✗]".to_string()
+                        } else if has("hidden", i) {
+                            "(?)".to_string()
+                        } else {
+                            name.clone()
+                        }
+                    })
+                    .collect();
+                out.extend(fill(
+                    &format!("{}: {}", say_text(&row["label"], lang), parts.join(" → ")),
+                    "    ",
+                ));
+                if !row["note"].is_null() {
+                    out.extend(fill(&say_text(&row["note"], lang), "      "));
+                }
+            }
+        }
+        _ => {}
+    }
+    out
+}
+
 /// The articles whose title or text has the words.
 pub fn search_articles(query: &str, lang: &str) -> Vec<&'static Value> {
     let words: Vec<String> = normalize(query)
@@ -601,6 +724,9 @@ pub fn block(
 ) -> rusqlite::Result<Vec<(String, String, String)>> {
     let l = |k: &str| label(k, lang);
     let mut rows: Vec<(String, String, String)> = vec![];
+    if kind.starts_with("diagram:") {
+        return Ok(rows); // drawn, not counted (diagram_lines, the window's learn.js)
+    }
     if kind == "timeline" {
         for e in data().articles["timeline"].as_array().into_iter().flatten() {
             let ah = s(&e["ah"]);
@@ -756,8 +882,14 @@ mod tests {
         let t = get("sahih").expect("sahih");
         assert_eq!(name(t, "tr"), "sahîh");
         assert!(!search("mursal").is_empty());
-        assert_eq!(articles().len(), 4);
+        assert_eq!(articles().len(), 7);
         assert!(!block(None, "timeline", "en").expect("timeline").is_empty());
+        assert!(block(None, "diagram:breaks", "en")
+            .expect("diagram")
+            .is_empty());
+        let lines = diagram_lines("breaks", "en", 100);
+        assert!(lines.len() > 10);
+        assert!(diagram_lines("nothing", "en", 100).is_empty());
         let w = Wording::new(r"(?<!\w)(كتب الي|كتب الينا)(?!\w)");
         assert!(w.is_match("ثم كتب الي فلان"));
         assert!(!w.is_match("ثم كتب اليه فلان"));

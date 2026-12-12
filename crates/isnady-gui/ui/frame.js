@@ -752,7 +752,7 @@ async function about() {
   infoDialog(t("About isnady"), `
 <p><span class="big">isnady ${esc(APP.version)} (Rust)</span><br>
 ${esc(t("Hadith search built around the isnad, the chain of transmission."))}</p>
-<p>${esc(t("By Bayram Kotan."))} <a href="${WIN.repo_url}">GitHub</a>, <a href="${WIN.pypi_url}">PyPI</a>,
+<p>${esc(t("By Kotan Tech."))} <a href="${WIN.repo_url}">GitHub</a>, <a href="${WIN.pypi_url}">PyPI</a>,
 <a href="${WIN.issues_url}">${esc(t("report an issue"))}</a>.</p>
 <table>
 <tr><td class="k">Rust</td><td>${esc(d.rust)} (${esc(d.os)})</td></tr>

@@ -34,8 +34,8 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "publisher": "Bayram Kotan",
-    "copyright": "© Bayram Kotan, MIT licence",
+    "publisher": "Kotan Tech",
+    "copyright": "© Kotan Tech, MIT licence",
     "license": "MIT",
     "homepage": "https://github.com/bayramkotan/isnady-rs",
     "linux": {
