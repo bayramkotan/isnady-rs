@@ -336,7 +336,7 @@ pub fn tradition_of(conn: &Connection, key: &str) -> String {
 pub fn counts(
     conn: &Connection,
 ) -> rusqlite::Result<std::collections::BTreeMap<String, std::collections::BTreeMap<String, i64>>> {
-    crate::cache::kept(conn, "grade-counts", || {
+    crate::cache::kept(conn, "grade-counts-2", || {
         let mut given: HashMap<i64, Vec<String>> = HashMap::new();
         let mut stmt = conn.prepare("SELECT hadith_id, grade FROM grades")?;
         let rows = stmt.query_map([], |r| {
@@ -352,8 +352,10 @@ pub fn counts(
         let mut out: std::collections::BTreeMap<String, std::collections::BTreeMap<String, i64>> =
             Default::default();
         let mut stmt = conn.prepare(
+            // a number with no text in any language is not a hadith (0.8.15): the total is the sidebar's
             "SELECT h.id, c.key, COALESCE(c.tradition, 'sunni') FROM hadiths h \
-             JOIN collections c ON c.id = h.collection_id",
+             JOIN collections c ON c.id = h.collection_id \
+             WHERE EXISTS (SELECT 1 FROM texts t WHERE t.hadith_id = h.id)",
         )?;
         let rows = stmt.query_map([], |r| {
             Ok((

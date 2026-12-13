@@ -10,7 +10,7 @@ use super::num::fsum;
 use super::rng::Random;
 use super::{books_of, chains, f, fo, persons, road_of, Counter, NotSaved, Person, Road};
 
-pub const METHOD: &str = "isnady-corpus-3";
+pub const METHOD: &str = "isnady-corpus-4";
 pub const BOOT: usize = 200;
 pub const SEED: u32 = 1405;
 
@@ -242,7 +242,11 @@ pub fn analyse(
     let chains = chains(conn, &ids)?;
     let marks = vec!["?"; ids.len()].join(",");
     let hadith_count: i64 = conn.query_row(
-        &format!("SELECT COUNT(*) FROM hadiths WHERE collection_id IN ({marks})"),
+        // the hadith that have a text, as the sidebar counts them (0.8.15: a number with no text is not a hadith)
+        &format!(
+            "SELECT COUNT(*) FROM hadiths h WHERE h.collection_id IN ({marks}) \
+             AND EXISTS (SELECT 1 FROM texts t WHERE t.hadith_id = h.id)"
+        ),
         rusqlite::params_from_iter(&ids),
         |r| r.get(0),
     )?;

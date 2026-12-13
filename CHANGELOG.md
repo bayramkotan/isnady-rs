@@ -3,6 +3,12 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.15] — 2026-12-13
+
+- **As the Python isnady 0.8.15 — the same hadith everywhere.** `grades::counts` and the Statistics' corpus count only
+  the hadith that have a text, as the sidebar does; the 123 numbers with no text in any language are left out. The kept
+  counts and statistics are counted again (grade-counts-2, isnady-corpus-4).
+
 ## [0.8.14] — 2026-12-13
 
 - **As the Python isnady 0.8.14 — share a hadith as a picture.** A card's Share and its right-click Share as a

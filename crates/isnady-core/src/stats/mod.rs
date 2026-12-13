@@ -521,7 +521,7 @@ pub fn fingerprint(conn: &Connection, collection: Option<&str>) -> rusqlite::Res
         "[]".into()
     };
     Ok(format!(
-        "[\"isnady-corpus-3\", {}, {off}, {}, {}, {}, {}, {}]",
+        "[\"isnady-corpus-4\", {}, {off}, {}, {}, {}, {}, {}]",
         ascii_json(collection.unwrap_or("*")),
         one("SELECT COUNT(*), COALESCE(MAX(id), 0) FROM hadiths")?,
         one("SELECT COUNT(*), SUM(person_id IS NOT NULL), SUM(COALESCE(person_id, 0)) FROM isnad_links")?,
