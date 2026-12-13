@@ -3,6 +3,12 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.16] — 2026-12-13
+
+- **As the Python isnady 0.8.16 — the README brought up to date.** isnady's README, and so this one and crates.io's:
+  the counts every page shows (43 books, 240,920 hadith), sharing a hadith as a picture, isnady on the phone and on
+  isnady.net, the new screenshots. Nothing of the program changed.
+
 ## [0.8.15] — 2026-12-13
 
 - **As the Python isnady 0.8.15 — the same hadith everywhere.** `grades::counts` and the Statistics' corpus count only
