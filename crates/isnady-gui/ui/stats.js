@@ -553,8 +553,9 @@ function statsShowCorpus(both) {
     if (counts.some((o) => o.hadith)) {
       const total = counts.reduce((a, o) => a + (o.hadith || 0), 0);
       const books = counts.reduce((a, o) => a + (o.books || 0), 0);
-      const tiles = [[t("All books"), stTh(total), n_("in {n} book", "in {n} books", books)]]
-        .concat(counts.map((o, i) => [heads[i][0], stTh(o.hadith || 0), n_("in {n} book", "in {n} books", o.books || 0)]));
+      // each figure says it counts hadith, not books: "Hadith · Sunni books", 190,731, "in 23 books"
+      const tiles = [[`${t("Hadith")} · ${t("All books")}`, stTh(total), n_("in {n} book", "in {n} books", books)]]
+        .concat(counts.map((o, i) => [`${t("Hadith")} · ${heads[i][0]}`, stTh(o.hadith || 0), n_("in {n} book", "in {n} books", o.books || 0)]));
       for (const [k] of ST_SECTIONS) {
         if (k === "terms" || k === "graders") continue;
         statsBox(k).insertAdjacentHTML("beforeend", `<div class="st-card" data-name="${esc(t("All books"))}">${stTiles(tiles)}</div>`);
