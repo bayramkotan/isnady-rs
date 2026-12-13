@@ -750,9 +750,13 @@ ${data}`);
 async function about() {
   const d = await invoke("about");
   const fts = d.fts5 ? t("available") : t("not available (search scans instead)");
+  // the two marks first, each with its site (0.8.19, as the Python isnady)
+  const mark = (img, top, href, label) => `<div style="display:flex;align-items:center;gap:14px;margin:6px 0">
+<img src="${img}" width="52" height="52" alt=""><div>${top}<br><a href="${href}">${label}</a></div></div>`;
   infoDialog(t("About isnady"), `
-<p><span class="big">isnady ${esc(APP.version)} (Rust)</span><br>
-${esc(t("Hadith search built around the isnad, the chain of transmission."))}</p>
+${mark("img/isnady-mark.png", `<span class="big">isnady ${esc(APP.version)} (Rust)</span>`, "https://isnady.net", "isnady.net")}
+${mark("img/kotan-tech.png", "<b>Kotan Tech</b>", "https://kotan.tech", "kotan.tech")}
+<p>${esc(t("Hadith search built around the isnad, the chain of transmission."))}</p>
 <p>${esc(t("By Kotan Tech."))} <a href="${WIN.repo_url}">GitHub</a>, <a href="${WIN.pypi_url}">PyPI</a>,
 <a href="${WIN.issues_url}">${esc(t("report an issue"))}</a>.</p>
 <table>

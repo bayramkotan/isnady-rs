@@ -23,7 +23,8 @@ const SH_GRADE = { sahih: ["Sahih", "best"], hasan: ["Hasan", "good"], daif: ["D
 // a bare "Tekrar:" at the end of the Turkish al-Bukhari (the numbers lost in the source)
 const SH_BARE = /\s*Tekrar:\s*$/;
 // what was chosen last, for the next hadith shared
-const SH = { c: { kind: "card", size: "square", content: "both", part: "all", bg: "dawn", lang: "", link: true }, state: null, drawn: 0 };
+// SHR, not SH: sahifa.js has its own SH, and two scripts declaring one name stop the second from loading (0.8.19)
+const SHR = { c: { kind: "card", size: "square", content: "both", part: "all", bg: "dawn", lang: "", link: true }, state: null, drawn: 0 };
 
 function shTone(person) {
   const v = person && person.verdict;
@@ -66,7 +67,7 @@ function shHadith(r) {
 
 function openShare(r) {
   const h = r ? shHadith(r) : null;
-  const c = Object.assign({}, SH.c);
+  const c = Object.assign({}, SHR.c);
   const others = h ? h.texts.filter((x) => x.language !== "Arabic") : [];
   if (!others.some((x) => x.language === c.lang)) {
     const own = { tr: "Turkish", en: "English", ar: "Arabic", fr: "French", de: "German", ru: "Russian", id: "Indonesian", ur: "Urdu", bn: "Bengali", es: "Spanish" }[APP.ui_language];
@@ -75,7 +76,7 @@ function openShare(r) {
   if (!h) c.kind = "invite";
   else if (c.kind === "chain" && !h.chain) c.kind = "card";
   if (c.part === "pick") c.part = "all";
-  SH.state = { h, c, others, pick: { ar: "", tr: "" } };
+  SHR.state = { h, c, others, pick: { ar: "", tr: "" } };
   const back = document.createElement("div");
   back.className = "dialog-back";
   back.id = "shr-back";
@@ -87,7 +88,7 @@ function openShare(r) {
       <button id="shr-save">${esc(t("Save the picture…"))}</button>
       <button class="quiet" id="shr-close">${esc(t("Close"))}</button></div></div>`;
   document.body.appendChild(back);
-  const close = () => { SH.state = null; back.remove(); };
+  const close = () => { SHR.state = null; back.remove(); };
   $("shr-close").onclick = close;
   back.onmousedown = (e) => { if (e.target === back) close(); };
   back.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
@@ -99,10 +100,10 @@ function openShare(r) {
 }
 
 function shSet(key, value, rebuild = true) {
-  const st = SH.state;
+  const st = SHR.state;
   st.c[key] = value;
-  Object.assign(SH.c, st.c);
-  if (SH.c.part === "pick") SH.c.part = "all";
+  Object.assign(SHR.c, st.c);
+  if (SHR.c.part === "pick") SHR.c.part = "all";
   if (rebuild) shBody();
   else shDraw();
 }
@@ -112,7 +113,7 @@ function shSeg(id, options, current) {
 }
 
 function shBody() {
-  const { h, c, others } = SH.state;
+  const { h, c, others } = SHR.state;
   const textual = !!h && c.kind === "card";
   const kinds = h ? [["card", t("Picture")]].concat(h.chain ? [["chain", t("Chain")]] : []).concat([["invite", t("Invite")]]) : [];
   const parts = [["all", t("Whole")]].concat(h && h.matn ? [["matn", t("Without the chain")]] : []).concat([["pick", t("A part I mark")]]);
@@ -148,7 +149,7 @@ function shBody() {
   const link = $("shr-link");
   if (link) link.onchange = () => shSet("link", link.checked, false);
   const clear = $("shr-pick-clear");
-  if (clear) clear.onclick = () => { SH.state.pick = { ar: "", tr: "" }; window.getSelection().removeAllRanges(); shDraw(); };
+  if (clear) clear.onclick = () => { SHR.state.pick = { ar: "", tr: "" }; window.getSelection().removeAllRanges(); shDraw(); };
   const bgs = [...box.querySelectorAll(".shr-bg")];
   bgs.forEach((b) => (b.onclick = () => {
     bgs.forEach((x) => x.classList.toggle("on", x === b));
@@ -169,7 +170,7 @@ function shBody() {
 // what the reader marks in the texts under the choices becomes the part shared
 let shPickTimer = 0;
 document.addEventListener("selectionchange", () => {
-  const st = SH.state;
+  const st = SHR.state;
   if (!st || st.c.part !== "pick") return;
   const sel = window.getSelection();
   if (!sel || !sel.rangeCount) return;
@@ -184,7 +185,7 @@ document.addEventListener("selectionchange", () => {
 });
 
 function shTexts() {
-  const { h, c, others, pick } = SH.state;
+  const { h, c, others, pick } = SHR.state;
   const ar = h.texts.find((x) => x.language === "Arabic");
   const tr = others.find((x) => x.language === c.lang) || others[0];
   let arabic = ar ? ar.text : "";
@@ -198,7 +199,7 @@ function shTexts() {
 }
 
 function shSpec() {
-  const { h, c } = SH.state;
+  const { h, c } = SHR.state;
   const kind = c.kind === "chain" ? "chain" : c.kind === "invite" ? "invite" : "hadith";
   const spec = { kind, size: c.size, bg: c.bg, seed: 7 + (h ? h.id % 97 : 0), footer: "isnady.net", more: t("Read on in isnady") };
   if (h) {
@@ -216,7 +217,7 @@ function shSpec() {
 }
 
 function shMessage() {
-  const { h, c } = SH.state;
+  const { h, c } = SHR.state;
   if (!h || c.kind === "invite") return t("isnady: the hadith with their chains and narrators, in Arabic and in your language. {u}", { u: SH_SITE });
   const s = shTexts();
   const parts = [s.arabic, s.translation].filter(Boolean);
@@ -226,16 +227,16 @@ function shMessage() {
 }
 
 async function shDraw() {
-  const me = ++SH.drawn;
+  const me = ++SHR.drawn;
   await IsnadyCard.ready();
   await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
   const cv = $("shr-canvas");
-  if (me !== SH.drawn || !cv || !SH.state) return;
+  if (me !== SHR.drawn || !cv || !SHR.state) return;
   IsnadyCard.draw(cv, shSpec());
 }
 
 function shName() {
-  const h = SH.state.h;
+  const h = SHR.state.h;
   if (!h) return "isnady.png";
   return `isnady-${String(h.key).replace(/[^a-z0-9_-]/gi, "")}-${String(h.number).replace(/[^0-9a-z]/gi, "")}.png`;
 }

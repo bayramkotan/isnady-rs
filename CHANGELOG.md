@@ -3,6 +3,15 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.19] — 2026-12-13
+
+- **As the Python isnady 0.8.19 — the desktop icon with rounded corners, and About with the two marks.** The window's
+  and the shortcut's icons are the şemse in a rounded square with a clear margin; Help → About isnady begins with the
+  isnady icon and isnady.net, and the Kotan Tech mark and kotan.tech (ui/img).
+- **Search and Share work again (since 0.8.14).** ui/sharesheet.js declared `const SH`, a name ui/sahifa.js already
+  declares; the second declaration stopped sharesheet.js from loading, so a search with Turkish texts stopped at
+  "ReferenceError: Can't find variable: SH_BARE" and Share did not open. Its state is now `SHR`.
+
 ## [0.8.18] — 2026-12-13
 
 - **As the Python isnady 0.8.18 — one icon everywhere, and the total card says it counts hadith.** The window's icons
