@@ -1840,7 +1840,18 @@ fn book_chapter(
             &place.title,
             place.place,
         );
-        let (items, total) = works::leaves(conn, chapter, 0, -1).map_err(err)?;
+        let (mut items, mut total) = works::leaves(conn, chapter, 0, -1).map_err(err)?;
+        if hadith {
+            // a number the source keeps without a text in any language (Tirmidhi 455: its words are in the hadith
+            // before it) is left out, not drawn as an empty card
+            items.retain(|it| {
+                it.kind != "hadith"
+                    || !works::texts_of(conn, it.hadith_id.unwrap_or(0))
+                        .trim()
+                        .is_empty()
+            });
+            total = items.len() as i64;
+        }
         let number = if hadith {
             focus_hadith
                 .or_else(|| items.iter().find_map(|i| i.hadith_id))
@@ -1921,8 +1932,13 @@ fn book_cards(
         let mut q = search::SearchQuery::new("");
         q.languages = languages;
         let mut out = vec![];
+        let every = search::SearchQuery::new("");
         for id in ids {
-            let r = search::load_result(conn, id, &[], &q).map_err(err)?;
+            let mut r = search::load_result(conn, id, &[], &q).map_err(err)?;
+            // a hadith only in a language not ticked (Tirmidhi 457 in Turkish) shows that text, not an empty card
+            if r.texts.is_empty() && !q.languages.is_empty() {
+                r = search::load_result(conn, id, &[], &every).map_err(err)?;
+            }
             out.push(card_json(conn, &r, &cx, true)?);
         }
         Ok(out)
