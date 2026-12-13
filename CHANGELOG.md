@@ -3,6 +3,13 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.18] — 2026-12-13
+
+- **As the Python isnady 0.8.18 — one icon everywhere, and the total card says it counts hadith.** The window's icons
+  (crates/isnady-gui/icons) and the shortcut's icons (crates/isnady-core/data/icons) are the icon of isnady on the
+  phone and on Google Play — the gilt sixteen-pointed şemse on green with إسنادي — and the side bar reads إسنادي. The
+  All books card of Statistics labels its figures "Hadith · All books", "Hadith · Sunni books", "Hadith · Shia books".
+
 ## [0.8.17] — 2026-12-13
 
 - **As the Python isnady 0.8.17 — Statistics, All books: the whole first.** With All books chosen every section
