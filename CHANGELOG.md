@@ -3,6 +3,12 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.17] — 2026-12-13
+
+- **As the Python isnady 0.8.17 — Statistics, All books: the whole first.** With All books chosen every section
+  (ui/stats.js) begins with a card of three figures: the hadith of all the books, of the Sunni books and of the Shia
+  books, each with its number of books; the two roads follow under their own headings, measured apart as before.
+
 ## [0.8.16] — 2026-12-13
 
 - **As the Python isnady 0.8.16 — the README brought up to date.** isnady's README, and so this one and crates.io's:

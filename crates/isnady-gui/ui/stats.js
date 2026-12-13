@@ -547,6 +547,19 @@ function statsShowCorpus(both) {
   if (both.roads) {
     const heads = [[t("Sunni books"), t("Measured on Ibn Hajar's ranks; the chains reach the Prophet ﷺ.")],
       [t("Shia books"), t("Measured apart, on al-Najashi's Imami categories; the chains reach a Ma'sum. The two roads are never measured together.")]];
+    // first the whole of it, so the page says at once that every book is chosen: the hadith of all the books, then of
+    // each road — counted side by side, the roads themselves never measured together (as the Python isnady 0.8.17)
+    const counts = both.roads.map((road) => (road.corpus || {}).overview || {});
+    if (counts.some((o) => o.hadith)) {
+      const total = counts.reduce((a, o) => a + (o.hadith || 0), 0);
+      const books = counts.reduce((a, o) => a + (o.books || 0), 0);
+      const tiles = [[t("All books"), stTh(total), n_("in {n} book", "in {n} books", books)]]
+        .concat(counts.map((o, i) => [heads[i][0], stTh(o.hadith || 0), n_("in {n} book", "in {n} books", o.books || 0)]));
+      for (const [k] of ST_SECTIONS) {
+        if (k === "terms" || k === "graders") continue;
+        statsBox(k).insertAdjacentHTML("beforeend", `<div class="st-card" data-name="${esc(t("All books"))}">${stTiles(tiles)}</div>`);
+      }
+    }
     both.roads.forEach((road, i) => {
       for (const [k] of ST_SECTIONS) {
         if (k === "terms" || k === "graders") continue;
