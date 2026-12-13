@@ -807,6 +807,9 @@ fn strip_json(ch: &isnad::Chain, people: &HashMap<i64, Person>, codes: &[String]
                 json!({
                     "id": p.id,
                     "display_name": p.display_name,
+                    // his name in Latin letters, for the chain of a share card (sharesheet.js)
+                    "latin_tr": isnady_core::names::latin(&p.display_name, "tr", 8),
+                    "latin_en": isnady_core::names::latin(&p.display_name, "en", 8),
                     "tabaqa": p.tabaqa,
                     "death": p.death_year_ah,
                     "verdict": v.map(|v| json!({
@@ -1081,6 +1084,8 @@ fn card_json(
         "verses": verses_of.get(&r.hadith_id).map(|v| v.iter().map(|&(s, a, b)| json!([s, a, b,
             quran::label(s, a, b, lang)])).collect::<Vec<_>>()).unwrap_or_default(),
         "chains": drawn,
+        // the chain as the Arabic text gives it, so a share card can take the words of the hadith without it
+        "isnad_raw": chains.iter().find(|c| !c.links.is_empty()).and_then(|c| c.raw.clone()),
         "compiler": compilers.get(&r.collection_key).cloned().unwrap_or(Value::Null),
         "codes": codes,
         "bookmarked": bookmarks::is_marked("hadith", &reference),

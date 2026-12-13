@@ -3,6 +3,22 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.14] — 2026-12-13
+
+- **As the Python isnady 0.8.14 — share a hadith as a picture.** A card's Share and its right-click Share as a
+  picture… open the share dialog (ui/sharesheet.js): the hadith, its chain or an invitation to isnady drawn by
+  ui/share.js — the same file as isnady-mobile's — in six sizes (square, portrait 4:5, story 9:16, wide 16:9, link
+  1.91:1, pin 2:3) over thirteen landscapes and patterns; the hadith whole, without its chain (the card's new
+  `isnad_raw`) or only the words marked; Save the picture…, Copy the picture, Copy the text. The chain's narrators by
+  their names in Latin letters (`latin_tr`, `latin_en` of each identified narrator). Help → Share isnady… draws the
+  invitation. Newsreader and Public Sans bundled (SIL OFL).
+- **"Tekrar:" with its numbers.** ui/repeats.js (isnady-mobile's): under a hadith of al-Bukhari, "Repeated in the
+  book:" and its numbers, each opening that hadith in its book; the bare "Tekrar:" at the end of the Turkish text is
+  left out.
+- **No empty cards in a book.** A number with no text in any language is left out of the chapter; `book_cards` loads
+  every language when the ticked ones have no text for a hadith.
+- The catalogs written again from the Python isnady by gen_tables.
+
 ## [0.8.13] — 2026-12-12
 
 - **As the Python isnady 0.8.13 — Learn: why there is no Islam without the Prophet and his hadith, how the hadith were

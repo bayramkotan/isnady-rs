@@ -334,6 +334,7 @@ function menus() {
       act("Licences", licences),
       act("isnady on GitHub", () => invoke("open_url", { url: WIN.repo_url })),
       act("Report an Issue", () => invoke("open_url", { url: WIN.issues_url })),
+      act("Share isnady…", () => openShare(null)),
       SEP,
       act("About isnady", about),
     ]],

@@ -841,7 +841,8 @@ function highlight(text, spans) {
 }
 
 function textHtml(x) {
-  const body = highlight(x.text, x.spans || []);
+  // a bare "Tekrar:" at the end of the Turkish al-Bukhari: the numbers are under the texts, as links (repeatsHtml)
+  const body = highlight(x.language === "Turkish" ? x.text.replace(SH_BARE, "") : x.text, x.spans || []);
   const caption = `<div class="caption${x.direction === "rtl" ? " right" : ""}">${esc(t(x.language))}, ${esc(x.edition_key)}</div>`;
   const style = scriptStyle(x.script);
   if (x.direction === "rtl") return `<div class="tb rtl" dir="rtl" style="${esc(style)}">${body}</div>${caption}`;
@@ -900,6 +901,7 @@ function card(r) {
       <span class="hcard-title">${esc(r.name)}</span><span class="hcard-number">${esc(t("hadith {number}", { number: r.number }))}</span>${r.score ? `<span class="hcard-number hcard-meaning" data-tip="${esc(t("How close this hadith is in meaning to the search, from 0 to 1: shared words and shared concepts learnt from the Arabic texts and their translations.\nA measure of closeness, not of authenticity."))}">meaning ${esc(r.score)}</span>` : ""}
       <span class="grow"></span>
       ${starHtml(r.bookmarked, "hadith", `${r.name} ${r.number}`)}
+      <button class="qlink" data-act="share" data-tip="${esc(t("This hadith as a picture: its text, its chain or an invitation to isnady, in the size of WhatsApp, Instagram, X …, over a landscape or a pattern"))}">${esc(t("Share"))}</button>
       <button class="qlink" data-act="export" data-tip="${esc(t("Write this hadith to a file: PDF, Word, Markdown, JSON, Excel …"))}">${esc(t("Export"))}</button>
       ${r.in_book ? "" : `<button class="qlink" data-act="book" data-tip="${esc(t("Read this hadith where it stands in its book, among the hadith of its chapter"))}">${esc(t("In its book"))}</button>`}
       <button class="qlink" data-act="chain" data-tip="${esc(t("Open this hadith's chain of transmission"))}">${esc(t("View chain"))}</button>
@@ -934,6 +936,8 @@ function card(r) {
   }
   // al-Bukhari's and Muslim's own: the band at the head says "sahih by its compiler's condition" (GR-HEAD, 0.8.11)
   html += r.texts.map(textHtml).join("");
+  // where it comes again in its book (0.8.14): the Turkish al-Bukhari lost these numbers after a bare "Tekrar:"
+  html += repeatsHtml(r);
   const settings = `<button class="qlink" data-act="languages" data-tip="${esc(t("Choose the languages the hadith are shown in (Settings → Books and languages)"))}">${esc(t("Language settings"))}</button>`;
   if (r.folded.length) {
     const names = [...new Set(r.folded.map((x) => x.language))].join(", ");
@@ -946,6 +950,8 @@ function card(r) {
   el.querySelector('[data-act="chain"]').onclick = () => showChain(r.key, r.number);
   if (!r.in_book) el.querySelector('[data-act="book"]').onclick = () => openInBook(r.hadith_id);
   el.querySelector('[data-act="export"]').onclick = () => exportDialog("hadith", { refs: `${r.key}:${r.number}` });
+  el.querySelector('[data-act="share"]').onclick = () => openShare(r);
+  for (const a of el.querySelectorAll("a[data-repeat]")) a.onclick = () => openRepeat(r.key, a.dataset.repeat);
   el.querySelector('[data-act="languages"]').onclick = () => openPreferences("books");
   const fold = el.querySelector('[data-act="fold"]');
   if (fold) {
@@ -1155,7 +1161,8 @@ async function cardMenu(e, r, el) {
       wireStar(star, "hadith", `${r.key}:${r.number}`, `${r.name} ${r.number}`, r.subtitle);
     }, "", { raw: true }),
     act("Copy", null, "", { submenu: () => copies }),
-    act("Export…", () => exportDialog("hadith", { refs: `${r.key}:${r.number}` })));
+    act("Export…", () => exportDialog("hadith", { refs: `${r.key}:${r.number}` })),
+    act("Share as a picture…", () => openShare(r)));
   popupAt(e, entries);
 }
 

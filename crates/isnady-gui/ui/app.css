@@ -13,6 +13,14 @@
 @font-face { font-family: "Baloo 2"; src: url("fonts/Baloo2-Bold.ttf"); font-weight: 600 800; }
 @font-face { font-family: "Noto Naskh Arabic"; src: url("fonts/NotoNaskhArabic-Regular.ttf"); font-weight: 400; }
 @font-face { font-family: "Noto Naskh Arabic"; src: url("fonts/NotoNaskhArabic-Bold.ttf"); font-weight: 700; }
+/* the share cards (ui/share.js, the phone's): Newsreader and Public Sans, ﷺ from Amiri (SIL OFL) */
+@font-face { font-family: "Newsreader"; src: url("fonts/Newsreader-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Newsreader"; src: url("fonts/Newsreader-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "isnady-saw"; src: url("fonts/Amiri-Regular.ttf"); unicode-range: U+FDFA-FDFD; }
 
 :root {
   --window: #EEF1F5; --surface: #FFFFFF; --border: #D9DFE7; --ink: #18212C; --muted: #5B6878;
@@ -1254,3 +1262,36 @@ table.st-table.first-fit td:first-child { white-space: nowrap; }
 }
 .src-way { display: block; padding: 6px 0 4px; cursor: pointer; }
 .src-way .caption { margin: 2px 0 0 24px; }
+
+/* ------------------------------------------------------------------ Share (sharesheet.js, gui/share_dialog.py) */
+.dialog.shr { width: min(1080px, 94vw); height: min(720px, 92vh); max-width: none; max-height: none; box-sizing: border-box; padding: 18px 22px 16px; gap: 10px; }
+.dialog.shr h2 { margin-bottom: 0; }
+.shr-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 46%) 1fr; gap: 22px; }
+.shr-stage { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; align-items: center; justify-content: center; min-height: 0; overflow: hidden; }
+.shr-stage canvas { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 6px; box-shadow: 0 6px 22px rgba(0, 0, 0, .18); }
+.shr-opts { overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 2px 8px 8px 2px; }
+.shr-row { display: flex; flex-direction: column; gap: 7px; }
+.shr-lbl { color: var(--muted); font-weight: 600; }
+.shr-seg, .shr-sizes { display: flex; flex-wrap: wrap; gap: 6px; }
+.shr-chip { background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 999px; padding: 5px 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.shr-chip:hover { border-color: var(--lapis); }
+.shr-chip.on { background: var(--lapis-soft); color: var(--lapis); border-color: var(--lapis); font-weight: 600; }
+.shr-chip small { color: var(--muted); font-weight: 400; }
+.shr-size .shape { display: inline-block; border: 1.5px solid currentColor; border-radius: 2px; opacity: .75; }
+.shr-size .shape.square { width: 12px; height: 12px; }
+.shr-size .shape.portrait { width: 11px; height: 14px; }
+.shr-size .shape.story { width: 9px; height: 16px; }
+.shr-size .shape.wide { width: 18px; height: 10px; }
+.shr-size .shape.link { width: 19px; height: 10px; }
+.shr-size .shape.pin { width: 10px; height: 15px; }
+.shr-bgs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.shr-bg { padding: 2px; border: 2px solid transparent; border-radius: 12px; background: transparent; cursor: pointer; aspect-ratio: 1; }
+.shr-bg:hover { border-color: var(--border); }
+.shr-bg.on { border-color: var(--gold); }
+.shr-bg canvas { width: 100%; height: 100%; border-radius: 8px; display: block; }
+.shr-pick-t { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; max-height: 150px; overflow-y: auto; user-select: text; -webkit-user-select: text; line-height: 1.55; }
+.shr-pick-t.ar { font-family: var(--arabic); font-size: 15pt; line-height: 1.9; }
+.shr-opts select { padding: 5px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; max-width: 280px; }
+.shr-bottom { display: flex; align-items: center; gap: 8px; flex: none; }
+.shr-bottom .grow { flex: 1; }
+.repeats a.num { cursor: pointer; color: var(--lapis); margin-inline-end: 6px; }
