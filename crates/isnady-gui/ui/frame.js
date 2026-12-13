@@ -52,6 +52,9 @@ function buildNav() {
 function setFooter(message) {
   FOOTER = message;
   $("footer").textContent = (message ? message + "\n" : "") + t("version {version}", { version: APP.version });
+  for (const a of document.querySelectorAll("#brands a"))
+    a.dataset.tip = a.dataset.brand === "isnady" ? t("isnady on the web: the phone app and the desktop editions") + "\nhttps://isnady.net"
+      : "Kotan Tech\nhttps://kotan.tech";
 }
 
 function updateLanguageButtons() {
@@ -767,6 +770,10 @@ ${mark("img/kotan-tech.png", "<b>Kotan Tech</b>", "https://kotan.tech", "kotan.t
 <tr><td class="k">${esc(t("Database"))}</td><td>${esc(d.db_path)}</td></tr>
 </table>`);
 }
+
+// the marks at the foot of the side bar open their sites in the browser (0.8.20); their words with the footer's
+for (const a of document.querySelectorAll("#brands a"))
+  a.onclick = (e) => { e.preventDefault(); invoke("open_url", { url: a.getAttribute("href") }); };
 
 // ------------------------------------------------------------------ keys and the mouse
 

@@ -3,6 +3,14 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.20] — 2026-12-13
+
+- **As the Python isnady 0.8.20 — the two marks at the foot of the side bar, and Listen.** Under the version the
+  isnady icon with isnady.net and the Kotan Tech mark with kotan.tech (index.html, frame.js), each opening its site.
+  Listen on every hadith card (ui/voice.js) reads the Arabic and each translation shown in its own language with the
+  web view's speechSynthesis (the system voices); Stop, or another card's Listen, stops it, and a computer with no
+  voice for the languages says so.
+
 ## [0.8.19] — 2026-12-13
 
 - **As the Python isnady 0.8.19 — the desktop icon with rounded corners, and About with the two marks.** The window's

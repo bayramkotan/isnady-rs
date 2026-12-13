@@ -901,6 +901,7 @@ function card(r) {
       <span class="hcard-title">${esc(r.name)}</span><span class="hcard-number">${esc(t("hadith {number}", { number: r.number }))}</span>${r.score ? `<span class="hcard-number hcard-meaning" data-tip="${esc(t("How close this hadith is in meaning to the search, from 0 to 1: shared words and shared concepts learnt from the Arabic texts and their translations.\nA measure of closeness, not of authenticity."))}">meaning ${esc(r.score)}</span>` : ""}
       <span class="grow"></span>
       ${starHtml(r.bookmarked, "hadith", `${r.name} ${r.number}`)}
+      <button class="qlink" data-act="listen" data-key="${esc(reference)}" data-tip="${esc(t("Read this hadith aloud: the Arabic and each translation in its own language"))}">${esc(t(SPEAK.key === reference ? "Stop" : "Listen"))}</button>
       <button class="qlink" data-act="share" data-tip="${esc(t("This hadith as a picture: its text, its chain or an invitation to isnady, in the size of WhatsApp, Instagram, X …, over a landscape or a pattern"))}">${esc(t("Share"))}</button>
       <button class="qlink" data-act="export" data-tip="${esc(t("Write this hadith to a file: PDF, Word, Markdown, JSON, Excel …"))}">${esc(t("Export"))}</button>
       ${r.in_book ? "" : `<button class="qlink" data-act="book" data-tip="${esc(t("Read this hadith where it stands in its book, among the hadith of its chapter"))}">${esc(t("In its book"))}</button>`}
@@ -951,6 +952,9 @@ function card(r) {
   if (!r.in_book) el.querySelector('[data-act="book"]').onclick = () => openInBook(r.hadith_id);
   el.querySelector('[data-act="export"]').onclick = () => exportDialog("hadith", { refs: `${r.key}:${r.number}` });
   el.querySelector('[data-act="share"]').onclick = () => openShare(r);
+  // read aloud (voice.js, 0.8.20): the texts shown, each in its language
+  el.querySelector('[data-act="listen"]').onclick = () => speakRead(reference,
+    r.texts.map((x) => ({ language: x.language, text: x.language === "Turkish" ? x.text.replace(SH_BARE, "") : x.text })));
   for (const a of el.querySelectorAll("a[data-repeat]")) a.onclick = () => openRepeat(r.key, a.dataset.repeat);
   el.querySelector('[data-act="languages"]').onclick = () => openPreferences("books");
   const fold = el.querySelector('[data-act="fold"]');
