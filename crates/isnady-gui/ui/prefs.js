@@ -4,14 +4,14 @@
 // once (config.set, shared with `iy config`) and the window redraws; nothing needs an Apply button.
 
 const PF = { tab: 0, state: null, colorMode: "light", booksChanged: false };
-const PF_TABS = ["Themes", "Reading text", "Colours", "Interface", "Sidebar", "Books and languages", "Data sources", "Reset"];
+const PF_TABS = ["Themes", "Reading text", "Colours", "Interface", "Sidebar", "Books and languages", "Read aloud", "Data sources", "Reset"];
 const PF_FONTS = ["Amiri", "Scheherazade New", "Noto Naskh Arabic", "Noto Sans Arabic", "Noto Serif", "Noto Sans",
   "DejaVu Sans", "DejaVu Serif", "Liberation Serif", "Georgia", "Times New Roman", "Arial", "Segoe UI", "Inter"];
 
 async function openPreferences(start) {
   PF.state = await invoke("prefs_state");
   PF.booksChanged = false;
-  PF.tab = (start || "").startsWith("#") ? Number(start.slice(1)) : { sources: 6, books: 5, reset: 7, themes: 0, sidebar: 4 }[start] ?? 0;
+  PF.tab = (start || "").startsWith("#") ? Number(start.slice(1)) : { sources: 7, books: 5, voice: 6, reset: 8, themes: 0, sidebar: 4 }[start] ?? 0;
   PF.colorMode = DARK ? "dark" : "light";
   const back = document.createElement("div");
   back.className = "dialog-back";
@@ -76,10 +76,10 @@ async function pfSet(key, value) {
 function pfDraw() {
   for (const b of $("pf-tabs").children) b.classList.toggle("on", Number(b.dataset.tab) === PF.tab);
   const page = $("pf-page");
-  page.innerHTML = [pfThemes, pfReading, pfColours, pfInterface, pfSidebar, pfBooks, pfSources, pfResetTab][PF.tab]();
+  page.innerHTML = [pfThemes, pfReading, pfColours, pfInterface, pfSidebar, pfBooks, pfVoice, pfSources, pfResetTab][PF.tab]();
   page.onclick = null;
   page.onchange = null;
-  [pfThemesWire, pfReadingWire, pfColoursWire, pfInterfaceWire, pfSidebarWire, pfBooksWire, pfSourcesWire, pfResetWire][PF.tab]();
+  [pfThemesWire, pfReadingWire, pfColoursWire, pfInterfaceWire, pfSidebarWire, pfBooksWire, pfVoiceWire, pfSourcesWire, pfResetWire][PF.tab]();
 }
 
 const pfValue = (key) => PF.state.values[key];
@@ -256,6 +256,70 @@ function pfOrderWire(list, key, save) {
 function pfSidebarWire() {
   pfFieldsWire();
   pfOrderWire($("pf-list"), "section", (keys) => pfSet("view.sidebar", keys.join(",")));
+}
+
+// ---- Read aloud (0.8.21, gui/preferences.py _voice_tab): each language of the library read with the computer's voice
+// or not at all, how fast, and the silence between the Arabic and each translation. The AI voices (Piper) are the
+// Python isnady's: a language set to one reads here with the computer's voice.
+function pfVoiceLanguages() {
+  const have = PF.state.languages || [];
+  const langs = Object.keys(SPEAK_LANG).filter((l) => l === "Arabic" || have.includes(l));
+  return langs.length > 1 ? langs : Object.keys(SPEAK_LANG);
+}
+
+function pfVoice() {
+  const rows = pfVoiceLanguages().map((lang) => {
+    const value = String(pfValue(`voice.${lang}`) || "");
+    const mode = value === "off" ? "off" : value === "system" ? "system" : "ai";
+    const has = !!speakVoiceFor(SPEAK_LANG[lang]);
+    const rate = Number(pfValue(`voice.${lang}.rate`)) || 1;
+    const opt = (v, label) => `<option value="${v}"${mode === v ? " selected" : ""}>${esc(label)}</option>`;
+    return `<span>${esc(t(lang))}</span>
+      <select data-voice="${esc(lang)}">${opt("ai", t("AI voice") + (value && mode === "ai" ? " (" + value.split("-")[1] + ")" : ""))}${opt("system", t("This computer's voice") + (has ? "" : "  (" + t("none for this language") + ")"))}${opt("off", t("Do not read"))}</select>
+      <span class="pf-num"><input type="number" min="0.5" max="2" step="0.05" value="${rate.toFixed(2)}" data-rate="${esc(lang)}" data-tip="${esc(t("1 is the voice's own pace; below 1 slower, above 1 faster"))}"> ×</span>
+      <button class="quiet" data-try="${esc(lang)}" data-tip="${esc(t("Hear this voice read the first hadith of al-Bukhari"))}" ${mode === "off" ? "disabled" : ""}>${SPEAK.key === "try:" + lang ? "■  " + esc(t("Stop")) : "▶  " + esc(t("Try"))}</button>`;
+  }).join("");
+  const pause = Number(pfValue("voice.pause"));
+  return `<div class="lead">${esc(t("The speaker on each hadith reads its Arabic and then each translation shown, each in its own language, with the voice chosen here. An AI voice sounds like a person reading; it is downloaded once for each language and then reads with no connection."))}</div>
+    <div class="ncard pf-card"><div class="pf-voice">
+      <span class="flabel">${esc(t("Language"))}</span><span class="flabel">${esc(t("Voice"))}</span><span class="flabel">${esc(t("Speed"))}</span><span></span>
+      ${rows}</div></div>
+    <div class="ncard pf-card"><div class="row"><span>${esc(t("Silence between the Arabic and each translation"))}</span><span class="gap18"></span>
+      <span class="pf-num"><input type="number" min="0" max="3" step="0.1" value="${(isNaN(pause) ? 0.6 : pause).toFixed(1)}" data-pause="1"> ${esc(t("seconds"))}</span>
+      <span class="grow"></span>${pfDefaultButton('data-reset-voice="1"')}</div></div>
+    <div class="caption">${esc(t("isnady-rs shares these settings and reads every language with the computer's voice for now: a language set to an AI voice reads there with the computer's voice."))}</div>`;
+}
+
+function pfRedrawVoice() {
+  if ($("pf-page") && PF.tab === 6) pfDraw();
+}
+
+function pfVoiceWire() {
+  const page = $("pf-page");
+  page.onchange = async (e) => {
+    const el = e.target;
+    if (el.dataset.voice) {
+      const lang = el.dataset.voice;
+      await pfSet(`voice.${lang}`, el.value === "ai" ? "" : el.value);
+    } else if (el.dataset.rate) {
+      const v = Math.min(2, Math.max(0.5, Number(el.value) || 1));
+      await pfSet(`voice.${el.dataset.rate}.rate`, Math.round(v * 100) / 100);
+    } else if (el.dataset.pause) {
+      const v = Math.min(3, Math.max(0, Number(el.value) || 0));
+      await pfSet("voice.pause", Math.round(v * 10) / 10);
+    }
+  };
+  page.onclick = async (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.try) {
+      await speakRead("try:" + b.dataset.try, [{ language: b.dataset.try, text: SPEAK_SAMPLE[b.dataset.try] }]);
+      speakMark();
+    } else if (b.dataset.resetVoice) {
+      pfLook(await invoke("prefs_reset", { prefix: "voice" }));
+      await pfReload();
+    }
+  };
 }
 
 // ---- Books and languages

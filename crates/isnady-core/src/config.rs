@@ -300,6 +300,17 @@ pub fn validate(key: &str, value: &Value) -> Result<Value, String> {
         }
         _ => {}
     }
+    // Read aloud (0.8.21): a language's voice — a Piper voice ("key" or "key#speaker"), "system" or "off"
+    if key.starts_with("voice.") && key != "voice.pause" && !key.ends_with(".rate") {
+        let v = text.trim().to_string();
+        return if voice_ok(&v) {
+            Ok(Value::from(v))
+        } else {
+            Err(format!(
+                "{key} is a voice like ar_JO-clartts-medium (bn_BD-google-medium#3 for one of its speakers), system or off"
+            ))
+        };
+    }
     if key.ends_with(".color") || key.starts_with("colors.") {
         let ok = text.len() == 7
             && text.starts_with('#')
@@ -328,6 +339,10 @@ pub fn validate(key: &str, value: &Value) -> Result<Value, String> {
         (80.0, 250.0)
     } else if key == "view.text_scale" {
         (0.8, 1.6)
+    } else if key == "voice.pause" {
+        (0.0, 3.0)
+    } else if key.starts_with("voice.") && key.ends_with(".rate") {
+        (0.5, 2.0)
     } else {
         (f64::NEG_INFINITY, f64::INFINITY)
     };
@@ -343,6 +358,40 @@ pub fn validate(key: &str, value: &Value) -> Result<Value, String> {
     } else {
         Value::from(number)
     })
+}
+
+/// `config._VOICE`: off | system | xx_YY-name-quality(#speaker)
+fn voice_ok(v: &str) -> bool {
+    if v == "off" || v == "system" {
+        return true;
+    }
+    let (key, speaker) = match v.split_once('#') {
+        Some((k, s)) => (k, Some(s)),
+        None => (v, None),
+    };
+    if let Some(s) = speaker {
+        if s.is_empty() || s.len() > 4 || !s.chars().all(|c| c.is_ascii_digit()) {
+            return false;
+        }
+    }
+    let parts: Vec<&str> = key.splitn(3, '-').collect();
+    if parts.len() != 3 {
+        return false;
+    }
+    let (lang, name, quality) = (parts[0], parts[1], parts[2]);
+    let lang_ok = match lang.split_once('_') {
+        Some((l, r)) => {
+            (2..=3).contains(&l.len())
+                && l.chars().all(|c| c.is_ascii_lowercase())
+                && r.len() == 2
+                && r.chars().all(|c| c.is_ascii_uppercase())
+        }
+        None => false,
+    };
+    lang_ok
+        && !name.is_empty()
+        && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
+        && ["x_low", "low", "medium", "high"].contains(&quality)
 }
 
 fn write_settings(data: &Map<String, Value>) -> Result<(), String> {
@@ -859,4 +908,29 @@ pub fn import_profile(path: &str, name: Option<&str>) -> Result<String, String> 
         std::fs::write(target.join(f), raw).map_err(|e| e.to_string())?;
     }
     Ok(pid)
+}
+
+#[cfg(test)]
+mod voice_tests {
+    use super::*;
+
+    #[test]
+    fn voices() {
+        assert!(voice_ok("off") && voice_ok("system") && voice_ok("ar_JO-clartts-medium"));
+        assert!(voice_ok("bn_BD-google-medium#3") && voice_ok("en_US-hfc_male-medium"));
+        assert!(
+            !voice_ok("bad")
+                && !voice_ok("ar-x-medium")
+                && !voice_ok("ar_JO-x-huge")
+                && !voice_ok("ar_JO-x-medium#")
+        );
+        assert_eq!(
+            validate("voice.Arabic", &Value::from("system")).unwrap(),
+            Value::from("system")
+        );
+        assert!(validate("voice.Arabic", &Value::from("nope")).is_err());
+        assert!(validate("voice.Arabic.rate", &Value::from(1.3)).is_ok());
+        assert!(validate("voice.Arabic.rate", &Value::from(3.0)).is_err());
+        assert!(validate("voice.pause", &Value::from(1.0)).is_ok());
+    }
 }

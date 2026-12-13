@@ -3,6 +3,17 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.21] — 2026-12-13
+
+- **As the Python isnady 0.8.21 — a speaker on each card and Preferences → Read aloud.** The word Listen is now a
+  speaker (an SVG in the theme's colour, its waves moving while it reads; ui/voice.js, app.css). Preferences → Read
+  aloud (prefs.js) sets each language of the library to the computer's voice or to not read, its speed, and the
+  silence between the Arabic and each translation, with Try; the settings are the Python isnady's
+  (voice.<Language>, voice.<Language>.rate, voice.pause, validated in config.rs as config.py validates them). The
+  signs of blessing are said in words. isnady-rs reads with the web view's speechSynthesis for now: a language set to
+  the Python isnady's AI voice (Piper) reads here with the computer's voice. The catalogs and settings written again
+  from the Python isnady by gen_tables.
+
 ## [0.8.20] — 2026-12-13
 
 - **As the Python isnady 0.8.20 — the two marks at the foot of the side bar, and Listen.** Under the version the
