@@ -332,7 +332,9 @@ button.example:hover { border-color: var(--gold); color: var(--gold); }
 button.star { background: transparent; border: none; color: var(--muted); font-size: 20px; padding: 0 4px; cursor: pointer; line-height: 1; align-self: center; }
 button.star.on { color: var(--gold); }
 /* Preferences → Read aloud: language, voice, speed, try */
-.pf-voice { display: grid; grid-template-columns: minmax(110px, auto) minmax(260px, 1fr) auto auto; gap: 10px 14px; align-items: center; }
+.pf-voice { display: grid; grid-template-columns: minmax(110px, auto) minmax(220px, 1fr) auto auto auto auto; gap: 10px 14px; align-items: center; }
+.pf-words { display: flex; flex-direction: column; gap: 8px; }
+.pf-words textarea { width: 100%; box-sizing: border-box; padding: 6px 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 6px; font: inherit; resize: vertical; }
 .pf-voice select { min-width: 0; }
 /* the speaker of a card (voice.js, 0.8.21): muted at rest, lapis on a soft round when pointed at or reading; its
    waves light up one after another while it reads */

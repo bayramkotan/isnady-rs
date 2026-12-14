@@ -1,8 +1,9 @@
 "use strict";
-// Read aloud (0.8.20; 0.8.21 a speaker on each card, the voice of each language in Preferences → Read aloud), as the
-// Python isnady's gui/voice.py: a hadith's Arabic and each translation shown, one after another, each in its own
-// language. The settings are the Python isnady's (voice.<Language>, voice.<Language>.rate, voice.pause), in the same
-// settings.json. isnady-rs reads with the computer's own voice — the web view's speechSynthesis — for now: a
+// Read aloud (0.8.20; 0.8.21 a speaker on each card, the voice of each language in Preferences → Read aloud; 0.8.22
+// pitch, volume, abbreviations read in full and the reader's own words), as the Python isnady's gui/voice.py: a
+// hadith's Arabic and each translation shown, one after another, each in its own language. The settings are the Python
+// isnady's (voice.<Language>, voice.<Language>.rate / .pitch / .volume, voice.pause, voice.expand, voice.words), in
+// the same settings.json. isnady-rs reads with the computer's own voice — the web view's speechSynthesis — for now: a
 // language set to an AI voice (Piper, in the Python isnady) reads here with the computer's voice; "off" leaves it out.
 
 const SPEAK_LANG = { Arabic: "ar", Turkish: "tr", English: "en", Urdu: "ur", Bengali: "bn", Indonesian: "id",
@@ -53,6 +54,40 @@ function speakVoiceFor(code) {
 }
 
 // a setting voice.<key> as last read from settings.json (prefs_state, read again at each reading)
+// abbreviations a reader says in full (core/voices.py ABBREVIATIONS): the "b." of a name is "bin", not the letter b.
+// [pattern, words]: the pattern comes after a start (not a letter, digit, _ or .), as Python's (?<![\w.])
+const SPEAK_ABBR = {
+  Turkish: [["b\\.\\s*", "bin "], ["(?:bt|bnt|bnti|bint)\\.\\s*", "binti "], ["r\\.\\s*a\\.", "radıyallahu anh"],
+    ["r\\.\\s*anh[aâ]\\.?", "radıyallahu anha"], ["s\\.\\s*a\\.\\s*[vs]\\.", "sallallahu aleyhi ve sellem"], ["a\\.\\s*s\\.", "aleyhisselam"],
+    ["c\\.\\s*c\\.", "celle celalühu"], ["k\\.\\s*s\\.", "kuddise sirruh"], ["rh\\.", "rahimehullah"], ["Hz\\.", "Hazreti"],
+    ["vb\\.", "ve benzeri"], ["vs\\.", "vesaire"], ["bkz\\.", "bakınız"], ["ö\\.\\s*(?=\\d)", "vefatı "], ["h\\.\\s*(?=\\d)", "hicrî "],
+    ["m\\.\\s*(?=\\d)", "milâdî "]],
+  English: [["b\\.\\s*", "ibn "], ["(?:bt|bint)\\.\\s*", "bint "], ["r\\.\\s*a\\.", "may Allah be pleased with him"],
+    ["d\\.\\s*(?=\\d)", "died "], ["[Hh]\\.\\s*(?=\\d)", "Hijri "]],
+  Indonesian: [["b\\.\\s*", "bin "], ["(?:bt|bint)\\.\\s*", "binti "], ["r\\.\\s*a\\.", "radhiyallahu 'anhu"],
+    ["saw\\.?(?![\\p{L}\\p{N}_])", "shallallahu 'alaihi wa sallam"]],
+  French: [["b\\.\\s*", "ibn "], ["(?:bt|bint)\\.\\s*", "bint "]],
+};
+const SPEAK_WORD = "\\p{L}\\p{N}\\p{M}_";
+
+// the reader's own list (voice.words): one "abbreviation = how it is read" a line
+function speakWords(setting) {
+  const out = [];
+  for (const line of String(setting || "").split("\n")) {
+    const i = line.indexOf("=");
+    if (i > 0 && line.slice(0, i).trim()) out.push([line.slice(0, i).trim(), line.slice(i + 1).trim()]);
+  }
+  return out;
+}
+
+// replace `pattern` (after a start: the text's or a character of `before`) with `words`; twice, as a match takes the
+// start of the next ("b. b.")
+function speakSub(text, pattern, before, words) {
+  const re = new RegExp(`(^|[^${before}])${pattern}`, "gu");
+  for (let n = 0; n < 2; n++) text = text.replace(re, (_m, start) => start + words);
+  return text;
+}
+
 function speakSetting(key, fallback) {
   const v = SPEAK.values["voice." + key];
   return v === undefined || v === null || v === "" ? fallback : v;
@@ -66,14 +101,28 @@ async function speakSettings() {
   }
 }
 
-// how a language reads here: "off", or the computer's voice at its pace
+// a number setting within its range (config.validate)
+function speakNumber(key, fallback, low, high) {
+  const v = Number(speakSetting(key, fallback));
+  return isNaN(v) ? fallback : Math.min(high, Math.max(low, v));
+}
+
+// how a language reads here: "off", or the computer's voice at its pace, pitch (semitones, -6 - 6, as 0 - 2 here)
+// and volume (0.5 - 1.5, as 0.33 - 1 here), as gui/voice.py does with the computer's voice
 function speakChoice(language) {
   const value = String(speakSetting(language, "system"));
-  return { off: value === "off", rate: Number(speakSetting(language + ".rate", language === "Arabic" ? 0.9 : 1)) || 1 };
+  return { off: value === "off", rate: Number(speakSetting(language + ".rate", language === "Arabic" ? 0.9 : 1)) || 1,
+    pitch: 1 + speakNumber(language + ".pitch", 0, -6, 6) / 6, volume: speakNumber(language + ".volume", 1, 0.5, 1.5) / 1.5 };
 }
 
 function speakPrepare(language, text) {
   for (const [sign, words] of SPEAK_BLESS[language] || [["ﷺ", ""]]) text = text.split(sign).join(words ? ` ${words} ` : " ");
+  if (language !== "Arabic") {
+    if (String(speakSetting("expand", "on")) !== "off")
+      for (const [pattern, words] of SPEAK_ABBR[language] || []) text = speakSub(text, pattern, SPEAK_WORD + ".", words);
+    for (const [short, words] of speakWords(speakSetting("words", "")))
+      text = speakSub(text, short.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + `(?![${SPEAK_WORD}])`, SPEAK_WORD, words);
+  }
   return text.replace(/[ـۖ-ۭ‌-‏]|\[\d+\]|<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 }
 
@@ -122,6 +171,8 @@ async function speakRead(key, texts) {
     u.lang = code;
     u.voice = speakVoiceFor(code);
     u.rate = x.rate;
+    u.pitch = x.pitch;
+    u.volume = x.volume;
     const after = () => setTimeout(() => next(i + 1), i + 1 < usable.length ? pause : 0);
     u.onend = after;
     u.onerror = after;

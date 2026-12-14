@@ -300,8 +300,41 @@ pub fn validate(key: &str, value: &Value) -> Result<Value, String> {
         }
         _ => {}
     }
+    // Read aloud (0.8.22): abbreviations said in full, the reader's own words, how lively an AI voice reads
+    if key == "voice.expand" {
+        let v = text.trim().to_lowercase();
+        return if v == "on" || v == "off" {
+            Ok(Value::from(v))
+        } else {
+            Err("voice.expand is on or off".into())
+        };
+    }
+    if key == "voice.words" {
+        let lines: Vec<&str> = text
+            .split('\n')
+            .map(|l| l.trim_matches(|c: char| c.is_whitespace()))
+            .filter(|l| !l.is_empty())
+            .collect();
+        return Ok(Value::from(
+            lines.join("\n").chars().take(4000).collect::<String>(),
+        ));
+    }
+    if key.starts_with("voice.") && key.ends_with(".expression") {
+        let v = text.trim().to_lowercase();
+        return if EXPRESSIONS.contains(&v.as_str()) {
+            Ok(Value::from(v))
+        } else {
+            Err(format!(
+                "{key} is very_calm, calm, natural, lively or very_lively"
+            ))
+        };
+    }
     // Read aloud (0.8.21): a language's voice — a Piper voice ("key" or "key#speaker"), "system" or "off"
-    if key.starts_with("voice.") && key != "voice.pause" && !key.ends_with(".rate") {
+    if key.starts_with("voice.")
+        && key.matches('.').count() == 1
+        && key != "voice.pause"
+        && key != "voice.sentence_pause"
+    {
         let v = text.trim().to_string();
         return if voice_ok(&v) {
             Ok(Value::from(v))
@@ -341,8 +374,14 @@ pub fn validate(key: &str, value: &Value) -> Result<Value, String> {
         (0.8, 1.6)
     } else if key == "voice.pause" {
         (0.0, 3.0)
+    } else if key == "voice.sentence_pause" {
+        (0.0, 2.0)
     } else if key.starts_with("voice.") && key.ends_with(".rate") {
         (0.5, 2.0)
+    } else if key.starts_with("voice.") && key.ends_with(".pitch") {
+        (-6.0, 6.0)
+    } else if key.starts_with("voice.") && key.ends_with(".volume") {
+        (0.5, 1.5)
     } else {
         (f64::NEG_INFINITY, f64::INFINITY)
     };
@@ -359,6 +398,9 @@ pub fn validate(key: &str, value: &Value) -> Result<Value, String> {
         Value::from(number)
     })
 }
+
+/// `core.voices.EXPRESSIONS`: how lively an AI voice reads
+const EXPRESSIONS: [&str; 5] = ["very_calm", "calm", "natural", "lively", "very_lively"];
 
 /// `config._VOICE`: off | system | xx_YY-name-quality(#speaker)
 fn voice_ok(v: &str) -> bool {
@@ -932,5 +974,33 @@ mod voice_tests {
         assert!(validate("voice.Arabic.rate", &Value::from(1.3)).is_ok());
         assert!(validate("voice.Arabic.rate", &Value::from(3.0)).is_err());
         assert!(validate("voice.pause", &Value::from(1.0)).is_ok());
+    }
+
+    #[test]
+    fn voice_style() {
+        assert_eq!(
+            validate("voice.Turkish.expression", &Value::from(" Calm ")).unwrap(),
+            Value::from("calm")
+        );
+        assert!(validate("voice.Turkish.expression", &Value::from("loud")).is_err());
+        assert!(validate("voice.Turkish.pitch", &Value::from(-2.5)).is_ok());
+        assert!(validate("voice.Turkish.pitch", &Value::from(7.0)).is_err());
+        assert!(validate("voice.Turkish.volume", &Value::from(1.2)).is_ok());
+        assert!(validate("voice.Turkish.volume", &Value::from(0.2)).is_err());
+        assert!(validate("voice.sentence_pause", &Value::from(0.4)).is_ok());
+        assert!(validate("voice.sentence_pause", &Value::from(2.5)).is_err());
+        assert_eq!(
+            validate("voice.expand", &Value::from("OFF")).unwrap(),
+            Value::from("off")
+        );
+        assert!(validate("voice.expand", &Value::from("maybe")).is_err());
+        assert_eq!(
+            validate(
+                "voice.words",
+                &Value::from(" Ebû = Ebu \r\n\n İbn-i = İbni ")
+            )
+            .unwrap(),
+            Value::from("Ebû = Ebu\nİbn-i = İbni")
+        );
     }
 }

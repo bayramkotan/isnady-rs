@@ -3,7 +3,7 @@
 <h1 align="center">isnady-rs — isnady in Rust</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/isnady--rs-v0.8.21-1D4777?style=for-the-badge&logo=rust" alt="version">
+  <img src="https://img.shields.io/badge/isnady--rs-v0.8.22-1D4777?style=for-the-badge&logo=rust" alt="version">
   <a href="https://crates.io/crates/isnady"><img src="https://img.shields.io/crates/v/isnady?style=for-the-badge&logo=rust&label=crates.io" alt="crates.io"></a>
   <a href="https://github.com/bayramkotan/isnady-rs/releases/latest"><img src="https://img.shields.io/github/v/release/bayramkotan/isnady-rs?style=for-the-badge&label=release" alt="release"></a>
   <img src="https://img.shields.io/badge/licence-MIT-5B6878?style=for-the-badge" alt="MIT">
@@ -13,7 +13,7 @@
 database, the same settings and the same version number, and it gives the same answers. That is why this README is
 isnady's own, word for word, below the line. The Rust command is `iy-rs` where the Python one is `iy`.
 
-**Version 0.8.21 — what isnady-rs does today: everything the Python isnady does.** Every command of `iy` is a command
+**Version 0.8.22 — what isnady-rs does today: everything the Python isnady does.** Every command of `iy` is a command
 of `iy-rs` with the same options and the same output, word for word; every page, menu, dialog, theme and language of the
 Python window is in the window `isnady-rs`. The two programs import the same books into the same rows, read the same
 chains, identify the same narrators, learn the same meaning index (array for array), export the same files and take the
@@ -44,12 +44,12 @@ download`): everything already read, in one download.
 
 <p align="center">
   <a href="https://pypi.org/project/isnady/">
-    <img src="https://img.shields.io/badge/PyPI-v0.8.21-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
+    <img src="https://img.shields.io/badge/PyPI-v0.8.22-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
   </a>
   <img src="https://img.shields.io/pypi/pyversions/isnady?style=for-the-badge&color=A47E24&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-5B6878?style=for-the-badge" alt="Platform">
   <a href="https://www.npmjs.com/package/isnady">
-    <img src="https://img.shields.io/badge/npm-v0.8.21-14304F?style=for-the-badge&logo=npm" alt="npm">
+    <img src="https://img.shields.io/badge/npm-v0.8.22-14304F?style=for-the-badge&logo=npm" alt="npm">
   </a>
   <a href="https://github.com/bayramkotan/isnady-data">
     <img src="https://img.shields.io/badge/data-isnady--data-2E6B4F?style=for-the-badge&logo=github" alt="isnady-data">
@@ -87,7 +87,7 @@ download`): everything already read, in one download.
   <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/search-arabic.png" alt="Searching النيات finds بالنيات in Sahih al-Bukhari 1, with the chain above the text" width="850">
 </p>
 
-> **Pre-alpha (0.8.21).** Search, chains of transmission, narrators, books, scholars, statistics and
+> **Pre-alpha (0.8.22).** Search, chains of transmission, narrators, books, scholars, statistics and
 > the glossary work today, Sunni and Shia, on data you import in one click — **43 books, 240,920 hadith** — and any hadith can be
 > shared as a picture. Everything is built in the open, one piece at a time, by Kotan Tech.
 
@@ -529,17 +529,24 @@ language. A click on it again — or on another card's — stops it; while it re
   Turkish, English, Urdu, Bengali, Indonesian, Russian, French and Tamil, and more voices for most of them. A voice
   is downloaded once (60–120 MB, asked before the first reading of its language) and then reads with no connection.
   For Arabic, ClArTTS — recorded from a book of Classical Arabic, the language of the hadith — or Kareem.
-- **Your choice for each language** in **Preferences → Read aloud**: which AI voice (and which speaker, where a voice
-  was recorded from several people), the computer's own voice instead, or not read at all; how fast, from half to
-  twice its pace; the silence between the Arabic and each translation. **Try** reads the first hadith of al-Bukhari
-  with the voice chosen. *Every language with its AI voice* and *Every language with the computer's voice* set them
-  all at once; the voices on disk can be removed one by one.
+- **Your choice for each language** in **Preferences → Read aloud**: which AI voice — each marked a woman's or a
+  man's, and the list can show only women's or only men's voices; the speaker, where a voice was recorded from
+  several people — the computer's own voice instead, or not read at all. **Try** reads the first hadith of
+  al-Bukhari with the voice as it is set. *Every language with its AI voice* and *Every language with the computer's
+  voice* set them all at once; the voices on disk can be removed one by one.
+- **How each language reads:** its speed (half to twice its pace); its expression — very calm, calm, natural,
+  lively, very lively; its pitch, deeper or higher by up to six semitones at the same pace; its volume beside the
+  others. And for every language: the silence between the Arabic and each translation, and after each sentence.
+- **Abbreviations read in full** (on by default): *b.* is read *bin*, not the letter b; *bt.*, *bnt.*, *bnti.* and
+  *bint.* *binti*; *r.a.* *radıyallahu anh*; *Hz.* *Hazreti*; *ö. 256* *vefatı 256*; in English *ibn* and *bint*.
+  Your own words can be added, one a line: *what is written = how it is read*.
 - **The signs of blessing said in words:** ﷺ is read *ṣallā Allāhu ʿalayhi wa-sallam*, *(s.a.v.)* *sallallahu aleyhi
   ve sellem*, *(pbuh)* *peace be upon him*.
-- **isnady-rs** keeps the same settings and reads with the computer's own voice for now.
+- **isnady-rs** keeps the same settings and reads with the computer's own voice for now — with the speed, pitch,
+  volume, abbreviations and your own words set here.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/read-aloud.png" alt="Preferences → Read aloud — each language of the books with its AI voice (ClArTTS for Arabic, DFKI for Turkish, Lessac for English …), the speaker of a voice recorded from several people, the speed, Download or Remove, and Try" width="850">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/read-aloud.png" alt="Preferences → Read aloud — each language of the books with its AI voice (ClArTTS for Arabic, DFKI for Turkish, Lessac for English …), a woman&#39;s or a man&#39;s, the speaker of a voice recorded from several people, the speed, expression, pitch and volume, Download or Remove, and Try" width="850">
 </p>
 
 ---

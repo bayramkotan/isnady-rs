@@ -259,8 +259,9 @@ function pfSidebarWire() {
 }
 
 // ---- Read aloud (0.8.21, gui/preferences.py _voice_tab): each language of the library read with the computer's voice
-// or not at all, how fast, and the silence between the Arabic and each translation. The AI voices (Piper) are the
-// Python isnady's: a language set to one reads here with the computer's voice.
+// or not at all, how fast, how deep or high, how loud (0.8.22), the silence between the Arabic and each translation,
+// the abbreviations read in full and the reader's own words. The AI voices (Piper) are the Python isnady's: a
+// language set to one reads here with the computer's voice (their expression and the pause after each sentence too).
 function pfVoiceLanguages() {
   const have = PF.state.languages || [];
   const langs = Object.keys(SPEAK_LANG).filter((l) => l === "Arabic" || have.includes(l));
@@ -273,21 +274,32 @@ function pfVoice() {
     const mode = value === "off" ? "off" : value === "system" ? "system" : "ai";
     const has = !!speakVoiceFor(SPEAK_LANG[lang]);
     const rate = Number(pfValue(`voice.${lang}.rate`)) || 1;
+    const pitch = Number(pfValue(`voice.${lang}.pitch`)) || 0;
+    const volume = Number(pfValue(`voice.${lang}.volume`)) || 1;
     const opt = (v, label) => `<option value="${v}"${mode === v ? " selected" : ""}>${esc(label)}</option>`;
     return `<span>${esc(t(lang))}</span>
       <select data-voice="${esc(lang)}">${opt("ai", t("AI voice") + (value && mode === "ai" ? " (" + value.split("-")[1] + ")" : ""))}${opt("system", t("This computer's voice") + (has ? "" : "  (" + t("none for this language") + ")"))}${opt("off", t("Do not read"))}</select>
       <span class="pf-num"><input type="number" min="0.5" max="2" step="0.05" value="${rate.toFixed(2)}" data-rate="${esc(lang)}" data-tip="${esc(t("1 is the voice's own pace; below 1 slower, above 1 faster"))}"> ×</span>
+      <span class="pf-num"><input type="number" min="-6" max="6" step="0.5" value="${pitch.toFixed(1)}" data-pitch="${esc(lang)}" data-tip="${esc(t("Below 0 a deeper voice, above 0 a higher one (in semitones; the pace stays the same)"))}" ${mode === "off" ? "disabled" : ""}></span>
+      <span class="pf-num"><input type="number" min="0.5" max="1.5" step="0.1" value="${volume.toFixed(1)}" data-volume="${esc(lang)}" data-tip="${esc(t("How loud this language reads beside the others (1 is the voice's own)"))}" ${mode === "off" ? "disabled" : ""}> ×</span>
       <button class="quiet" data-try="${esc(lang)}" data-tip="${esc(t("Hear this voice read the first hadith of al-Bukhari"))}" ${mode === "off" ? "disabled" : ""}>${SPEAK.key === "try:" + lang ? "■  " + esc(t("Stop")) : "▶  " + esc(t("Try"))}</button>`;
   }).join("");
   const pause = Number(pfValue("voice.pause"));
+  const expand = String(pfValue("voice.expand") || "on") !== "off";
+  const words = String(pfValue("voice.words") || "");
   return `<div class="lead">${esc(t("The speaker on each hadith reads its Arabic and then each translation shown, each in its own language, with the voice chosen here. An AI voice sounds like a person reading; it is downloaded once for each language and then reads with no connection."))}</div>
     <div class="ncard pf-card"><div class="pf-voice">
-      <span class="flabel">${esc(t("Language"))}</span><span class="flabel">${esc(t("Voice"))}</span><span class="flabel">${esc(t("Speed"))}</span><span></span>
+      <span class="flabel">${esc(t("Language"))}</span><span class="flabel">${esc(t("Voice"))}</span><span class="flabel">${esc(t("Speed"))}</span><span class="flabel">${esc(t("Pitch"))}</span><span class="flabel">${esc(t("Volume"))}</span><span></span>
       ${rows}</div></div>
     <div class="ncard pf-card"><div class="row"><span>${esc(t("Silence between the Arabic and each translation"))}</span><span class="gap18"></span>
       <span class="pf-num"><input type="number" min="0" max="3" step="0.1" value="${(isNaN(pause) ? 0.6 : pause).toFixed(1)}" data-pause="1"> ${esc(t("seconds"))}</span>
       <span class="grow"></span>${pfDefaultButton('data-reset-voice="1"')}</div></div>
-    <div class="caption">${esc(t("isnady-rs shares these settings and reads every language with the computer's voice for now: a language set to an AI voice reads there with the computer's voice."))}</div>`;
+    <div class="ncard pf-card pf-words"><div class="ncard-title">${esc(t("Abbreviations"))}</div>
+      <label class="check"><input type="checkbox" data-expand="1" ${expand ? "checked" : ""}><span class="box"></span>${esc(t("Say abbreviations in full"))}</label>
+      <div class="caption">${esc(t("In Turkish b. is read bin; bt., bnt., bnti. and bint. binti; r.a. radıyallahu anh; s.a.v. sallallahu aleyhi ve sellem; Hz. Hazreti; ö. 256 vefatı 256; h. and m. before a year hicrî and milâdî. In English b. is read ibn and bt. bint; in Indonesian bin and binti. Without this a voice reads the letter (b. as “be”)."))}</div>
+      <div>${esc(t("Your own words, one a line: what is written = how it is read"))}</div>
+      <textarea rows="4" data-words="1" placeholder="İbn-i = İbni&#10;Ebû = Ebu" data-tip="${esc(t("Read in every language but Arabic, after the abbreviations above"))}">${esc(words)}</textarea></div>
+    <div class="caption">${esc(t("isnady-rs shares these settings and reads every language with the computer's voice for now, with the speed, pitch, volume and abbreviations set here: a language set to an AI voice reads there with the computer's voice."))}</div>`;
 }
 
 function pfRedrawVoice() {
@@ -304,6 +316,16 @@ function pfVoiceWire() {
     } else if (el.dataset.rate) {
       const v = Math.min(2, Math.max(0.5, Number(el.value) || 1));
       await pfSet(`voice.${el.dataset.rate}.rate`, Math.round(v * 100) / 100);
+    } else if (el.dataset.pitch) {
+      const v = Math.min(6, Math.max(-6, Number(el.value) || 0));
+      await pfSet(`voice.${el.dataset.pitch}.pitch`, Math.round(v * 10) / 10);
+    } else if (el.dataset.volume) {
+      const v = Math.min(1.5, Math.max(0.5, Number(el.value) || 1));
+      await pfSet(`voice.${el.dataset.volume}.volume`, Math.round(v * 10) / 10);
+    } else if (el.dataset.expand) {
+      await pfSet("voice.expand", el.checked ? "on" : "off");
+    } else if (el.dataset.words) {
+      await pfSet("voice.words", el.value.slice(0, 4000));
     } else if (el.dataset.pause) {
       const v = Math.min(3, Math.max(0, Number(el.value) || 0));
       await pfSet("voice.pause", Math.round(v * 10) / 10);

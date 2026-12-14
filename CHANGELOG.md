@@ -3,6 +3,16 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.22] — 2026-12-14
+
+- **As the Python isnady 0.8.22 — pitch, volume and abbreviations read in full.** Preferences → Read aloud
+  (prefs.js) adds each language's pitch (−6 to +6 semitones) and volume, the abbreviations read in full (on by
+  default: *b.* is read bin, *bt.* binti …) and your own words, one a line; ui/voice.js reads with them through the
+  web view's speechSynthesis, its abbreviations the same as the Python isnady's core/voices.py. The new settings
+  (voice.<Language>.expression, .pitch, .volume, voice.sentence_pause, voice.expand, voice.words) are validated in
+  config.rs as config.py validates them, with a test; the expression and the pause after each sentence are for the
+  Python isnady's AI voices. The catalogs and settings written again from the Python isnady by gen_tables.
+
 ## [0.8.21] — 2026-12-13
 
 - **As the Python isnady 0.8.21 — a speaker on each card and Preferences → Read aloud.** The word Listen is now a
