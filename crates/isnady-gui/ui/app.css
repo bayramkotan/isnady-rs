@@ -334,6 +334,15 @@ button.star.on { color: var(--gold); }
 /* Preferences → Read aloud: language, voice, speed, try */
 .pf-voice { display: grid; grid-template-columns: minmax(110px, auto) minmax(220px, 1fr) auto auto auto auto; gap: 10px 14px; align-items: center; }
 .pf-words { display: flex; flex-direction: column; gap: 8px; }
+.pf-cardvoice { display: grid; grid-template-columns: auto minmax(0, 520px); gap: 10px 14px; align-items: center; }
+/* read aloud on a card (0.8.23): the chain's speaker with its word, a small one over each text */
+.speaker.labelled { width: auto; padding: 0 12px 0 6px; gap: 4px; border: 1px solid var(--border); border-radius: 999px; }
+.speaker.labelled span { font-size: 13px; }
+.speaker.labelled.on, .speaker.labelled:hover { border-color: var(--lapis); }
+.speaker.small { width: 26px; height: 26px; }
+.say-row { display: flex; align-items: center; gap: 4px; margin: 6px 0 2px; }
+.say-row.right { flex-direction: row-reverse; }
+.say-row .caption { margin: 0; }
 .pf-words textarea { width: 100%; box-sizing: border-box; padding: 6px 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 6px; font: inherit; resize: vertical; }
 .pf-voice select { min-width: 0; }
 /* the speaker of a card (voice.js, 0.8.21): muted at rest, lapis on a soft round when pointed at or reading; its

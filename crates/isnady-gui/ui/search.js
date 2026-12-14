@@ -840,13 +840,16 @@ function highlight(text, spans) {
   return out + esc(chars.slice(last).join(""));
 }
 
-function textHtml(x) {
+function textHtml(x, reference) {
+  // its own speaker (0.8.23: "Mealler hepsi ayrı ayrı"), at the side the text starts on, with its language
+  const say = reference && String(speakSetting("card.speakers", "on")) !== "off"
+    ? `<div class="say-row${x.direction === "rtl" ? " right" : ""}">${speakerHtml(speakBlock(reference, x), { small: true, tip: t("Read this text aloud in {language}", { language: t(x.language) }) })}<span class="caption">${esc(t(x.language))}</span></div>` : "";
   // a bare "Tekrar:" at the end of the Turkish al-Bukhari: the numbers are under the texts, as links (repeatsHtml)
   const body = highlight(x.language === "Turkish" ? x.text.replace(SH_BARE, "") : x.text, x.spans || []);
   const caption = `<div class="caption${x.direction === "rtl" ? " right" : ""}">${esc(t(x.language))}, ${esc(x.edition_key)}</div>`;
   const style = scriptStyle(x.script);
-  if (x.direction === "rtl") return `<div class="tb rtl" dir="rtl" style="${esc(style)}">${body}</div>${caption}`;
-  return `<div class="translation"><div class="tb" style="${esc(style)}">${body}</div></div>${caption}`;
+  if (x.direction === "rtl") return `${say}<div class="tb rtl" dir="rtl" style="${esc(style)}">${body}</div>${caption}`;
+  return `${say}<div class="translation"><div class="tb" style="${esc(style)}">${body}</div></div>${caption}`;
 }
 
 // ------------------------------------------------------------------ the grade at the head of a hadith (GR-HEAD, 0.8.11)
@@ -900,6 +903,7 @@ function card(r) {
   let html = `<div class="hcard-head">
       <span class="hcard-title">${esc(r.name)}</span><span class="hcard-number">${esc(t("hadith {number}", { number: r.number }))}</span>${r.score ? `<span class="hcard-number hcard-meaning" data-tip="${esc(t("How close this hadith is in meaning to the search, from 0 to 1: shared words and shared concepts learnt from the Arabic texts and their translations.\nA measure of closeness, not of authenticity."))}">meaning ${esc(r.score)}</span>` : ""}
       <span class="grow"></span>
+      ${r.chains.some((c) => c.raw) ? speakerHtml(`${reference}|chain`, { label: t("Chain"), tip: t("Read the chain aloud: in Arabic, then in the words of the card's languages (Preferences → Read aloud)") }) : ""}
       ${starHtml(r.bookmarked, "hadith", `${r.name} ${r.number}`)}
       ${speakerHtml(reference)}
       <button class="qlink" data-act="share" data-tip="${esc(t("This hadith as a picture: its text, its chain or an invitation to isnady, in the size of WhatsApp, Instagram, X …, over a landscape or a pattern"))}">${esc(t("Share"))}</button>
@@ -936,7 +940,7 @@ function card(r) {
     }).join("")}</div><div class="space4"></div>`;
   }
   // al-Bukhari's and Muslim's own: the band at the head says "sahih by its compiler's condition" (GR-HEAD, 0.8.11)
-  html += r.texts.map(textHtml).join("");
+  html += r.texts.map((x) => textHtml(x, reference)).join("");
   // where it comes again in its book (0.8.14): the Turkish al-Bukhari lost these numbers after a bare "Tekrar:"
   html += repeatsHtml(r);
   const settings = `<button class="qlink" data-act="languages" data-tip="${esc(t("Choose the languages the hadith are shown in (Settings → Books and languages)"))}">${esc(t("Language settings"))}</button>`;
@@ -952,16 +956,29 @@ function card(r) {
   if (!r.in_book) el.querySelector('[data-act="book"]').onclick = () => openInBook(r.hadith_id);
   el.querySelector('[data-act="export"]').onclick = () => exportDialog("hadith", { refs: `${r.key}:${r.number}` });
   el.querySelector('[data-act="share"]').onclick = () => openShare(r);
-  // read aloud (voice.js; 0.8.21 a speaker): the texts shown, each in its language with the voice chosen for it
-  el.querySelector('[data-act="listen"]').onclick = () => speakRead(reference,
-    r.texts.map((x) => ({ language: x.language, text: x.language === "Turkish" ? x.text.replace(SH_BARE, "") : x.text })));
+  // read aloud (voice.js; 0.8.21 a speaker, 0.8.23 one for the chain and one for each text): the card's reads the
+  // Arabic first, then each translation shown, each in its language with the voice chosen for it
+  const wireSay = (root) => {
+    for (const b of root.querySelectorAll('[data-act="listen"]')) {
+      if (b.dataset.wired) continue;
+      b.dataset.wired = "1";
+      const key = b.dataset.key;
+      b.onclick = () => {
+        if (key === reference) return speakRead(reference, speakCard(r));
+        if (key === `${reference}|chain`) return speakRead(key, speakChainParts(r));
+        const x = r.texts.concat(r.folded).find((y) => speakBlock(reference, y) === key);
+        if (x) speakRead(key, [speakTextPart(r, x)]);
+      };
+    }
+  };
+  wireSay(el);
   for (const a of el.querySelectorAll("a[data-repeat]")) a.onclick = () => openRepeat(r.key, a.dataset.repeat);
   el.querySelector('[data-act="languages"]').onclick = () => openPreferences("books");
   const fold = el.querySelector('[data-act="fold"]');
   if (fold) {
     fold.onclick = () => {
       const holder = el.querySelector(".folded");
-      if (!holder.innerHTML) holder.innerHTML = r.folded.map(textHtml).join("");
+      if (!holder.innerHTML) { holder.innerHTML = r.folded.map((x) => textHtml(x, reference)).join(""); wireSay(holder); }
       holder.hidden = !holder.hidden;
       fold.textContent = (holder.hidden ? "▸  " : "▾  ") + Array.from(fold.textContent).slice(3).join("");
     };

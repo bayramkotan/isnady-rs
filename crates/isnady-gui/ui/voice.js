@@ -8,7 +8,7 @@
 
 const SPEAK_LANG = { Arabic: "ar", Turkish: "tr", English: "en", Urdu: "ur", Bengali: "bn", Indonesian: "id",
   Russian: "ru", French: "fr", Tamil: "ta", Persian: "fa", German: "de", Spanish: "es" };
-const SPEAK = { key: null, run: 0, values: {} };
+const SPEAK = { key: null, block: null, run: 0, values: {} };
 
 // the first hadith of al-Bukhari, each language's Try (core/voices.py SAMPLE)
 const SPEAK_SAMPLE = {
@@ -39,9 +39,13 @@ const SPEAK_BLESS = {
 // the speaker of a card: drawn in the colour of the theme (currentColor); its waves move while it reads
 const SPEAKER_SVG = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3l4.2-3.6v12.2L7 14.5H4z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path class="w1" d="M15 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="w2" d="M17.6 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 
-function speakerHtml(key) {
-  const on = SPEAK.key === key;
-  return `<button class="speaker${on ? " on" : ""}" data-act="listen" data-key="${esc(key)}" data-tip="${esc(on ? t("Stop reading") : t("Read this hadith aloud: the Arabic and each translation in its own language") + "\n" + t("The voice of each language: Preferences → Read aloud"))}">${SPEAKER_SVG}</button>`;
+// a speaker: the card's (the whole card), its chain's (with a word beside it, opts.label) or one text's (opts.small);
+// lit while it reads, or while the card's speaker reads its block (0.8.23)
+function speakerHtml(key, opts = {}) {
+  const on = SPEAK.key === key || (SPEAK.key !== null && SPEAK.block === key);
+  const tip = opts.tip || t("Read this hadith aloud: the Arabic first, then each translation shown, each in its own language") + "\n" + t("The voice of each language: Preferences → Read aloud");
+  const cls = "speaker" + (opts.label ? " labelled" : "") + (opts.small ? " small" : "") + (on ? " on" : "");
+  return `<button class="${cls}" data-act="listen" data-key="${esc(key)}" data-tip0="${esc(tip)}" data-tip="${esc(on ? t("Stop reading") : tip)}">${SPEAKER_SVG}${opts.label ? `<span>${esc(opts.label)}</span>` : ""}</button>`;
 }
 
 function speakVoices() {
@@ -128,9 +132,9 @@ function speakPrepare(language, text) {
 
 function speakMark() {
   for (const b of document.querySelectorAll('[data-act="listen"]')) {
-    const on = b.dataset.key === SPEAK.key;
+    const on = b.dataset.key === SPEAK.key || (SPEAK.key !== null && b.dataset.key === SPEAK.block);
     b.classList.toggle("on", on);
-    b.dataset.tip = on ? t("Stop reading") : t("Read this hadith aloud: the Arabic and each translation in its own language") + "\n" + t("The voice of each language: Preferences → Read aloud");
+    b.dataset.tip = on ? t("Stop reading") : b.dataset.tip0 || "";
   }
   for (const b of document.querySelectorAll("[data-try]"))
     b.textContent = SPEAK.key === "try:" + b.dataset.try ? "■  " + t("Stop") : "▶  " + t("Try");
@@ -138,19 +142,21 @@ function speakMark() {
 
 function speakStop() {
   SPEAK.key = null;
+  SPEAK.block = null;
   SPEAK.run++;
   if ("speechSynthesis" in window) speechSynthesis.cancel();
   speakMark();
 }
 
-// texts: [{language, text}]; says in a message what keeps it from reading
+// texts: [{language, text, block}] — block: the speaker lit while it is heard; says in a message what keeps it from
+// reading
 async function speakRead(key, texts) {
   if (SPEAK.key === key) { speakStop(); return; }
   speakStop();
   const run0 = SPEAK.run;
   await speakSettings();
   if (run0 !== SPEAK.run) return;                                     // another click came while the settings were read
-  const parts = texts.map((x) => ({ language: x.language, text: speakPrepare(x.language, x.text || ""), ...speakChoice(x.language) }))
+  const parts = texts.map((x) => ({ language: x.language, text: speakPrepare(x.language, x.text || ""), block: x.block || null, ...speakChoice(x.language) }))
     .filter((x) => x.text && !x.off);
   const usable = parts.filter((x) => SPEAK_LANG[x.language] && speakVoiceFor(SPEAK_LANG[x.language]));
   if (!usable.length) {
@@ -165,8 +171,11 @@ async function speakRead(key, texts) {
   const pause = Math.max(0, Number(speakSetting("pause", 0.6)) || 0) * 1000;
   const next = (i) => {
     if (run !== SPEAK.run) return;
-    if (i >= usable.length) { SPEAK.key = null; speakMark(); return; }
+    if (i >= usable.length) { SPEAK.key = null; SPEAK.block = null; speakMark(); return; }
     const x = usable[i], code = SPEAK_LANG[x.language];
+    SPEAK.block = x.block;
+    speakMark();
+    speakFollow(x.block);
     const u = new SpeechSynthesisUtterance(x.text);
     u.lang = code;
     u.voice = speakVoiceFor(code);
@@ -180,6 +189,67 @@ async function speakRead(key, texts) {
   };
   next(0);
 }
+
+// the text being heard brought into view (voice.card.follow), when the card's speaker reads it
+function speakFollow(block) {
+  if (!block || block === SPEAK.key || String(speakSetting("card.follow", "on")) === "off") return;
+  const b = [...document.querySelectorAll('[data-act="listen"]')].find((x) => x.dataset.key === block && x.offsetParent);
+  if (b) b.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// ---- a hadith card read aloud (0.8.23, as gui/search_page.py): the Arabic first, then each translation shown; the
+// chain by its own speaker, in Arabic as the book gives it and in the words of the card's languages
+const SPEAK_CHAIN_LANG = { tr: "Turkish", en: "English" };
+
+function speakBlock(reference, x) {
+  return `${reference}|text|${x.edition_key}|${x.language}`;
+}
+
+// the Arabic from where the longest chain it begins with ends (isnad.split_text); the whole when none is found
+function speakMatn(arabic, chains) {
+  let best = "";
+  for (const c of chains || []) {
+    const raw = c.raw || "";
+    const at = raw ? arabic.indexOf(raw) : -1;
+    if (at < 0) continue;
+    const head = arabic.slice(0, at + raw.length);
+    if (arabic.slice(head.length).trim() && head.length > best.length) best = head;
+  }
+  return best ? arabic.slice(best.length).replace(/^[ ،,:.؛]+|[ ،,:.؛]+$/g, "") : arabic;
+}
+
+function speakTextPart(r, x) {
+  let text = x.language === "Turkish" ? x.text.replace(SH_BARE, "") : x.text;
+  if (x.language === "Arabic" && String(speakSetting("card.arabic", "matn")) === "matn") text = speakMatn(text, r.chains);
+  return { language: x.language, text, block: speakBlock(`${r.key}:${r.number}`, x) };
+}
+
+function speakChainParts(r) {
+  const how = String(speakSetting("card.chain", "both"));
+  const block = `${r.key}:${r.number}|chain`;
+  const out = [];
+  if (how !== "words") {
+    for (const raw of new Set(r.chains.map((c) => (c.raw || "").replace(/^[ ،,]+|[ ،,]+$/g, ""))))
+      if (raw) out.push({ language: "Arabic", text: raw, block });
+  }
+  if (how !== "arabic") {
+    for (const language of new Set(r.texts.map((x) => x.language))) {
+      const code = Object.keys(SPEAK_CHAIN_LANG).find((k) => SPEAK_CHAIN_LANG[k] === language);
+      if (!code) continue;
+      const said = r.chains.map((c) => ((c.said || []).find(([k]) => k === code) || [])[1]).filter(Boolean).join(" ");
+      if (said) out.push({ language, text: said, block });
+    }
+  }
+  return out;
+}
+
+function speakCard(r) {
+  const arabicFirst = r.texts.filter((x) => x.language === "Arabic").concat(r.texts.filter((x) => x.language !== "Arabic"));
+  const first = String(speakSetting("card.chain_first", "off")) === "on" ? speakChainParts(r) : [];
+  return first.concat(arabicFirst.map((x) => speakTextPart(r, x))).filter((x) => x.text);
+}
+
+speakSettings();
 
 if ("speechSynthesis" in window) {
   speechSynthesis.getVoices();                                       // starts loading them

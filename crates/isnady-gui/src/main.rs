@@ -835,8 +835,15 @@ fn strip_json(ch: &isnad::Chain, people: &HashMap<i64, Person>, codes: &[String]
         .map(|c| isnad::chain_word_parts(ch, c, people))
         .filter(|w| !w.is_empty())
         .collect();
+    // read aloud (0.8.23): the chain as the Arabic text gives it, and said in each language of the card
+    let said: Vec<Value> = codes
+        .iter()
+        .map(|c| json!([c, isnad::chain_in_words(ch, c, people)]))
+        .collect();
     json!({
         "links": links,
+        "raw": ch.raw,
+        "said": said,
         "problem": ch.problem,
         "reaches_prophet": ch.reaches_prophet,
         "ends_with": ch.ends_with,

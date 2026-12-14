@@ -5,13 +5,13 @@ folder, the database, the settings, the recent searches and the version number. 
 of isnady-rs with the same number. This table says what the Rust one does so far. Whatever it does not do yet, the
 Python `iy` does on the same data.
 
-**Version 0.8.22** · ✅ the same as the Python isnady (checked by `tools/parity.py`, word for word) · ⏳ not yet: use `iy`
+**Version 0.8.23** · ✅ the same as the Python isnady (checked by `tools/parity.py`, word for word) · ⏳ not yet: use `iy`
 
 ## Command line
 
 | Command (Python `iy …`) | isnady-rs (`iy-rs …`) | Notes |
 |---|---|---|
-| `iy -V`, `iy version` | ✅ | prints `isnady 0.8.22 (Rust)` |
+| `iy -V`, `iy version` | ✅ | prints `isnady 0.8.23 (Rust)` |
 | `iy datadir` (show) | ✅ | `ISNADY_DATA_DIR`, a portable `isnady-data` folder, `location.json`, the platform default. Same order as Python. |
 | `iy datadir PATH` (move) | ✅ | `--as-is`, `--default`; the data copied there (the old folder kept) and location.json written as Python writes it |
 | `iy config list, get, set, reset` | ✅ | every setting with its default; validated as `config.validate` validates it; settings.json written as Python writes it |
@@ -83,7 +83,7 @@ Python `iy` does on the same data.
 | Written sources | ✅ as the Python page draws it: the two roads, the sources by layer with their counts, a source with its text and its hadith (Hammam's with their parallels), counted in the background |
 | The Qur'an (in Books) | ✅ as the Python reader draws it: the suras, a sura with its verses, translations and the hadith that name each verse, the search; the verses a hadith or an event names open it. downloading the translations (Data sources → the Qur'an's card) |
 | Edit → Preferences | ✅ Themes, Reading text, Colours, Interface, Sidebar, Books and languages, Read aloud, Data sources, Reset (the settings, the books, everything) |
-| Read aloud (the speaker of a card, Preferences → Read aloud) | ✅ the same settings (each language's voice, its pace, pitch and volume, the silence between the texts, the abbreviations read in full and your own words) and the same order of reading, with the computer's own voice (the web view's speechSynthesis). ⏳ the AI voice (Piper) of the Python isnady, with its expression and the silence after each sentence: a language set to one reads here with the computer's voice |
+| Read aloud (the speaker of a card, Preferences → Read aloud) | ✅ the same settings (each language's voice, its pace, pitch and volume, the silence between the texts, the abbreviations read in full and your own words; 0.8.23 a speaker for the chain and one for each text, the Arabic without its chain, the page following the reading) and the same order of reading, with the computer's own voice (the web view's speechSynthesis). ⏳ the AI voice (Piper) of the Python isnady, with its expression and the silence after each sentence: a language set to one reads here with the computer's voice |
 | Tools → Clear the Cache, Create Desktop Shortcut; Help → Log | ✅ |
 | Tools → Rebuild Search Index, Read Chains Again, Identify Narrators Again | ✅ in the background, the window staying usable, saying what it does at its foot (search_page.rebuild_index, rebuild_chains, identify_narrators); a search shown is run again on the new index |
 | Bookmarks | ✅ as the Python page draws it: the folders, the bookmarks with their kind, detail, folders and notes, dragging onto a folder, every menu, Open where it belongs. Export / import open File → Export, Import on the bookmarks. |

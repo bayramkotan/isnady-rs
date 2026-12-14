@@ -472,6 +472,26 @@
 [
 "voice.words",
 ""
+],
+[
+"voice.card.arabic",
+"matn"
+],
+[
+"voice.card.chain",
+"both"
+],
+[
+"voice.card.chain_first",
+"off"
+],
+[
+"voice.card.speakers",
+"on"
+],
+[
+"voice.card.follow",
+"on"
 ]
 ],
 "scripts": [

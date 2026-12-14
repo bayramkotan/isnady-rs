@@ -301,12 +301,12 @@ pub fn validate(key: &str, value: &Value) -> Result<Value, String> {
         _ => {}
     }
     // Read aloud (0.8.22): abbreviations said in full, the reader's own words, how lively an AI voice reads
-    if key == "voice.expand" {
+    if let Some(&(_, choices)) = VOICE_CHOICES.iter().find(|(k, _)| *k == key) {
         let v = text.trim().to_lowercase();
-        return if v == "on" || v == "off" {
+        return if choices.contains(&v.as_str()) {
             Ok(Value::from(v))
         } else {
-            Err("voice.expand is on or off".into())
+            Err(format!("{key} is {}", choices.join(" or ")))
         };
     }
     if key == "voice.words" {
@@ -398,6 +398,16 @@ pub fn validate(key: &str, value: &Value) -> Result<Value, String> {
         Value::from(number)
     })
 }
+
+/// `config.VOICE_CHOICES`: the Read aloud settings that are one of a few words (0.8.22, 0.8.23)
+const VOICE_CHOICES: [(&str, &[&str]); 6] = [
+    ("voice.expand", &["on", "off"]),
+    ("voice.card.arabic", &["matn", "whole"]),
+    ("voice.card.chain", &["both", "arabic", "words"]),
+    ("voice.card.chain_first", &["on", "off"]),
+    ("voice.card.speakers", &["on", "off"]),
+    ("voice.card.follow", &["on", "off"]),
+];
 
 /// `core.voices.EXPRESSIONS`: how lively an AI voice reads
 const EXPRESSIONS: [&str; 5] = ["very_calm", "calm", "natural", "lively", "very_lively"];
@@ -994,6 +1004,15 @@ mod voice_tests {
             Value::from("off")
         );
         assert!(validate("voice.expand", &Value::from("maybe")).is_err());
+        assert_eq!(
+            validate("voice.card.chain", &Value::from(" Arabic ")).unwrap(),
+            Value::from("arabic")
+        );
+        assert!(validate("voice.card.arabic", &Value::from("half")).is_err());
+        assert_eq!(
+            validate("voice.card.follow", &Value::from("off")).unwrap(),
+            Value::from("off")
+        );
         assert_eq!(
             validate(
                 "voice.words",

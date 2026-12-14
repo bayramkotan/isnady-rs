@@ -287,6 +287,12 @@ function pfVoice() {
   const pause = Number(pfValue("voice.pause"));
   const expand = String(pfValue("voice.expand") || "on") !== "off";
   const words = String(pfValue("voice.words") || "");
+  // what the speakers of a hadith card read (0.8.23)
+  const cardSel = (key, items, fallback) => {
+    const v = String(pfValue(key) || fallback);
+    return `<select data-card="${key}">${items.map(([k, l]) => `<option value="${k}"${v === k ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+  };
+  const cardCheck = (key, label, tip, fallback) => `<label class="check" data-tip="${esc(tip)}"><input type="checkbox" data-card="${key}" ${String(pfValue(key) || fallback) === "on" ? "checked" : ""}><span class="box"></span>${esc(label)}</label>`;
   return `<div class="lead">${esc(t("The speaker on each hadith reads its Arabic and then each translation shown, each in its own language, with the voice chosen here. An AI voice sounds like a person reading; it is downloaded once for each language and then reads with no connection."))}</div>
     <div class="ncard pf-card"><div class="pf-voice">
       <span class="flabel">${esc(t("Language"))}</span><span class="flabel">${esc(t("Voice"))}</span><span class="flabel">${esc(t("Speed"))}</span><span class="flabel">${esc(t("Pitch"))}</span><span class="flabel">${esc(t("Volume"))}</span><span></span>
@@ -294,6 +300,13 @@ function pfVoice() {
     <div class="ncard pf-card"><div class="row"><span>${esc(t("Silence between the Arabic and each translation"))}</span><span class="gap18"></span>
       <span class="pf-num"><input type="number" min="0" max="3" step="0.1" value="${(isNaN(pause) ? 0.6 : pause).toFixed(1)}" data-pause="1"> ${esc(t("seconds"))}</span>
       <span class="grow"></span>${pfDefaultButton('data-reset-voice="1"')}</div></div>
+    <div class="ncard pf-card pf-words"><div class="ncard-title">${esc(t("On a hadith card"))}</div>
+      <div class="caption">${esc(t("The speaker at the top of a card reads the Arabic first, then each translation shown, one after another, each with the voice of its language. The chain has a speaker of its own beside it, and each text one over it; the one being heard is lit."))}</div>
+      <div class="pf-cardvoice"><span>${esc(t("The Arabic text"))}</span>${cardSel("voice.card.arabic", [["matn", t("Without its chain: the words of the hadith (the chain has its own speaker)")], ["whole", t("Whole, with its chain, as the book gives it")]], "matn")}
+        <span>${esc(t("The chain's speaker reads"))}</span>${cardSel("voice.card.chain", [["both", t("The chain in Arabic, then in the card's languages")], ["arabic", t("The chain in Arabic only")], ["words", t("The chain in the card's languages only (Turkish, English)")]], "both")}</div>
+      ${cardCheck("voice.card.chain_first", t("The card's speaker reads the chain first too"), t("Off: the card's speaker begins with the Arabic text; the chain is read by its own speaker"), "off")}
+      ${cardCheck("voice.card.speakers", t("A speaker over each text (the Arabic, each translation)"), t("Each text read alone, in its language. A search shown again takes it."), "on")}
+      ${cardCheck("voice.card.follow", t("Bring the text being read into view"), t("While the card's speaker reads, the page goes to the text being heard"), "on")}</div>
     <div class="ncard pf-card pf-words"><div class="ncard-title">${esc(t("Abbreviations"))}</div>
       <label class="check"><input type="checkbox" data-expand="1" ${expand ? "checked" : ""}><span class="box"></span>${esc(t("Say abbreviations in full"))}</label>
       <div class="caption">${esc(t("In Turkish b. is read bin; bt., bnt., bnti. and bint. binti; r.a. radıyallahu anh; s.a.v. sallallahu aleyhi ve sellem; Hz. Hazreti; ö. 256 vefatı 256; h. and m. before a year hicrî and milâdî. In English b. is read ibn and bt. bint; in Indonesian bin and binti. Without this a voice reads the letter (b. as “be”)."))}</div>
@@ -322,6 +335,9 @@ function pfVoiceWire() {
     } else if (el.dataset.volume) {
       const v = Math.min(1.5, Math.max(0.5, Number(el.value) || 1));
       await pfSet(`voice.${el.dataset.volume}.volume`, Math.round(v * 10) / 10);
+    } else if (el.dataset.card) {
+      await pfSet(el.dataset.card, el.type === "checkbox" ? (el.checked ? "on" : "off") : el.value);
+      await speakSettings();
     } else if (el.dataset.expand) {
       await pfSet("voice.expand", el.checked ? "on" : "off");
     } else if (el.dataset.words) {

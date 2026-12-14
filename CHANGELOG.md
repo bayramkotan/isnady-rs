@@ -3,6 +3,15 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.23] — 2026-12-14
+
+- **As the Python isnady 0.8.23 — a speaker for the chain and one for each text, the Arabic first.** The card
+  (search.js) has 🔊 Chain beside the star and a speaker over each text, the folded ones too; the card's speaker reads
+  the Arabic first, lights the speaker of the text being heard and brings it into view (voice.js speakCard,
+  speakChainParts, speakFollow). Each chain of a card carries its raw Arabic and its words in the card's languages
+  (main.rs strip_json: raw, said, by isnad::chain_in_words). Preferences → Read aloud → On a hadith card (prefs.js),
+  and config.rs validates voice.card.arabic, .chain, .chain_first, .speakers, .follow (VOICE_CHOICES) with a test.
+
 ## [0.8.22] — 2026-12-14
 
 - **As the Python isnady 0.8.22 — pitch, volume and abbreviations read in full.** Preferences → Read aloud
