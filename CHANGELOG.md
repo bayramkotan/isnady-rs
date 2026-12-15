@@ -3,6 +3,14 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.27] — 2026-12-15
+
+- **As the Python isnady 0.8.27 — a release no longer stops at one failed upload.** The macOS Intel build of 0.8.26
+  ended with "Failed to CreateArtifact: Unable to make request: ENOTFOUND", GitHub's address not found for a moment,
+  and the GitHub Release waited for it. The upload of each build is tried once more after 30 seconds
+  (.github/workflows/release.yml). The Python isnady's read aloud stutter (its Piper voice) has no counterpart here:
+  isnady-rs reads with the web view's own speech.
+
 ## [0.8.26] — 2026-12-15
 
 - **As the Python isnady 0.8.26 — Statistics with the library's numbers.** The figures of All books (ui/stats.js)

@@ -119,10 +119,24 @@ jobs:
           "$exe" -V | tee version.txt
           grep -q "$version" version.txt
           ls -l dist
-      - uses: actions/upload-artifact@v7
+      # one more try (2026-12-15: macOS Intel twice "Failed to CreateArtifact: Unable to make request: ENOTFOUND",
+      # GitHub's address not found for a moment, and the release stopped there)
+      - id: upload
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
         with:
           name: build-${{ matrix.name }}
           path: dist/*
+          if-no-files-found: error
+      - if: steps.upload.outcome == 'failure'
+        run: sleep 30
+        shell: bash
+      - if: steps.upload.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-${{ matrix.name }}
+          path: dist/*
+          overwrite: true
           if-no-files-found: error
 
   release:
