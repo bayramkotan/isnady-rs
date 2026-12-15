@@ -551,15 +551,26 @@ function statsShowCorpus(both) {
     // each road — counted side by side, the roads themselves never measured together (as the Python isnady 0.8.17)
     const counts = both.roads.map((road) => (road.corpus || {}).overview || {});
     if (counts.some((o) => o.hadith)) {
-      const total = counts.reduce((a, o) => a + (o.hadith || 0), 0);
-      const books = counts.reduce((a, o) => a + (o.books || 0), 0);
-      // each figure says it counts hadith, not books: "Hadith · Sunni books", 190,731, "in 23 books"
-      const tiles = [[`${t("Hadith")} · ${t("All books")}`, stTh(total), n_("in {n} book", "in {n} books", books)]]
-        .concat(counts.map((o, i) => [`${t("Hadith")} · ${heads[i][0]}`, stTh(o.hadith || 0), n_("in {n} book", "in {n} books", o.books || 0)]));
+      // the library's numbers (library.rs, as the Python isnady 0.8.26: "Bütün kitaplarda bu kadar mı hadis var!?"):
+      // the same as isnady mobile and isnady.net whatever is on this computer, how many of its books are here beside
+      // them; the measurements below are of those
+      const here = counts.map((o) => o.books || 0);
+      const onHere = here.reduce((a, k) => a + k, 0);
+      const roads = LIB_COUNTS.traditions || {};
+      const note = (books, k) => n_("in {n} book", "in {n} books", books) + (k < books ? " · " + t("{k} of the {n} books on this computer", { k, n: books }) : "");
+      const tiles = [[`${t("Hadith")} · ${t("All books")}`, stTh(LIB_COUNTS.hadith || counts.reduce((a, o) => a + (o.hadith || 0), 0)), note(LIB_COUNTS.books || onHere, onHere)]]
+        .concat(counts.map((o, i) => {
+          const whole = roads[["sunni", "shia"][i]] || {};
+          return [`${t("Hadith")} · ${heads[i][0]}`, stTh(whole.hadith || o.hadith || 0), note(whole.books || o.books || 0, o.books || 0)];
+        }));
+      const missing = (LIB_COUNTS.books || 0) - onHere;
+      const more = missing > 0 ? `<div class="row st-missing"><span class="caption grow">${esc(t("{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.", { n: missing, k: onHere }))}</span>
+        <button class="quiet" data-st-sources="1">${esc(t("Data Sources…"))}</button></div>` : "";
       for (const [k] of ST_SECTIONS) {
         if (k === "terms" || k === "graders") continue;
-        statsBox(k).insertAdjacentHTML("beforeend", `<div class="st-card" data-name="${esc(t("All books"))}">${stTiles(tiles)}</div>`);
+        statsBox(k).insertAdjacentHTML("beforeend", `<div class="st-card" data-name="${esc(t("All books"))}">${stTiles(tiles)}${more}</div>`);
       }
+      for (const b of document.querySelectorAll("[data-st-sources]")) b.onclick = () => openPreferences("sources");
     }
     both.roads.forEach((road, i) => {
       for (const [k] of ST_SECTIONS) {
@@ -654,12 +665,22 @@ function statsFinding(key, kicker, headline, widgets, how, table, into) {
 
 // ------------------------------------------------------------------ Overview
 
+// a whole road (all its books on this computer): its books in the library told beside them (0.8.26)
+function statsBooksNote(r, books) {
+  let text = n_("in {n} book", "in {n} books", books);
+  if ([null, undefined, "", "*", "@shia"].includes(r.collection)) {
+    const whole = (LIB_COUNTS.traditions || {})[r.tradition || "sunni"] || {};
+    if ((whole.books || 0) > books) text += " · " + t("{k} of the {n} books on this computer", { k: books, n: whole.books });
+  }
+  return text;
+}
+
 function statsOverview(r) {
   const o = r.overview, n = r.narrators, w = stWords();
   const shareId = o.links ? o.identified / o.links : 0;
   const reach = o.chains ? o.reaching / o.chains : 0;
   const tiles = stTiles([
-    [t("Hadith"), stTh(o.hadith), n_("in {n} book", "in {n} books", o.books)],
+    [t("Hadith"), stTh(o.hadith), statsBooksNote(r, o.books)],
     [t("Chains read"), stTh(o.chains), t("{share} reach {end}", { share: stPct(reach), end: w.end })],
     [t("Names identified"), stPct(shareId), t("{identified:,} of {links:,} names in the chains", { identified: o.identified, links: o.links })],
     [t("Narrators"), stTh(o.narrators), t("different people identified in the chains")],

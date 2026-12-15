@@ -1047,6 +1047,9 @@ input.bp-spin { width: 80px; padding: 4px 8px; }
   padding: 18px 24px 14px; display: flex; flex-direction: column; gap: 10px; line-height: normal;
 }
 .st-card .lead { white-space: normal; }
+/* the library's books not on this computer, beside the numbers (0.8.26) */
+.st-missing { display: flex; margin-top: 12px; gap: 12px; align-items: center; }
+.st-missing .grow { flex: 1; }
 .st-gcard { padding: 16px 22px; gap: 8px; }
 .st-ctitle { font-family: var(--heading); font-weight: 700; font-size: calc(15pt * var(--scale)); color: var(--ink); }
 .st-term h3 { margin: 0 0 6px; font-size: 12pt; color: var(--ink); }

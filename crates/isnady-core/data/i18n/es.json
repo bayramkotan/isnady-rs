@@ -2524,6 +2524,7 @@
 "{name} — {n} graders": "{name} — {n} calificadores",
 "{n} book(s) brought up to date": "{n} libro(s) actualizado(s)",
 "{n} books": "{n} libros",
+"{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.": "{n} libros de la biblioteca no están en este ordenador, así que las mediciones de abajo son de los {k} que sí están. Las Fuentes de datos los importan.",
 "{n} chain": "{n} cadena",
 "{n} chains of this hadith": "{n} cadenas de este hadiz",
 "{n} chains of this hadith: the compiler joined roads (tahwil, ح), a second road follows a link (\"وعن\", \"وحدثنا\") or two narrators stand at one link; each is drawn whole, the links they share included.": "{n} cadenas de este hadiz: el compilador unió vías (tahwil, ح), una segunda vía sigue a un eslabón («وعن», «وحدثنا») o dos narradores están en un eslabón; cada una se dibuja entera, incluidos los eslabones que comparten.",

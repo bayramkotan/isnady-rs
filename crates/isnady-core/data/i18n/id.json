@@ -2524,6 +2524,7 @@
 "{name} — {n} graders": "{name} — {n} penilai",
 "{n} book(s) brought up to date": "{n} kitab diperbarui",
 "{n} books": "{n} kitab",
+"{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.": "{n} kitab dari perpustakaan tidak ada di komputer ini, jadi pengukuran di bawah berasal dari {k} kitab yang ada. Sumber Data mengimpornya.",
 "{n} chain": "{n} sanad",
 "{n} chains of this hadith": "{n} rantai hadis ini",
 "{n} chains of this hadith: the compiler joined roads (tahwil, ح), a second road follows a link (\"وعن\", \"وحدثنا\") or two narrators stand at one link; each is drawn whole, the links they share included.": "{n} sanad hadis ini: penyusun menggabungkan jalur (tahwil, ح), jalur kedua mengikuti satu mata rantai (\"وعن\", \"وحدثنا\") atau dua perawi berada di satu mata rantai; masing-masing digambar utuh, termasuk mata rantai bersama.",

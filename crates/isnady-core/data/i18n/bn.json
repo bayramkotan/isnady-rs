@@ -2524,6 +2524,7 @@
 "{name} — {n} graders": "{name} — {n} জন মান নির্ধারক",
 "{n} book(s) brought up to date": "{n}টি বই হালনাগাদ হয়েছে",
 "{n} books": "{n}টি বই",
+"{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.": "গ্রন্থাগারের {n}টি কিতাব এই কম্পিউটারে নেই, তাই নিচের পরিমাপগুলো আছে এমন {k}টি কিতাবের। ডেটা উৎস সেগুলো আমদানি করে।",
 "{n} chain": "{n}টি সনদ",
 "{n} chains of this hadith": "এই হাদিসের {n}টি সনদ",
 "{n} chains of this hadith: the compiler joined roads (tahwil, ح), a second road follows a link (\"وعن\", \"وحدثنا\") or two narrators stand at one link; each is drawn whole, the links they share included.": "এই হাদিসের {n}টি সনদ: সংকলক পথ যুক্ত করেছেন (তাহবিল, ح), দ্বিতীয় পথ একটি কড়ির পরে আসে (\"وعن\", \"وحدثنا\") বা এক কড়িতে দুই রাবি; প্রতিটি অভিন্ন কড়িসহ পুরো আঁকা হয়।",

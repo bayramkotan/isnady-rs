@@ -2524,6 +2524,7 @@
 "{name} — {n} graders": "{name} — {n} daraja beruvchi",
 "{n} book(s) brought up to date": "{n} ta kitob yangilandi",
 "{n} books": "{n} ta kitob",
+"{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.": "Kutubxonaning {n} ta kitobi bu kompyuterda yo'q, shuning uchun quyidagi o'lchovlar mavjud {k} ta kitobdan. Ma'lumot manbalari ularni import qiladi.",
 "{n} chain": "{n} ta sanad",
 "{n} chains of this hadith": "Bu hadisning {n} sanadi",
 "{n} chains of this hadith: the compiler joined roads (tahwil, ح), a second road follows a link (\"وعن\", \"وحدثنا\") or two narrators stand at one link; each is drawn whole, the links they share included.": "Bu hadisning {n} ta sanadi: muallif yo‘llarni birlashtirgan (tahvil, ح), ikkinchi yo‘l bir halqadan keyin keladi (\"وعن\", \"وحدثنا\") yoki bir halqada ikki roviy turadi; har biri umumiy halqalari bilan birga butun chiziladi.",

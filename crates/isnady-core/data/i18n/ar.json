@@ -2524,6 +2524,7 @@
 "{name} — {n} graders": "{name} — {n} حاكمين",
 "{n} book(s) brought up to date": "حُدِّث {n} كتاب",
 "{n} books": "{n} كتب",
+"{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.": "{n} من كتب المكتبة ليست على هذا الحاسوب، فالقياسات أدناه من الكتب الموجودة وعددها {k}. مصادر البيانات تستوردها.",
 "{n} chain": "{n} إسناد",
 "{n} chains of this hadith": "لهذا الحديث {n} أسانيد",
 "{n} chains of this hadith: the compiler joined roads (tahwil, ح), a second road follows a link (\"وعن\", \"وحدثنا\") or two narrators stand at one link; each is drawn whole, the links they share included.": "لهذا الحديث {n} أسانيد: جمع المصنِّف الطرق (تحويل، ح)، أو بدأ طريق ثانٍ بعد حلقة (\"وعن\"، \"وحدثنا\")، أو اجتمع راويان في حلقة واحدة؛ رُسم كلٌّ منها كاملًا مع الحلقات المشتركة.",

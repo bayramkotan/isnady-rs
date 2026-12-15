@@ -2524,6 +2524,7 @@
 "{name} — {n} graders": "{name} — {n} درجه‌گذار",
 "{n} book(s) brought up to date": "{n} کتاب به‌روز شد",
 "{n} books": "{n} کتاب",
+"{n} books of the library are not on this computer, so the measurements below are of the {k} that are. Data Sources imports them.": "{n} کتاب از کتابخانه روی این رایانه نیست، پس سنجه‌های زیر از {k} کتاب موجود است. منابع داده آن‌ها را وارد می‌کند.",
 "{n} chain": "{n} سند",
 "{n} chains of this hadith": "{n} سند این حدیث",
 "{n} chains of this hadith: the compiler joined roads (tahwil, ح), a second road follows a link (\"وعن\", \"وحدثنا\") or two narrators stand at one link; each is drawn whole, the links they share included.": "{n} سند برای این حدیث: مؤلف راه‌ها را پیوند داده (تحویل، ح)، راه دومی پس از یک حلقه می‌آید («وعن»، «وحدثنا») یا دو راوی در یک حلقه‌اند؛ هر یک کامل کشیده می‌شود، با حلقه‌های مشترک.",

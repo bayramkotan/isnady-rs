@@ -3,6 +3,13 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.26] — 2026-12-15
+
+- **As the Python isnady 0.8.26 — Statistics with the library's numbers.** The figures of All books (ui/stats.js)
+  are the library's, 240,726 hadith in 43 books, Sunni 190,554 in 23, Shia 50,172 in 20 (data/library.json), each
+  with how many of its books are on this computer; the books not here are counted below them with Data Sources…,
+  and a whole road's own figure tells the same.
+
 ## [0.8.25] — 2026-12-15
 
 - **As the Python isnady 0.8.25 — the same numbers everywhere, the library's.** One rule for a hadith, the Python

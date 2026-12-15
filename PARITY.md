@@ -5,13 +5,13 @@ folder, the database, the settings, the recent searches and the version number. 
 of isnady-rs with the same number. This table says what the Rust one does so far. Whatever it does not do yet, the
 Python `iy` does on the same data.
 
-**Version 0.8.25** · ✅ the same as the Python isnady (checked by `tools/parity.py`, word for word) · ⏳ not yet: use `iy`
+**Version 0.8.26** · ✅ the same as the Python isnady (checked by `tools/parity.py`, word for word) · ⏳ not yet: use `iy`
 
 ## Command line
 
 | Command (Python `iy …`) | isnady-rs (`iy-rs …`) | Notes |
 |---|---|---|
-| `iy -V`, `iy version` | ✅ | prints `isnady 0.8.25 (Rust)` |
+| `iy -V`, `iy version` | ✅ | prints `isnady 0.8.26 (Rust)` |
 | `iy datadir` (show) | ✅ | `ISNADY_DATA_DIR`, a portable `isnady-data` folder, `location.json`, the platform default. Same order as Python. |
 | `iy datadir PATH` (move) | ✅ | `--as-is`, `--default`; the data copied there (the old folder kept) and location.json written as Python writes it |
 | `iy config list, get, set, reset` | ✅ | every setting with its default; validated as `config.validate` validates it; settings.json written as Python writes it |
@@ -89,7 +89,7 @@ Python `iy` does on the same data.
 | Bookmarks | ✅ as the Python page draws it: the folders, the bookmarks with their kind, detail, folders and notes, dragging onto a folder, every menu, Open where it belongs. Export / import open File → Export, Import on the bookmarks. |
 | Learn | ✅ as the Python page draws it: the glossary in colour in three languages, the chips, the list, a term's card; History and method with its live numbers |
 | Narrators | ✅ as the Python page draws it: All / Sunni / Shia, the overview of each road, the search as you type (the famous ones by any spelling first), ★ the famous ones group by group, the filters (generation, Ibn Hajar's rank or the Imami assessment, the six books by Ibn Hajar's marks) with Clear filters, the list 200 at a time and the next ones at its end, its right-click menu; a narrator: the name card (the name he is known by, the parts of his name, ☆), his life (written, or read from the data; the classical entry when downloaded), what the critics say (the entry as written, every verdict with the glossary on the hover, tabaqa, death, Open his entry in the book, Ibn Hajar's marks opening their books), teachers and students, the compilers, the hadith (each opens its chain). |
-| Statistics | ✅ as the Python page draws it: the books, the nine sections with every finding, its plain words, chart, figures on hover, How to read it and Save as CSV; Recompute; Export as a web page, CSV files, JSON. PDF, a picture (PNG, SVG) and Excel too: a finding, a section or all of them, each drawn as the page draws it |
+| Statistics | ✅ as the Python page draws it (0.8.26 the library's numbers in All books, with how many of its books are on this computer): the books, the nine sections with every finding, its plain words, chart, figures on hover, How to read it and Save as CSV; Recompute; Export as a web page, CSV files, JSON. PDF, a picture (PNG, SVG) and Excel too: a finding, a section or all of them, each drawn as the page draws it |
 | Data sources | ✅ as the Python page draws it (Preferences → Data sources, File → Data Sources…): the repository chosen with where its catalog came from, Refresh, a folder or an address added, Remove from list, Use the default; the books by kind and road, each card with its tags, what it is, its languages, what of it is imported, Remove data, Open in Books; Get updates (what changed); the languages for every book (Remove from every book); your own sources (Add a source…, Delete from list); the data folder (Open, Change…, Use default, Download the ready database…, Use a ready database… in the system's own file dialog). Import, Update, Import all (in the languages ticked on each card), Get updates, Add to every book, in the background with what it does said under the repository, the credentials asked; the Qur'an's card (its languages ticked) and **Translators…** (the translations of 98 languages, isnady-data's first); in the Qur'an reader ➕ Translations…, Download {language}, Download the Qur'an |
 | The first start (FR1) | ✅ as the Python window asks it: no book yet → Import the books? with the hadith books, the rijal works and the languages of Import all, and, when isnady-data has a ready database this isnady can open, Download the ready database (its date, books, hadith, narrators and size); Import all and the download run in the background, said at the foot of the window; after the download, Quit isnady now? (DB-READY, 0.7.5) |
 
