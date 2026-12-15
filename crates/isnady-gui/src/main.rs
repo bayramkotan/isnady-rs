@@ -105,17 +105,16 @@ fn start(state: tauri::State<Data>, window: tauri::WebviewWindow) -> Value {
         }
         Err(e) => out["error"] = json!(e),
     }
-    // the footer: the books searched and their hadith, as the Python window counts them (a second edition or a
-    // book switched off is not counted): each book once
-    if let Ok((hadith, books)) = with_db(&state, |conn| {
-        let active = books::all_books(conn, false).map_err(err)?;
-        Ok((
-            active.iter().map(|b| b.count).sum::<i64>(),
-            active.len() as i64,
+    // the footer: the library's numbers, the same in isnady, isnady-rs and isnady mobile (library.rs, 0.8.25:
+    // "Her yerde sayılar eşit olacak"), and how many of its books are on this computer
+    out["library"] = isnady_core::library::numbers().clone();
+    if let Ok(here) = with_db(&state, |conn| {
+        let every = books::all_books(conn, true).map_err(err)?;
+        Ok(isnady_core::library::installed(
+            every.iter().map(|b| b.key.as_str()),
         ))
     }) {
-        out["hadith_all"] = json!(hadith);
-        out["collections"] = json!(books);
+        out["installed"] = json!(here);
     }
     out
 }

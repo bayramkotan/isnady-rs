@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-10",
+ "books": 43,
+ "hadith": 240726,
+ "narrators": 17930,
+ "traditions": {
+  "shia": {
+   "books": 20,
+   "hadith": 50172
+  },
+  "sunni": {
+   "books": 23,
+   "hadith": 190554
+  }
+ },
+ "per_book": {
+  "abudawud": 5272,
+  "adab": 1326,
+  "ahmad": 26363,
+  "amali-mufid": 387,
+  "amali-saduq": 1082,
+  "bukhari": 7580,
+  "bulugh": 1767,
+  "darimi": 3367,
+  "dehlawi": 40,
+  "fadail-shia": 45,
+  "faqih": 5967,
+  "ghayba-numani": 468,
+  "ghayba-tusi": 774,
+  "ibn-khuzayma": 3069,
+  "ibnmajah": 4338,
+  "istibsar": 5506,
+  "kafi": 14239,
+  "kamil-ziyarat": 750,
+  "kashshi": 1162,
+  "khisal": 1282,
+  "maani": 832,
+  "malik": 1829,
+  "mishkat": 4428,
+  "mujam-mutabara": 555,
+  "mumin": 201,
+  "musannaf-abd-al-razzaq": 21056,
+  "musannaf-ibn-abi-shayba": 37862,
+  "muslim": 7360,
+  "mustadrak": 8855,
+  "nasai": 5679,
+  "nawawi": 42,
+  "qudsi": 40,
+  "riyad": 1896,
+  "shamail": 402,
+  "sifat-shia": 71,
+  "sunan-kubra": 22008,
+  "tabarani-kabir": 22051,
+  "tahdhib": 13927,
+  "tawhid": 575,
+  "thawab": 1105,
+  "tirmidhi": 3924,
+  "uyun": 954,
+  "zuhd": 290
+ }
+}

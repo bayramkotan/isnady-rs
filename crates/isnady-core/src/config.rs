@@ -400,13 +400,15 @@ pub fn validate(key: &str, value: &Value) -> Result<Value, String> {
 }
 
 /// `config.VOICE_CHOICES`: the Read aloud settings that are one of a few words (0.8.22, 0.8.23)
-const VOICE_CHOICES: [(&str, &[&str]); 6] = [
+const VOICE_CHOICES: [(&str, &[&str]); 7] = [
     ("voice.expand", &["on", "off"]),
     ("voice.card.arabic", &["matn", "whole"]),
     ("voice.card.chain", &["both", "arabic", "words"]),
     ("voice.card.chain_first", &["on", "off"]),
     ("voice.card.speakers", &["on", "off"]),
     ("voice.card.follow", &["on", "off"]),
+    // 0.8.25: whose voice reads, a woman's, a man's or each language's own
+    ("voice.gender", &["", "woman", "man"]),
 ];
 
 /// `core.voices.EXPRESSIONS`: how lively an AI voice reads

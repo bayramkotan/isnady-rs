@@ -131,12 +131,14 @@ pub fn set_active(keys: &[String], active: bool) -> Result<(), String> {
 /// Every collection that has texts, in reading order; the inactive ones too when asked.
 pub fn all_books(conn: &Connection, include_inactive: bool) -> rusqlite::Result<Vec<Book>> {
     let (off, on) = (disabled(), enabled());
-    let mut stmt = conn.prepare(
+    // the hadith of the book's own text, as the library counts them (library.rs, 0.8.25)
+    let mut stmt = conn.prepare(&format!(
         "SELECT c.key, c.name, c.tradition, COUNT(DISTINCT h.id) FROM collections c
          JOIN hadiths h ON h.collection_id = c.id
-         WHERE EXISTS (SELECT 1 FROM texts t WHERE t.hadith_id = h.id)
+         WHERE {}
          GROUP BY c.id",
-    )?;
+        crate::library::ORIGINAL_TEXT
+    ))?;
     let mut rows: Vec<Book> = stmt
         .query_map([], |r| {
             let key: String = r.get(0)?;

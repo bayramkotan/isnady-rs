@@ -78,9 +78,36 @@ function speakVoices() {
   return "speechSynthesis" in window ? speechSynthesis.getVoices() : [];
 }
 
-// the computer's voice of a language, if it has one (the voices load late on some systems: asked again each time)
+// whose voice the computer's voices are, by their names (speechSynthesis does not tell it): Windows, its online
+// voices, macOS, Android and the common Linux ones; 0.8.25 voice.gender, "erkek/kadın ses ayarı olsun"
+const SPEAK_GENDER = {
+  F: ["zira", "aria", "jenny", "hazel", "susan", "heera", "emel", "hoda", "salma", "zariyah", "laila", "amina", "sana",
+    "yelda", "samantha", "victoria", "karen", "moira", "tessa", "fiona", "veena", "amira", "sara", "fatima", "hedda",
+    "katja", "hortense", "julie", "denise", "eloise", "vivienne", "helena", "sabina", "elvira", "laura", "elsa",
+    "irina", "svetlana", "dariya", "milena", "gadis", "damayanti", "uzma", "dilara", "banu", "libby", "sonia", "ava",
+    "allison", "catherine", "natasha", "clara", "francisca", "raquel", "seraphina", "ines", "nabanita", "tanishaa",
+    "dilnoza", "female"],
+  M: ["david", "mark", "guy", "george", "ravi", "tolga", "ahmet", "naayf", "hamed", "shakir", "maged", "tarik", "cem",
+    "alex", "daniel", "fred", "thomas", "yuri", "dmitry", "pavel", "ardi", "asad", "salman", "farid", "pradeep",
+    "bashkar", "conrad", "killian", "henri", "remy", "alvaro", "antonio", "duarte", "stefan", "babek", "sardor",
+    "ryan", "eric", "christopher", "roger", "brian", "jorge", "diego", "rishi", "male"],
+};
+function speakGenderOf(voice) {
+  const words = String(voice.name || "").toLowerCase().split(/[^\p{L}]+/u);
+  for (const [g, names] of Object.entries(SPEAK_GENDER)) if (names.some((n) => words.includes(n))) return g;
+  return "";
+}
+
+// the computer's voice of a language, if it has one (the voices load late on some systems: asked again each time);
+// a woman's or a man's when one is asked for and the computer has one
 function speakVoiceFor(code) {
-  return speakVoices().find((v) => v.lang.toLowerCase().replace("_", "-").split("-")[0] === code) || null;
+  const all = speakVoices().filter((v) => v.lang.toLowerCase().replace("_", "-").split("-")[0] === code);
+  const want = { woman: "F", man: "M" }[String(speakSetting("gender", "") || "")] || "";
+  if (want === "F" || want === "M") {
+    const match = all.find((v) => speakGenderOf(v) === want);
+    if (match) return match;
+  }
+  return all[0] || null;
 }
 
 // a setting voice.<key> as last read from settings.json (prefs_state, read again at each reading)

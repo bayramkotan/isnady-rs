@@ -3,6 +3,22 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.25] — 2026-12-15
+
+- **As the Python isnady 0.8.25 — the same numbers everywhere, the library's.** One rule for a hadith, the Python
+  isnady's: one of its book's own text, with a text in the book's Arabic edition (any text for a book with no Arabic
+  edition); library.rs keeps it as SQL for the books' list, the grades and the statistics (stats method
+  isnady-corpus-5, grade-counts-3). The library's numbers, data/library.json from the Python isnady's
+  assets/library.json (tools/gen_tables.py), are in the status line whatever is installed — 43 books, 240,726 hadith,
+  17,930 narrators — with how many of the books are on this computer; the grades on the home tell the library's
+  hadith of the road beside those graded here.
+- **The reader's voice: a woman's or a man's,** as the Python isnady (voice.gender: woman, man or each language's
+  own). The computer's voices do not say whose they are: isnady-rs knows them by their names (Windows and its
+  online voices, macOS, Android, the common Linux ones) and takes one of that kind for the language when there is one.
+- **No yanked crate in Cargo.lock:** `iy update` (cargo install --locked isnady) warned that pin-project-lite 0.2.17
+  and serde, serde_derive, serde_core 1.0.229 were yanked on crates.io; they are 0.2.19 and 1.0.230 now, and none of
+  the 487 locked crates is yanked.
+
 ## [0.8.24] — 2026-12-15
 
 - **As the Python isnady 0.8.24 — the interface in 15 languages in full, and voices for them.** The catalogs of the

@@ -12,6 +12,14 @@ let SCALE = 1.0;                    // view.text_scale
 let THEME_MODE = "system";          // view.theme
 let CONTENT = [];                   // view.content_languages ([] = all)
 let FOOTER = "";
+// the library's numbers (library.rs, 0.8.25): the same hadith, books and narrators in isnady, isnady-rs and isnady
+// mobile, whatever is installed here
+let LIB_COUNTS = { books: 0, hadith: 0, narrators: 0, traditions: {}, per_book: {} };
+function libraryLine(installed) {
+  let text = n_("{hadith:,} hadith in {n} book", "{hadith:,} hadith in {n} books", LIB_COUNTS.books, { hadith: LIB_COUNTS.hadith });
+  if (installed != null && installed < LIB_COUNTS.books) text += " · " + t("{k} of the {n} books on this computer", { k: installed, n: LIB_COUNTS.books });
+  return text;
+}
 
 const READY = new Set(["search", "books", "narrators", "chains", "scholars", "companions", "sira", "sahifa", "genealogy", "learn", "bookmarks", "statistics"]);
 const HISTORY = { list: [], at: -1, replaying: false, opening: false };
@@ -834,8 +842,8 @@ function buildFrame(s) {
   $("ui-lang").onclick = () => popup($("ui-lang"), uiLanguageMenu);
   $("content-lang").onclick = () => popup($("content-lang"), contentLanguageMenu, applyContentLanguages);
   updateLanguageButtons();
-  setFooter(s.error ? t("Database not opened")
-    : n_("{hadith:,} hadith in {n} book", "{hadith:,} hadith in {n} books", s.collections, { hadith: s.hadith_all }));
+  LIB_COUNTS = s.library || LIB_COUNTS;
+  setFooter(s.error ? t("Database not opened") : libraryLine(s.installed));
   document.addEventListener("keydown", onKey, true);
   document.addEventListener("mousedown", (e) => {
     if (MENU.stack.length && !e.target.closest(".menu") && !e.target.closest("#menubar")) closeMenus();

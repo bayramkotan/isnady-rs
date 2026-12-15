@@ -640,11 +640,25 @@ def mutanathir() -> str:
     return _json.dumps(data, ensure_ascii=False, indent=0) + "\n"
 
 
+LIBRARY = os.path.join(HERE, "..", "crates", "isnady-core", "data", "library.json")
+
+
+def library() -> str:
+    """The library's own numbers (0.8.25): the hadith of each book's own text, the books and the narrators of the
+    ready database of isnady-data, as the Python isnady keeps them (assets/library.json, tools/library_counts.py); the
+    home and the status line show them, the same in isnady, isnady-rs and isnady mobile."""
+    _import()
+    from isnady.core import library as _library
+
+    with open(_library.PATH, encoding="utf-8") as f:
+        return f.read()
+
+
 def outputs() -> dict:
     files = {OUT: text(), BOOKS: books(), WINDOW: window(), LIVES: lives(), HUFFAZ: huffaz_index(),
              SAHABA: sahaba(), SIRA: sira(),
              GENEALOGY: genealogy(), LEARN: learn_data(), SAHIFA: sahifa(), SETTINGS: settings(),
-             SOURCES: sources(), PARSER: parser(), MUTANATHIR: mutanathir()}
+             SOURCES: sources(), PARSER: parser(), MUTANATHIR: mutanathir(), LIBRARY: library()}
     for code, body in catalogs().items():
         files[os.path.join(I18N, f"{code}.json")] = body
     return files

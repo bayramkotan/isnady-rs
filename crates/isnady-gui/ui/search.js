@@ -887,7 +887,10 @@ function gradeCountsHtml(c) {
     const rows = codes.map((x) => [x, t(GV_LABELS[x]), gradeColor(x)]).concat([["differ", t("the graders differ"), ""], [none, t("not graded"), "var(--border)"]])
       .map(([x, l, col]) => [x, l, col, r[x] || 0]).filter((x) => x[3]);
     const pct = (k) => { const p = (100 * k) / r.total; return p >= 10 ? `${Math.round(p)}%` : p >= 1 ? `${p.toFixed(1)}%` : "<1%"; };
-    return `<div class="gc-road"><div class="gc-head"><b>${esc(title)}</b><span>${esc(t("{n:,} hadith", { n: r.total }))}</span></div>
+    // the hadith graded here are those on this computer; the library's, when some of its books are not (0.8.25)
+    const whole = ((LIB_COUNTS.traditions || {})[key] || {}).hadith || 0;
+    const head = r.total < whole ? t("{n:,} of the library's {all:,} hadith", { n: r.total, all: whole }) : t("{n:,} hadith", { n: r.total });
+    return `<div class="gc-road"><div class="gc-head"><b>${esc(title)}</b><span>${esc(head)}</span></div>
       <div class="gc-bar">${rows.map(([x, l, col, k]) => `<i class="${x === "differ" ? "hatch" : ""}" style="flex:${k};${col ? `background:${col}` : ""}" data-tip="${esc(l)}"></i>`).join("")}</div>
       <div class="gc-rows">${rows.map(([x, l, col, k]) => `<div><i class="${x === "differ" ? "hatch" : ""}" style="${col ? `background:${col}` : ""}"></i><span class="grow">${esc(l)}</span><b>${k.toLocaleString()}</b><small>${pct(k)}</small></div>`).join("")}</div></div>`;
   };

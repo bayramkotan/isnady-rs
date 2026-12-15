@@ -294,7 +294,12 @@ function pfVoice() {
     return `<select data-card="${key}">${items.map(([k, l]) => `<option value="${k}"${v === k ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
   };
   const cardCheck = (key, label, tip, fallback) => `<label class="check" data-tip="${esc(tip)}"><input type="checkbox" data-card="${key}" ${String(pfValue(key) || fallback) === "on" ? "checked" : ""}><span class="box"></span>${esc(label)}</label>`;
+  // whose voice reads (0.8.25: "erkek/kadın ses ayarı olsun"), as the Python isnady's Preferences → Read aloud
+  const gender = String(pfValue("voice.gender") || "");
+  const gOpt = (v, label) => `<option value="${v}"${gender === v ? " selected" : ""}>${esc(label)}</option>`;
   return `<div class="lead">${esc(t("The speaker on each hadith reads its Arabic and then each translation shown, each in its own language, with the voice chosen here. An AI voice sounds like a person reading; it is downloaded once for each language and then reads with no connection."))}</div>
+    <div class="ncard pf-card"><div class="row"><span>${esc(t("The reader's voice"))}</span><span class="gap18"></span>
+      <select data-gender="1">${gOpt("", t("Each language's own"))}${gOpt("woman", t("A woman's"))}${gOpt("man", t("A man's"))}</select></div></div>
     <div class="ncard pf-card"><div class="pf-voice">
       <span class="flabel">${esc(t("Language"))}</span><span class="flabel">${esc(t("Voice"))}</span><span class="flabel">${esc(t("Speed"))}</span><span class="flabel">${esc(t("Pitch"))}</span><span class="flabel">${esc(t("Volume"))}</span><span></span>
       ${rows}</div></div>
@@ -338,6 +343,9 @@ function pfVoiceWire() {
       await pfSet(`voice.${el.dataset.volume}.volume`, Math.round(v * 10) / 10);
     } else if (el.dataset.card) {
       await pfSet(el.dataset.card, el.type === "checkbox" ? (el.checked ? "on" : "off") : el.value);
+      await speakSettings();
+    } else if (el.dataset.gender) {
+      await pfSet("voice.gender", ["woman", "man"].includes(el.value) ? el.value : "");
       await speakSettings();
     } else if (el.dataset.expand) {
       await pfSet("voice.expand", el.checked ? "on" : "off");

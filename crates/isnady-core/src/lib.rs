@@ -21,6 +21,7 @@ pub mod i18n;
 pub mod isnad;
 pub mod isnad_tree;
 pub mod learn;
+pub mod library;
 pub mod lives;
 pub mod log;
 pub mod name_parts;
