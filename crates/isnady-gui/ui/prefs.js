@@ -262,10 +262,11 @@ function pfSidebarWire() {
 // or not at all, how fast, how deep or high, how loud (0.8.22), the silence between the Arabic and each translation,
 // the abbreviations read in full and the reader's own words. The AI voices (Piper) are the Python isnady's: a
 // language set to one reads here with the computer's voice (their expression and the pause after each sentence too).
+// every language with voices (0.8.24: the interface languages too), those of the books in the library first
 function pfVoiceLanguages() {
   const have = PF.state.languages || [];
-  const langs = Object.keys(SPEAK_LANG).filter((l) => l === "Arabic" || have.includes(l));
-  return langs.length > 1 ? langs : Object.keys(SPEAK_LANG);
+  const first = Object.keys(SPEAK_LANG).filter((l) => l === "Arabic" || have.includes(l));
+  return first.concat(Object.keys(SPEAK_LANG).filter((l) => !first.includes(l)));
 }
 
 function pfVoice() {

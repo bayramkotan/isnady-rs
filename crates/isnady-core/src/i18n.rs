@@ -6,13 +6,27 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 /// The languages with a catalog, besides English.
-pub const TRANSLATED: [&str; 2] = ["ar", "tr"];
+pub const TRANSLATED: [&str; 14] = [
+    "ar", "az", "bn", "de", "es", "fa", "fr", "id", "ms", "pt", "ru", "tr", "ur", "uz",
+];
 
 /// The catalog of a language as JSON ({"English text": "translation"}); "{}" for English or a language without one.
 pub fn catalog_json(code: &str) -> &'static str {
     match code {
-        "tr" => include_str!("../data/i18n/tr.json"),
         "ar" => include_str!("../data/i18n/ar.json"),
+        "az" => include_str!("../data/i18n/az.json"),
+        "bn" => include_str!("../data/i18n/bn.json"),
+        "de" => include_str!("../data/i18n/de.json"),
+        "es" => include_str!("../data/i18n/es.json"),
+        "fa" => include_str!("../data/i18n/fa.json"),
+        "fr" => include_str!("../data/i18n/fr.json"),
+        "id" => include_str!("../data/i18n/id.json"),
+        "ms" => include_str!("../data/i18n/ms.json"),
+        "pt" => include_str!("../data/i18n/pt.json"),
+        "ru" => include_str!("../data/i18n/ru.json"),
+        "tr" => include_str!("../data/i18n/tr.json"),
+        "ur" => include_str!("../data/i18n/ur.json"),
+        "uz" => include_str!("../data/i18n/uz.json"),
         _ => "{}",
     }
 }

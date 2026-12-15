@@ -7,7 +7,11 @@
 // language set to an AI voice (Piper, in the Python isnady) reads here with the computer's voice; "off" leaves it out.
 
 const SPEAK_LANG = { Arabic: "ar", Turkish: "tr", English: "en", Urdu: "ur", Bengali: "bn", Indonesian: "id",
-  Russian: "ru", French: "fr", Tamil: "ta", Persian: "fa", German: "de", Spanish: "es" };
+  Russian: "ru", French: "fr", Tamil: "ta", Persian: "fa", German: "de", Spanish: "es",
+  // 0.8.24: the interface languages with voices (core/voices.py LANGUAGES)
+  Portuguese: "pt", Italian: "it", Dutch: "nl", Polish: "pl", Czech: "cs", Slovak: "sk", Hungarian: "hu", Romanian: "ro",
+  Greek: "el", Ukrainian: "uk", Serbian: "sr", Slovenian: "sl", Swedish: "sv", Danish: "da", Norwegian: "nb",
+  Finnish: "fi", Latvian: "lv", Vietnamese: "vi", Hindi: "hi", Chinese: "zh", Kazakh: "kk", Swahili: "sw" };
 const SPEAK = { key: null, block: null, run: 0, values: {} };
 
 // the first hadith of al-Bukhari, each language's Try (core/voices.py SAMPLE)
@@ -24,6 +28,28 @@ const SPEAK_SAMPLE = {
   Persian: "همانا کارها به نیت‌هاست و برای هر کس همان است که نیت کرده است.",
   German: "Die Taten werden nur nach den Absichten beurteilt, und jedem Menschen steht nur das zu, was er beabsichtigt hat.",
   Spanish: "Las acciones dependen de las intenciones, y cada persona obtendrá aquello que haya pretendido.",
+  Portuguese: "As ações valem apenas pelas intenções, e cada pessoa terá somente aquilo que pretendeu.",
+  Italian: "Le azioni valgono solo per le intenzioni, e a ciascuno spetta soltanto ciò che ha inteso.",
+  Dutch: "Daden worden alleen naar de bedoelingen beoordeeld, en ieder mens krijgt slechts wat hij bedoelde.",
+  Polish: "Czyny są oceniane tylko według intencji, a każdy człowiek otrzyma tylko to, co zamierzał.",
+  Czech: "Skutky se posuzují jen podle úmyslů a každý člověk dostane jen to, co zamýšlel.",
+  Slovak: "Skutky sa posudzujú len podľa úmyslov a každý človek dostane len to, čo zamýšľal.",
+  Hungarian: "A tettek csak a szándékok szerint ítéltetnek meg, és mindenki csak azt kapja, amit szándékozott.",
+  Romanian: "Faptele sunt judecate numai după intenții, iar fiecare om va primi doar ceea ce a intenționat.",
+  Greek: "Οι πράξεις κρίνονται μόνο από τις προθέσεις, και κάθε άνθρωπος θα λάβει μόνο ό,τι σκόπευε.",
+  Ukrainian: "Справді, діла оцінюються лише за намірами, і кожній людині дістанеться лише те, що вона мала на меті.",
+  Serbian: "Дела се цене само по намерама, и сваком човеку припада само оно што је намеравао.",
+  Slovenian: "Dejanja se presojajo le po namenih in vsak človek bo dobil le tisto, kar je nameraval.",
+  Swedish: "Handlingar bedöms endast efter avsikterna, och varje människa får bara det hon avsåg.",
+  Danish: "Handlinger bedømmes kun efter hensigterne, og ethvert menneske får kun det, det havde til hensigt.",
+  Norwegian: "Handlinger bedømmes bare etter hensiktene, og hvert menneske får bare det det hadde til hensikt.",
+  Finnish: "Teot arvioidaan vain aikomusten mukaan, ja jokainen saa vain sen, mitä hän aikoi.",
+  Latvian: "Darbi tiek vērtēti tikai pēc nodomiem, un katrs cilvēks saņems tikai to, ko viņš bija iecerējis.",
+  Vietnamese: "Mọi việc làm chỉ được đánh giá theo ý định, và mỗi người chỉ nhận được điều mà mình đã định.",
+  Hindi: "कर्मों का आधार केवल नीयतों पर है, और हर व्यक्ति को वही मिलेगा जिसकी उसने नीयत की।",
+  Chinese: "一切行为只凭举意，每个人只得到他所举意的。",
+  Kazakh: "Амалдар тек ниеттерге байланысты, әр адамға тек ниет еткен нәрсесі ғана тиеді.",
+  Swahili: "Hakika matendo ni kwa nia, na kila mtu atapata kile alichokinuia tu.",
 };
 
 // what a reader says for the signs of blessing (core/voices.py prepare)

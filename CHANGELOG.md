@@ -3,6 +3,16 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.24] — 2026-12-15
+
+- **As the Python isnady 0.8.24 — the interface in 15 languages in full, and voices for them.** The catalogs of the
+  12 new languages (Deutsch, Français, Español, Português, Русский, Bahasa Indonesia, Bahasa Melayu, اردو, فارسی,
+  বাংলা, Azərbaycan türkcəsi, Oʻzbekcha) come from the Python isnady through tools/gen_tables.py into
+  crates/isnady-core/data/i18n and i18n.rs reads them; Urdu and Persian right to left. Preferences → Read aloud
+  (prefs.js) and ui/voice.js list every interface language with voices after those of the books, each read in its
+  own language (SPEAK_LANG, SPEAK_SAMPLE). The importer's "skipped N diacritics-free copies" is two texts, one copy
+  and several (fawazahmed0.rs).
+
 ## [0.8.23] — 2026-12-14
 
 - **As the Python isnady 0.8.23 — a speaker for the chain and one for each text, the Arabic first.** The card

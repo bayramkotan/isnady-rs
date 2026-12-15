@@ -773,49 +773,49 @@
    "Deutsch",
    "German",
    false,
-   0.0
+   1.0
   ],
   [
    "fr",
    "Français",
    "French",
    false,
-   0.0
+   1.0
   ],
   [
    "es",
    "Español",
    "Spanish",
    false,
-   0.0
+   1.0
   ],
   [
    "pt",
    "Português",
    "Portuguese",
    false,
-   0.0
+   1.0
   ],
   [
    "ru",
    "Русский",
    "Russian",
    false,
-   0.0
+   1.0
   ],
   [
    "id",
    "Bahasa Indonesia",
    "Indonesian",
    false,
-   0.0
+   1.0
   ],
   [
    "ms",
    "Bahasa Melayu",
    "Malay",
    false,
-   0.0
+   1.0
   ],
   [
    "hi",
@@ -829,14 +829,14 @@
    "اردو",
    "Urdu",
    true,
-   0.0
+   1.0
   ],
   [
    "bn",
    "বাংলা",
    "Bengali",
    false,
-   0.0
+   1.0
   ],
   [
    "zh",
@@ -864,7 +864,7 @@
    "فارسی",
    "Persian",
    true,
-   0.0
+   1.0
   ],
   [
    "prs",
@@ -885,14 +885,14 @@
    "Azərbaycan türkcəsi",
    "Azerbaijani Turkish",
    false,
-   0.0
+   1.0
   ],
   [
    "uz",
    "Oʻzbekcha",
    "Uzbek",
    false,
-   0.0
+   1.0
   ],
   [
    "kk",

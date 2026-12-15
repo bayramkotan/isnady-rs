@@ -3,7 +3,7 @@
 <h1 align="center">isnady-rs — isnady in Rust</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/isnady--rs-v0.8.23-1D4777?style=for-the-badge&logo=rust" alt="version">
+  <img src="https://img.shields.io/badge/isnady--rs-v0.8.24-1D4777?style=for-the-badge&logo=rust" alt="version">
   <a href="https://crates.io/crates/isnady"><img src="https://img.shields.io/crates/v/isnady?style=for-the-badge&logo=rust&label=crates.io" alt="crates.io"></a>
   <a href="https://github.com/bayramkotan/isnady-rs/releases/latest"><img src="https://img.shields.io/github/v/release/bayramkotan/isnady-rs?style=for-the-badge&label=release" alt="release"></a>
   <img src="https://img.shields.io/badge/licence-MIT-5B6878?style=for-the-badge" alt="MIT">
@@ -13,7 +13,7 @@
 database, the same settings and the same version number, and it gives the same answers. That is why this README is
 isnady's own, word for word, below the line. The Rust command is `iy-rs` where the Python one is `iy`.
 
-**Version 0.8.23 — what isnady-rs does today: everything the Python isnady does.** Every command of `iy` is a command
+**Version 0.8.24 — what isnady-rs does today: everything the Python isnady does.** Every command of `iy` is a command
 of `iy-rs` with the same options and the same output, word for word; every page, menu, dialog, theme and language of the
 Python window is in the window `isnady-rs`. The two programs import the same books into the same rows, read the same
 chains, identify the same narrators, learn the same meaning index (array for array), export the same files and take the
@@ -44,12 +44,12 @@ download`): everything already read, in one download.
 
 <p align="center">
   <a href="https://pypi.org/project/isnady/">
-    <img src="https://img.shields.io/badge/PyPI-v0.8.23-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
+    <img src="https://img.shields.io/badge/PyPI-v0.8.24-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
   </a>
   <img src="https://img.shields.io/pypi/pyversions/isnady?style=for-the-badge&color=A47E24&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-5B6878?style=for-the-badge" alt="Platform">
   <a href="https://www.npmjs.com/package/isnady">
-    <img src="https://img.shields.io/badge/npm-v0.8.23-14304F?style=for-the-badge&logo=npm" alt="npm">
+    <img src="https://img.shields.io/badge/npm-v0.8.24-14304F?style=for-the-badge&logo=npm" alt="npm">
   </a>
   <a href="https://github.com/bayramkotan/isnady-data">
     <img src="https://img.shields.io/badge/data-isnady--data-2E6B4F?style=for-the-badge&logo=github" alt="isnady-data">
@@ -87,7 +87,7 @@ download`): everything already read, in one download.
   <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/search-arabic.png" alt="Searching النيات finds بالنيات in Sahih al-Bukhari 1, with the chain above the text" width="850">
 </p>
 
-> **Pre-alpha (0.8.23).** Search, chains of transmission, narrators, books, scholars, statistics and
+> **Pre-alpha (0.8.24).** Search, chains of transmission, narrators, books, scholars, statistics and
 > the glossary work today, Sunni and Shia, on data you import in one click — **43 books, 240,920 hadith** — and any hadith can be
 > shared as a picture. Everything is built in the open, one piece at a time, by Kotan Tech.
 
@@ -534,7 +534,11 @@ language. A click on it again — or on another card's — stops it; while it re
   the card's speaker too; the speakers over the texts, and the page following the reading, on or off.
 
 - **An AI voice for every language of the books.** Piper, a neural voice that runs on your own computer: Arabic,
-  Turkish, English, Urdu, Bengali, Indonesian, Russian, French and Tamil, and more voices for most of them. A voice
+  Turkish, English, Urdu, Bengali, Indonesian, Russian, French and Tamil, and more voices for most of them — and
+  since 0.8.24 every interface language Piper speaks, 34 in all: Persian, German, Spanish, Portuguese, Italian,
+  Dutch, Polish, Czech, Slovak, Hungarian, Romanian, Greek, Ukrainian, Serbian, Slovenian, Swedish, Danish,
+  Norwegian, Finnish, Latvian, Vietnamese, Hindi, Chinese, Kazakh and Swahili too (in Preferences → Read aloud
+  under *Other languages*, after the languages of the books in the library). A voice
   is downloaded once (60–120 MB, asked before the first reading of its language) and then reads with no connection.
   For Arabic, ClArTTS — recorded from a book of Classical Arabic, the language of the hadith — or Kareem.
 - **Your choice for each language** in **Preferences → Read aloud**: which AI voice — each marked a woman's or a
@@ -1279,16 +1283,15 @@ out of date. A long text is laid out once, at the width it is shown at, and the 
 a separate process, so the window stays responsive while it works.
 
 **Interface language** (sidebar, or **View → Interface Language**): menus, pages, buttons, messages and the
-statistics are in **English, Türkçe and العربية** — Arabic right to left, the whole window mirrored. The list
-already names 58 languages, each in its own name and in the interface language's (Azərbaycan türkcəsi ·
-Azerbaycan Türkçesi in Turkish), with how much of it is translated — the languages of the Muslim world (فارسی,
-اردو, Bahasa Indonesia, Bahasa Melayu, বাংলা, پښتو, دری, Kurdî, Soomaali, Hausa, Kiswahili, Shqip, Bosanski,
-தமிழ், हिन्दी), the Turkic languages (Azərbaycan türkcəsi, Oʻzbekcha, Қазақша, Кыргызча, Türkmençe, ئۇيغۇرچە,
-Татарча, Башҡортса, Qırımtatarca), the languages of Europe (Deutsch, Français, Español, Português, Italiano,
-Nederlands, Polski, Čeština, Slovenčina, Magyar, Română, Български, Ελληνικά, Русский, Українська, Српски,
+statistics are in **15 languages in full**: English, Türkçe, العربية, Deutsch, Français, Español, Português,
+Русский, Bahasa Indonesia, Bahasa Melayu, اردو, فارسی, বাংলা, Azərbaycan türkcəsi and Oʻzbekcha — Arabic, Urdu and
+Persian right to left, the whole window mirrored. The list already names 58 languages, each in its own name and in
+the interface language's (Azərbaycan türkcəsi · Azerbaycan Türkçesi in Turkish), with how much of it is translated —
+the others of the Muslim world (پښتو, دری, Kurdî, Soomaali, Hausa, Kiswahili, Shqip, Bosanski, தமிழ், हिन्दी), the
+Turkic languages (Қазақша, Кыргызча, Türkmençe, ئۇيغۇرچە, Татарча, Башҡортса, Qırımtatarca), the languages of Europe
+(Italiano, Nederlands, Polski, Čeština, Slovenčina, Magyar, Română, Български, Ελληνικά, Українська, Српски,
 Hrvatski, Slovenščina, Македонски, Svenska, Dansk, Norsk, Suomi, Eesti, Latviešu, Lietuvių) and 中文, 日本語,
-한국어, ไทย, Tiếng Việt; a text not translated yet is shown in
-English, and the translations follow release by release. The window is rebuilt in the new language at once,
+한국어, ไทย, Tiếng Việt; a text not translated yet is shown in English, and these 43 follow release by release. The window is rebuilt in the new language at once,
 nothing to restart. `iy config set view.ui_language tr`. The hadith texts keep their own languages
 (**Content languages**), the command line stays in English.
 
@@ -1726,8 +1729,8 @@ iy reset settings                    # back to zero: settings, books or all (--y
   have met the next; fuller, richer lives of narrators and scholars.
 - **Settings and export** — more of isnady set from one place; export as ODS, TEI-XML and BibTeX/RIS, of the
   scholars and the glossary, and a preview of an import before it comes in.
-- **Every interface language in full** — the 21 listed after English, Türkçe and العربية; the command line
-  and the glossary in them too.
+- **Every interface language in full** — the 43 listed after the 15 done; the command line and the glossary in
+  them too.
 - **isnady for the phone in the stores**, and **isnady.net** reading the books on the web too.
 
 ---

@@ -293,13 +293,12 @@ pub fn run(
             &[("entries", entries.len().to_string())],
         );
         if skipped > 0 {
-            line.push_str(&tr(
-                ", {skipped_editions} diacritics-free cop{value} skipped",
-                &[
-                    ("skipped_editions", skipped.to_string()),
-                    ("value", if skipped == 1 { "y" } else { "ies" }.into()),
-                ],
-            ));
+            let key = if skipped == 1 {
+                ", {skipped_editions} diacritics-free copy skipped"
+            } else {
+                ", {skipped_editions} diacritics-free copies skipped"
+            };
+            line.push_str(&tr(key, &[("skipped_editions", skipped.to_string())]));
         }
         say(&line);
         for entry in &entries {
