@@ -3,6 +3,12 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [Unreleased]
+
+- **The README brought up to date, as the Python isnady's (tools/sync_readme.py):** 43 books, 240,726 hadith
+  (Sunni 190,554, Shia 50,172), the phone app in closed testing on Google Play, the new screenshots and a note for
+  Windows. crates.io shows it from the next release.
+
 ## [0.8.27] — 2026-12-15
 
 - **As the Python isnady 0.8.27 — a release no longer stops at one failed upload.** The macOS Intel build of 0.8.26
