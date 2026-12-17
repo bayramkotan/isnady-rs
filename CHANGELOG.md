@@ -3,7 +3,7 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
-## [0.8.28] — 2026-12-17
+## [Unreleased]
 
 - **As the Python isnady 0.8.28 — the data from Kotan Tech's GitHub first (2026-12-17).** Every file of isnady-data is
   read from kotan-tech/isnady-data first, then bayramkotan/isnady-data, isnady.net last; a copy that does not answer
