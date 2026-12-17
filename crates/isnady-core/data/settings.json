@@ -50,6 +50,10 @@
 "fold"
 ],
 [
+"view.chain_order",
+"prophet"
+],
+[
 "view.sidebar",
 ""
 ],

@@ -34,7 +34,7 @@ use super::{is_url, read_bytes, save_to};
 use crate::{config, i18n, paths};
 
 pub const INFO_URL: &str =
-    "https://raw.githubusercontent.com/bayramkotan/isnady-data/main/packs.json";
+    "https://raw.githubusercontent.com/kotan-tech/isnady-data/main/packs.json";
 pub const FORMAT: i64 = 1;
 const ARABIC: &str = "Arabic";
 
@@ -68,7 +68,14 @@ pub fn info() -> Option<Value> {
     if data["format"].as_i64() != Some(FORMAT) || !data["books"].is_object() {
         return None;
     }
-    let base = data["base"].as_str().unwrap_or("").to_string();
+    let mut base = data["base"].as_str().unwrap_or("").to_string();
+    // Kotan Tech's release first, whichever copy of packs.json was read (isnady.net is busy); the others after it
+    if let Some(kotan) = data["mirrors"]["kotan-tech"]
+        .as_str()
+        .filter(|_| is_url(&location))
+    {
+        base = kotan.to_string();
+    }
     let mut base = if is_url(&base) || Path::new(&base).is_absolute() {
         base
     } else if is_url(&location) {

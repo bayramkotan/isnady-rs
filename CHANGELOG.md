@@ -3,8 +3,16 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
-## [Unreleased]
+## [0.8.28] — 2026-12-17
 
+- **As the Python isnady 0.8.28 — the data from Kotan Tech's GitHub first (2026-12-17).** Every file of isnady-data is
+  read from kotan-tech/isnady-data first, then bayramkotan/isnady-data, isnady.net last; a copy that does not answer
+  hands over to the next (sources::mirrors, download, save_to). database.json and packs.json are read at Kotan Tech's
+  (store::INFO_URL, packs::INFO_URL), the packs from Kotan Tech's release.
+- **The Prophet ﷺ at the top of the chain, and who gave it to whom (2026-12-16).** Isnad Chains draws the chain from
+  him down to the book, ⇅ turns it round and is kept (view.chain_order); under the word of each road a sentence by
+  that word, "Hz. Ömer b. el-Hattâb (r.a.) söyledi, Alkame b. Vakkâs el-Leysî işitti" (ui/chains.js). The Python
+  isnady's Windows launcher fix (pythonww.exe) has no counterpart here: isnady-rs is one program.
 - **The README brought up to date, as the Python isnady's (tools/sync_readme.py):** 43 books, 240,726 hadith
   (Sunni 190,554, Shia 50,172), the phone app in closed testing on Google Play, the new screenshots and a note for
   Windows. crates.io shows it from the next release.

@@ -159,7 +159,71 @@ pub fn base64_decode(text: &str) -> Option<Vec<u8>> {
     Some(out)
 }
 
+const OWNERS: [&str; 2] = ["kotan-tech", "bayramkotan"];
+
+/// The same isnady-data file on each place it is kept: Kotan Tech's copy on GitHub first, then bayramkotan's,
+/// isnady.net last (2026-12-17: "dosya sunucunu birincil olanı kotan-tech github yap. Çünkü isnady.net üzerinde yoğun
+/// trafik oluyor"); `fetch.mirrors`. Any other location comes back alone.
+pub fn mirrors(location: &str) -> Vec<String> {
+    for host in ["https://raw.githubusercontent.com/", "https://github.com/"] {
+        for owner in OWNERS {
+            let Some(rest) = location.strip_prefix(&format!("{host}{owner}/isnady-data/")) else {
+                continue;
+            };
+            let mut found: Vec<String> = OWNERS
+                .iter()
+                .map(|o| format!("{host}{o}/isnady-data/{rest}"))
+                .collect();
+            if rest.starts_with("releases/download/") && rest.matches('/').count() >= 3 {
+                let name = rest.rsplit('/').next().unwrap_or("");
+                let sub = if name.starts_with("pack-") {
+                    "packs/"
+                } else {
+                    ""
+                };
+                found.push(format!("https://isnady.net/data/{sub}{name}"));
+            }
+            return found;
+        }
+    }
+    if let Some(name) = location.strip_prefix("https://isnady.net/data/") {
+        if let Some(date) = name
+            .strip_prefix("isnady-db-")
+            .and_then(|n| n.strip_suffix(".zip"))
+        {
+            let mut found: Vec<String> = OWNERS
+                .iter()
+                .map(|o| {
+                    format!("https://github.com/{o}/isnady-data/releases/download/db-{date}/{name}")
+                })
+                .collect();
+            found.push(location.to_string());
+            return found;
+        }
+    }
+    vec![location.to_string()]
+}
+
+/// Each copy of the file in turn (`mirrors`), the first that answers; the last one's error otherwise.
 fn download(location: &str, auth: &Auth, timeout: Option<u64>) -> Result<Vec<u8>, ResourceError> {
+    if auth.kind != "none" {
+        return download_one(location, auth, timeout);
+    }
+    let mut error = None;
+    for each in mirrors(location) {
+        match download_one(&each, auth, timeout) {
+            Ok(data) => return Ok(data),
+            Err(e) => error = Some(e),
+        }
+    }
+    Err(error.unwrap_or_else(|| ResourceError(format!("Could not reach {location}"))))
+}
+
+fn download_one(
+    location: &str,
+    auth: &Auth,
+    timeout: Option<u64>,
+) -> Result<Vec<u8>, ResourceError> {
     let secs = timeout.unwrap_or(TIMEOUT_SECONDS);
     let agent = ureq::AgentBuilder::new()
         .timeout(Duration::from_secs(secs))
@@ -334,7 +398,27 @@ pub fn read_bytes(location: &str, timeout: Option<u64>) -> Result<Vec<u8>, Resou
 
 /// A large file (the ready database) written to disk as it comes, not held in memory: a URL or a local file
 /// (`fetch.save_to`). `progress(done, total)` after every MiB (total 0 when the server does not say). The bytes written.
+/// A copy of isnady-data that does not answer, or stops, hands over to the next (`mirrors`).
 pub fn save_to(
+    location: &str,
+    target: &Path,
+    progress: &mut dyn FnMut(u64, u64),
+    timeout: Option<u64>,
+) -> Result<u64, ResourceError> {
+    if !is_url(location) {
+        return save_one(location, target, progress, timeout);
+    }
+    let mut error = None;
+    for each in mirrors(location) {
+        match save_one(&each, target, progress, timeout) {
+            Ok(n) => return Ok(n),
+            Err(e) => error = Some(e),
+        }
+    }
+    Err(error.unwrap_or_else(|| ResourceError(format!("Could not reach {location}"))))
+}
+
+fn save_one(
     location: &str,
     target: &Path,
     progress: &mut dyn FnMut(u64, u64),

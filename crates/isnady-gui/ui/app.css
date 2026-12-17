@@ -925,6 +925,7 @@ input.numfield:focus { border-color: var(--lapis); outline: none; }
 .c-node.click, .c-node.click * { cursor: pointer; }
 .c-term { color: var(--gold); font-size: 9pt; text-align: start; }
 .c-term-ar { font-family: "Amiri"; }
+.c-tell { color: var(--muted); font-size: 9pt; text-align: start; margin: 1px 0 2px; }
 .c-line { display: flex; align-items: center; gap: 16px; }
 .c-line > * { flex: 1 1 0; min-width: 0; }
 .c-name { text-align: right; overflow-wrap: anywhere; }

@@ -236,6 +236,13 @@ pub fn validate(key: &str, value: &Value) -> Result<Value, String> {
             set.dedup();
             return Ok(Value::from(set.join(",")));
         }
+        "view.chain_order" => {
+            return if text == "prophet" || text == "book" {
+                Ok(Value::from(text))
+            } else {
+                Err("view.chain_order is prophet or book".into())
+            };
+        }
         "view.other_languages" => {
             return if text == "fold" || text == "omit" {
                 Ok(Value::from(text))

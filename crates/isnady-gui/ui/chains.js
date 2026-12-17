@@ -31,6 +31,7 @@ function chainsBuild() {
           <span class="cp-gap"></span>
           <button class="quiet" id="c-contents" data-tip="${esc(t("Choose a chapter of this book, then one of its hadith, without knowing its number"))}">📖  ${esc(t("From the contents…"))}</button>
           <button class="quiet" id="c-random" data-tip="${esc(t("A hadith of this book chosen at random, among those whose chain was read"))}">${esc(t("Random hadith"))}</button>
+          <button class="quiet" id="c-order" data-tip="${esc(t("Chain order: the Prophet ﷺ at the top, or the book at the top"))}">⇅</button>
         </div>
         <div id="c-nav"></div>
       </div>
@@ -40,6 +41,12 @@ function chainsBuild() {
   $("c-book").onclick = bookPopup;
   $("c-random").onclick = chainRandom;
   $("c-contents").onclick = fromContents;
+  // the Prophet ﷺ at the top, or the book: chosen here and kept (view.chain_order, 0.8.28)
+  $("c-order").onclick = async () => {
+    CH.order = (CH.order || "prophet") === "prophet" ? "book" : "prophet";
+    try { await invoke("set_setting", { key: "view.chain_order", value: CH.order }); } catch (e) { /* kept for this session */ }
+    if (CH.current) showHadith(CH.current.id || CH.current);
+  };
   // back to the overview of every book's chains from a chain shown (Bayram, 2026-11-28: "home")
   $("c-home").onclick = () => { CH.current = null; CH.nav.field.value = ""; showOverview(); };
 }
@@ -51,6 +58,9 @@ function chainsRefresh() {
   if (!CH.refreshing) {
     CH.refreshing = (async () => {
       if (!SEARCH.groups.length) await fillSearchFilters();
+      if (!CH.order) {
+        try { const st = await invoke("prefs_state"); CH.order = (st.values || {})["view.chain_order"] || "prophet"; } catch (e) { CH.order = "prophet"; }
+      }
       CH.groups = SEARCH.groups;
       CH.filled = true;
       const first = CH.groups.length && CH.groups[0].books.length ? CH.groups[0].books[0].key : null;
@@ -333,34 +343,82 @@ function meetingWords(m, links, i) {
 }
 
 // one chain from the compiler's book to whom it reaches, node by node (isnad_page._draw_chain)
+// who passed it on to whom, by the word of the chain (2026-12-16): سمعت heard, حدثنا narrated, أخبرنا informed, عن from
+const CH_TELLS = {
+  "sami'tu": "{a} said it, {b} heard it", "sami'a": "{a} said it, {b} heard it",
+  haddathana: "{a} narrated it, {b} took it", haddathani: "{a} narrated it, {b} took it",
+  akhbarana: "{a} informed, {b} took it", akhbarani: "{a} informed, {b} took it",
+  "anba'ana": "{a} informed, {b} took it", "anba'ani": "{a} informed, {b} took it",
+  "qara'tu 'ala": "{b} read it out, {a} listened", "quri'a 'ala": "{b} read it out, {a} listened",
+  kataba: "{a} wrote it, {b} took it",
+};
+function chainTell(term, giver, taker) {
+  if (!giver || !taker) return "";
+  return t(CH_TELLS[term] || "{b} passed it on from {a}", { a: giver, b: taker });
+}
+
+// the chain between the compiler's book and whom it reaches: the Prophet ﷺ at the top by default (2026-12-16: "Senette
+// Peygamber sav her zaman yukarıda olsun (default)"), or the book (view.chain_order); the word of each road at the top
+// of the node below it, with who gave the hadith to whom
 function drawChain(chain, info, P) {
   if (!chain || !(chain.links.length || chain.problem === P.direct)) return "";
-  let html = chainNode({ title: info.book_name, subtitle: t("The compiler's book, where the chain begins"), first: true, latin: true,
-    click: `book:${info.id}`, clickTip: t("Click to read this hadith in its book, among the hadith of its chapter") });
+  const up = (CH.order || "prophet") === "prophet";
+  const steps = [{ node: { title: info.book_name, subtitle: t("The compiler's book, where the chain begins"), latin: true,
+    click: `book:${info.id}`, clickTip: t("Click to read this hadith in its book, among the hadith of its chapter") }, book: true }];
   const links = chain.links;
   if (!links.length) {
     // the words of the Prophet ﷺ or the Ma'sum with no narrator between
-    html += chainNode({ title: "…", subtitle: t("The compiler gives no narrators between himself and whom the words are from") });
+    steps.push({ node: { title: "…", subtitle: t("The compiler gives no narrators between himself and whom the words are from") } });
   }
   const m = chain.meeting;
+  const said = (l) => (document.documentElement.dir === "rtl" ? l.short : (l.name ? l.name.charAt(0).toUpperCase() + l.name.slice(1) : l.short));
   links.forEach((l, i) => {
-    if (m && l.position === m.first_position) html += `<div class="caption c-meet">${esc("⤷ " + meetingWords(m, links, i))}</div>`;
+    if (m && l.position === m.first_position) steps.push({ caption: "⤷ " + meetingWords(m, links, i) });
     let click = null;
     if (!l.person && !l.note && l.candidates) click = `find:${l.short}`;
-    html += chainNode({ title: l.short, term: l, fullName: l.raw, person: l.person, candidates: l.candidates, note: l.note,
+    steps.push({ link: i, node: { title: l.short, fullName: l.raw, person: l.person, candidates: l.candidates, note: l.note,
       confidence: l.confidence, click, clickTip: t("Click to look for this name among the narrators"), readingText: l.name,
-      reading: l.reading, spelled: l.spelled });
+      reading: l.reading, spelled: l.spelled } });
   });
   if (chain.reaches_prophet || chain.ends_with) {
     const key = chain.ends_with || "prophet";
     const node = endNode(key);
-    html += chainNode({ title: endChip(chain), subtitle: key === "prophet" ? t("The Messenger of God") : chain.end, last: true, prophet: true,
+    steps.push({ node: { title: endChip(chain), subtitle: key === "prophet" ? t("The Messenger of God") : chain.end, prophet: true,
       click: node ? `tree:${node}` : null,
-      clickTip: key === "prophet" ? t("Click to read his life ﷺ and his place in the family of the Prophet ﷺ") : t("Click to read his life and his place in the family of the Prophet ﷺ") });
+      clickTip: key === "prophet" ? t("Click to read his life ﷺ and his place in the family of the Prophet ﷺ") : t("Click to read his life and his place in the family of the Prophet ﷺ") } });
   } else if (chain.raised) {
-    html += chainNode({ title: "رفعه", subtitle: t("Raised (marfu'): the rest of the chain is left out — whom it reaches is not named"), last: true });
+    steps.push({ node: { title: "رفعه", subtitle: t("Raised (marfu'): the rest of the chain is left out — whom it reaches is not named") } });
   } else if (chain.problem && chain.problem !== P.borrowed) {
-    html += chainNode({ title: "…", subtitle: t("The chain is read as far as here; the rest is in the text. ({reason})", { reason: t(chain.problem) }), last: true });
+    steps.push({ node: { title: "…", subtitle: t("The chain is read as far as here; the rest is in the text. ({reason})", { reason: t(chain.problem) }) } });
+  }
+  let order = steps;
+  if (up) {
+    // from the top down, each caption still before its node
+    const groups = [];
+    let caps = [];
+    for (const s of steps) { if (s.caption) caps.push(s); else { groups.push([...caps, s]); caps = []; } }
+    order = groups.reverse().flat();
+  }
+  const count = order.filter((s) => s.node).length;
+  let k = -1, html = "";
+  for (const s of order) {
+    if (s.caption) { html += `<div class="caption c-meet">${esc(s.caption)}</div>`; continue; }
+    k++;
+    const o = Object.assign({}, s.node, { first: k === 0, last: k === count - 1 });
+    let road = null, tell = "";
+    if (!up && s.link !== undefined) {
+      road = links[s.link];
+      if (s.link) tell = chainTell(road.transmission, said(road), said(links[s.link - 1]));
+    } else if (up) {
+      const above = s.link !== undefined ? s.link + 1 : (s.book ? 0 : null);
+      if (above !== null && above < links.length) {
+        road = links[above];
+        if (s.link !== undefined) tell = chainTell(road.transmission, said(road), said(links[s.link]));
+      }
+    }
+    if (road) o.term = road;
+    if (tell) o.tell = (up ? "↓ " : "↑ ") + tell;
+    html += chainNode(o);
   }
   return html;
 }
@@ -415,6 +473,7 @@ function chainNode(o) {
     const l = o.term;
     card += `<div class="c-term" dir="auto" data-tip="${esc(`${l.term_ar}: ${l.term_meaning}\n${l.term_why}`)}"><span class="c-term-ar">${esc(l.term_ar)}</span>&nbsp;&nbsp;${esc(l.term_meaning)}</div>`;
   }
+  if (o.tell) card += `<div class="c-tell" dir="auto">${esc(o.tell)}</div>`;
   const nameTip = o.fullName && o.fullName !== o.title ? ` data-tip="${esc(o.fullName)}"` : "";
   let name;
   if (o.latin) name = `<div class="c-name latin"${nameTip}>${esc(o.title)}</div>`;

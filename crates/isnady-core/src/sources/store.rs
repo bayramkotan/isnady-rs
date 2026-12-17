@@ -328,7 +328,7 @@ pub fn apply_pending() -> std::io::Result<Option<PathBuf>> {
 
 // ------------------------------------------------------------------ the ready database of isnady-data (DB-READY)
 pub const INFO_URL: &str =
-    "https://raw.githubusercontent.com/bayramkotan/isnady-data/main/database.json";
+    "https://raw.githubusercontent.com/kotan-tech/isnady-data/main/database.json";
 
 /// Where isnady-data's database.json is read (`ready.info_location`): ISNADY_DATABASE_INFO, else isnady-data's own.
 pub fn info_location() -> String {
