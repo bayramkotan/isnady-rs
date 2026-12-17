@@ -3,7 +3,7 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
-## [Unreleased]
+## [0.8.30] — 2026-12-17
 
 - **Get updates from the prepared packs (2026-12-17: "çok çok yavaş bu … telefonda buna oranla oldukça hızlı").** On a
   first start every book of the repository is new, and Get updates read them all from their raw files, then read the
@@ -13,6 +13,8 @@ is a release of the other. The text of each GitHub Release is taken from its sec
 - **The Get updates question scrolls (2026-12-17: "kaydırma çubuğu olsa en fazla 5-6 tane görünse").** The list of
   books shows six rows and a scroll bar, with the count beside the question; Yes and No stay on screen however many
   books there are (ui/books.js askYesNo, ui/sources.js, ui/app.css .ask-list).
+- **The Default button of the languages tells the order it gives.** Its tip said Arabic first and the others from A to Z;
+  since 0.8.29 it is Arabic, Turkish, English, then the others from A to Z, and the tip says so (ui/prefs.js, data/i18n).
 
 ## [0.8.29] — 2026-12-17
 

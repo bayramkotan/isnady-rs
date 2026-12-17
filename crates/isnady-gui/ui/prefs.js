@@ -389,7 +389,7 @@ function pfBooks() {
     <div class="ncard pf-card"><div class="ncard-title">${esc(t("Languages of the texts"))}</div>
       <div class="caption">${esc(t("The languages each hadith is shown in, in this order: Arabic always first, the others as you put them — drag a language to its place or move it with the arrows. A text that matches your search is always shown. The same as Content in the sidebar."))}</div>
       <div class="pf-order"><div class="pf-list" id="pf-langs">${langs}</div>
-        <div class="pf-arrows"><button class="quiet" data-move="-1">▲  ${esc(t("Move up"))}</button><button class="quiet" data-move="1">▼  ${esc(t("Move down"))}</button><button class="quiet" data-clear="view.language_order" data-tip="${esc(t("Arabic first, the others from A to Z"))}">${esc(t("Default"))}</button></div></div>
+        <div class="pf-arrows"><button class="quiet" data-move="-1">▲  ${esc(t("Move up"))}</button><button class="quiet" data-move="1">▼  ${esc(t("Move down"))}</button><button class="quiet" data-clear="view.language_order" data-tip="${esc(t("Arabic, Turkish, English first, the others from A to Z"))}">${esc(t("Default"))}</button></div></div>
       <label class="pf-radio"><input type="radio" name="pf-fold" value="fold" ${st.folds ? "checked" : ""}> ${esc(t("Fold the other languages behind an arrow on each hadith (▸ click to open)"))}</label>
       <label class="pf-radio"><input type="radio" name="pf-fold" value="omit" ${st.folds ? "" : "checked"}> ${esc(t("Leave the other languages out"))}</label></div>`;
 }
