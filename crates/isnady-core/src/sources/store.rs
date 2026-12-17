@@ -330,12 +330,13 @@ pub fn apply_pending() -> std::io::Result<Option<PathBuf>> {
 pub const INFO_URL: &str =
     "https://raw.githubusercontent.com/kotan-tech/isnady-data/main/database.json";
 
-/// Where isnady-data's database.json is read (`ready.info_location`): ISNADY_DATABASE_INFO, else isnady-data's own.
+/// Where isnady-data's database.json is read (`ready.info_location`): ISNADY_DATABASE_INFO, else at the place of
+/// isnady-data chosen in Data sources (Kotan Tech's by default).
 pub fn info_location() -> String {
     std::env::var("ISNADY_DATABASE_INFO")
         .ok()
         .filter(|v| !v.is_empty())
-        .unwrap_or_else(|| INFO_URL.to_string())
+        .unwrap_or_else(|| format!("{}database.json", super::repos::own_base()))
 }
 
 /// A size in whole megabytes (10^6), rounded half up (`ready.megabytes`).

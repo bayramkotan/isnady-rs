@@ -64,17 +64,84 @@ fn repo_of(cat: &Value, builtin: bool) -> Repository {
     }
 }
 
+/// isnady-data's three places, each a repository of its own in the list, in this order (`repositories.OWN`,
+/// 2026-12-17): the same catalog, read from that place; a file one of them lacks comes from the next (`mirrors`).
+pub const OWN: [(&str, &str, &str, &str); 3] = [
+    (
+        "isnady",
+        "isnady-data — Kotan Tech GitHub (default)",
+        "https://raw.githubusercontent.com/kotan-tech/isnady-data/main/",
+        "https://github.com/kotan-tech/isnady-data",
+    ),
+    (
+        "isnady-bayramkotan",
+        "isnady-data — GitHub (bayramkotan)",
+        "https://raw.githubusercontent.com/bayramkotan/isnady-data/main/",
+        "https://github.com/bayramkotan/isnady-data",
+    ),
+    (
+        "isnady-net",
+        "isnady-data — isnady.net",
+        "https://isnady.net/data/",
+        "https://isnady.net/data/",
+    ),
+];
+
+/// One of isnady-data's three places (`repositories.is_own`).
+pub fn is_own(repo_id: &str) -> bool {
+    repo_id.is_empty() || OWN.iter().any(|o| o.0 == repo_id)
+}
+
+/// The shipped catalog a repository falls back to: isnady-data's for each of its places.
+fn shipped_id(repo_id: &str) -> String {
+    if is_own(repo_id) {
+        tables().default_id.clone()
+    } else {
+        repo_id.to_string()
+    }
+}
+
+/// Where the chosen place of isnady-data keeps database.json, packs.json and catalog.json (`repositories.own_base`).
+pub fn own_base() -> String {
+    let chosen = config::get_str("sources.repository", "");
+    OWN.iter()
+        .find(|o| o.0 == chosen)
+        .unwrap_or(&OWN[0])
+        .2
+        .to_string()
+}
+
 pub fn builtin_repositories() -> Vec<Repository> {
     let order = &tables().order;
-    let mut ids: Vec<&String> = bundled().keys().collect();
+    let mut out = vec![];
+    if let Some(own) = bundled().get(&tables().default_id) {
+        for (id, name, base, home) in OWN {
+            out.push(Repository {
+                id: id.into(),
+                name: name.into(),
+                url: Some(format!("{base}catalog.json")),
+                homepage: Some(home.into()),
+                description: own
+                    .get("description")
+                    .and_then(Value::as_str)
+                    .unwrap_or("")
+                    .to_string(),
+                builtin: true,
+                default: id == tables().default_id,
+            });
+        }
+    }
+    let mut ids: Vec<&String> = bundled()
+        .keys()
+        .filter(|k| **k != tables().default_id)
+        .collect();
     ids.sort_by(|a, b| {
         let ia = order.iter().position(|o| o == *a).unwrap_or(order.len());
         let ib = order.iter().position(|o| o == *b).unwrap_or(order.len());
         (ia, a).cmp(&(ib, b))
     });
-    ids.into_iter()
-        .map(|i| repo_of(&bundled()[i], true))
-        .collect()
+    out.extend(ids.into_iter().map(|i| repo_of(&bundled()[i], true)));
+    out
 }
 
 fn user_file() -> PathBuf {
@@ -415,7 +482,7 @@ pub fn catalog(repo: &Repository, refresh: bool) -> Result<(Value, From), Resour
         .and_then(|t| SystemTime::now().duration_since(t).ok());
     let mut fresh = age.is_some_and(|a| a < Duration::from_secs(REFRESH_SECONDS));
     if fresh {
-        if let Some(ship) = bundled().get(&repo.id) {
+        if let Some(ship) = bundled().get(&shipped_id(&repo.id)) {
             fresh = match std::fs::read_to_string(&cache)
                 .ok()
                 .and_then(|t| serde_json::from_str::<Value>(&t).ok())
@@ -447,7 +514,7 @@ pub fn catalog(repo: &Repository, refresh: bool) -> Result<(Value, From), Resour
     }
     let result = match result {
         Some(r) => r,
-        None => match bundled().get(&repo.id) {
+        None => match bundled().get(&shipped_id(&repo.id)) {
             Some(c) => (c.clone(), From::Shipped),
             None => {
                 return Err(ResourceError(format!(

@@ -170,10 +170,13 @@ pub fn mirrors(location: &str) -> Vec<String> {
             let Some(rest) = location.strip_prefix(&format!("{host}{owner}/isnady-data/")) else {
                 continue;
             };
-            let mut found: Vec<String> = OWNERS
-                .iter()
-                .map(|o| format!("{host}{o}/isnady-data/{rest}"))
-                .collect();
+            let mut found = vec![location.to_string()];
+            found.extend(
+                OWNERS
+                    .iter()
+                    .filter(|o| **o != owner)
+                    .map(|o| format!("{host}{o}/isnady-data/{rest}")),
+            );
             if rest.starts_with("releases/download/") && rest.matches('/').count() >= 3 {
                 let name = rest.rsplit('/').next().unwrap_or("");
                 let sub = if name.starts_with("pack-") {
@@ -191,13 +194,20 @@ pub fn mirrors(location: &str) -> Vec<String> {
             .strip_prefix("isnady-db-")
             .and_then(|n| n.strip_suffix(".zip"))
         {
-            let mut found: Vec<String> = OWNERS
-                .iter()
-                .map(|o| {
-                    format!("https://github.com/{o}/isnady-data/releases/download/db-{date}/{name}")
-                })
-                .collect();
-            found.push(location.to_string());
+            let mut found = vec![location.to_string()];
+            found.extend(OWNERS.iter().map(|o| {
+                format!("https://github.com/{o}/isnady-data/releases/download/db-{date}/{name}")
+            }));
+            return found;
+        }
+        if !name.starts_with("packs/") {
+            // isnady.net chosen in Data sources: isnady.net first, then GitHub's copies of what it lacks
+            let mut found = vec![location.to_string()];
+            found.extend(
+                OWNERS.iter().map(|o| {
+                    format!("https://raw.githubusercontent.com/{o}/isnady-data/main/{name}")
+                }),
+            );
             return found;
         }
     }

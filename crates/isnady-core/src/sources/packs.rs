@@ -48,11 +48,12 @@ pub fn mode() -> String {
     }
 }
 
+/// ISNADY_PACKS_INFO, else packs.json at the place of isnady-data chosen in Data sources (`packs.info_location`).
 pub fn info_location() -> String {
     std::env::var("ISNADY_PACKS_INFO")
         .ok()
         .filter(|v| !v.is_empty())
-        .unwrap_or_else(|| INFO_URL.to_string())
+        .unwrap_or_else(|| format!("{}packs.json", super::repos::own_base()))
 }
 
 static INFO: Mutex<Option<Value>> = Mutex::new(None);
@@ -69,30 +70,46 @@ pub fn info() -> Option<Value> {
         return None;
     }
     let mut base = data["base"].as_str().unwrap_or("").to_string();
-    // Kotan Tech's release first, whichever copy of packs.json was read (isnady.net is busy); the others after it
+    // the packs from the place packs.json was read at; on GitHub, Kotan Tech's release first; then each other place
+    // (packs.json's mirrors, its own base), in that order (_bases, `packs.info`)
     if let Some(kotan) = data["mirrors"]["kotan-tech"]
         .as_str()
-        .filter(|_| is_url(&location))
+        .filter(|_| location.contains("raw.githubusercontent.com/"))
     {
         base = kotan.to_string();
     }
-    let mut base = if is_url(&base) || Path::new(&base).is_absolute() {
-        base
-    } else if is_url(&location) {
-        match location.rfind('/') {
-            Some(i) => format!("{}{}", &location[..=i], base),
-            None => base,
+    let whole = |b: &str| -> String {
+        let mut b = if is_url(b) || Path::new(b).is_absolute() {
+            b.to_string()
+        } else if is_url(&location) {
+            match location.rfind('/') {
+                Some(i) => format!("{}{}", &location[..=i], b),
+                None => b.to_string(),
+            }
+        } else {
+            paths::expand_user(&location)
+                .parent()
+                .map(|p| p.join(b).to_string_lossy().to_string())
+                .unwrap_or_else(|| b.to_string())
+        };
+        if !b.ends_with('/') && !b.ends_with(std::path::MAIN_SEPARATOR) {
+            b.push('/');
         }
-    } else {
-        paths::expand_user(&location)
-            .parent()
-            .map(|p| p.join(&base).to_string_lossy().to_string())
-            .unwrap_or(base)
+        b
     };
-    if !base.ends_with('/') && !base.ends_with(std::path::MAIN_SEPARATOR) {
-        base.push('/');
+    let first = whole(&base);
+    let mut bases = vec![first.clone()];
+    for b in [
+        data["mirrors"]["kotan-tech"].as_str().unwrap_or(""),
+        data["base"].as_str().unwrap_or(""),
+        data["mirrors"]["isnady.net"].as_str().unwrap_or(""),
+    ] {
+        if is_url(b) && !bases.contains(&whole(b)) {
+            bases.push(whole(b));
+        }
     }
-    data["_base"] = Value::from(base);
+    data["_base"] = Value::from(first);
+    data["_bases"] = Value::from(bases);
     if let Ok(mut slot) = INFO.lock() {
         *slot = Some(data.clone());
     }
@@ -122,7 +139,7 @@ fn plan_with(entry: &Entry, codes: Option<&[String]>, data: Option<&Value>) -> O
         return None;
     }
     let book_key = entry.book.as_ref()?;
-    if !entry.repo.is_empty() && entry.repo != super::tables().default_id {
+    if !super::repos::is_own(&entry.repo) {
         return None;
     }
     let owned;
@@ -215,8 +232,28 @@ fn fetch(data: &Value, item: &Value, say: &dyn Fn(&str)) -> Result<PathBuf, Stri
             &[("name", file.to_string()), ("mb", mb.to_string())],
         ));
         let part = dir.join(format!("{file}.part"));
-        let url = format!("{}{}", data["_base"].as_str().unwrap_or(""), file);
-        save_to(&url, &part, &mut |_d, _t| {}, None).map_err(|e| e.0)?;
+        let bases: Vec<String> = data["_bases"]
+            .as_array()
+            .map(|a| {
+                a.iter()
+                    .filter_map(|v| v.as_str().map(str::to_string))
+                    .collect()
+            })
+            .unwrap_or_else(|| vec![data["_base"].as_str().unwrap_or("").to_string()]);
+        let mut error = String::new();
+        let mut done = false;
+        for b in bases {
+            match save_to(&format!("{b}{file}"), &part, &mut |_d, _t| {}, None) {
+                Ok(_) => {
+                    done = true;
+                    break;
+                }
+                Err(e) => error = e.0,
+            }
+        }
+        if !done {
+            return Err(error);
+        }
         if sha(&part) != want {
             let _ = std::fs::remove_file(&part);
             return Err(format!("{file}: sha256 does not match packs.json"));

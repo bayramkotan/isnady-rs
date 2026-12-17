@@ -156,7 +156,7 @@ fn card(
         "id": e.id, "repo": e.repo, "builtin": e.builtin, "kind": e.kind, "auth_kind": e.auth_kind, "road": if e.kind == "quran" { Value::Null } else { json!(catalog::road(e)) },
         "name": name, "title": e.title, "title_ar": e.title_ar, "license": e.license,
         "shareable": tier_for_license(e.license.as_deref()) != "C", "compiler": e.compiler, "size": e.size,
-        "hadith": e.hadith, "origin_name": e.origin_name, "origin_url": e.origin_url, "ours": e.repo == sources::tables().default_id,
+        "hadith": e.hadith, "origin_name": e.origin_name, "origin_url": e.origin_url, "ours": sources::repos::is_own(&e.repo),
         "about": desc, "location": e.location, "book": e.book, "languages": e.languages,
         "language_labels": e.languages.iter().map(|c| catalog::language_label(c)).collect::<Vec<_>>(),
         "status": {"imported": st.imported, "languages": st.languages, "when": st.when, "count": st.count, "tier": st.tier},
