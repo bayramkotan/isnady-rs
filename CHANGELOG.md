@@ -3,11 +3,16 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
-## [Unreleased]
+## [0.8.29] — 2026-12-17
 
+- **As the Python isnady — Arabic, Turkish, English (2026-12-17).** The interface languages and a hadith's texts in
+  that order unless another was chosen (books::language_order; data/window.json written again).
 - **As the Python isnady — isnady-data's three places in Data sources (2026-12-17).** The Repository list opens with
   Kotan Tech GitHub (default), GitHub (bayramkotan) and isnady.net; database.json and packs.json are read at the
   place chosen, a file it lacks from the next (sources::repos OWN, own_base; sources::mirrors).
+
+## [0.8.28] — 2026-12-17
+
 - **As the Python isnady 0.8.28 — the data from Kotan Tech's GitHub first (2026-12-17).** Every file of isnady-data is
   read from kotan-tech/isnady-data first, then bayramkotan/isnady-data, isnady.net last; a copy that does not answer
   hands over to the next (sources::mirrors, download, save_to). database.json and packs.json are read at Kotan Tech's

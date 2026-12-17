@@ -748,10 +748,10 @@
  ],
  "languages": [
   [
-   "en",
-   "English",
-   "English",
-   false,
+   "ar",
+   "العربية",
+   "Arabic",
+   true,
    1.0
   ],
   [
@@ -762,10 +762,10 @@
    1.0
   ],
   [
-   "ar",
-   "العربية",
-   "Arabic",
-   true,
+   "en",
+   "English",
+   "English",
+   false,
    1.0
   ],
   [

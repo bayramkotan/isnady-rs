@@ -205,13 +205,19 @@ pub fn inactive_keys(conn: &Connection) -> rusqlite::Result<Vec<String>> {
     Ok(off)
 }
 
-/// The languages after Arabic in the order chosen (view.language_order); empty means A to Z.
+/// The languages after Arabic in the order chosen (view.language_order); none chosen: Turkish, English, then A to Z
+/// (`language.order`, 2026-12-17: "Arapça başta, 2. sıra Türkçe, 3. sıra İngilizce").
 pub fn language_order() -> Vec<String> {
-    config::get_str("view.language_order", "")
+    let chosen: Vec<String> = config::get_str("view.language_order", "")
         .split(',')
         .filter(|p| !p.is_empty() && *p != "Arabic")
         .map(String::from)
-        .collect()
+        .collect();
+    if chosen.is_empty() {
+        vec!["Turkish".into(), "English".into()]
+    } else {
+        chosen
+    }
 }
 
 /// The sort key of a language: Arabic first, then those in the order chosen, then the rest A to Z.

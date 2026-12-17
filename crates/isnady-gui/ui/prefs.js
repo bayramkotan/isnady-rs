@@ -429,8 +429,7 @@ function pfBooksWire() {
   };
   pfOrderWire($("pf-langs"), "lang", async (keys) => {
     const others = keys.filter((l) => l !== "Arabic");
-    const sorted = [...others].sort();
-    await pfSet("view.language_order", others.join(",") === sorted.join(",") ? "" : others.join(","));
+    await pfSet("view.language_order", others.join(","));
     pfLanguagesChanged();
   });
 }
