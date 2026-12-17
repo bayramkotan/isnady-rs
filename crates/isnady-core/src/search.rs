@@ -1019,7 +1019,8 @@ fn build_index(conn: &Connection, say: &dyn Fn(&str)) -> rusqlite::Result<usize>
         }
         return Ok(0);
     }
-    say(&format!("Indexing {missing} texts for search"));
+    let head = format!("Indexing {missing} texts for search");
+    say(&head);
     let ids: Vec<i64> = {
         let mut st = conn.prepare(
             "SELECT t.id FROM texts t LEFT JOIN text_norm n ON n.text_id = t.id WHERE n.text_id IS NULL ORDER BY t.id",
@@ -1028,14 +1029,31 @@ fn build_index(conn: &Connection, say: &dyn Fn(&str)) -> rusqlite::Result<usize>
         v
     };
     let bulk = ids.len() >= BULK && has_fts(conn);
-    // an empty index (a first import): FTS5 builds it from the table in one pass
+    // an empty index (a first import): every word listed again at the end
     let fresh = bulk && !exists(conn, "SELECT 1 FROM text_norm LIMIT 1")?;
+    let synchronous: i64 = conn.query_row("PRAGMA synchronous", [], |r| r.get(0))?;
     if bulk {
         conn.execute("DROP TRIGGER IF EXISTS text_norm_ai", [])?;
+        // 2026-12-17 (as the Python isnady): a large cache, no disk flush at every part (safe with WAL) and no merging
+        // of the index while it grows, merged once at the end; the reader sees how far it is
+        conn.execute_batch("PRAGMA cache_size = -262144; PRAGMA synchronous = NORMAL;")?;
+        conn.execute(
+            "INSERT INTO texts_fts (texts_fts, rank) VALUES ('automerge', 0)",
+            [],
+        )?;
     }
+    let parts = ids.len().div_ceil(BATCH).max(1);
     let run = || -> rusqlite::Result<usize> {
         let mut added = 0;
-        for chunk in ids.chunks(BATCH) {
+        for (part, chunk) in ids.chunks(BATCH).enumerate() {
+            if bulk && parts > 1 {
+                say(&(head.clone()
+                    + &crate::i18n::t(
+                        &crate::i18n::ui_language(),
+                        " ({n} of {parts})",
+                        &[("n", (part + 1).to_string()), ("parts", parts.to_string())],
+                    )));
+            }
             let marks = vec!["?"; chunk.len()].join(",");
             let rows: Vec<(i64, String)> = {
                 let mut st =
@@ -1056,7 +1074,7 @@ fn build_index(conn: &Connection, say: &dyn Fn(&str)) -> rusqlite::Result<usize>
                     ins.execute(rusqlite::params![id, norm])?;
                 }
             }
-            if bulk && !fresh {
+            if bulk {
                 tx.execute(
                     &format!(
                         "INSERT INTO texts_fts (rowid, norm) SELECT text_id, norm FROM text_norm WHERE text_id IN ({marks})"
@@ -1067,8 +1085,8 @@ fn build_index(conn: &Connection, say: &dyn Fn(&str)) -> rusqlite::Result<usize>
             tx.commit()?;
             added += n;
         }
-        if fresh {
-            conn.execute("INSERT INTO texts_fts (texts_fts) VALUES ('rebuild')", [])?;
+        if bulk {
+            conn.execute("INSERT INTO texts_fts (texts_fts) VALUES ('optimize')", [])?;
         }
         // every word again on a first import, or when the word list is still empty
         let all = fresh || !exists(conn, "SELECT 1 FROM words LIMIT 1")?;
@@ -1077,6 +1095,13 @@ fn build_index(conn: &Connection, say: &dyn Fn(&str)) -> rusqlite::Result<usize>
     };
     let result = run();
     if bulk {
+        conn.execute(
+            "INSERT INTO texts_fts (texts_fts, rank) VALUES ('automerge', 4)",
+            [],
+        )?;
+        conn.execute_batch(&format!(
+            "PRAGMA cache_size = -2000; PRAGMA synchronous = {synchronous};"
+        ))?;
         create_index_tables(conn)?; // the trigger again, for the texts added one by one later
     }
     result

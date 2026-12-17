@@ -3,6 +3,16 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.31] — 2026-12-17
+
+- **The packs come six at a time (2026-12-17: "yine çok çok çok uzun sürüyor! telefonda çok hızlı indirirken bu
+  ne").** Get updates and Import all waited for some 110 packs one after the other, each its own connection, with the
+  database idle meanwhile; they now come six at a time while the books are added in their order. A first start of
+  the 63 books here: the packs 37 s → 9 s, the whole 81 s → 52 s; on a slower line the gain is larger (sources/packs.rs import_books).
+- **The search index says how far it is.** "Indexing 340,747 texts for search" stood still for most of a minute;
+  it now counts its parts (1 of 171 …). It is built with a large cache, without a disk flush at every part and with
+  its segments merged once at the end: the same index, the same results (search.rs build_index).
+
 ## [0.8.30] — 2026-12-17
 
 - **Get updates from the prepared packs (2026-12-17: "çok çok yavaş bu … telefonda buna oranla oldukça hızlı").** On a

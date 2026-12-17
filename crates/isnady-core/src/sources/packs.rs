@@ -725,12 +725,92 @@ pub fn import_books(
         }
         core_added = true;
     }
-    for p in plans {
-        let step = (|| -> Result<ImportReport, String> {
-            let mut files = vec![fetch(&data, &p.book, say)?];
-            for name in &p.languages {
-                files.push(fetch(&data, &p.book["languages"][name], say)?);
+    // every pack downloaded beside the work, PARALLEL at a time, while the books are added one by one in their order
+    // (2026-12-17: a first start waited for 110 packs one after the other, the database idle meanwhile)
+    let items: Vec<&Value> = plans
+        .iter()
+        .flat_map(|p| {
+            std::iter::once(&p.book).chain(p.languages.iter().map(|n| &p.book["languages"][n]))
+        })
+        .collect();
+    let (senders, receivers): (Vec<_>, Vec<_>) = items
+        .iter()
+        .map(|_| std::sync::mpsc::channel::<Result<PathBuf, String>>())
+        .unzip();
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let stop = std::sync::atomic::AtomicBool::new(false);
+    let data_ref = &data;
+    std::thread::scope(|scope| {
+        for _ in 0..PARALLEL {
+            scope.spawn(|| loop {
+                if stop.load(std::sync::atomic::Ordering::Relaxed) {
+                    break;
+                }
+                let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                let Some(item) = items.get(i) else { break };
+                let _ = senders[i].send(fetch(data_ref, item, &|_m: &str| {}));
+            });
+        }
+        let mut waiting = receivers.iter().zip(items.iter());
+        let mut take = || -> Result<PathBuf, String> {
+            let (rx, item) = waiting.next().ok_or("packs: nothing to wait for")?;
+            match rx.try_recv() {
+                Ok(got) => got,
+                Err(_) => {
+                    let size = item["size"].as_u64().unwrap_or(0);
+                    say(&i18n::t(
+                        &i18n::ui_language(),
+                        "Downloading {name} ({mb} MB)",
+                        &[
+                            ("name", item["file"].as_str().unwrap_or("").to_string()),
+                            (
+                                "mb",
+                                std::cmp::max(1, (size as f64 / 1e6).round() as i64).to_string(),
+                            ),
+                        ],
+                    ));
+                    rx.recv().map_err(|e| e.to_string())?
+                }
             }
+        };
+        for p in plans {
+            // every file of this book taken in order, also when one failed, so that the next book waits for its own
+            let got: Vec<Result<PathBuf, String>> =
+                (0..=p.languages.len()).map(|_| take()).collect();
+            add_one(
+                conn,
+                p,
+                got,
+                &core,
+                &build,
+                same,
+                say,
+                &mut imported,
+                &mut failed,
+            );
+        }
+        stop.store(true, std::sync::atomic::Ordering::Relaxed);
+    });
+    (imported, failed, core_added)
+}
+
+const PARALLEL: usize = 6;
+
+#[allow(clippy::too_many_arguments)]
+fn add_one(
+    conn: &Connection,
+    p: &Plan,
+    got: Vec<Result<PathBuf, String>>,
+    core: &Path,
+    build: &str,
+    same: bool,
+    say: &dyn Fn(&str),
+    imported: &mut Imported,
+    failed: &mut Vec<(Plan, String)>,
+) {
+    {
+        let step = (|| -> Result<ImportReport, String> {
+            let files: Vec<PathBuf> = got.into_iter().collect::<Result<_, _>>()?;
             say(&i18n::t(
                 &i18n::ui_language(),
                 "Adding {title}",
@@ -739,7 +819,7 @@ pub fn import_books(
             let started = std::time::Instant::now();
             let counts = if same {
                 for f in &files {
-                    apply(conn, f, &build)?;
+                    apply(conn, f, build)?;
                 }
                 Counts {
                     hadith: p.book["hadith"].as_i64().unwrap_or(0),
@@ -751,7 +831,7 @@ pub fn import_books(
                     relink: false,
                 }
             } else {
-                merge(conn, &core, &files[0], &files[1..])?
+                merge(conn, core, &files[0], &files[1..])?
             };
             crate::log::info(
                 "import",
@@ -791,5 +871,4 @@ pub fn import_books(
             }
         }
     }
-    (imported, failed, core_added)
 }
