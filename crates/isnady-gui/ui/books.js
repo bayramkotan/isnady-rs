@@ -657,12 +657,17 @@ function askText(title, label, value, lines) {
   });
 }
 
-function askYesNo(title, text) {
+// lines: a list under the question, six rows on view and the rest behind a scroll bar, the buttons always on screen
+// (2026-12-17: "Get updates" for 63 books ran off the screen on a first start)
+function askYesNo(title, text, lines) {
   return new Promise((resolve) => {
     const back = document.createElement("div");
     back.className = "dialog-back";
-    back.innerHTML = `<div class="dialog ask" role="dialog"><div class="pd-title">${esc(title)}</div><div>${esc(text)}</div>
-      <div class="pd-buttons"><button class="primary small yes">${esc(t("Yes"))}</button><button class="pd-cancel no">${esc(t("No"))}</button></div></div>`;
+    const many = lines && lines.length > 6 ? `  (${lines.length})` : "";
+    const list = lines && lines.length
+      ? `<ul class="ask-list">${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : "";
+    back.innerHTML = `<div class="dialog ask" role="dialog"><div class="pd-title">${esc(title)}</div><div>${esc(text + many)}</div>
+      ${list}<div class="pd-buttons"><button class="primary small yes">${esc(t("Yes"))}</button><button class="pd-cancel no">${esc(t("No"))}</button></div></div>`;
     document.body.appendChild(back);
     const done = (v) => { back.remove(); resolve(v); };
     back.querySelector(".yes").onclick = () => done(true);

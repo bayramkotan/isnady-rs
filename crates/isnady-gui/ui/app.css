@@ -1013,6 +1013,9 @@ input.bp-spin { width: 80px; padding: 4px 8px; }
 .dialog.ask { width: min(420px, calc(100vw - 32px)); gap: 10px; padding: 18px 20px 14px; }
 .dialog.ask.wide { width: min(560px, calc(100vw - 32px)); }
 .dialog.ask > div:not(.pd-title):not(.pd-buttons) { white-space: pre-line; }   /* the paragraphs of a question, as QMessageBox */
+.dialog.ask:has(.ask-list) { width: min(560px, calc(100vw - 32px)); }
+.ask-list { margin: 0; padding: 4px 6px 4px 22px; list-style: disc; max-height: calc(6 * 1.55em + 8px); line-height: 1.55em;
+  overflow-y: auto; border: 1px solid var(--border, rgba(127,127,127,.35)); border-radius: 8px; }
 .ask-input { width: 100%; box-sizing: border-box; }
 .bp-item .tb { white-space: normal; }
 

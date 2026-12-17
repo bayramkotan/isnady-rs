@@ -1142,20 +1142,56 @@ pub fn update(
     items: &[Update],
     say: &dyn Fn(&str),
 ) -> Result<(Imported, Failed, Narrators), String> {
-    let requests: Vec<(String, ImportRequest)> = items
-        .iter()
-        .map(|i| {
-            let langs = (!i.languages.is_empty()).then_some(i.languages.as_slice());
-            (
-                i.entry.title.clone(),
-                request_for(&i.entry, langs, None, false),
-            )
-        })
-        .collect();
-    if requests.is_empty() {
+    if items.is_empty() {
         return Ok((vec![], vec![], None));
     }
-    let (imported, failed, narrators) = run_many(conn, &requests, say)?;
+    // a new book, or a language added to one, from its pack like import_all (its chains read and its narrators
+    // identified by isnady-data); a changed book and one without a pack from its raw files (2026-12-17: a first start
+    // read 240,739 chains here)
+    fn langs_of(i: &Update) -> Option<&[String]> {
+        (!i.languages.is_empty()).then_some(i.languages.as_slice())
+    }
+    let plans: Vec<super::packs::Plan> = items
+        .iter()
+        .filter(|i| i.why != "changed")
+        .filter_map(|i| super::packs::plan(&i.entry, langs_of(i)))
+        .collect();
+    let (mut imported, _failed_packs, core_added) = if plans.is_empty() {
+        (vec![], vec![], false)
+    } else {
+        super::packs::import_books(conn, &plans, say)
+    };
+    let by_packs: BTreeSet<String> = imported.iter().map(|(l, _)| l.clone()).collect();
+    let mut requests: Vec<(String, ImportRequest)> = vec![];
+    for i in items {
+        let e = &i.entry;
+        if by_packs.contains(&e.title) {
+            continue;
+        }
+        if core_added
+            && i.why == "new"
+            && e.kind != "hadith"
+            && status(conn, e).map_err(|x| x.to_string())?.imported
+        {
+            // it came with the narrators
+            imported.push((
+                e.title.clone(),
+                ImportReport {
+                    source_key: e.source_key.clone(),
+                    ..Default::default()
+                },
+            ));
+            continue;
+        }
+        requests.push((e.title.clone(), request_for(e, langs_of(i), None, false)));
+    }
+    let (failed, narrators) = if requests.is_empty() {
+        (vec![], super::imports::finish(conn, say)?)
+    } else {
+        let (more, failed, narrators) = run_many(conn, &requests, say)?;
+        imported.extend(more);
+        (failed, narrators)
+    };
     let done: BTreeSet<&str> = imported.iter().map(|(l, _)| l.as_str()).collect();
     let entries: Vec<Entry> = items.iter().map(|i| i.entry.clone()).collect();
     for e in &entries {

@@ -508,7 +508,7 @@ async function srcAct(action, a, button) {
     }
     case "updates": {
       if (!d.updates.length) return;
-      if (!(await askYesNo(t("Get updates"), t("Bring these up to date?") + "\n\n" + d.updates.map((u) => "• " + srcWhy(u)).join("\n")))) return;
+      if (!(await askYesNo(t("Get updates"), t("Bring these up to date?"), d.updates.map((u) => srcWhy(u))))) return;
       await srcJob(t("Bringing {n} book(s) up to date…", { n: d.updates.length }), "update", {});
       return;
     }

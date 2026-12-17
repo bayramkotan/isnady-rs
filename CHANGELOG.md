@@ -3,6 +3,17 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [Unreleased]
+
+- **Get updates from the prepared packs (2026-12-17: "çok çok yavaş bu … telefonda buna oranla oldukça hızlı").** On a
+  first start every book of the repository is new, and Get updates read them all from their raw files, then read the
+  chains of 240,739 hadith on this computer. A new book, or a language added to one, now comes from its pack like
+  Import all and the phone (chains read and narrators identified by isnady-data): seconds, not minutes. A changed book
+  and a book without a pack are still read from their files (sources/catalog.rs update).
+- **The Get updates question scrolls (2026-12-17: "kaydırma çubuğu olsa en fazla 5-6 tane görünse").** The list of
+  books shows six rows and a scroll bar, with the count beside the question; Yes and No stay on screen however many
+  books there are (ui/books.js askYesNo, ui/sources.js, ui/app.css .ask-list).
+
 ## [0.8.29] — 2026-12-17
 
 - **As the Python isnady — Arabic, Turkish, English (2026-12-17).** The interface languages and a hadith's texts in
