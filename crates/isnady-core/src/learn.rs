@@ -891,7 +891,15 @@ mod tests {
         let t = get("sahih").expect("sahih");
         assert_eq!(name(t, "tr"), "sahîh");
         assert!(!search("mursal").is_empty());
-        assert_eq!(articles().len(), 7);
+        assert_eq!(articles().len(), 8);
+        // How isnady weighs a hadith (0.8.35): its pictures are blocks of their own, with a title in each language
+        assert!(block(None, "figure:scale", "en")
+            .expect("figure")
+            .is_empty());
+        assert_eq!(
+            figure_title("gharib", "tr"),
+            "Buhârî 1: garîb — üç yerde tek kişi"
+        );
         assert!(!block(None, "timeline", "en").expect("timeline").is_empty());
         assert!(block(None, "diagram:breaks", "en")
             .expect("diagram")

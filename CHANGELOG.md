@@ -3,6 +3,13 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.36] — 2026-12-18
+
+- **The release of 0.8.35 stopped at its tests: learn::tests::the_glossary still counted seven articles; with How
+  isnady weighs a hadith there are eight.** The test counts eight and checks the new figure blocks (block of a
+  figure is empty, figure_title in Turkish); tools/parity.py compares `learn weighing --lang tr` too. Everything of
+  0.8.35 comes with this release.
+
 ## [0.8.35] — 2026-12-18
 
 - **How isnady weighs a hadith: the algorithms in pictures, as the Python isnady 0.8.35.** A new article of Learn →

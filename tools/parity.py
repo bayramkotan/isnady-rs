@@ -200,6 +200,7 @@ CASES = [
     ["learn", "writing", "--lang", "tr"],
     ["learn", "method", "--lang", "ar"],
     ["learn", "numbers"],
+    ["learn", "weighing", "--lang", "tr"],
     ["learn", "nope"],
     # RS9 written sources, RS10 the Qur'an, RS14 settings, RS18 the cache and the log
     ["sahifa"],
