@@ -3,6 +3,13 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.32] — 2026-12-18
+
+- **The download messages in the books' order again.** Since 0.8.31 the packs come six at a time, and the line
+  "Downloading …" came from the download threads: in any order, and in isnady-rs not at all for a pack already done.
+  Whether a pack must come is now decided before the downloads start, and its line is said in the books' order as
+  when they came one by one; the downloads themselves stay six at a time (sources/packs.rs import_books, fresh). The parity run of 0.8.31 stopped on it, so 0.8.31 of isnady-rs never reached crates.io; 0.8.32 carries its changes.
+
 ## [0.8.31] — 2026-12-17
 
 - **The packs come six at a time (2026-12-17: "yine çok çok çok uzun sürüyor! telefonda çok hızlı indirirken bu

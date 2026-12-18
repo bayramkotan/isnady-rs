@@ -213,18 +213,25 @@ fn folder(data: &Value) -> PathBuf {
 }
 
 /// A pack's pack.db, downloaded (or kept from before) and checked (`packs._fetch`).
+/// This pack is here already, whole (its size and sha256 as packs.json has them).
+fn fresh(data: &Value, item: &Value) -> bool {
+    let Some(file) = item["file"].as_str() else {
+        return false;
+    };
+    let z = folder(data).join(file);
+    z.is_file()
+        && std::fs::metadata(&z).map(|m| m.len()).unwrap_or(0) == item["size"].as_u64().unwrap_or(0)
+        && sha(&z) == item["sha256"].as_str().unwrap_or("")
+}
+
 fn fetch(data: &Value, item: &Value, say: &dyn Fn(&str)) -> Result<PathBuf, String> {
     let file = item["file"]
         .as_str()
         .ok_or("packs.json: a pack without a file")?;
     let size = item["size"].as_u64().unwrap_or(0);
-    let want = item["sha256"].as_str().unwrap_or("");
     let dir = folder(data);
     let z = dir.join(file);
-    let fresh = z.is_file()
-        && std::fs::metadata(&z).map(|m| m.len()).unwrap_or(0) == size
-        && sha(&z) == want;
-    if !fresh {
+    if !fresh(data, item) {
         let mb = std::cmp::max(1, (size as f64 / 1e6).round() as i64);
         say(&i18n::t(
             &i18n::ui_language(),
@@ -254,7 +261,7 @@ fn fetch(data: &Value, item: &Value, say: &dyn Fn(&str)) -> Result<PathBuf, Stri
         if !done {
             return Err(error);
         }
-        if sha(&part) != want {
+        if sha(&part) != item["sha256"].as_str().unwrap_or("") {
             let _ = std::fs::remove_file(&part);
             return Err(format!("{file}: sha256 does not match packs.json"));
         }
@@ -733,6 +740,9 @@ pub fn import_books(
             std::iter::once(&p.book).chain(p.languages.iter().map(|n| &p.book["languages"][n]))
         })
         .collect();
+    // the downloads say nothing on their threads: the messages come here in the books' order, one for each pack that
+    // was not here yet, as when they came one by one (the parity with iy compares them word for word)
+    let new: Vec<bool> = items.iter().map(|item| !fresh(&data, item)).collect();
     let (senders, receivers): (Vec<_>, Vec<_>) = items
         .iter()
         .map(|_| std::sync::mpsc::channel::<Result<PathBuf, String>>())
@@ -751,27 +761,24 @@ pub fn import_books(
                 let _ = senders[i].send(fetch(data_ref, item, &|_m: &str| {}));
             });
         }
-        let mut waiting = receivers.iter().zip(items.iter());
+        let mut waiting = receivers.iter().zip(items.iter()).zip(new.iter());
         let mut take = || -> Result<PathBuf, String> {
-            let (rx, item) = waiting.next().ok_or("packs: nothing to wait for")?;
-            match rx.try_recv() {
-                Ok(got) => got,
-                Err(_) => {
-                    let size = item["size"].as_u64().unwrap_or(0);
-                    say(&i18n::t(
-                        &i18n::ui_language(),
-                        "Downloading {name} ({mb} MB)",
-                        &[
-                            ("name", item["file"].as_str().unwrap_or("").to_string()),
-                            (
-                                "mb",
-                                std::cmp::max(1, (size as f64 / 1e6).round() as i64).to_string(),
-                            ),
-                        ],
-                    ));
-                    rx.recv().map_err(|e| e.to_string())?
-                }
+            let ((rx, item), &new) = waiting.next().ok_or("packs: nothing to wait for")?;
+            if new {
+                let size = item["size"].as_u64().unwrap_or(0);
+                say(&i18n::t(
+                    &i18n::ui_language(),
+                    "Downloading {name} ({mb} MB)",
+                    &[
+                        ("name", item["file"].as_str().unwrap_or("").to_string()),
+                        (
+                            "mb",
+                            std::cmp::max(1, (size as f64 / 1e6).round() as i64).to_string(),
+                        ),
+                    ],
+                ));
             }
+            rx.recv().map_err(|e| e.to_string())?
         };
         for p in plans {
             // every file of this book taken in order, also when one failed, so that the next book waits for its own
