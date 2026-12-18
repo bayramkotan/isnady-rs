@@ -1250,6 +1250,8 @@ table.st-table.first-fit td:first-child { white-space: nowrap; }
 
 /* the diagrams of Learn's articles (0.8.13; gui/learn_diagram.py) */
 .dg-frame { padding: 16px 18px; }
+.lf-frame { padding: 10px; }
+.lf-frame svg { direction: ltr; display: block; width: 100%; max-width: 980px; height: auto; margin: 0 auto; }
 .dg { display: flex; flex-direction: column; gap: 0; --fail: #C9483F; --ok: #2E8B61; }
 .dg-title { color: var(--muted); font-weight: 700; margin-bottom: 12px; }
 .dg-box { position: relative; border: 1px solid color-mix(in srgb, var(--c) 60%, var(--surface)); background: color-mix(in srgb, var(--c) 9%, var(--surface)); border-radius: 9px; padding: 9px 12px 10px 15px; display: flex; flex-direction: column; gap: 3px; }

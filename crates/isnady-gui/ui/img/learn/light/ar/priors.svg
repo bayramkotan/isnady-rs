@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="464" viewBox="0 0 760 464">
+<rect width="760" height="464" rx="14" fill="#FBFAF6"/>
+<text x="732.0" y="40.0" font-family="Noto Naskh Arabic" font-size="19" font-weight="700" fill="#17231F" text-anchor="end">‫الراوي غير المعروف: يمثله رواة كتابه‬</text>
+<text x="732.0" y="64.0" font-family="Noto Naskh Arabic" font-size="12.5" font-weight="400" fill="#5E6B66" text-anchor="end">‫المتوسط والنسبة 10٪–90٪ لرواة أسانيد كل كتاب المعروفين‬</text>
+<line x1="300.0" y1="84.0" x2="300.0" y2="424.0" stroke="#DCD6C8" stroke-width="1"/>
+<line x1="416.7" y1="84.0" x2="416.7" y2="424.0" stroke="#DCD6C8" stroke-width="1"/>
+<line x1="533.3" y1="84.0" x2="533.3" y2="424.0" stroke="#DCD6C8" stroke-width="1"/>
+<line x1="650.0" y1="84.0" x2="650.0" y2="424.0" stroke="#DCD6C8" stroke-width="1"/>
+<text x="28.0" y="107.0" font-family="Noto Naskh Arabic" font-size="13" font-weight="400" fill="#17231F" text-anchor="start">‫صحيح البخاري‬</text>
+<rect x="632.5" y="98.0" width="17.5" height="8.0" rx="4" fill="#0D5C50" fill-opacity="0.3"/>
+<circle cx="638.3" cy="102.0" r="6" fill="#0D5C50"/>
+<text x="662.0" y="106.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="start">‫98٪ · 16454‬</text>
+<text x="28.0" y="135.0" font-family="Noto Naskh Arabic" font-size="13" font-weight="400" fill="#17231F" text-anchor="start">‫صحيح مسلم‬</text>
+<rect x="609.2" y="126.0" width="40.8" height="8.0" rx="4" fill="#0D5C50" fill-opacity="0.3"/>
+<circle cx="638.3" cy="130.0" r="6" fill="#0D5C50"/>
+<text x="662.0" y="134.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="start">‫98٪ · 35307‬</text>
+<text x="28.0" y="163.0" font-family="Noto Naskh Arabic" font-size="13" font-weight="400" fill="#17231F" text-anchor="start">‫موطأ مالك‬</text>
+<rect x="632.5" y="154.0" width="17.5" height="8.0" rx="4" fill="#0D5C50" fill-opacity="0.3"/>
+<circle cx="638.3" cy="158.0" r="6" fill="#0D5C50"/>
+<text x="662.0" y="162.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="start">‫98٪ · 1435‬</text>
+<text x="28.0" y="191.0" font-family="Noto Naskh Arabic" font-size="13" font-weight="400" fill="#17231F" text-anchor="start">‫سنن النسائي‬</text>
+<rect x="609.2" y="182.0" width="40.8" height="8.0" rx="4" fill="#0D5C50" fill-opacity="0.3"/>
+<circle cx="632.5" cy="186.0" r="6" fill="#0D5C50"/>
+<text x="662.0" y="190.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="start">‫97٪ · 15044‬</text>
+<text x="28.0" y="219.0" font-family="Noto Naskh Arabic" font-size="13" font-weight="400" fill="#17231F" text-anchor="start">‫سنن أبي داود‬</text>
+<rect x="568.3" y="210.0" width="81.7" height="8.0" rx="4" fill="#0D5C50" fill-opacity="0.3"/>
+<circle cx="632.5" cy="214.0" r="6" fill="#0D5C50"/>
+<text x="662.0" y="218.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="start">‫97٪ · 16123‬</text>
+<text x="28.0" y="247.0" font-family="Noto Naskh Arabic" font-size="13" font-weight="400" fill="#17231F" text-anchor="start">‫مسند أحمد بن حنبل‬</text>
+<rect x="568.3" y="238.0" width="81.7" height="8.0" rx="4" fill="#0D5C50" fill-opacity="0.3"/>
+<circle cx="626.7" cy="242.0" r="6" fill="#0D5C50"/>
+<text x="662.0" y="246.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="start">‫96٪ · 43072‬</text>
+<text x="28.0" y="275.0" font-family="Noto Naskh Arabic" font-size="13" font-weight="400" fill="#17231F" text-anchor="start">‫جامع الترمذي‬</text>
+<rect x="568.3" y="266.0" width="81.7" height="8.0" rx="4" fill="#0D5C50" fill-opacity="0.3"/>
+<circle cx="626.7" cy="270.0" r="6" fill="#0D5C50"/>
+<text x="662.0" y="274.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="start">‫96٪ · 13272‬</text>
+<text x="28.0" y="303.0" font-family="Noto Naskh Arabic" font-size="13" font-weight="400" fill="#17231F" text-anchor="start">‫سنن ابن ماجه‬</text>
+<rect x="568.3" y="294.0" width="81.7" height="8.0" rx="4" fill="#0D5C50" fill-opacity="0.3"/>
+<circle cx="620.8" cy="298.0" r="6" fill="#0D5C50"/>
+<text x="662.0" y="302.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="start">‫95٪ · 15451‬</text>
+<text x="28.0" y="331.0" font-family="Noto Naskh Arabic" font-size="13" font-weight="400" fill="#17231F" text-anchor="start">‫الاستبصار‬</text>
+<rect x="591.7" y="322.0" width="58.3" height="8.0" rx="4" fill="#B7862A" fill-opacity="0.3"/>
+<circle cx="632.5" cy="326.0" r="6" fill="#B7862A"/>
+<text x="662.0" y="330.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="start">‫97٪ · 18449‬</text>
+<text x="28.0" y="359.0" font-family="Noto Naskh Arabic" font-size="13" font-weight="400" fill="#17231F" text-anchor="start">‫تهذيب الأحكام‬</text>
+<rect x="591.7" y="350.0" width="58.3" height="8.0" rx="4" fill="#B7862A" fill-opacity="0.3"/>
+<circle cx="632.5" cy="354.0" r="6" fill="#B7862A"/>
+<text x="662.0" y="358.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="start">‫97٪ · 41076‬</text>
+<text x="28.0" y="387.0" font-family="Noto Naskh Arabic" font-size="13" font-weight="400" fill="#17231F" text-anchor="start">‫من لا يحضره الفقيه‬</text>
+<rect x="591.7" y="378.0" width="58.3" height="8.0" rx="4" fill="#B7862A" fill-opacity="0.3"/>
+<circle cx="626.7" cy="382.0" r="6" fill="#B7862A"/>
+<text x="662.0" y="386.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="start">‫96٪ · 8859‬</text>
+<text x="28.0" y="415.0" font-family="Noto Naskh Arabic" font-size="13" font-weight="400" fill="#17231F" text-anchor="start">‫الكافي‬</text>
+<rect x="300.0" y="406.0" width="350.0" height="8.0" rx="4" fill="#B7862A" fill-opacity="0.3"/>
+<circle cx="615.0" cy="410.0" r="6" fill="#B7862A"/>
+<text x="662.0" y="414.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="start">‫94٪ · 27756‬</text>
+<text x="300.0" y="442.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="middle">‫40٪‬</text>
+<text x="416.7" y="442.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="middle">‫60٪‬</text>
+<text x="533.3" y="442.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="middle">‫80٪‬</text>
+<text x="650.0" y="442.0" font-family="Noto Naskh Arabic" font-size="11" font-weight="400" fill="#5E6B66" text-anchor="middle">‫100٪‬</text>
+<text x="662.0" y="80.0" font-family="Noto Naskh Arabic" font-size="10.5" font-weight="400" fill="#5E6B66" text-anchor="start">‫حلقة‬</text>
+</svg>

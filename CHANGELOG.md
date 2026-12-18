@@ -3,6 +3,17 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.35] — 2026-12-18
+
+- **How isnady weighs a hadith: the algorithms in pictures, as the Python isnady 0.8.35.** A new article of Learn →
+  History and method with fifteen figures: the identification of a narrator step by step, how often two narrators
+  meet, the reliability of Ibn Hajar's twelve ranks, one road and roads that hold each other up, the narrators of a
+  book for the men no verdict covers, the range and who decides it, four hadith from Strong to Very weak with their
+  trees, and gharib, 'aziz and mashhur counted. The window draws the SVG files of isnady's
+  tools/build_learn_figures.py (ui/img/learn, light and dark, ar/tr/en) in place, with its fonts (learn.js
+  lnFigures); `iy-rs learn weighing` prints the text and each figure's title, the same as the Python iy (learn.rs
+  figure_title). data/learn.json written again by gen_tables.
+
 ## [0.8.34] — 2026-12-18
 
 - **A hadith's card with its Chain, Years and Roads, as the Python isnady 0.8.34 and the phone.** Each card of Search

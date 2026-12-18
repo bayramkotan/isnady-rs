@@ -3,7 +3,7 @@
 <h1 align="center">isnady-rs — isnady in Rust</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/isnady--rs-v0.8.34-1D4777?style=for-the-badge&logo=rust" alt="version">
+  <img src="https://img.shields.io/badge/isnady--rs-v0.8.35-1D4777?style=for-the-badge&logo=rust" alt="version">
   <a href="https://crates.io/crates/isnady"><img src="https://img.shields.io/crates/v/isnady?style=for-the-badge&logo=rust&label=crates.io" alt="crates.io"></a>
   <a href="https://github.com/bayramkotan/isnady-rs/releases/latest"><img src="https://img.shields.io/github/v/release/bayramkotan/isnady-rs?style=for-the-badge&label=release" alt="release"></a>
   <img src="https://img.shields.io/badge/licence-MIT-5B6878?style=for-the-badge" alt="MIT">
@@ -13,7 +13,7 @@
 database, the same settings and the same version number, and it gives the same answers. That is why this README is
 isnady's own, word for word, below the line. The Rust command is `iy-rs` where the Python one is `iy`.
 
-**Version 0.8.34 — what isnady-rs does today: everything the Python isnady does.** Every command of `iy` is a command
+**Version 0.8.35 — what isnady-rs does today: everything the Python isnady does.** Every command of `iy` is a command
 of `iy-rs` with the same options and the same output, word for word; every page, menu, dialog, theme and language of the
 Python window is in the window `isnady-rs`. The two programs import the same books into the same rows, read the same
 chains, identify the same narrators, learn the same meaning index (array for array), export the same files and take the
@@ -44,12 +44,12 @@ download`): everything already read, in one download.
 
 <p align="center">
   <a href="https://pypi.org/project/isnady/">
-    <img src="https://img.shields.io/badge/PyPI-v0.8.34-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
+    <img src="https://img.shields.io/badge/PyPI-v0.8.35-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
   </a>
   <img src="https://img.shields.io/pypi/pyversions/isnady?style=for-the-badge&color=A47E24&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-5B6878?style=for-the-badge" alt="Platform">
   <a href="https://www.npmjs.com/package/isnady">
-    <img src="https://img.shields.io/badge/npm-v0.8.34-14304F?style=for-the-badge&logo=npm" alt="npm">
+    <img src="https://img.shields.io/badge/npm-v0.8.35-14304F?style=for-the-badge&logo=npm" alt="npm">
   </a>
   <a href="https://github.com/bayramkotan/isnady-data">
     <img src="https://img.shields.io/badge/data-isnady--data-2E6B4F?style=for-the-badge&logo=github" alt="isnady-data">
@@ -76,6 +76,7 @@ download`): everything already read, in one download.
   <a href="#-sira">Sira</a> •
   <a href="#-written-sources">Written sources</a> •
   <a href="#-statistics">Statistics</a> •
+  <a href="#-how-isnady-weighs-a-hadith">How it is weighed</a> •
   <a href="#-learn">Learn</a> •
   <a href="#-search-by-meaning-ai">Meaning (AI)</a> •
   <a href="#-appearance-and-settings">Appearance</a> •
@@ -87,7 +88,7 @@ download`): everything already read, in one download.
   <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/search-arabic.png" alt="Searching النيات finds بالنيات in Sahih al-Bukhari 1, with the chain above the text" width="850">
 </p>
 
-> **Pre-alpha (0.8.34).** Search, chains of transmission, narrators, books, scholars, statistics and
+> **Pre-alpha (0.8.35).** Search, chains of transmission, narrators, books, scholars, statistics and
 > the glossary work today, Sunni and Shia, on data you import in one click — **43 books, 240,726 hadith** — and any hadith can be
 > shared as a picture. Everything is built in the open, one piece at a time, by Kotan Tech.
 
@@ -1060,6 +1061,135 @@ iy stats --explain kendall   # any measure in plain words (or every one: iy stat
 
 ---
 
+## 🧮 How isnady weighs a hadith
+
+Every number isnady gives about a chain is computed, and every step can be checked. The same algorithms run in
+isnady, isnady-rs, the phone and isnady.net, with the same figures: the desktop shows them in full academic detail,
+the phone in its simplest form. The pictures below are the figures of **Learn → How isnady weighs a hadith**
+(`iy learn weighing`, and [isnady.net/learn](https://isnady.net/learn)), drawn on hadith of the books — in
+English, Turkish and Arabic, light and dark. It is a model of the chains, written out and shown, not a verdict on the
+hadith: the scholars' grades stay beside it.
+
+### 1 · Who is this narrator? (core/narrators.py, isnady-narrators-24)
+
+A name in a chain becomes a narrator of the books of rijal (Ibn Hajar's *Taqrib*; al-Najashi and al-Tusi on the
+Shia road) by evidence in a fixed order, and nothing is guessed: **name** (its words, in order, in one of his
+names) → **book** (Ibn Hajar's marks: خ for al-Bukhari) → **order** (the generation never grows towards the
+Prophet ﷺ) → **relatives** ("from his father") → **teacher and student** (seen between the same neighbours in the
+chains already read) → **client** → **the bare names** and their neighbours. More than one candidate left: the link
+stays unidentified, with the number of candidates.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-ident.png" alt="Who is Nafi' in Malik from Nafi' from Ibn Umar: 17 named Nafi', 6 in al-Bukhari, 6 by generation, 1 seen 78 times between Malik and Ibn Umar" width="760">
+</p>
+
+### 2 · How often two narrators meet
+
+Every link says that one narrator took from the one above him; counted over every chain of the books, the pair
+becomes a measure — the "met in N chains" under each link of the Chain pane, and the teacher-and-student
+evidence above.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-meet.png" alt="Nafi' took from Ibn Umar in 4,226 chains; his students Musa b. Uqba 234, Ubayd Allah b. Umar 196, Malik 160" width="760">
+</p>
+
+### 3 · A narrator's reliability r (core/strength.py, isnady-strength-1)
+
+One probability per narrator — that he passed on what he heard as he heard it — from his critic's category
+(Ibn Hajar's twelve ranks; the Imami thiqa, praised, muwaththaq, weak), with a range of how sure that is. The table
+is an assumption, written out: a connected chain of thiqat stays at 90% or above up to seven links, a saduq keeps it
+near a hasan chain, one da'if takes it below.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-ranks.png" alt="Ibn Hajar's twelve ranks and their reliability r with its range" width="760">
+</p>
+
+### 4 · One road, and roads that hold each other up
+
+```
+R(road) = r₁ · r₂ · … · rₙ
+R(knot) = r · (1 − Π over the roads below (1 − R(road)))        a book: R = 1
+```
+
+On the tree of the narrations — the Prophet ﷺ at the top, the books at the foot, a book counting 1 — each knot is
+computed from those below it: exact on a tree, and the classical *i'tibar* (mutaba'a, shahid) in numbers. It holds
+where the roads err independently; roads that share a weak narrator gain nothing above him.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-serial.png" alt="One road: R falls link by link — thiqa, saduq, saduq with lapses, maqbul, thiqat with one da'if, over ten links" width="760">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-roads.png" alt="Two roads: R = 0.995 x (1 - 0.04 x 0.40) = 98%; independent roads of 60% each: 60, 84, 94, 97, 99%" width="760">
+</p>
+
+### 5 · A narrator no verdict covers, the range, and who decides it
+
+A man unidentified, or identified without a verdict, takes the narrators of his book (empirical Bayes: their mean
+r, from the 10th percentile of their low ends to the 90th of their high ends; under thirty ranked links, anyone from
+a liar to a hafiz). A road cut short counts its dropped men as one majhul. With every narrator at the foot of his
+range and then at the top, R has exact bounds — no sampling, the same in every program; forty points or wider is
+*uncertain*. Each narrator moved alone across his range shows how much the result rests on him.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-priors.png" alt="The narrators of each book standing for its unknown men: al-Bukhari 98%, Muslim 98%, ... al-Kafi 94% with a wide range" width="760">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-range.png" alt="al-Tirmidhi 4: 74% (46-91); Abu Yahya al-Qattat and three men without a verdict decide it" width="760">
+</p>
+
+### 6 · Strong, Good, Weak, Very weak — four hadith
+
+90% and above **Strong**, 75% **Good**, 50% **Weak**, below **Very weak**; whole percentages rounded half up, the
+same in every program.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-scale.png" alt="Four hadith on the scale: al-Bukhari 2333 98%, al-Tirmidhi 85 89%, al-Tirmidhi 4 74%, al-Tirmidhi 347 17%" width="760">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-tree_strong.png" alt="al-Bukhari 2333: Ibn Umar, Nafi', two roads of thiqat, 92% and 96%, together 98%" width="760">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-tree_good.png" alt="al-Tirmidhi 85: one road of five, two saduq, 89%" width="760">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-tree_weak.png" alt="al-Tirmidhi 4: a maqbul and three men without a verdict, 74%, uncertain" width="760">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-tree_very_weak.png" alt="al-Tirmidhi 347: one matruk takes the road from 95% to 29%, ending at 17%" width="760">
+</p>
+
+### 7 · Gharib, 'aziz, mashhur — counting the roads (core/turuq.py, isnady-turuq-1)
+
+Ibn Hajar's division (*Nukhbat al-Fikar*) by the number of roads: **mashhur** more than two at every place,
+**'aziz** never fewer than two, **gharib** one alone at some place. The chains of the hadith and of its other
+narrations are read from the top down; place *k* is the *k*-th narrator; only the places every chain reaches are
+counted, and the fewest narrators at one place gives the division. Mutawatir is not counted into being: only where
+al-Kattani's *Nazm al-Mutanathir* names it.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-gharib.png" alt="al-Bukhari 1, Actions are by intentions: nine chains, one man at each of three places — gharib, and 98% strong" width="760">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-aziz.png" alt="al-Bukhari 388: two Companions, then four — 'aziz" width="760">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/figures/learn-mashhur.png" alt="al-Bukhari 1843: three and three — mashhur" width="760">
+</p>
+
+The figures are written by `python tools/build_learn_figures.py` (`--data DB` counts the examples again on a
+database with every book; `--check` says whether the files are in step) — the same SVG in the desktop, isnady-rs and
+the site.
+
+---
+
 ## 🎓 Learn
 
 The terms of hadith and its sciences, written for isnady with their classical sources: 81 terms —
@@ -1077,12 +1207,13 @@ category alone), the dot before each term, the band of the term's card, its "In 
 related terms; the card reads from the top: the term large with its Arabic, its names in the other languages,
 *In short*, *In detail*, the source, the related terms, and more of the same category to read on.
 
-**History and method** (the 📜 button at the top of Learn, and `iy learn`): seven articles in English, Turkish and
+**History and method** (the 📜 button at the top of Learn, and `iy learn`): eight articles in English, Turkish and
 Arabic, each step with its source — *Why there is no Islam without the Prophet and his hadith* (the verses that bind
 obeying the Prophet to obeying God, the prayer, zakat, fast and pilgrimage the Qur'an commands and the Sunnah shows,
 the hadith of the couch, al-Shafi'i's *al-Risala*), *How the hadith were kept, by memory and by writing side by side*
 (a timeline of three lanes and six eras beside the Qur'an's own road), *Kinds of hadith, in diagrams* (by the number
-of narrators, the five gates of a sahih hadith, by whom the words end, where a chain breaks), *How the hadith were written down and gathered* (the Companions' written sheets,
+of narrators, the five gates of a sahih hadith, by whom the words end, where a chain breaks), *How isnady weighs a hadith* (the algorithms in fifteen
+pictures, above), *How the hadith were written down and gathered* (the Companions' written sheets,
 'Umar b. 'Abd al-'Aziz's order and al-Zuhri, the books by subject, the Musnads, the two Sahihs and the Sunans, the
 science and its commentaries, with a timeline), *Transmission in writing, and its numbers*, *The logic of the
 method* (the chain, the five conditions of the sahih, jarh and ta'dil, mutawatir and ahad, why the two Sahihs and

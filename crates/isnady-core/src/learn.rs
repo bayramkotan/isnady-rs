@@ -207,6 +207,15 @@ pub fn label(key: &str, lang: &str) -> String {
     }
 }
 
+/// A figure's title (0.8.35, `learn_history.figure_title`): what `iy learn` prints for a block "figure:<id>"; the
+/// window draws the figure itself (ui/img/learn, written by isnady's tools/build_learn_figures.py).
+pub fn figure_title(id: &str, lang: &str) -> String {
+    match data().articles["figures"].get(id) {
+        Some(v) => say_text(v, lang),
+        None => id.to_string(),
+    }
+}
+
 /// The diagrams of the articles (0.8.13, `learn_history.diagrams`): {id: {"kind", "title", …}}.
 pub fn diagram(id: &str) -> Option<&'static Value> {
     data().articles["diagrams"].get(id)
@@ -724,8 +733,8 @@ pub fn block(
 ) -> rusqlite::Result<Vec<(String, String, String)>> {
     let l = |k: &str| label(k, lang);
     let mut rows: Vec<(String, String, String)> = vec![];
-    if kind.starts_with("diagram:") {
-        return Ok(rows); // drawn, not counted (diagram_lines, the window's learn.js)
+    if kind.starts_with("diagram:") || kind.starts_with("figure:") {
+        return Ok(rows); // drawn, not counted (diagram_lines, the window's learn.js, the figures)
     }
     if kind == "timeline" {
         for e in data().articles["timeline"].as_array().into_iter().flatten() {

@@ -273,7 +273,10 @@ async function showArticle(id) {
   for (const sec of a.sections) {
     h += `<div class="ln-gap"></div>${lnHeading(sec.heading, bright)}`;
     for (const p of sec.text) h += `<div class="ln-long"${dir} style="${arabic ? `font-family:${esc(ar.family)}` : ""}">${esc(p)}</div>`;
-    if (sec.block && sec.block.startsWith("diagram:")) {
+    if (sec.block && sec.block.startsWith("figure:")) {
+      // a picture (0.8.35): the SVG of isnady's tools/build_learn_figures.py, the same file as the Python isnady's
+      h += `<div class="ln-numbers lf-frame" data-fig="${esc(sec.block.slice(7))}" style="border-color:${lnSoft(colour, 0.45)}"></div>`;
+    } else if (sec.block && sec.block.startsWith("diagram:")) {
       const d = (a.diagrams || {})[sec.block.slice(8)];
       if (d) h += `<div class="ln-numbers dg-frame" style="border-color:${lnSoft(colour, 0.45)}"${dir}>${diagramHtml(d, colour)}</div>`;
     } else if (sec.block) {
@@ -292,6 +295,7 @@ async function showArticle(id) {
   view.innerHTML = h;
   view.scrollTop = 0;
   markTerm();
+  lnFigures(view, a.lang);
   const shownFor = LN.current, lang = a.lang;
   for (const kind of blocks) {
     const key = `${kind}:${lang}`;
@@ -330,6 +334,18 @@ function numbersHtml(rows, live, colour, labels) {
 // ------------------------------------------------------------------ the diagrams of the articles (0.8.13)
 // tree · flow · lanes · chains, drawn in HTML and CSS (gui/learn_diagram.py draws the same with QPainter)
 const DG_LANES = ["#B7862A", "#2F6FBF", "#2E8B61", "#8B4A2B"];
+
+// the figures of an article, drawn in place (inline, so they take the window's fonts): light or dark, the reader's
+// language or English
+function lnFigures(view, lang) {
+  for (const box of view.querySelectorAll(".lf-frame[data-fig]")) {
+    const id = box.dataset.fig, theme = DARK ? "dark" : "light";
+    const code = ["ar", "tr", "en"].includes(lang) ? lang : "en";
+    fetch(`img/learn/${theme}/${code}/${id}.svg`).then((r) => (r.ok ? r.text() : "")).then((svg) => {
+      if (svg) box.innerHTML = svg;
+    }).catch(() => {});
+  }
+}
 
 function diagramHtml(d, colour) {
   let h = `<div class="dg" style="--dg:${colour}">`;

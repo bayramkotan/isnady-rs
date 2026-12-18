@@ -221,7 +221,7 @@ struct TermArgs {
 
 #[derive(clap::Args)]
 struct LearnArgs {
-    /// tadwin, writing, method or numbers (none: the list)
+    /// weighing, tadwin, writing, method or numbers (none: the list)
     article: Option<String>,
     /// The language (default: the interface language)
     #[arg(long, value_parser = ["en", "tr", "ar"])]
@@ -2157,7 +2157,9 @@ fn learn_cmd(a: LearnArgs) -> ExitCode {
                 learn::say_text(&x["title"], &lang)
             );
         }
-        println!("Read one: iy learn tadwin   (writing, method, numbers; --lang tr|en|ar)");
+        println!(
+            "Read one: iy learn weighing   (tadwin, writing, method, numbers; --lang tr|en|ar)"
+        );
         return ExitCode::SUCCESS;
     };
     let Some(art) =
@@ -2186,6 +2188,17 @@ fn learn_cmd(a: LearnArgs) -> ExitCode {
             for line in learn::diagram_lines(id, &lang, a.width) {
                 println!("{line}");
             }
+        } else if let Some(id) = sec["block"]
+            .as_str()
+            .and_then(|k| k.strip_prefix("figure:"))
+        {
+            // a picture (0.8.35): its title
+            println!();
+            println!(
+                "  [{}: {}]",
+                learn::label("figure", &lang),
+                learn::figure_title(id, &lang)
+            );
         } else if let Some(kind) = sec["block"].as_str() {
             if conn.is_none() && kind != "timeline" {
                 conn = match open() {
