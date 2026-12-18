@@ -288,6 +288,8 @@ async function showHadith(hid) {
   if (d.common_link && d.common_link.chains >= 2) html += '<div class="sp14"></div>' + commonLinkCard(d.common_link);
   // 0.8.8: the number of its roads (when al-Kattani names it, or the takhrij is built and a chain is read)
   if (d.turuq && (d.turuq.mutawatir || d.turuq.kind)) html += '<div class="sp14"></div>' + turuqCard(d.turuq);
+  // 0.8.33: the strength of its roads on its isnad tree (strength_card.card), in full
+  if (d.strength && d.strength.reaches) html += '<div class="sp14"></div>' + strengthCard(d.strength);
   const body = $("c-body");
   body.innerHTML = html;
   body.scrollTop = 0;
@@ -601,6 +603,129 @@ async function saveIsnadTree(btn) {
   } catch (e) {
     infoDialog(t("Save the isnad tree (SVG)…"), `<p>${esc(String(e))}</p>`);
   }
+}
+
+// ------------------------------------------------------------------ the strength of its roads (strength_card)
+// the colour of each step of strength.level (3 sure … 0 very weak), as the rank colours of the chains
+const ST_COLORS = { light: { 3: "#2E7D4F", 2: "#1D4777", 1: "#B4552D", 0: "#A33A3A" },
+  dark: { 3: "#6FC08F", 2: "#7FAEE0", 1: "#E08A64", 0: "#E07A7A" } };
+const ST_WORDS = [[90, "Strong"], [75, "Good"], [50, "Weak"], [0, "Very weak"]];
+function stColor(level) { return ST_COLORS[DARK ? "dark" : "light"][level]; }
+function stLevel(r) { return r >= 0.90 ? 3 : r >= 0.75 ? 2 : r >= 0.40 ? 1 : 0; }
+function stWordLevel(p) { return p >= 90 ? 3 : p >= 75 ? 2 : p >= 50 ? 1 : 0; }
+
+function stGauge(s) {
+  const W = 1000, x = (v) => 4 + (W - 8) * v / 100;
+  let g = `<svg class="st-gauge" viewBox="0 0 ${W} 44" preserveAspectRatio="none" role="img" aria-label="${esc(s.percent + "%")}">`;
+  for (const [a, b, lv] of [[0, 50, 0], [50, 75, 1], [75, 90, 2], [90, 100, 3]])
+    g += `<rect x="${x(a)}" y="6" width="${x(b) - x(a)}" height="12" fill="${stColor(lv)}" opacity="0.24"/>`;
+  g += `<rect x="${x(s.low)}" y="4" width="${Math.max(3, x(s.high) - x(s.low))}" height="16" rx="4" fill="${stColor(stWordLevel(s.percent))}"/>`;
+  const m = Math.min(Math.max(x(s.percent), 9), W - 9);
+  g += `<circle cx="${m}" cy="12" r="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>`;
+  for (const v of [0, 50, 75, 90, 100]) {
+    const anchor = v === 0 ? "start" : v === 100 ? "end" : "middle";
+    g += `<text x="${x(v)}" y="38" text-anchor="${anchor}" class="st-tick">${v}%</text>`;
+  }
+  return g + "</svg>";
+}
+
+function stTree(s) {
+  const W = 170, H = 74, PAD = 24, BW = 152, BH = 46;
+  const nodes = {};
+  for (const n of s.nodes) nodes[n.id] = n;
+  const right = Math.max(...s.nodes.map((n) => n.x)) + W / 2 + PAD;
+  const depth = Math.max(...s.nodes.map((n) => n.depth)) + 1;
+  const width = Math.max(right, 320), height = 2 * PAD + depth * H;
+  const box = (n) => ({ x: n.x - BW / 2, y: PAD + n.depth * H, w: BW, h: BH });
+  let g = `<svg class="st-tree" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`;
+  for (const n of s.nodes) {
+    const p = nodes[n.parent];
+    if (!p) continue;
+    const a = box(p), b = box(n), mid = (a.y + a.h + b.y) / 2;
+    g += `<path d="M${p.x} ${a.y + a.h} C${p.x} ${mid} ${n.x} ${mid} ${n.x} ${b.y}" fill="none" stroke="var(--border)" stroke-width="1.6"/>`;
+  }
+  const clip = (text, n) => (text.length > n ? text.slice(0, n - 1) + "…" : text);
+  for (const n of s.nodes) {
+    const b = box(n);
+    const name = n.kind === "prophet" && APP.ui_language !== "ar" ? t("the Prophet ﷺ") : (s.names[n.id] || n.label);
+    let fill, edge, dash = "";
+    if (n.kind === "prophet") { fill = "var(--gilt)"; edge = "var(--gold)"; }
+    else if (n.kind === "book") { fill = "var(--lapis-soft)"; edge = n.cut ? stColor(0) : "var(--lapis)"; if (n.cut) dash = ' stroke-dasharray="5 4"'; }
+    else if (!n.known) { fill = "var(--surface)"; edge = "var(--muted)"; dash = ' stroke-dasharray="5 4"'; }
+    else { edge = stColor(stLevel(n.r)); fill = edge; }
+    const opacity = n.kind === "narrator" && n.known ? ' fill-opacity="0.16"' : "";
+    g += `<g><title>${esc(name)}</title><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="10" fill="${fill}"${opacity} stroke="${edge}" stroke-width="1.8"${dash}/>`;
+    const two = n.kind === "narrator" || n.kind === "unread" || n.cut;
+    g += `<text x="${n.x}" y="${b.y + (two ? 19 : 28)}" text-anchor="middle" class="st-name">${esc(clip(name, 22))}</text>`;
+    if (n.kind === "narrator" || n.kind === "unread") {
+      const note = n.percent + "%" + (n.known ? "" : " · " + t(n.kind === "unread" ? "not identified" : "no verdict of his own"));
+      g += `<text x="${n.x}" y="${b.y + 36}" text-anchor="middle" class="st-note" fill="${n.known ? edge : "var(--muted)"}">${esc(clip(note, 30))}</text>`;
+    } else if (n.cut) {
+      g += `<text x="${n.x}" y="${b.y + 36}" text-anchor="middle" class="st-note" fill="${stColor(0)}">${esc(t("chain cut short"))}</text>`;
+    }
+    g += "</g>";
+  }
+  return g + "</svg>";
+}
+
+function stTornado(s) {
+  const rows = s.decisive, ROW = 26, W = 1000, left = 280, right = W - 110;
+  const x = (v) => left + (right - left) * v / 100;
+  const H = rows.length * ROW + 24;
+  let g = `<svg class="st-tornado" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMinYMin meet">`;
+  g += `<line x1="${x(s.percent)}" y1="0" x2="${x(s.percent)}" y2="${rows.length * ROW}" stroke="var(--border)" stroke-dasharray="4 4"/>`;
+  rows.forEach((d, i) => {
+    const y = i * ROW, name = s.names[d.knot] || "";
+    g += `<text x="${left - 12}" y="${y + 17}" text-anchor="end" class="st-name">${esc(name.length > 32 ? name.slice(0, 31) + "…" : name)}</text>`;
+    g += `<rect x="${x(d.low)}" y="${y + 7}" width="${Math.max(3, x(d.high) - x(d.low))}" height="${ROW - 14}" rx="4" fill="${stColor(stWordLevel(d.low))}"/>`;
+    g += `<text x="${right + 10}" y="${y + 17}" class="st-tick">${d.low}–${d.high}%</text>`;
+  });
+  for (const v of [0, 50, 100]) g += `<text x="${x(v)}" y="${rows.length * ROW + 18}" text-anchor="middle" class="st-tick">${v}%</text>`;
+  return g + "</svg>";
+}
+
+function stTable(rows) {
+  const pc = (v) => (Math.round(v * 1000) / 10) + "%";
+  let h = `<table class="st-table"><tr><th>${esc(t("Rank"))}</th><th>${esc(t("Reliability"))}</th><th>${esc(t("Range"))}</th></tr>`;
+  for (const [rank, r, lo, hi] of rows) h += `<tr><td>${rank}</td><td>${pc(r)}</td><td>${(Math.round(lo * 1000) / 10)}–${pc(hi)}</td></tr>`;
+  return h + "</table>";
+}
+
+function strengthCard(s) {
+  const word = (ST_WORDS.find(([limit]) => s.percent >= limit) || ST_WORDS[3])[1];
+  let html = `<div class="c-card st-card"><div class="c-card-title">${esc(t("The strength of its roads"))}</div>`;
+  html += `<div class="caption">${esc(t("A model of the chains, not a verdict on the hadith: how likely the words reached the books from the Prophet ﷺ through at least one road."))}</div>`;
+  html += `<div class="st-head"><div class="st-big" style="color:${stColor(stWordLevel(s.percent))}">${s.percent}%</div><div><div class="st-word">${esc(t(word))}</div>`;
+  html += `<div class="caption">${esc(t("range {low}%–{high}%", { low: s.low, high: s.high }) + (s.uncertain ? " · " + t("uncertain") : ""))}</div></div></div>`;
+  html += stGauge(s);
+  if (s.unknown) html += `<div class="lead">${esc(t("{n} narrators without a verdict of their own are counted as the narrators of their book.", { n: s.unknown }))}</div>`;
+  if (s.trunk.length && s.ceiling < 100 && s.roads.length > 1)
+    html += `<div class="lead">${esc(t("The trunk up to the common link, {name}: no number of roads makes it stronger than {p}%.", { name: s.names[s.trunk[s.trunk.length - 1]] || "", p: s.ceiling }))}</div>`;
+  html += `<div class="st-tree-box">${stTree(s)}</div>`;
+  html += `<div class="st-legend">`;
+  for (const lv of [3, 2, 1, 0]) html += `<span><b style="color:${stColor(lv)}">●</b> ${esc(t(ST_WORDS[3 - lv][1]))}</span>`;
+  html += `<span><b style="color:var(--muted)">◌</b> ${esc(t("no verdict of his own"))}</span></div>`;
+  html += `<div class="c-section">${esc(t("Roads"))}</div>`;
+  const byId = {};
+  for (const n of s.nodes) byId[n.id] = n;
+  for (const r of s.roads) {
+    let line = `${esc(r.book)}: <b>${r.percent}%</b>`;
+    if (r.weakest !== null && r.weakest !== undefined && !r.cut)
+      line += " — " + esc(t("weakest: {name} ({p}%)", { name: s.names[r.weakest] || "", p: byId[r.weakest].percent }));
+    if (r.cut) line += " — " + esc(t("chain cut short: the narrators dropped count as one unknown man"));
+    html += `<div class="st-road">${line}</div>`;
+  }
+  if (s.decisive.length) {
+    html += `<div class="c-section">${esc(t("Decisive narrators"))}</div>`;
+    html += `<div class="caption">${esc(t("The result with each at the foot and at the top of his range: where knowing him better would change it."))}</div>`;
+    html += stTornado(s);
+  }
+  for (const [key, p] of Object.entries(s.priors))
+    html += `<div class="caption">${esc(t("{book}: its identified narrators {r}% ({low}%–{high}%), {links} links", { book: s.books[key] || key, r: p.r, low: p.low, high: p.high, links: p.links }))}</div>`;
+  html += `<details class="st-method"><summary>${esc(t("How it is computed"))}</summary>`;
+  html += `<p>${esc(t("Each narrator has a reliability: the chance that he passed this narration on as he heard it, with a range of how sure that is, from his critic's rank (the table: an assumption, written out). A narrator without a verdict of his own stands as the identified narrators of his book (empirical Bayes). On the tree the words reach the books through a narrator when he passed them on and at least one road below him carries them on; the errors of different narrators are taken as independent, as every count of roads takes them. All narrators at the low end of their range give the lowest result, all at the high end the highest: the exact bounds, the same every time. No number of roads makes the hadith stronger than the trunk all its roads share, and a road is as strong as its weakest narrator. A model of the chains: the grades of the scholars, the matn and its defects ('illa, shudhudh) are not in it."))}</p>`;
+  html += `<p><b>${esc(t("Ibn Hajar's rank"))}</b></p>${stTable(s.ranks)}<p><b>${esc(t("Shia"))}</b></p>${stTable(s.ranks_shia)}</details>`;
+  return html + "</div>";
 }
 
 // gharib, aziz or mashhur by the count of the roads; mutawatir where al-Kattani says (isnad_page._turuq_card)

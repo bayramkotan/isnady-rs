@@ -33,6 +33,15 @@ pub struct IsnadTreeArgs {
 }
 
 #[derive(Args)]
+pub struct StrengthArgs {
+    book: String,
+    number: String,
+    /// the figures as JSON
+    #[arg(long)]
+    json: bool,
+}
+
+#[derive(Args)]
 pub struct CompareArgs {
     a: String,
     b: String,
@@ -463,6 +472,119 @@ pub fn isnad_tree_cmd(a: IsnadTreeArgs) -> ExitCode {
     println!(
         "{path}: {} narration(s), {knots} narrator knots (the others of the same text need: iy ai build)",
         tree.narrations
+    );
+    ExitCode::SUCCESS
+}
+
+/// The words iy-rs strength prints, as the Python isnady's `strength_lines`.
+pub fn strength_lines(found: &isnady_core::strength::Strength, title: &str) -> Vec<String> {
+    let label = |k: i64| -> String {
+        found
+            .nodes
+            .iter()
+            .find(|n| n.id == k)
+            .map(|n| n.label.clone())
+            .unwrap_or_default()
+    };
+    let percent = |k: i64| -> i64 {
+        found
+            .nodes
+            .iter()
+            .find(|n| n.id == k)
+            .map(|n| n.percent)
+            .unwrap_or(0)
+    };
+    let mut out = vec![format!(
+        "{title} — the strength of its roads ({}: a model of the chains, not a verdict)",
+        found.method
+    )];
+    out.push(format!(
+        "{} narration(s); {} narrator(s) without a verdict of their own stand as the narrators of their book",
+        found.narrations, found.unknown
+    ));
+    out.push(format!(
+        "Estimate: {}% (range {}%–{}%) — {}{}",
+        found.percent,
+        found.low,
+        found.high,
+        found.word,
+        if found.uncertain { ", uncertain" } else { "" }
+    ));
+    if !found.trunk.is_empty() && found.ceiling < 100 {
+        out.push(format!(
+            "Trunk: {} — no number of roads makes it stronger than {}%",
+            found
+                .trunk
+                .iter()
+                .map(|k| label(*k))
+                .collect::<Vec<_>>()
+                .join(" ← "),
+            found.ceiling
+        ));
+    }
+    out.push("Roads:".into());
+    for r in &found.roads {
+        let mut line = format!("  {}: {}%", r.book, r.percent);
+        if let Some(w) = r.weakest {
+            line += &format!(" — weakest: {} ({}%)", label(w), percent(w));
+        }
+        if r.cut {
+            line += " — cut short: the narrators dropped count as one unknown man";
+        }
+        out.push(line);
+    }
+    if !found.decisive.is_empty() {
+        out.push(
+            "Decisive narrators (the result with each at the foot and at the top of his range):"
+                .into(),
+        );
+        for d in &found.decisive {
+            out.push(format!("  {}: {}%–{}%", label(d.knot), d.low, d.high));
+        }
+    }
+    for (key, p) in &found.priors {
+        out.push(format!(
+            "Book: {key} — its identified narrators {}% ({}%–{}%), {} links",
+            p.r, p.low, p.high, p.links
+        ));
+    }
+    out
+}
+
+/// iy-rs strength BOOK NUMBER [--json] (0.8.33), as the Python isnady's `cmd_strength`.
+pub fn strength_cmd(a: StrengthArgs) -> ExitCode {
+    let conn = match crate::open() {
+        Ok(c) => c,
+        Err(code) => return code,
+    };
+    let Some(hid) = isnad::hadith_id(&conn, &a.book, &a.number) else {
+        no_number(&conn, &a.book, &a.number);
+        return ExitCode::from(1);
+    };
+    if let Err(code) = chains_ready(&conn) {
+        return code;
+    }
+    let found = isnady_core::strength::analyse(&conn, hid, &isnady_core::i18n::ui_language());
+    if !found.reaches {
+        println!("No road of this hadith reaches the Prophet ﷺ: the strength is computed for the roads that do.");
+        return ExitCode::from(1);
+    }
+    if a.json {
+        // indent of one space a level, as the Python isnady's json.dumps(indent=1)
+        let text = serde_json::to_string_pretty(&found).unwrap_or_default();
+        let lines: Vec<String> = text
+            .lines()
+            .map(|l| {
+                let lead = l.len() - l.trim_start_matches(' ').len();
+                format!("{}{}", " ".repeat(lead / 2), &l[lead..])
+            })
+            .collect();
+        println!("{}", lines.join("\n"));
+        return ExitCode::SUCCESS;
+    }
+    println!(
+        "{}",
+        strength_lines(&found, &format!("{} {}", a.book, a.number)).join("\n")
     );
     ExitCode::SUCCESS
 }

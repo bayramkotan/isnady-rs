@@ -3,6 +3,33 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.33] — 2026-12-18
+
+- **The strength of a hadith's roads (2026-12-18: "bu hadisin doğruluğunu bu grafik üzerinden en bilimsel nasıl
+  hesaplayabiliriz? … diğer dalları da hesaba katarsak nasıl hesaplanır?").** How likely the words reached the books
+  from the Prophet ﷺ through at least one road of its isnad tree — a model of the chains, not a verdict:
+  - each narrator's reliability (the chance he passed this narration on as he heard it) with its range, from his
+    critic's first verdict through a written table (Ibn Hajar's twelve ranks, the four Imami categories), calibrated
+    so that a connected chain of thiqat stays at the level of a sahih chain, a saduq near that of a hasan one and a
+    da'if takes it below;
+  - a narrator without a verdict of his own, or not identified, stands as the identified narrators of his book
+    (empirical Bayes: their mean, the 10th percentile of their low ends, the 90th of their high ends), and the result
+    says on how many such narrators it rests;
+  - on the tree R = r · (1 − Π(1 − R below)), exact; the errors of different narrators taken as independent, as every
+    count of roads takes them; a road on which fewer than two narrators are read is cut short and its dropped men
+    count as one unknown man (rank 9), as the classical rule takes them;
+  - the range from all narrators at the low and at the high end of theirs (the exact bounds, no sampling: the same
+    figure every time and in every program); the trunk that no number of roads makes stronger; each road with its
+    weakest narrator; the decisive narrators (sensitivity);
+  - the words: 90% Strong, 75% Good, 50% Weak, below Very weak; uncertain when the range is 40 points or wider.
+  (isnady-core/src/strength.rs; isnad_tree.rs: each knot's narrator (person) and each book's hadith.)
+- **On the desktop in full** (the isnad page of the window: chains.js strengthCard, main.rs strength_json, app.css): the estimate with its range on the scale of the four words, the isnad tree
+  coloured by each narrator's reliability (one without a verdict grey and dashed, a road cut short red and dashed),
+  the roads, the trunk, a tornado of the decisive narrators, the book's narrators that stand for the unknown, and How
+  it is computed with the table of ranks. isnady mobile shows the same figures in a few plain words. 21 words in the
+  15 languages.
+- **iy-rs strength BOOK NUMBER [--json], the same words and the same JSON as iy, to the byte**: the same figures from the command line.
+
 ## [0.8.32] — 2026-12-18
 
 - **The download messages in the books' order again.** Since 0.8.31 the packs come six at a time, and the line

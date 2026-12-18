@@ -1610,6 +1610,8 @@ fn chain_page(state: tauri::State<Data>, id: i64) -> Result<Value, String> {
             "common_link": isnady_core::common_link::analyse(conn, id, &lang),
             // 0.8.8: gharib, aziz, mashhur by the count of the roads; mutawatir where al-Kattani says (_turuq_card)
             "turuq": isnady_core::turuq::classify(conn, id, true),
+            // 0.8.33: the strength of its roads on its isnad tree (strength_card.card)
+            "strength": strength_json(conn, id, &lang),
         }))
     })
 }
@@ -2138,6 +2140,64 @@ fn mark_resolve(
 }
 
 /// The languages the Narrators page reads in: names and words in the interface's.
+/// The strength of a hadith's roads with each knot's name in the reader's letters and each book's title
+/// (strength_card._names): the identified narrator's reading, the words of the book read for one not identified.
+fn strength_json(conn: &db::Connection, id: i64, lang: &str) -> Value {
+    let found = isnady_core::strength::analyse(conn, id, lang);
+    let mut names = serde_json::Map::new();
+    for n in &found.nodes {
+        let name = match (n.kind.as_str(), n.person) {
+            _ if lang == "ar" => n.label.clone(),
+            ("narrator", Some(p)) => {
+                let (reading, _ar) = lives::reading(conn, p, &n.label, page_langs(lang));
+                if reading.is_empty() {
+                    n.label.clone()
+                } else {
+                    reading
+                }
+            }
+            ("unread", _) => {
+                let (reading, _) = isnady_core::isnad::name_reading(&n.label, lang);
+                if reading.is_empty() {
+                    n.label.clone()
+                } else {
+                    reading
+                }
+            }
+            _ => n.label.clone(),
+        };
+        names.insert(n.id.to_string(), Value::String(name));
+    }
+    let mut books = serde_json::Map::new();
+    for key in found.priors.keys() {
+        let name: String = conn
+            .query_row("SELECT name FROM collections WHERE key = ?", [key], |r| {
+                r.get(0)
+            })
+            .unwrap_or_else(|_| key.clone());
+        books.insert(
+            key.clone(),
+            Value::String(isnady_core::works::book_title(key, &name, lang)),
+        );
+    }
+    let ranks: Vec<Value> = isnady_core::strength::RANKS
+        .iter()
+        .map(|(r, v)| json!([r, v.0, v.1, v.2]))
+        .collect();
+    let shia: Vec<Value> = isnady_core::strength::RANKS_SHIA
+        .iter()
+        .map(|(r, v)| json!([r, v.0, v.1, v.2]))
+        .collect();
+    let mut v = serde_json::to_value(&found).unwrap_or(Value::Null);
+    if let Some(o) = v.as_object_mut() {
+        o.insert("names".into(), Value::Object(names));
+        o.insert("books".into(), Value::Object(books));
+        o.insert("ranks".into(), Value::Array(ranks));
+        o.insert("ranks_shia".into(), Value::Array(shia));
+    }
+    v
+}
+
 fn page_langs(lang: &str) -> narrators::Langs<'_> {
     narrators::Langs {
         reading: lang,

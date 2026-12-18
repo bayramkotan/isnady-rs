@@ -410,6 +410,11 @@ CASES = [
     ["isnad-tree", "riyad", "1"],
     ["isnad-tree", "faqih", "140"],
     ["isnad-tree", "nawawi", "999"],
+    # 0.8.33: the strength of the roads, word for word (core/strength.py, strength.rs)
+    ["strength", "nawawi", "1"],
+    ["strength", "riyad", "1"],
+    ["strength", "faqih", "140"],
+    ["strength", "nawawi", "999"],
     # SEY1: seyyid lineages proven by archive documents — closed for now (seyyid::OPEN): every one says so alike
     ["seyyid", "check", "tools/fixtures/seyyid_test.json"],
     ["seyyid", "check", "tools/fixtures/seyyid_bad.json"],

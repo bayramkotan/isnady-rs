@@ -175,6 +175,8 @@ enum Command {
     /// The chains of a hadith and of its other narrations of the same text as one tree from the top, as SVG (the others need: iy ai build)
     #[command(name = "isnad-tree")]
     IsnadTree(ai_cmd::IsnadTreeArgs),
+    /// How likely the words reached the books from the Prophet through at least one road of the hadith's isnad tree: a model of the chains, not a verdict
+    Strength(ai_cmd::StrengthArgs),
     /// Two books side by side: their hadith, chains, identified links, narrators, and the narrators they share
     Compare(ai_cmd::CompareArgs),
     /// Gharib, aziz or mashhur by the count of a hadith's roads (needs: iy ai build), mutawatir where al-Kattani's Nazm al-mutanathir says; without a number, the book
@@ -657,6 +659,7 @@ fn run(command: Option<Command>) -> ExitCode {
         Some(Command::Tahric(a)) => ai_cmd::tahric_cmd(a),
         Some(Command::CommonLink(a)) => ai_cmd::common_link_cmd(a),
         Some(Command::IsnadTree(a)) => ai_cmd::isnad_tree_cmd(a),
+        Some(Command::Strength(a)) => ai_cmd::strength_cmd(a),
         Some(Command::Compare(a)) => ai_cmd::compare_cmd(a),
         Some(Command::Turuq(a)) => ai_cmd::turuq_cmd(a),
         Some(Command::Doctor(a)) => doctor_cmd::doctor_cmd(a),

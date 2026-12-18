@@ -26,6 +26,10 @@ pub struct Knot {
     pub chains: i64,
     pub depth: i64,
     pub x: i64,
+    /// the narrator's id (strength reads his verdict); None for the others
+    pub person: Option<i64>,
+    /// a book's hadith id; None for the others
+    pub hadith: Option<i64>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -81,7 +85,15 @@ struct Builder {
 }
 
 impl Builder {
-    fn child(&mut self, parent: i64, key: String, label: &str, kind: &str, depth: i64) -> i64 {
+    fn child(
+        &mut self,
+        parent: i64,
+        key: String,
+        label: &str,
+        kind: &str,
+        depth: i64,
+        person: Option<i64>,
+    ) -> i64 {
         if let Some(&found) = self.index.get(&(parent, key.clone())) {
             self.nodes[found as usize].chains += 1;
             return found;
@@ -95,6 +107,8 @@ impl Builder {
             chains: 1,
             depth,
             x: 0,
+            person,
+            hadith: None,
         });
         self.index.insert((parent, key), id);
         self.children.entry(parent).or_default().push(id);
@@ -169,7 +183,7 @@ pub fn build(conn: &Connection, hadith_id: i64, lang: &str) -> Tree {
         used += 1;
         let (mut at, mut depth) = (-1i64, 0i64);
         if reaches {
-            at = b.child(at, "prophet".into(), PROPHET, "prophet", depth);
+            at = b.child(at, "prophet".into(), PROPHET, "prophet", depth, None);
             depth += 1;
         }
         for (pos, (pid, raw)) in links.iter().enumerate() {
@@ -185,19 +199,21 @@ pub fn build(conn: &Connection, hadith_id: i64, lang: &str) -> Tree {
                         }
                     })
                     .clone();
-                at = b.child(at, format!("p{pid}"), &name, "narrator", depth);
+                at = b.child(at, format!("p{pid}"), &name, "narrator", depth, Some(*pid));
             } else {
-                at = b.child(at, format!("r{k}:{pos}"), raw, "unread", depth);
+                at = b.child(at, format!("r{k}:{pos}"), raw, "unread", depth, None);
             }
             depth += 1;
         }
-        b.child(
+        let leaf = b.child(
             at,
             format!("b{k}"),
             &format!("{book_name} {number}"),
             "book",
             depth,
+            None,
         );
+        b.nodes[leaf as usize].hadith = Some(*hid);
     }
     let mut leaf = 0i64;
     for root in b.children.get(&-1).cloned().unwrap_or_default() {

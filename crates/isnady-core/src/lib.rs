@@ -62,6 +62,7 @@ pub mod sources;
     clippy::excessive_precision
 )]
 pub mod stats;
+pub mod strength;
 pub mod tables;
 pub mod takhrij;
 pub mod transfer;
