@@ -184,6 +184,7 @@ pub fn run_many(
                 ahead(later);
             }
             say(&format!("[{}/{}] {label}", i + 1, requests.len()));
+            crate::progress::tick(i, requests.len());
             match importers::run(
                 &request.format_id,
                 conn,
@@ -199,6 +200,7 @@ pub fn run_many(
                 }
             }
         }
+        crate::progress::tick(requests.len(), requests.len());
         crate::log::info(
             "import",
             &format!(

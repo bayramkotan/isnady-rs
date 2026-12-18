@@ -780,7 +780,8 @@ pub fn import_books(
             }
             rx.recv().map_err(|e| e.to_string())?
         };
-        for p in plans {
+        for (k, p) in plans.iter().enumerate() {
+            crate::progress::tick(k, plans.len());
             // every file of this book taken in order, also when one failed, so that the next book waits for its own
             let got: Vec<Result<PathBuf, String>> =
                 (0..=p.languages.len()).map(|_| take()).collect();
@@ -796,6 +797,7 @@ pub fn import_books(
                 &mut failed,
             );
         }
+        crate::progress::tick(plans.len(), plans.len());
         stop.store(true, std::sync::atomic::Ordering::Relaxed);
     });
     (imported, failed, core_added)

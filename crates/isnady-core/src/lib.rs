@@ -31,6 +31,7 @@ pub mod normalize;
 pub mod paths;
 pub mod pdf;
 pub mod people;
+pub mod progress;
 pub mod py;
 pub mod quran;
 // the chain reader is the Python isnady's core/isnad.py and core/narrators.py line for line: their loops over

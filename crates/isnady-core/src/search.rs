@@ -1053,6 +1053,7 @@ fn build_index(conn: &Connection, say: &dyn Fn(&str)) -> rusqlite::Result<usize>
                         " ({n} of {parts})",
                         &[("n", (part + 1).to_string()), ("parts", parts.to_string())],
                     )));
+                crate::progress::tick(part, parts);
             }
             let marks = vec!["?"; chunk.len()].join(",");
             let rows: Vec<(i64, String)> = {
@@ -1084,6 +1085,9 @@ fn build_index(conn: &Connection, say: &dyn Fn(&str)) -> rusqlite::Result<usize>
             }
             tx.commit()?;
             added += n;
+        }
+        if bulk && parts > 1 {
+            crate::progress::tick(parts, parts);
         }
         if bulk {
             conn.execute("INSERT INTO texts_fts (texts_fts) VALUES ('optimize')", [])?;

@@ -439,6 +439,9 @@ struct Job {
     // a download (the ready database): how much has come of how much (Worker's progress, in bytes)
     done: u64,
     total: u64,
+    // how far the work is (isnady_core::progress): books added, parts of the index — the bar that fills
+    step: u64,
+    steps: u64,
 }
 
 static JOB: std::sync::Mutex<Job> = std::sync::Mutex::new(Job {
@@ -447,7 +450,16 @@ static JOB: std::sync::Mutex<Job> = std::sync::Mutex::new(Job {
     result: Value::Null,
     done: 0,
     total: 0,
+    step: 0,
+    steps: 0,
 });
+
+fn job_tick(done: u64, total: u64) {
+    if let Ok(mut j) = JOB.lock() {
+        j.step = done;
+        j.steps = total;
+    }
+}
 
 fn job_say(m: &str) {
     if let Ok(mut j) = JOB.lock() {
@@ -649,10 +661,12 @@ pub fn src_job(action: String, args: Value) -> Result<(), String> {
         j.result = Value::Null;
         j.done = 0;
         j.total = 0;
+        j.step = 0;
+        j.steps = 0;
     }
     std::thread::spawn(move || {
         let started = std::time::Instant::now();
-        let out = run_job(&action, &args);
+        let out = isnady_core::progress::watch(job_tick, || run_job(&action, &args));
         cache::clear();
         if let Err(e) = &out {
             isnady_core::log::error("import", &format!("{action}: {e}"));
@@ -677,8 +691,10 @@ pub fn src_job(action: String, args: Value) -> Result<(), String> {
 pub fn src_job_status() -> Value {
     match JOB.lock() {
         Ok(j) => json!({"running": j.running, "text": j.text, "result": j.result,
-            "done": store::megabytes(j.done), "total": store::megabytes(j.total)}),
-        Err(_) => json!({"running": false, "text": "", "result": null, "done": 0, "total": 0}),
+            "done": store::megabytes(j.done), "total": store::megabytes(j.total), "step": j.step, "steps": j.steps}),
+        Err(_) => {
+            json!({"running": false, "text": "", "result": null, "done": 0, "total": 0, "step": 0, "steps": 0})
+        }
     }
 }
 

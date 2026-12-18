@@ -240,19 +240,83 @@ fn reset_data(state: tauri::State<Data>, kind: String) -> Result<Value, String> 
         isnady_core::log::warning("reset", &format!("⟲ every setting reset ({n} stored)"));
         return Ok(json!({"n": n, "look": look_settings(), "sidebar": config::sidebar_order()}));
     }
-    // the books (core.reset): the window's own connection is let go first, so VACUUM can make the file small
+    // the books (core.reset): the window's own connection is let go first, so VACUUM can make the file small; then in
+    // a thread of its own, a bar filling as each source goes (2026-12-18: "Tercihler (Not Responding)" — "silerken
+    // bir progress bar çıksa harika olur"); reset_status says how far it is and, at the end, what it did
     if let Ok(mut guard) = state.0.lock() {
         *guard = None;
     }
-    let conn = isnady_core::sources::store::connect_rw(None)?;
-    let n = if kind == "books" {
-        isnady_core::sources::store::reset_books(&conn).map_err(err)?
-    } else {
-        isnady_core::sources::store::reset_everything(&conn)
-            .map_err(err)?
-            .books
+    {
+        let mut r = RESET.lock().map_err(err)?;
+        if r.running {
+            return Err("A reset is running already.".into());
+        }
+        *r = Reset {
+            running: true,
+            step: 0,
+            steps: 0,
+            result: Value::Null,
+        };
+    }
+    std::thread::spawn(move || {
+        let out = isnady_core::progress::watch(
+            |done, total| {
+                if let Ok(mut r) = RESET.lock() {
+                    r.step = done;
+                    r.steps = total;
+                }
+            },
+            || -> Result<i64, String> {
+                let conn = isnady_core::sources::store::connect_rw(None)?;
+                if kind == "books" {
+                    isnady_core::sources::store::reset_books(&conn).map_err(err)
+                } else {
+                    isnady_core::sources::store::reset_everything(&conn)
+                        .map(|e| e.books)
+                        .map_err(err)
+                }
+            },
+        );
+        if let Ok(mut r) = RESET.lock() {
+            r.running = false;
+            r.result = match out {
+                Ok(n) => json!({"n": n}),
+                Err(e) => json!({"error": e}),
+            };
+        }
+    });
+    Ok(json!({"started": true}))
+}
+
+struct Reset {
+    running: bool,
+    step: u64,
+    steps: u64,
+    result: Value,
+}
+
+static RESET: std::sync::Mutex<Reset> = std::sync::Mutex::new(Reset {
+    running: false,
+    step: 0,
+    steps: 0,
+    result: Value::Null,
+});
+
+/// How far Preferences → Reset is; at the end its count with the look and the sidebar as they are now.
+#[tauri::command]
+fn reset_status() -> Value {
+    let Ok(r) = RESET.lock() else {
+        return json!({"running": false});
     };
-    Ok(json!({"n": n, "look": look_settings(), "sidebar": config::sidebar_order()}))
+    if r.running {
+        return json!({"running": true, "step": r.step, "steps": r.steps});
+    }
+    let mut out = r.result.clone();
+    if let Some(o) = out.as_object_mut() {
+        o.insert("look".into(), look_settings());
+        o.insert("sidebar".into(), json!(config::sidebar_order()));
+    }
+    json!({"running": false, "result": out})
 }
 
 /// Preferences → Books: a book switched on or off (books.set_active).
@@ -1503,6 +1567,20 @@ fn node_person(conn: &db::Connection, id: i64, lang: &str) -> Option<Value> {
     }))
 }
 
+/// How many chains have `student` taking straight from `teacher`, the next link up (hadith_panes.pair_count).
+fn pair_count(conn: &db::Connection, student: Option<i64>, teacher: Option<i64>) -> i64 {
+    let (Some(a), Some(b)) = (student, teacher) else {
+        return 0;
+    };
+    conn.query_row(
+        "SELECT COUNT(*) FROM isnad_links l JOIN isnad_links o ON o.isnad_id = l.isnad_id \
+         AND o.position = l.position + 1 WHERE l.person_id = ? AND o.person_id = ?",
+        [a, b],
+        |r| r.get(0),
+    )
+    .unwrap_or(0)
+}
+
 /// One hadith's page (isnad_page.show_hadith): the book and number, the road, each chain with its nodes, the Arabic
 /// text, and the chain in words in the languages the texts are shown in.
 #[tauri::command]
@@ -1563,6 +1641,8 @@ fn chain_page(state: tauri::State<Data>, id: i64) -> Result<Value, String> {
                             "name": names.get(i).cloned().unwrap_or_default(),
                             "person": l.person_id.and_then(|p| shown.get(&p).cloned()),
                             "confidence": l.match_confidence, "candidates": l.candidates,
+                            // how often he took straight from the next one up, in every chain of the books
+                            "pair": pair_count(conn, l.person_id, ch.links.get(i + 1).and_then(|x| x.person_id)),
                         })
                     })
                     .collect();
@@ -3134,6 +3214,50 @@ fn bookmarks_change(
     Ok(json!(made))
 }
 
+/// The hadith starred, the latest first, for the start page of Search (search_page._add_favourites; 2026-12-18: "Ana
+/// ekranda Favorites olsun").
+#[tauri::command]
+fn favourites(limit: usize) -> Value {
+    let store = bookmarks::Store::load();
+    let mut items: Vec<&bookmarks::Item> =
+        store.items.iter().filter(|i| i.kind == "hadith").collect();
+    items.sort_by(|a, b| {
+        b.added
+            .partial_cmp(&a.added)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
+    json!({"total": items.len(), "items": items.iter().take(limit).map(|i| json!({"id": i.id, "title": i.title,
+        "subtitle": i.subtitle, "note": i.note})).collect::<Vec<_>>()})
+}
+
+/// How many books of the library are not on this computer: "+ Add books" under Books while there are
+/// (MainWindow.update_add_books).
+#[tauri::command]
+fn missing_books(state: tauri::State<Data>) -> Value {
+    let Ok(have) = with_db(&state, |conn| {
+        let mut st = conn.prepare("SELECT key FROM sources").map_err(err)?;
+        let v: std::collections::HashSet<String> = st
+            .query_map([], |r| r.get::<_, String>(0))
+            .map_err(err)?
+            .filter_map(Result::ok)
+            .collect();
+        Ok(v)
+    }) else {
+        return json!(0);
+    };
+    let n = isnady_core::sources::catalog::builtin_entries(None)
+        .map(|entries| {
+            entries
+                .iter()
+                .filter(|e| {
+                    e.kind != "quran" && !e.source_key.is_empty() && !have.contains(&e.source_key)
+                })
+                .count()
+        })
+        .unwrap_or(0);
+    json!(n)
+}
+
 /// Bookmarks: where a bookmark leads — (kind, target) to open, or null when it is not in the database now.
 #[tauri::command]
 fn bookmark_target(state: tauri::State<Data>, id: String) -> Result<Value, String> {
@@ -3660,6 +3784,9 @@ fn main() {
             log_read,
             log_change,
             reset_data,
+            reset_status,
+            favourites,
+            missing_books,
             quran_state,
             quran_sura,
             quran_toggle,

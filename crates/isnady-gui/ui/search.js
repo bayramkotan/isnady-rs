@@ -505,6 +505,7 @@ async function showStart() {
     const lead = KIND_TEXT[kind][2] ? t(KIND_TEXT[kind][2]) : t("Arabic diacritics and letter forms are ignored, so الاعمال finds الأَعْمَالُ. Turkish and other Latin-script text ignores case and accents. Try one of these:");
     body += `<div class="lead narrow">${esc(lead)}</div>
       <div class="examples">${KIND_TEXT[kind][3].map((w) => `<button class="example" data-word="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;
+    if (kind === "hadith" && SEARCH.hadith) body += await favouritesHtml();
     const rows = await invoke("recent_searches");
     if (rows.length) {
       const names = Object.fromEntries(KINDS);
@@ -520,8 +521,30 @@ async function showStart() {
       <div class="hero-arabic" lang="ar">وَمَا يَنْطِقُ عَنِ الْهَوَى</div>
       <div class="hero-title">${esc(t(KIND_TEXT[kind][1]))}</div>${body}</div>`;
   for (const b of $("s-body").querySelectorAll("[data-word]")) b.onclick = () => searchFor(b.dataset.word, b.dataset.kind);
+  for (const b of $("s-body").querySelectorAll("[data-fav]")) {
+    b.onclick = async () => {
+      const r = await invoke("bookmark_target", { id: b.dataset.fav });
+      if (r && r.target) openInBook(r.target);
+    };
+  }
+  const every = $("s-fav-all");
+  if (every) every.onclick = () => show("bookmarks");
   const clear = $("s-clear-recent");
   if (clear) clear.onclick = async () => { await invoke("clear_recent_searches"); showStart(); };
+}
+
+// the hadith starred, the latest first, as small cards on the start page — as the phone keeps them under its search
+// (search_page._add_favourites; 2026-12-18: "Ana ekranda Favorites olsun (telefonda var ama desktopda anlamadım)");
+// a click reads the hadith in its book, All opens Bookmarks
+const FAVOURITES = 8;
+async function favouritesHtml() {
+  let f;
+  try { f = await invoke("favourites", { limit: FAVOURITES }); } catch { return ""; }
+  let html = `<div class="recent-head"><span class="ftitle">★  ${esc(t("Favourites"))}</span>${f.total ? `<button class="quiet" id="s-fav-all" data-tip="${esc(t("Every bookmark, in folders of your own (Bookmarks in the sidebar)"))}">${esc(t("All ({n})", { n: f.total }))}</button>` : ""}</div>`;
+  if (!f.total) return html + `<div class="caption">${esc(t("Click ☆ on a hadith to keep it here."))}</div>`;
+  const trim = (x) => { const w = String(x || "").split(/\s+/).join(" "); return w.length <= 110 ? w : w.slice(0, 108).replace(/\s+\S*$/, "") + " …"; };
+  return html + `<div class="favs">${f.items.map((i) => `<button class="fav" data-fav="${esc(i.id)}" data-tip="${esc(i.title + (i.note ? "\n" + i.note : ""))}">
+    <span class="fav-top"><b class="fav-star">★</b> <b>${esc(i.title)}</b></span><span class="fav-lead" dir="auto">${esc(trim(i.subtitle))}</span></button>`).join("")}</div>`;
 }
 
 function notice(title, text) {
@@ -914,6 +937,15 @@ function card(r) {
       ${r.in_book ? "" : `<button class="qlink" data-act="book" data-tip="${esc(t("Read this hadith where it stands in its book, among the hadith of its chapter"))}">${esc(t("In its book"))}</button>`}
       <button class="qlink" data-act="chain" data-tip="${esc(t("Open this hadith's chain of transmission"))}">${esc(t("View chain"))}</button>
     </div>${verdictHtml(r.verdict)}`;
+  // Text, Chain, Years, Roads: the panes of the card, as isnady-mobile has them (hadith_panes; 2026-12-18)
+  const panes = r.chains.length > 0;
+  if (panes) {
+    const tabs = [["text", t("Text"), t("The text of the hadith, its chain in short and its grades")],
+      ["chain", t("Chain") + (r.chains.length > 1 ? ` · ${r.chains.length}` : ""), t("The chain narrator by narrator: the word of each road, who gave it to whom and how often the two meet in the chains of the books")],
+      ["years", t("Years"), t("The chain laid on the years: each narrator at the year he died")],
+      ["roads", t("Roads"), t("The strength of its roads, the number of its roads and where its chains meet")]];
+    html += `<div class="hp-tabs">${tabs.map(([k, label, tip]) => `<button class="seg${k === "text" ? " on" : ""}" data-pane="${k}" data-tip="${esc(tip)}">${esc(label)}</button>`).join("")}</div><div class="hp-text">`;
+  }
   if (r.related.length) {
     // other narrations of the same hadith (YZ2, takhrij); each number opens that hadith's chain
     const groups = new Map();
@@ -954,7 +986,28 @@ function card(r) {
   } else {
     html += `<div class="row">${settings}</div>`;
   }
+  if (panes) html += "</div>";
   el.innerHTML = html;
+  if (panes) {
+    const text = el.querySelector(".hp-text"), made = { text };
+    for (const b of el.querySelectorAll(".hp-tabs [data-pane]")) {
+      b.onclick = async () => {
+        const k = b.dataset.pane;
+        for (const x of el.querySelectorAll(".hp-tabs [data-pane]")) x.classList.toggle("on", x === b);
+        if (!made[k]) {
+          made[k] = document.createElement("div");
+          made[k].className = "hp-pane";
+          made[k].innerHTML = `<div class="caption">${esc(t("Reading the chains"))}</div>`;
+          text.after(made[k]);
+          document.body.classList.add("busy");
+          try { await hadithPane(k, r.hadith_id, made[k]); } catch (e) { made[k].textContent = String(e); }
+          finally { document.body.classList.remove("busy"); }
+        }
+        for (const [key, pane] of Object.entries(made)) pane.hidden = key !== k;
+        if (k === "chain") requestAnimationFrame(() => drawGutters(made[k]));
+      };
+    }
+  }
   el.querySelector('[data-act="chain"]').onclick = () => showChain(r.key, r.number);
   if (!r.in_book) el.querySelector('[data-act="book"]').onclick = () => openInBook(r.hadith_id);
   el.querySelector('[data-act="export"]').onclick = () => exportDialog("hadith", { refs: `${r.key}:${r.number}` });

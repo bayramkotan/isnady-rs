@@ -468,16 +468,46 @@ function pfResetWire() {
       books: "All books will be deleted; the settings and bookmarks stay.",
       everything: "The books, the settings and the bookmarks will all be deleted." }[b.dataset.kind];
     confirmDialog(b.dataset.title, t(what) + "\n\n" + t("This cannot be undone. Go on?"), async () => {
-      const r = await invoke("reset_data", { kind: b.dataset.kind });
+      let r = await invoke("reset_data", { kind: b.dataset.kind });
+      if (r.started) {
+        // the books go in a thread of their own, a bar filling as they go (2026-12-18: "Tercihler (Not Responding)")
+        r = await resetWait(b.dataset.title);
+        if (r.error) { infoDialog(b.dataset.title, `<p>${esc(t("Failed: ") + r.error)}</p>`); PF.booksChanged = true; await pfReload(); return; }
+      }
       const done = b.dataset.kind === "settings" ? t("{n} settings deleted; isnady is as at its first start.", { n: r.n })
         : b.dataset.kind === "books" ? t("{n} sources deleted.", { n: r.n })
           : t("Everything deleted ({n} sources, the settings and the bookmarks).", { n: r.n });
       if (b.dataset.kind !== "books") { pfLook(r.look); ORDER = r.sidebar; buildNav(); }
       PF.booksChanged = b.dataset.kind !== "settings";
+      if (PF.booksChanged) updateAddBooks();
       await pfReload();
       infoDialog(b.dataset.title, `<p>${esc(done)}</p>`);
     });
   };
+}
+
+// Preferences → Reset deleting the books: a dialog with a bar that fills as each source goes, then what was done
+async function resetWait(title) {
+  const back = document.createElement("div");
+  back.className = "dialog-back";
+  back.style.zIndex = 80;
+  back.innerHTML = `<div class="dialog small" role="dialog"><h2>${esc(title)}</h2><div class="dialog-body">
+    <p class="rs-say">${esc(t("Deleting the books…"))}</p><div class="src-progress"><i></i></div></div></div>`;
+  document.body.appendChild(back);
+  const say = back.querySelector(".rs-say"), bar = back.querySelector(".src-progress");
+  try {
+    for (;;) {
+      await new Promise((ok) => setTimeout(ok, 300));
+      const st = await invoke("reset_status");
+      if (!st.running) return st.result || {};
+      if (!st.steps) continue;
+      const books = st.steps - 4;                  // core.reset.books: each source, then four steps of tidying
+      say.textContent = st.step < books ? t("Deleting the books… {n} of {total}", { n: st.step, total: books }) : t("Making the database small again…");
+      srcFill(bar, { step: st.step, steps: st.steps });
+    }
+  } finally {
+    back.remove();
+  }
 }
 
 // a question with Yes and No (QMessageBox.warning)

@@ -3,6 +3,26 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.34] — 2026-12-18
+
+- **A hadith's card with its Chain, Years and Roads, as the Python isnady 0.8.34 and the phone.** Each card of Search
+  has four panes, Text, Chain, Years and Roads, each drawn when first opened from the isnad page's own data
+  (chains.js hadithPane, yearPoints, yearsSvg; search.js card): the thread with the word of each road, who gave it to
+  whom and how often the two meet in the chains of the books (main.rs chain_page: each link's pair count, also on the
+  Isnad Chains page); the chain on the years; the strength of its roads in full, the number of its roads and where
+  its chains meet.
+- **A bar that fills.** Settings → Reset deletes the books in a thread of its own with a bar ("12 of 50"): the window
+  no longer stops answering (main.rs reset_data, reset_status; prefs.js resetWait). Adding books fills the bar of Data
+  Sources and of the foot of the window (sources_page.rs: the job's step and steps; sources.js srcFill).
+  isnady-core: progress.rs, the ticks of the packs, of raw imports, of the search index and of reset_books — heard
+  only where a window watches, so what iy-rs prints is unchanged.
+- **Favourites on the start page** (main.rs favourites; search.js favouritesHtml) and **"+ Add books" under Books**
+  while the library has books this computer has not (main.rs missing_books; frame.js updateAddBooks).
+- **The strength card of the isnad page drawn again.** stats.js has a function stTable of its own, loaded after
+  chains.js, and it took the place of the strength card's table of ranks: the card of 0.8.33 stopped there. Its table
+  is now chains.js stRankTable.
+- The words from the Python isnady (gen_tables).
+
 ## [0.8.33] — 2026-12-18
 
 - **The strength of a hadith's roads (2026-12-18: "bu hadisin doğruluğunu bu grafik üzerinden en bilimsel nasıl

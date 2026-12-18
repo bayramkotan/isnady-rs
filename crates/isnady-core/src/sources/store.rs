@@ -131,14 +131,33 @@ pub(crate) fn create_index_tables(conn: &Connection) -> rusqlite::Result<()> {
 // ------------------------------------------------------------------ back to zero (RST1)
 /// Remove every imported source and what came with it; how many sources there were (`reset.books`).
 pub fn reset_books(conn: &Connection) -> rusqlite::Result<i64> {
-    let n: i64 = conn.query_row("SELECT COUNT(*) FROM sources", [], |r| r.get(0))?;
+    use crate::progress::tick;
+    // one source after another, so that a window's bar fills as they go (2026-12-18: "silerken bir progress bar"):
+    // the same database at the end as one DELETE of them all
+    let ids: Vec<i64> = {
+        let mut st = conn.prepare("SELECT id FROM sources ORDER BY id")?;
+        let v = st.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?;
+        v
+    };
+    let n = ids.len();
+    let steps = n + 4;
+    for (i, id) in ids.iter().enumerate() {
+        tick(i, steps);
+        conn.execute("DELETE FROM sources WHERE id = ?", [id])?;
+    }
+    tick(n, steps);
     let tx = conn.unchecked_transaction()?;
-    tx.execute("DELETE FROM sources", [])?;
+    tx.execute("DELETE FROM sources", [])?; // any added meanwhile
     tx.execute("DELETE FROM persons", [])?;
     tx.commit()?;
+    tick(n + 1, steps);
     cleanup(conn)?;
+    tick(n + 2, steps);
     crate::search::rebuild_index(conn, &|_| {})?; // the search index and its word list, now empty
+    tick(n + 3, steps);
     let _ = conn.execute_batch("VACUUM");
+    tick(steps, steps);
+    let n = n as i64;
     cache::clear();
     crate::log::warning("reset", &format!("⟲ every book removed ({n} sources)"));
     Ok(n)

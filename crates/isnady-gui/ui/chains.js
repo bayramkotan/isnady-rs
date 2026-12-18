@@ -419,7 +419,12 @@ function drawChain(chain, info, P) {
       }
     }
     if (road) o.term = road;
-    if (tell) o.tell = (up ? "↓ " : "↑ ") + tell;
+    if (tell) {
+      o.tell = (up ? "↓ " : "↑ ") + tell;
+      // how often the two meet in the chains of the books (hadith_panes.draw_chain; isnady-mobile)
+      const pair = s.link === undefined ? 0 : up ? links[s.link].pair : (s.link ? links[s.link - 1].pair : 0);
+      if (pair) o.tell += "  ·  " + t("Met in {n} chains", { n: Number(pair).toLocaleString("en-US") });
+    }
     html += chainNode(o);
   }
   return html;
@@ -684,7 +689,9 @@ function stTornado(s) {
   return g + "</svg>";
 }
 
-function stTable(rows) {
+// (not stTable: stats.js has a function of that name, loaded after this file, and it took this one's place — the
+// strength card of 0.8.33 failed on it)
+function stRankTable(rows) {
   const pc = (v) => (Math.round(v * 1000) / 10) + "%";
   let h = `<table class="st-table"><tr><th>${esc(t("Rank"))}</th><th>${esc(t("Reliability"))}</th><th>${esc(t("Range"))}</th></tr>`;
   for (const [rank, r, lo, hi] of rows) h += `<tr><td>${rank}</td><td>${pc(r)}</td><td>${(Math.round(lo * 1000) / 10)}–${pc(hi)}</td></tr>`;
@@ -724,7 +731,7 @@ function strengthCard(s) {
     html += `<div class="caption">${esc(t("{book}: its identified narrators {r}% ({low}%–{high}%), {links} links", { book: s.books[key] || key, r: p.r, low: p.low, high: p.high, links: p.links }))}</div>`;
   html += `<details class="st-method"><summary>${esc(t("How it is computed"))}</summary>`;
   html += `<p>${esc(t("Each narrator has a reliability: the chance that he passed this narration on as he heard it, with a range of how sure that is, from his critic's rank (the table: an assumption, written out). A narrator without a verdict of his own stands as the identified narrators of his book (empirical Bayes). On the tree the words reach the books through a narrator when he passed them on and at least one road below him carries them on; the errors of different narrators are taken as independent, as every count of roads takes them. All narrators at the low end of their range give the lowest result, all at the high end the highest: the exact bounds, the same every time. No number of roads makes the hadith stronger than the trunk all its roads share, and a road is as strong as its weakest narrator. A model of the chains: the grades of the scholars, the matn and its defects ('illa, shudhudh) are not in it."))}</p>`;
-  html += `<p><b>${esc(t("Ibn Hajar's rank"))}</b></p>${stTable(s.ranks)}<p><b>${esc(t("Shia"))}</b></p>${stTable(s.ranks_shia)}</details>`;
+  html += `<p><b>${esc(t("Ibn Hajar's rank"))}</b></p>${stRankTable(s.ranks)}<p><b>${esc(t("Shia"))}</b></p>${stRankTable(s.ranks_shia)}</details>`;
   return html + "</div>";
 }
 
@@ -934,4 +941,112 @@ function foldLatinName(text) {
     words.push(word.replace(/e/g, "a").replace(/o/g, "u").replace(/y/g, "i"));
   }
   return words.filter(Boolean).join(" ");
+}
+
+// ------------------------------------------------------------------ a card's panes (hadith_panes): Chain, Years, Roads
+// as isnady-mobile has them beside the text (2026-12-18: "isnady desktop da neden mobil (ki orada yollar, yıllar, zincir
+// çok güzel) deki gibi yapmadın"); in full on the desktop, as the academic criteria have them
+
+async function hadithPane(kind, hid, holder) {
+  if (!CH.order) {
+    try { const st = await invoke("prefs_state"); CH.order = (st.values || {})["view.chain_order"] || "prophet"; } catch (e) { CH.order = "prophet"; }
+  }
+  const d = await invoke("chain_page", { id: hid });
+  const nothing = `<div class="lead">${esc(t("No chain could be read from this hadith's text, so there is nothing to draw."))}</div>`;
+  if (!d) { holder.innerHTML = nothing; return; }
+  const P = d.problems;
+  const drawn = d.chains.filter((c) => c.links.length || c.problem === P.direct);
+  if (kind === "chain") {
+    if (!drawn.length) { holder.innerHTML = nothing; return; }
+    const draw = () => {
+      const up = (CH.order || "prophet") === "prophet";
+      const keep = CH.tradition;
+      CH.tradition = d.tradition;
+      let html = `<div class="row"><button class="quiet hp-flip" data-tip="${esc(t("Chain order: the Prophet ﷺ at the top, or the book at the top"))}">⇅  ${esc(up ? t("The Prophet ﷺ at the top") : t("The book at the top"))}</button></div>`;
+      drawn.forEach((c, i) => {
+        if (drawn.length > 1) html += `<div class="c-section">${esc(t("Chain {i}", { i: i + 1 }))}</div>`;
+        html += drawChain(c, d.info, P) + '<div class="sp14"></div>';
+      });
+      CH.tradition = keep;
+      holder.innerHTML = html;
+      holder.querySelector(".hp-flip").onclick = async () => {
+        CH.order = (CH.order || "prophet") === "prophet" ? "book" : "prophet";
+        try { await invoke("set_setting", { key: "view.chain_order", value: CH.order }); } catch (e) { /* kept for this session */ }
+        draw();
+      };
+      requestAnimationFrame(() => drawGutters(holder));
+    };
+    draw();
+  } else if (kind === "years") {
+    const roads = drawn.filter((c) => c.links.length);
+    if (!roads.length) { holder.innerHTML = nothing; return; }
+    let html = "";
+    roads.forEach((c, i) => {
+      if (roads.length > 1) html += `<div class="c-section">${esc(t("Chain {i}", { i: i + 1 }))}</div>`;
+      html += `<div class="hp-years">${yearsSvg(yearPoints(c))}</div>`;
+    });
+    html += `<div class="caption">${esc(t("Each narrator at the year he died (AH); ~ a year not known, set between the two around it. Click one to open him."))}</div>`;
+    holder.innerHTML = html;
+  } else {
+    let html = "";
+    if (d.strength && d.strength.reaches) html += strengthCard(d.strength);
+    if (d.turuq && (d.turuq.mutawatir || d.turuq.kind)) html += turuqCard(d.turuq);
+    if (d.common_link && d.common_link.chains >= 2) html += commonLinkCard(d.common_link);
+    holder.innerHTML = html || `<div class="lead">${esc(t("No road of this hadith reaches the Prophet ﷺ in the books here, so there is nothing to weigh."))}</div>`;
+    const tree = holder.querySelector("#c-tree");
+    if (tree) tree.onclick = () => saveIsnadTree(tree);
+  }
+  holder.onclick = chainsClick;
+}
+
+// from whom the words are (the Prophet ﷺ at 11 AH) down to the compiler's teacher, each at the year he died; a death not
+// known halfway between the two around it, marked as a guess (hadith_panes.year_points)
+function yearPoints(c) {
+  const pts = [];
+  if (c.reaches_prophet && (c.ends_with || "prophet") === "prophet") pts.push({ name: t("the Prophet ﷺ"), year: 11, prophet: true, person: null });
+  for (let i = c.links.length - 1; i >= 0; i--) {
+    const l = c.links[i], p = l.person;
+    let name = isRtl() ? l.short : (l.name ? l.name.charAt(0).toUpperCase() + l.name.slice(1) : l.short);
+    if (p && p.reading) name = p.reading;
+    pts.push({ name, year: p && p.death ? Number(p.death) : null, person: p, guess: false });
+  }
+  for (let k = 0; k < pts.length; k++) {
+    if (pts[k].year !== null) continue;
+    let a = k - 1; while (a >= 0 && pts[a].year === null) a--;
+    let b = k + 1; while (b < pts.length && pts[b].year === null) b++;
+    const ya = a >= 0 ? pts[a].year : 11, yb = b < pts.length ? pts[b].year : ya + 40;
+    pts[k].year = Math.round(ya + (yb - ya) * (k - a) / (b - a));
+    pts[k].guess = true;
+  }
+  return pts;
+}
+
+// the chain on the years (hadith_panes.Timeline): from the start the order of the chain, the height the year each died,
+// the years between each two over the line; a narrator opens on a click
+function yearsSvg(pts) {
+  const STEP = 124, TOP = 62, SPAN = 150;
+  const W = 140 + Math.max(1, pts.length - 1) * STEP, H = TOP + SPAN + 64;
+  const ys = pts.map((p) => p.year), y0 = Math.min(...ys), span = Math.max(1, Math.max(...ys) - y0);
+  const rtl = isRtl();
+  const xy = pts.map((p, k) => [rtl ? W - (70 + k * STEP) : 70 + k * STEP, TOP + (p.year - y0) / span * SPAN]);
+  const dot = (p) => {
+    if (p.prophet) return "var(--gold)";
+    const v = p.person && p.person.verdict;
+    if (!v || !v.rank) return "var(--muted)";
+    return rankColor(v.shia ? SHIA_COLOR[v.rank] : v.rank);
+  };
+  let svg = `<svg class="hp-timeline" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><path class="hp-line" d="${xy.map(([x, y], k) => `${k ? "L" : "M"}${x},${y}`).join(" ")}"/>`;
+  for (let k = 1; k < pts.length; k++) {
+    const d = pts[k].year - pts[k - 1].year;
+    if (d > 0) svg += `<text class="hp-gap" x="${(xy[k - 1][0] + xy[k][0]) / 2}" y="${(xy[k - 1][1] + xy[k][1]) / 2 - 10}">${esc(t("{n} years", { n: d }))}</text>`;
+  }
+  pts.forEach((p, k) => {
+    const [x, y] = xy[k], r = p.prophet ? 11 : 9, color = dot(p);
+    const words = String(p.name).split(/\s+/).slice(0, 4).join(" ");
+    svg += `<g class="hp-dot${p.person ? " click" : ""}"${p.person ? ` data-go="narrator:${p.person.id}" data-tip="${esc(t("Click to open this narrator."))}"` : ""}>
+      <circle cx="${x}" cy="${y}" r="${r}" style="fill:${p.guess ? "var(--surface)" : color};stroke:${color}"${p.guess ? ' stroke-dasharray="3 3"' : ""}/>
+      <text class="hp-year" x="${x}" y="${y - r - 10}">${esc((p.guess ? "~" : "") + t("{year} AH", { year: p.year }))}</text>
+      <foreignObject x="${x - STEP / 2 + 4}" y="${y + r + 4}" width="${STEP - 8}" height="44"><div class="hp-name" dir="auto">${esc(words)}</div></foreignObject></g>`;
+  });
+  return svg + "</svg>";
 }

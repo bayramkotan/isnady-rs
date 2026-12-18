@@ -53,8 +53,26 @@ function buildNav() {
     }
     b.onclick = () => show(key);
     nav.appendChild(b);
+    if (key === "books" && MISSING_BOOKS) {
+      // "+ Add books" under Books while the library has books this computer has not (2026-12-18: "Kitaplar kısmında
+      // … hemen altında küçük bir ibare ve ikon olsun … add books/kitap ekle"): File → Data Sources
+      const add = document.createElement("button");
+      add.className = "add-books";
+      add.textContent = "＋  " + t("Add books") + `  (${MISSING_BOOKS})`;
+      add.dataset.tip = t("{n} books of the library are not on this computer yet. Click to add them (File → Data Sources).", { n: MISSING_BOOKS });
+      add.onclick = () => openPreferences("sources");
+      nav.appendChild(add);
+    }
   }
-  for (const b of nav.children) b.classList.toggle("on", b.dataset.key === CURRENT);
+  for (const b of nav.children) b.classList.toggle("on", !!b.dataset.key && b.dataset.key === CURRENT);
+}
+
+let MISSING_BOOKS = 0;
+// how many books of the library are not here, and the sidebar drawn again when that changed
+async function updateAddBooks() {
+  let n = 0;
+  try { n = Number(await invoke("missing_books")) || 0; } catch { n = 0; }
+  if (n !== MISSING_BOOKS) { MISSING_BOOKS = n; buildNav(); }
 }
 
 function setFooter(message) {
@@ -836,6 +854,7 @@ function buildFrame(s) {
   document.documentElement.style.setProperty("--scale", String(SCALE));
   buildMenuBar();
   buildNav();
+  setTimeout(updateAddBooks, 1500);                  // "+ Add books" under Books, when some are missing
   $("back").onclick = () => goHistory(-1);
   $("forward").onclick = () => goHistory(+1);
   updateHistoryButtons();

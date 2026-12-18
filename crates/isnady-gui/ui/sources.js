@@ -229,6 +229,19 @@ function srcDraw() {
   };
 }
 
+// how far a job is (isnady_core::progress; sources_page.follow): a bar that fills — books added, parts of the index,
+// megabytes of a download — or one that only moves between two counted stretches of work (2026-12-18: "yüklerken
+// silerken bir progress bar çıksa harika olur")
+function srcFill(el, st) {
+  if (!el) return;
+  const i = el.querySelector("i");
+  let part = null;
+  if (st.steps && st.step < st.steps) part = st.step / st.steps;
+  else if (!st.text && st.total && st.done < st.total) part = st.done / st.total;
+  el.classList.toggle("fill", part !== null);
+  i.style.width = part === null ? "" : (100 * part).toFixed(1) + "%";
+}
+
 function srcSay(text) {
   SRC.status = text;
   const s = $("src-status");
@@ -387,12 +400,15 @@ async function backgroundJob(first, action, args) {
     setTimeout(() => bar.remove(), 15000);
     return;
   }
+  bar.innerHTML = `<div class="catchup-t"></div><div class="src-progress"><i></i></div>`;
+  bar.firstChild.textContent = first;
   for (;;) {
     await new Promise((ok) => setTimeout(ok, 700));
     const st = await invoke("src_job_status");
     if (st.running) {
-      if (st.text) bar.textContent = t(st.text);
-      else if (st.done) bar.textContent = readyProgress(st);
+      if (st.text) bar.firstChild.textContent = t(st.text);
+      else if (st.done) bar.firstChild.textContent = readyProgress(st);
+      srcFill(bar.querySelector(".src-progress"), st);
       continue;
     }
     const r = st.result || {};
@@ -404,6 +420,7 @@ async function backgroundJob(first, action, args) {
       const s = await invoke("start");
       APP.books = s.books;
       APP.hadith = s.hadith;
+      updateAddBooks();
       await fillSearchFilters();
       if (CURRENT) show(CURRENT);
     }
@@ -449,12 +466,14 @@ async function srcJob(first, action, args) {
     if (st.running) {
       if (st.text) srcSay(t(st.text));
       else if (st.done) srcSay(readyProgress(st));
+      srcFill(document.querySelector(".src-progress"), st);
       continue;
     }
     SRC.busy = false;
     await srcLoad();
     srcSay(srcDone(st.result || {}));
     PF.booksChanged = true;
+    updateAddBooks();
     if (action === "ready_download" && st.result && !st.result.error) await askQuitForReady();
     return;
   }
