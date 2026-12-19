@@ -14,7 +14,8 @@ is a release of the other. The text of each GitHub Release is taken from its sec
   from the right as Arabic does; the card names the term in English and Turkish beside the one shown; search looks in
   every language's names; `iy-rs term --lang` takes the fifteen. The glossary test checks fifteen languages,
   Indonesian, Russian, German and Persian.
-- **macOS Apple silicon builds on macos-14:** the macos-15 runner of 0.8.36 was not acquired.
+- **macOS Apple silicon builds on macos-26:** the macos-15 runner of 0.8.36 was not acquired, and macos-14, tried
+  first, is retired (GitHub ended it on 2 November 2026).
 
 ## [0.8.36] — 2026-12-18
 
