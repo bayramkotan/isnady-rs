@@ -3,6 +3,13 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.38] — 2026-12-19
+
+- **Get updates brings every language a book has, as in the Python isnady.** sources::catalog::updates offered a
+  book's languages only when the repository had added them since the import and the reader already read them
+  elsewhere; it now offers every language the repository has for the book and the reader has not, all of them with the
+  texts' languages on every language, else the ones chosen (view.content_languages).
+
 ## [0.8.37] — 2026-12-19
 
 - **Learn: the 81 terms in all fifteen interface languages, as in the Python isnady.** data/learn.json (written by

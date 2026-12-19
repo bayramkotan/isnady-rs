@@ -649,13 +649,16 @@ pub fn updates(conn: &Connection, repo_id: Option<&str>) -> Result<Vec<Update>, 
         .and_then(Value::as_object)
         .cloned()
         .unwrap_or_default();
-    let mut reads: BTreeSet<String> = BTreeSet::new();
+    // the languages wanted: every one ("İçerik: bütün diller"), or those chosen for the texts
+    let chosen: BTreeSet<String> = crate::config::get_str("view.content_languages", "")
+        .split(',')
+        .map(str::trim)
+        .filter(|p| !p.is_empty())
+        .map(code_for)
+        .collect();
     let mut rows = vec![];
     for e in entries.iter() {
         let s = status(conn, e).map_err(|x| x.to_string())?;
-        if s.imported && e.kind == "hadith" {
-            reads.extend(codes(&s));
-        }
         rows.push((e, s));
     }
     let mut out = vec![];
@@ -697,21 +700,13 @@ pub fn updates(conn: &Connection, repo_id: Option<&str>) -> Result<Vec<Update>, 
             continue;
         }
         if e.kind == "hadith" && !e.languages.is_empty() {
+            // every language the repository has for this book and the reader has not, among those wanted — not
+            // only those added since the import (as core/catalog.py, 2026-12-19)
             let have = codes(&s);
-            let offered: Vec<String> = rec
-                .as_ref()
-                .and_then(|r| r.get("offered"))
-                .and_then(Value::as_array)
-                .map(|a| {
-                    a.iter()
-                        .filter_map(|x| x.as_str().map(str::to_string))
-                        .collect()
-                })
-                .unwrap_or_else(|| e.languages.clone());
             let extra: Vec<String> = e
                 .languages
                 .iter()
-                .filter(|c| reads.contains(*c) && !have.contains(c) && !offered.contains(c))
+                .filter(|c| !have.contains(c) && (chosen.is_empty() || chosen.contains(*c)))
                 .cloned()
                 .collect();
             if !extra.is_empty() {
