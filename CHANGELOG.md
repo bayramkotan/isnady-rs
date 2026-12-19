@@ -3,6 +3,19 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.37] — 2026-12-19
+
+- **Learn: the 81 terms in all fifteen interface languages, as in the Python isnady.** data/learn.json (written by
+  tools/gen_tables.py from the Python isnady) carries every term's name, short and long text and every category's name
+  also in German, French, Spanish, Portuguese, Russian, Indonesian, Malay, Urdu, Bengali, Persian, Azerbaijani Turkish
+  and Uzbek; the names in those languages sit under a term's `name`, so learn::name reads Indonesian from there and
+  not the term's key `id`. The page follows the interface language (English where the glossary has not got it): the
+  three language buttons and learn_set_language are gone, as is the remembered learn.language. Persian and Urdu read
+  from the right as Arabic does; the card names the term in English and Turkish beside the one shown; search looks in
+  every language's names; `iy-rs term --lang` takes the fifteen. The glossary test checks fifteen languages,
+  Indonesian, Russian, German and Persian.
+- **macOS Apple silicon builds on macos-14:** the macos-15 runner of 0.8.36 was not acquired.
+
 ## [0.8.36] — 2026-12-18
 
 - **The release of 0.8.35 stopped at its tests: learn::tests::the_glossary still counted seven articles; with How

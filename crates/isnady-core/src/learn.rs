@@ -61,8 +61,15 @@ pub fn field(term: &Value, key: &str) -> String {
     s(&term[key]).to_string()
 }
 
+/// A term's name in a language, English where it has none. English, Turkish and Arabic stand on the term itself; the
+/// other languages under "name" (a term's "id" is its key, so Indonesian could not stand beside it — Python's
+/// core/learn.py, 2026-12-19).
 pub fn name(term: &Value, lang: &str) -> String {
-    let own = s(&term[lang]);
+    let own = if matches!(lang, "en" | "tr" | "ar") {
+        s(&term[lang])
+    } else {
+        s(&term["name"][lang])
+    };
     if own.is_empty() { s(&term["en"]) } else { own }.to_string()
 }
 
@@ -90,7 +97,7 @@ fn joined(v: &Value) -> String {
         .unwrap_or_default()
 }
 
-/// The terms whose name (English, Turkish, Arabic) or definition holds the words — names first.
+/// The terms whose name (in any of the glossary's languages) or definition holds the words — names first.
 pub fn search(query: &str) -> Vec<&'static Value> {
     let words: Vec<String> = normalize(query)
         .split_whitespace()
@@ -107,6 +114,7 @@ pub fn search(query: &str) -> Vec<&'static Value> {
                 s(&t["en"]),
                 s(&t["tr"]),
                 s(&t["ar"]),
+                &joined(&t["name"]),
                 &s(&t["id"]).replace('_', " "),
             ]
             .join(" "),
@@ -890,6 +898,13 @@ mod tests {
         assert_eq!(terms().len(), 81);
         let t = get("sahih").expect("sahih");
         assert_eq!(name(t, "tr"), "sahîh");
+        // the fifteen languages (2026-12-19): Indonesian from "name", not the term's key "id"
+        assert_eq!(languages().len(), 15);
+        assert_eq!(name(t, "id"), "shahih");
+        assert_eq!(name(t, "ru"), "сахих");
+        assert!(text(t, "short", "de").starts_with("Ein Hadith"));
+        assert_eq!(category("grades", "fa"), "درجات حدیث");
+        assert!(search("сахих").iter().any(|x| field(x, "id") == "sahih"));
         assert!(!search("mursal").is_empty());
         assert_eq!(articles().len(), 8);
         // How isnady weighs a hadith (0.8.35): its pictures are blocks of their own, with a title in each language

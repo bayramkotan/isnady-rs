@@ -681,12 +681,12 @@
   "tam": "Tamil"
  },
  "grade_terms": {
-  "en": {
-   "4": "sahih (صحيح): A hadith with an unbroken chain of trustworthy narrators of sound memory, free of irregularity (shudhudh) and hidden defect ('illa).",
-   "3": "hasan (حسن): Like a sahih hadith, except that a narrator's memory is somewhat less precise.",
-   "2": "da'if (ضعيف): A hadith that lacks one or more of the conditions of hasan.",
-   "1": "da'if (ضعيف): A hadith that lacks one or more of the conditions of hasan.",
-   "0": "mawdu' (موضوع): A fabricated report falsely attributed to the Prophet."
+  "ar": {
+   "4": "صحيح (صحيح): ما اتصل سنده بنقل العدل الضابط عن مثله إلى منتهاه، من غير شذوذ ولا علة.",
+   "3": "حسن (حسن): كالصحيح إلا أن أحد رواته أخفّ ضبطًا.",
+   "2": "ضعيف (ضعيف): ما فقد شرطًا أو أكثر من شروط الحسن.",
+   "1": "ضعيف (ضعيف): ما فقد شرطًا أو أكثر من شروط الحسن.",
+   "0": "موضوع (موضوع): المختلق المكذوب المنسوب إلى النبي ﷺ."
   },
   "tr": {
    "4": "sahîh (صحيح): Senedi kesintisiz, ravileri adil ve zabtı tam, şâz ve illetten uzak hadis.",
@@ -695,22 +695,106 @@
    "1": "zayıf (ضعيف): Hasen hadisin şartlarından birini ya da birkaçını taşımayan hadis.",
    "0": "mevzû (موضوع): Peygambere yalan olarak isnat edilmiş, uydurma rivayet."
   },
-  "ar": {
-   "4": "صحيح (صحيح): ما اتصل سنده بنقل العدل الضابط عن مثله إلى منتهاه، من غير شذوذ ولا علة.",
-   "3": "حسن (حسن): كالصحيح إلا أن أحد رواته أخفّ ضبطًا.",
-   "2": "ضعيف (ضعيف): ما فقد شرطًا أو أكثر من شروط الحسن.",
-   "1": "ضعيف (ضعيف): ما فقد شرطًا أو أكثر من شروط الحسن.",
-   "0": "موضوع (موضوع): المختلق المكذوب المنسوب إلى النبي ﷺ."
+  "en": {
+   "4": "sahih (صحيح): A hadith with an unbroken chain of trustworthy narrators of sound memory, free of irregularity (shudhudh) and hidden defect ('illa).",
+   "3": "hasan (حسن): Like a sahih hadith, except that a narrator's memory is somewhat less precise.",
+   "2": "da'if (ضعيف): A hadith that lacks one or more of the conditions of hasan.",
+   "1": "da'if (ضعيف): A hadith that lacks one or more of the conditions of hasan.",
+   "0": "mawdu' (موضوع): A fabricated report falsely attributed to the Prophet."
+  },
+  "de": {
+   "4": "sahih (صحيح): Ein Hadith mit lückenloser Kette vertrauenswürdiger Überlieferer mit gutem Gedächtnis, frei von Abweichung (Schudhudh) und verborgenem Mangel ('Illa).",
+   "3": "hasan (حسن): Wie ein sahih-Hadith, nur ist das Gedächtnis eines Überlieferers etwas weniger genau.",
+   "2": "da'if (ضعيف): Ein Hadith, dem eine oder mehrere Bedingungen von hasan fehlen.",
+   "1": "da'if (ضعيف): Ein Hadith, dem eine oder mehrere Bedingungen von hasan fehlen.",
+   "0": "mawdu' (موضوع): Ein erfundener Bericht, der dem Propheten fälschlich zugeschrieben wird."
+  },
+  "fr": {
+   "4": "sahih (صحيح): Un hadith dont la chaîne est ininterrompue, transmis par des transmetteurs dignes de confiance à la mémoire sûre, exempt d'anomalie (shudhudh) et de défaut caché ('illa).",
+   "3": "hasan (حسن): Comme un hadith sahih, sauf que la mémoire d'un transmetteur est un peu moins précise.",
+   "2": "da'if (ضعيف): Un hadith auquel manque une ou plusieurs conditions du hasan.",
+   "1": "da'if (ضعيف): Un hadith auquel manque une ou plusieurs conditions du hasan.",
+   "0": "mawdu' (موضوع): Un récit forgé, attribué faussement au Prophète."
+  },
+  "es": {
+   "4": "sahih (صحيح): Un hadiz con cadena ininterrumpida de transmisores fiables y de memoria segura, libre de anomalía (shudhudh) y de defecto oculto ('illa).",
+   "3": "hasan (حسن): Como un hadiz sahih, salvo que la memoria de un transmisor es algo menos precisa.",
+   "2": "da'if (ضعيف): Un hadiz al que le falta una o más condiciones del hasan.",
+   "1": "da'if (ضعيف): Un hadiz al que le falta una o más condiciones del hasan.",
+   "0": "mawdu' (موضوع): Un relato inventado y atribuido falsamente al Profeta."
+  },
+  "pt": {
+   "4": "sahih (صحيح): Um hadith com cadeia ininterrupta de transmissores confiáveis e de memória segura, livre de anomalia (shudhudh) e de defeito oculto ('illa).",
+   "3": "hasan (حسن): Como um hadith sahih, exceto que a memória de um transmissor é um pouco menos precisa.",
+   "2": "da'if (ضعيف): Um hadith a que falta uma ou mais condições do hasan.",
+   "1": "da'if (ضعيف): Um hadith a que falta uma ou mais condições do hasan.",
+   "0": "mawdu' (موضوع): Um relato inventado e atribuído falsamente ao Profeta."
+  },
+  "ru": {
+   "4": "сахих (صحيح): Хадис с непрерывной цепью надёжных передатчиков с хорошей памятью, свободный от отклонения (шузуз) и скрытого изъяна ('илля).",
+   "3": "хасан (حسن): Как сахих, но память одного из передатчиков несколько менее точна.",
+   "2": "даиф (ضعيف): Хадис, которому недостаёт одного или нескольких условий хасана.",
+   "1": "даиф (ضعيف): Хадис, которому недостаёт одного или нескольких условий хасана.",
+   "0": "мауду' (موضوع): Выдуманное сообщение, ложно приписанное Пророку."
+  },
+  "id": {
+   "4": "shahih (صحيح): Hadis dengan sanad bersambung dari perawi tepercaya yang kuat hafalannya, bebas dari syadz dan cacat tersembunyi ('illah).",
+   "3": "hasan (حسن): Seperti hadis shahih, hanya saja hafalan salah seorang perawinya sedikit kurang sempurna.",
+   "2": "dha'if (ضعيف): Hadis yang tidak memenuhi satu atau lebih syarat hadis hasan.",
+   "1": "dha'if (ضعيف): Hadis yang tidak memenuhi satu atau lebih syarat hadis hasan.",
+   "0": "maudhu' (موضوع): Riwayat palsu yang secara dusta disandarkan kepada Nabi."
+  },
+  "ms": {
+   "4": "sahih (صحيح): Hadis dengan sanad bersambung dari perawi dipercayai yang kuat hafalannya, bebas dari syaz dan cacat tersembunyi ('illah).",
+   "3": "hasan (حسن): Seperti hadis sahih, hanya saja hafalan salah seorang perawinya sedikit kurang sempurna.",
+   "2": "daif (ضعيف): Hadis yang tidak memenuhi satu atau lebih syarat hadis hasan.",
+   "1": "daif (ضعيف): Hadis yang tidak memenuhi satu atau lebih syarat hadis hasan.",
+   "0": "maudu' (موضوع): Riwayat palsu yang secara dusta disandarkan kepada Nabi."
+  },
+  "ur": {
+   "4": "صحیح (صحيح): وہ حدیث جس کی سند متصل ہو، راوی ثقہ اور پختہ حافظے والے ہوں، اور وہ شذوذ اور پوشیدہ علت سے پاک ہو۔",
+   "3": "حسن (حسن): صحیح جیسی، مگر کسی ایک راوی کا حافظہ کچھ کم پختہ ہو۔",
+   "2": "ضعیف (ضعيف): وہ حدیث جس میں حسن کی ایک یا زیادہ شرطیں نہ ہوں۔",
+   "1": "ضعیف (ضعيف): وہ حدیث جس میں حسن کی ایک یا زیادہ شرطیں نہ ہوں۔",
+   "0": "موضوع (موضوع): من گھڑت روایت جو جھوٹ کے طور پر نبی ﷺ کی طرف منسوب کی گئی ہو۔"
+  },
+  "bn": {
+   "4": "সহিহ (صحيح): এমন হাদিস যার সনদ অবিচ্ছিন্ন, বর্ণনাকারীরা বিশ্বস্ত ও দৃঢ় স্মৃতিসম্পন্ন, এবং যা শুযুয (ব্যতিক্রম) ও গোপন ত্রুটি (ইল্লাত) থেকে মুক্ত।",
+   "3": "হাসান (حسن): সহিহের মতো, তবে একজন বর্ণনাকারীর স্মৃতি কিছুটা কম নিখুঁত।",
+   "2": "যঈফ (ضعيف): এমন হাদিস যাতে হাসানের এক বা একাধিক শর্ত অনুপস্থিত।",
+   "1": "যঈফ (ضعيف): এমন হাদিস যাতে হাসানের এক বা একাধিক শর্ত অনুপস্থিত।",
+   "0": "মাওযু (موضوع): বানোয়াট বর্ণনা, যা মিথ্যাভাবে নবীর প্রতি আরোপ করা হয়েছে।"
+  },
+  "fa": {
+   "4": "صحیح (صحيح): حدیثی با سند پیوسته از راویان مورد اعتماد و دارای حافظهٔ استوار، به دور از شذوذ و علت پنهان.",
+   "3": "حسن (حسن): مانند حدیث صحیح، جز آنکه حافظهٔ یکی از راویان اندکی کم‌دقت‌تر است.",
+   "2": "ضعیف (ضعيف): حدیثی که یک یا چند شرط حدیث حسن را ندارد.",
+   "1": "ضعیف (ضعيف): حدیثی که یک یا چند شرط حدیث حسن را ندارد.",
+   "0": "موضوع (موضوع): روایتی ساختگی که به دروغ به پیامبر نسبت داده شده است."
+  },
+  "az": {
+   "4": "səhih (صحيح): Sənədi kəsintisiz, raviləri ədalətli və zəbti tam, şaz və illətdən uzaq hədis.",
+   "3": "həsən (حسن): Səhih kimi, lakin bir ravisinin zəbti tam dərəcədə olmayan hədis.",
+   "2": "zəif (ضعيف): Həsən hədisin şərtlərindən birini və ya bir neçəsini daşımayan hədis.",
+   "1": "zəif (ضعيف): Həsən hədisin şərtlərindən birini və ya bir neçəsini daşımayan hədis.",
+   "0": "mövzu (موضوع): Peyğəmbərə yalan olaraq isnad edilmiş, uydurma rəvayət."
+  },
+  "uz": {
+   "4": "sahih (صحيح): Sanadi uzluksiz, roviylari adolatli va zabti toʻliq, shoz va illatdan xoli hadis.",
+   "3": "hasan (حسن): Sahih kabi, ammo bir roviysining zabti biroz kamroq boʻlgan hadis.",
+   "2": "zaif (ضعيف): Hasan hadis shartlaridan biri yoki bir nechtasi boʻlmagan hadis.",
+   "1": "zaif (ضعيف): Hasan hadis shartlaridan biri yoki bir nechtasi boʻlmagan hadis.",
+   "0": "mavzuʼ (موضوع): Paygʻambarga yolgʻon nisbat berilgan, toʻqima rivoyat."
   }
  },
  "narrator_terms": {
-  "en": {
-   "rank": "rank (martaba) (مرتبة): One of Ibn Hajar's twelve degrees of narrators, from the Companions down to the accused liar.",
-   "thiqa": "thiqa (ثقة): Trustworthy: upright and precise — the narrator of sahih hadith.",
-   "mamduh": "mamduh (ممدوح): In Imami rijal: a narrator praised (jalil, wajh, 'ayn) but not called thiqa — his hadith are hasan.",
-   "muwaththaq": "muwaththaq (موثق): In Imami usage: a hadith whose narrators are trustworthy, one or more of them not Imami.",
-   "daif_narrator": "da'if (narrator) (ضعيف (راوٍ)): A narrator criticised for weak precision — his hadith need support.",
-   "imami": "Imami (إمامي): Of the Twelver Shia; in rijal, a narrator of that creed. Others: Waqifi, Fathi, Zaydi, 'ammi (Sunni)."
+  "ar": {
+   "rank": "مرتبة (مرتبة): إحدى مراتب الرواة الاثنتي عشرة عند ابن حجر، من الصحابة إلى المتهم بالكذب.",
+   "thiqa": "ثقة (ثقة): ثقة: عدل ضابط، وهو راوي الحديث الصحيح.",
+   "mamduh": "ممدوح (ممدوح): في رجال الإمامية: راوٍ ممدوح (جليل، وجه، عين) لم يُنصّ على وثاقته، وحديثه حسن.",
+   "muwaththaq": "موثق (موثق): في اصطلاح الإمامية: ما كان رواته ثقات وفيهم واحد أو أكثر غير إمامي.",
+   "daif_narrator": "ضعيف (راوٍ) (ضعيف (راوٍ)): راوٍ جُرح بسوء الضبط، فحديثه يحتاج إلى ما يقويه.",
+   "imami": "إمامي (إمامي): من الشيعة الاثني عشرية؛ وفي الرجال: الراوي على هذا المذهب. وغيره: واقفي، فطحي، زيدي، عامي."
   },
   "tr": {
    "rank": "mertebe (مرتبة): İbn Hacer'in, sahâbîlerden yalancılıkla itham edilene kadar on iki ravi derecesinden biri.",
@@ -720,13 +804,109 @@
    "daif_narrator": "zayıf (ravi) (ضعيف (راوٍ)): Zabtı zayıf diye tenkit edilmiş ravi; hadisi desteğe muhtaçtır.",
    "imami": "İmâmî (إمامي): On iki imam Şîası; ricalde bu mezhepten ravi. Diğerleri: vâkıfî, fethî, zeydî, âmmî (Sünnî)."
   },
-  "ar": {
-   "rank": "مرتبة (مرتبة): إحدى مراتب الرواة الاثنتي عشرة عند ابن حجر، من الصحابة إلى المتهم بالكذب.",
-   "thiqa": "ثقة (ثقة): ثقة: عدل ضابط، وهو راوي الحديث الصحيح.",
-   "mamduh": "ممدوح (ممدوح): في رجال الإمامية: راوٍ ممدوح (جليل، وجه، عين) لم يُنصّ على وثاقته، وحديثه حسن.",
-   "muwaththaq": "موثق (موثق): في اصطلاح الإمامية: ما كان رواته ثقات وفيهم واحد أو أكثر غير إمامي.",
-   "daif_narrator": "ضعيف (راوٍ) (ضعيف (راوٍ)): راوٍ جُرح بسوء الضبط، فحديثه يحتاج إلى ما يقويه.",
-   "imami": "إمامي (إمامي): من الشيعة الاثني عشرية؛ وفي الرجال: الراوي على هذا المذهب. وغيره: واقفي، فطحي، زيدي، عامي."
+  "en": {
+   "rank": "rank (martaba) (مرتبة): One of Ibn Hajar's twelve degrees of narrators, from the Companions down to the accused liar.",
+   "thiqa": "thiqa (ثقة): Trustworthy: upright and precise — the narrator of sahih hadith.",
+   "mamduh": "mamduh (ممدوح): In Imami rijal: a narrator praised (jalil, wajh, 'ayn) but not called thiqa — his hadith are hasan.",
+   "muwaththaq": "muwaththaq (موثق): In Imami usage: a hadith whose narrators are trustworthy, one or more of them not Imami.",
+   "daif_narrator": "da'if (narrator) (ضعيف (راوٍ)): A narrator criticised for weak precision — his hadith need support.",
+   "imami": "Imami (إمامي): Of the Twelver Shia; in rijal, a narrator of that creed. Others: Waqifi, Fathi, Zaydi, 'ammi (Sunni)."
+  },
+  "de": {
+   "rank": "Rang (Martaba) (مرتبة): Einer der zwölf Grade der Überlieferer bei Ibn Hadschar, von den Gefährten bis zum beschuldigten Lügner.",
+   "thiqa": "thiqa (ثقة): Vertrauenswürdig: rechtschaffen und genau – der Überlieferer von sahih-Hadithen.",
+   "mamduh": "mamduh (ممدوح): In der imamitischen Ridschal-Kunde: ein gelobter Überlieferer (dschalil, wadschh, 'ayn), der nicht thiqa genannt wird – seine Hadithe sind hasan.",
+   "muwaththaq": "muwaththaq (موثق): Im imamitischen Gebrauch: ein Hadith, dessen Überlieferer vertrauenswürdig sind, einer oder mehrere davon nicht imamitisch.",
+   "daif_narrator": "da'if (Überlieferer) (ضعيف (راوٍ)): Ein wegen schwacher Genauigkeit kritisierter Überlieferer – seine Hadithe brauchen Stütze.",
+   "imami": "Imami (إمامي): Zur Zwölferschia gehörig; in der Ridschal-Kunde ein Überlieferer dieses Bekenntnisses. Andere: Waqifi, Fathi, Zaydi, 'ammi (Sunnit)."
+  },
+  "fr": {
+   "rank": "rang (martaba) (مرتبة): L'un des douze degrés de transmetteurs d'Ibn Hajar, des Compagnons jusqu'au menteur accusé.",
+   "thiqa": "thiqa (ثقة): Digne de confiance : intègre et précis – le transmetteur des hadiths sahih.",
+   "mamduh": "mamduh (ممدوح): Dans le rijal imamite : un transmetteur loué (jalil, wajh, 'ayn) mais non qualifié de thiqa – ses hadiths sont hasan.",
+   "muwaththaq": "muwaththaq (موثق): Dans l'usage imamite : un hadith dont les transmetteurs sont dignes de confiance, l'un ou plusieurs d'entre eux n'étant pas imamites.",
+   "daif_narrator": "da'if (transmetteur) (ضعيف (راوٍ)): Un transmetteur critiqué pour sa faible précision – ses hadiths ont besoin d'appui.",
+   "imami": "imamite (إمامي): Du chiisme duodécimain ; en rijal, un transmetteur de cette croyance. Autres : waqifi, fathi, zaydi, 'ammi (sunnite)."
+  },
+  "es": {
+   "rank": "rango (martaba) (مرتبة): Uno de los doce grados de transmisores de Ibn Hayar, de los Compañeros al mentiroso acusado.",
+   "thiqa": "thiqa (ثقة): Fiable: íntegro y preciso – el transmisor de los hadices sahih.",
+   "mamduh": "mamduh (ممدوح): En el riyal imamí: un transmisor elogiado (yalil, wayh, 'ayn) pero no llamado thiqa – sus hadices son hasan.",
+   "muwaththaq": "muwaththaq (موثق): En el uso imamí: un hadiz cuyos transmisores son fiables, uno o más de ellos no imamíes.",
+   "daif_narrator": "da'if (transmisor) (ضعيف (راوٍ)): Un transmisor criticado por precisión débil – sus hadices necesitan apoyo.",
+   "imami": "imamí (إمامي): Del chiismo duodecimano; en el riyal, un transmisor de ese credo. Otros: waqifi, fathi, zaydi, 'ammi (suní)."
+  },
+  "pt": {
+   "rank": "grau (martaba) (مرتبة): Um dos doze graus de transmissores de Ibn Hajar, dos Companheiros ao mentiroso acusado.",
+   "thiqa": "thiqa (ثقة): Confiável: íntegro e preciso – o transmissor dos hadiths sahih.",
+   "mamduh": "mamduh (ممدوح): No rijal imamita: um transmissor elogiado (jalil, wajh, 'ayn) mas não chamado thiqa – os seus hadiths são hasan.",
+   "muwaththaq": "muwaththaq (موثق): No uso imamita: um hadith cujos transmissores são confiáveis, sendo um ou mais deles não imamitas.",
+   "daif_narrator": "da'if (transmissor) (ضعيف (راوٍ)): Um transmissor criticado por precisão fraca – os seus hadiths precisam de apoio.",
+   "imami": "imamita (إمامي): Do xiismo duodecimano; no rijal, um transmissor desse credo. Outros: waqifi, fathi, zaydi, 'ammi (sunita)."
+  },
+  "ru": {
+   "rank": "разряд (мартаба) (مرتبة): Одна из двенадцати степеней передатчиков у Ибн Хаджара – от сподвижников до обвиняемого во лжи.",
+   "thiqa": "сика (ثقة): Надёжный: праведный и точный – передатчик сахих-хадисов.",
+   "mamduh": "мамдух (ممدوح): В имамитском риджале: восхваляемый передатчик (джалиль, ваджх, 'айн), не названный сика, – его хадисы хасан.",
+   "muwaththaq": "мувассак (موثق): У имамитов: хадис, передатчики которого надёжны, но один или несколько не имамиты.",
+   "daif_narrator": "даиф (передатчик) (ضعيف (راوٍ)): Передатчик, критикуемый за слабую точность, – его хадисы нуждаются в подкреплении.",
+   "imami": "имамит (إمامي): Относящийся к шиитам-двунадесятникам; в риджале – передатчик этого вероучения. Другие: вакифи, фатхи, зайди, 'амми (суннит)."
+  },
+  "id": {
+   "rank": "tingkatan (martabah) (مرتبة): Salah satu dari dua belas tingkatan perawi menurut Ibnu Hajar, dari para sahabat hingga yang tertuduh dusta.",
+   "thiqa": "tsiqah (ثقة): Tepercaya: adil dan teliti – perawi hadis shahih.",
+   "mamduh": "mamduh (ممدوح): Dalam rijal Imamiyah: perawi yang dipuji (jalil, wajh, 'ain) tetapi tidak disebut tsiqah – hadisnya hasan.",
+   "muwaththaq": "muwatstsaq (موثق): Dalam istilah Imamiyah: hadis yang perawinya tepercaya, satu atau lebih di antaranya bukan Imamiyah.",
+   "daif_narrator": "dha'if (perawi) (ضعيف (راوٍ)): Perawi yang dikritik karena ketelitiannya lemah – hadisnya memerlukan pendukung.",
+   "imami": "Imamiyah (إمامي): Dari Syiah Dua Belas Imam; dalam rijal, perawi dari mazhab ini. Lainnya: Waqifi, Fathi, Zaidi, 'ammi (Sunni)."
+  },
+  "ms": {
+   "rank": "tingkatan (martabah) (مرتبة): Salah satu dari dua belas tingkatan perawi menurut Ibn Hajar, daripada para sahabat hingga yang tertuduh dusta.",
+   "thiqa": "thiqah (ثقة): Dipercayai: adil dan teliti – perawi hadis sahih.",
+   "mamduh": "mamduh (ممدوح): Dalam rijal Imamiyah: perawi yang dipuji (jalil, wajh, 'ain) tetapi tidak disebut thiqah – hadisnya hasan.",
+   "muwaththaq": "muwaththaq (موثق): Dalam istilah Imamiyah: hadis yang perawinya dipercayai, satu atau lebih di antaranya bukan Imamiyah.",
+   "daif_narrator": "daif (perawi) (ضعيف (راوٍ)): Perawi yang dikritik kerana ketelitiannya lemah – hadisnya memerlukan pendukung.",
+   "imami": "Imamiyah (إمامي): Daripada Syiah Dua Belas Imam; dalam rijal, perawi dari mazhab ini. Lainnya: Waqifi, Fathi, Zaidi, 'ammi (Sunni)."
+  },
+  "ur": {
+   "rank": "مرتبہ (مرتبة): ابن حجر کے بارہ درجاتِ رواۃ میں سے ایک، صحابہ سے لے کر جھوٹ کے متہم تک۔",
+   "thiqa": "ثقہ (ثقة): قابلِ اعتماد: عادل اور ضابط – صحیح حدیث کا راوی۔",
+   "mamduh": "ممدوح (ممدوح): امامیہ رجال میں: وہ راوی جس کی تعریف ہو (جلیل، وجہ، عین) مگر ثقہ نہ کہا گیا ہو – اس کی حدیث حسن ہے۔",
+   "muwaththaq": "موثق (موثق): امامیہ اصطلاح میں: وہ حدیث جس کے راوی ثقہ ہوں اور ان میں سے ایک یا زیادہ امامی نہ ہوں۔",
+   "daif_narrator": "ضعیف (راوی) (ضعيف (راوٍ)): وہ راوی جس پر کمزور ضبط کی وجہ سے جرح ہوئی – اس کی حدیث تائید کی محتاج ہے۔",
+   "imami": "امامی (إمامي): اثنا عشری شیعہ؛ رجال میں اس مسلک کا راوی۔ دوسرے: واقفی، فطحی، زیدی، عامی (سنی)۔"
+  },
+  "bn": {
+   "rank": "স্তর (মারতাবা) (مرتبة): ইবনু হাজারের বারোটি বর্ণনাকারী-স্তরের একটি, সাহাবিদের থেকে মিথ্যার অভিযোগে অভিযুক্ত পর্যন্ত।",
+   "thiqa": "সিকাহ (ثقة): বিশ্বস্ত: ন্যায়পরায়ণ ও নির্ভুল – সহিহ হাদিসের বর্ণনাকারী।",
+   "mamduh": "মামদুহ (ممدوح): ইমামি রিজালে: প্রশংসিত (জালিল, ওয়াজহ, 'আইন) কিন্তু সিকাহ বলা হয়নি এমন বর্ণনাকারী – তার হাদিস হাসান।",
+   "muwaththaq": "মুওয়াসসাক (موثق): ইমামি ব্যবহারে: এমন হাদিস যার বর্ণনাকারীরা বিশ্বস্ত, তবে এক বা একাধিক জন ইমামি নন।",
+   "daif_narrator": "যঈফ (বর্ণনাকারী) (ضعيف (راوٍ)): দুর্বল যাবতের কারণে সমালোচিত বর্ণনাকারী – তার হাদিসের সমর্থন প্রয়োজন।",
+   "imami": "ইমামি (إمامي): দ্বাদশ ইমামি শিয়া; রিজালে এই মতের বর্ণনাকারী। অন্যরা: ওয়াকিফি, ফাতহি, যাইদি, 'আম্মি (সুন্নি)।"
+  },
+  "fa": {
+   "rank": "مرتبه (مرتبة): یکی از دوازده درجهٔ راویان نزد ابن حجر، از صحابه تا متهم به دروغ.",
+   "thiqa": "ثقه (ثقة): مورد اعتماد: عادل و دقیق – راوی حدیث صحیح.",
+   "mamduh": "ممدوح (ممدوح): در رجال امامیه: راوی ستوده‌شده (جلیل، وجه، عین) که ثقه خوانده نشده است – حدیثش حسن است.",
+   "muwaththaq": "موثّق (موثق): در کاربرد امامیه: حدیثی که راویانش مورد اعتمادند و یک یا چند تن از آنان امامی نیستند.",
+   "daif_narrator": "ضعیف (راوی) (ضعيف (راوٍ)): راوی‌ای که به سبب ضبط ضعیف نقد شده است – حدیثش نیازمند پشتیبان است.",
+   "imami": "امامی (إمامي): از شیعهٔ دوازده‌امامی؛ در رجال، راوی این مذهب. دیگران: واقفی، فطحی، زیدی، عامی (سنی)."
+  },
+  "az": {
+   "rank": "mərtəbə (مرتبة): İbn Həcərin səhabələrdən yalançılıqla ittiham olunana qədər on iki ravi dərəcəsindən biri.",
+   "thiqa": "siqə (ثقة): Etibarlı: ədalətli və zəbti tam ravi; səhih hədisin ravisi.",
+   "mamduh": "məmduh (ممدوح): İmami ricalda: tərif olunmuş (cəlil, vəch, ayn), amma siqə deyilməmiş ravi; hədisi həsəndir.",
+   "muwaththaq": "müvəssəq (موثق): İmami işlədilişdə: raviləri etibarlı, bir və ya bir neçəsi imami olmayan hədis.",
+   "daif_narrator": "zəif (ravi) (ضعيف (راوٍ)): Zəbti zəif deyə tənqid olunmuş ravi; hədisi dəstəyə möhtacdır.",
+   "imami": "imami (إمامي): On iki imam şiəsi; ricalda bu məzhəbdən olan ravi. Digərləri: vaqifi, fəthi, zeydi, ammi (sünni)."
+  },
+  "uz": {
+   "rank": "martaba (مرتبة): Ibn Hajarning sahobalardan yolgʻonda ayblanganlargacha boʻlgan oʻn ikki roviy darajasidan biri.",
+   "thiqa": "siqa (ثقة): Ishonchli: adolatli va zabti toʻliq roviy; sahih hadis roviysi.",
+   "mamduh": "mamduh (ممدوح): Imomiya rijolida: maqtalgan (jalil, vajh, ayn), ammo siqa deyilmagan roviy; hadisi hasan.",
+   "muwaththaq": "muvassaq (موثق): Imomiya qoʻllanishida: roviylari ishonchli, bir yoki bir nechtasi imomiy boʻlmagan hadis.",
+   "daif_narrator": "zaif (roviy) (ضعيف (راوٍ)): Zabti zaif deb tanqid qilingan roviy; hadisi qoʻllovga muhtoj.",
+   "imami": "imomiy (إمامي): Oʻn ikki imom shiasi; rijolda shu mazhabdagi roviy. Boshqalar: voqifiy, fathiy, zaydiy, ommiy (sunniy)."
   }
  },
  "life_nodes": {
@@ -1277,9 +1457,21 @@
   }
  },
  "learn_languages": [
-  "en",
+  "ar",
   "tr",
-  "ar"
+  "en",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ru",
+  "id",
+  "ms",
+  "ur",
+  "bn",
+  "fa",
+  "az",
+  "uz"
  ],
  "shortcuts": [
   [

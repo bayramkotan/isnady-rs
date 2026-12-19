@@ -5,12 +5,15 @@
 //
 // Learn · {n} terms                 | ━━ ✔ Grades ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // [📜 History and method]           |  sahih                               صحيح  ☆
-// [English] [Türkçe] [العربية]      |  Türkçe: sahîh
+// (the interface's language)       |  English: sahih · Türkçe: sahîh
 // [Search …]                        |  ┃ IN SHORT  the one sentence
 // (All) (✔ Grades) (⛓ …)            |  IN DETAIL  the paragraph · 📜 Source
 // the tree: categories and terms    | Related terms · More in Grades
 
+// lang stays null: the glossary speaks the interface language, chosen in the side bar (no chooser of its own here;
+// Bayram, 2026-12-19: "Neden bu dil dropdownı koydun ki, zaten meal ve interface var")
 const LN = { built: false, lang: null, category: null, current: null, list: null, blocks: {}, seq: 0 };
+const LN_RTL = ["ar", "fa", "ur"];
 const LN_STYLE = {
   grades: ["#2E7D5B", "✔"], chain_kinds: ["#1D63A8", "⛓"], chain: ["#6A4C93", "⟷"], transmission: ["#0F7C8C", "🗣"],
   critics: ["#A23B54", "⚖"], generations: ["#8A5A1E", "⌛"], names: ["#B5651D", "✎"], shia: ["#7A6A12", "☀"],
@@ -72,7 +75,6 @@ function learnBuild() {
       <div class="ln-title">${esc(t("Learn"))}</div>
       <div class="caption" id="ln-about"></div>
       <button class="primary" id="ln-history"></button>
-      <div class="np-segs" id="ln-langs"></div>
       <input id="ln-q" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(t("Search: sahih, mursal, tadlis, künye …"))}">
       <div class="ln-chips" id="ln-chips"></div>
       <div class="np-list ln-tree" id="ln-tree"></div>
@@ -80,13 +82,6 @@ function learnBuild() {
     <div class="np-right ln-right" id="ln-view"></div>
   </div>`;
   $("ln-history").onclick = () => pickTerm(LN_ARTICLE + "tadwin");
-  $("ln-langs").onclick = (e) => {
-    const b = e.target.closest("[data-lang]");
-    if (!b) return;
-    LN.lang = b.dataset.lang;
-    invoke("learn_set_language", { lang: LN.lang });
-    learnRefresh();
-  };
   let typing = null;
   $("ln-q").addEventListener("input", () => {
     clearTimeout(typing);
@@ -127,11 +122,9 @@ async function learnList() {
   const d = await invoke("learn_list", { lang: LN.lang, query: $("ln-q").value });
   if (seq !== LN.seq) return;
   LN.list = d;
-  LN.lang = d.lang;
   $("ln-about").textContent = t("The terms of hadith and its sciences — {terms} terms, each with its Arabic, its meaning and its classical source.", { terms: d.count });
   const [, hSign] = lnStyle("history");
   $("ln-history").textContent = `${hSign}  ${d.history}`;
-  $("ln-langs").innerHTML = d.languages.map(([c, n]) => `<button class="seg${c === d.lang ? " on" : ""}" data-lang="${c}">${esc(n)}</button>`).join("");
   let chips = `<button class="ln-chip" data-cat="" style="${lnChipStyle(getComputedStyle(document.documentElement).getPropertyValue("--lapis").trim() || "#1D4777", LN.category === null)}">${esc(t("All"))}</button>`;
   const names = [["history", d.history], ...d.category_names];
   for (const [key, name] of names) {
@@ -153,7 +146,7 @@ async function learnList() {
     const [colour, sign] = lnStyle(c.key);
     html += `<div class="ln-head" style="color:${lnBright(colour)}">${sign}  ${esc(c.name)}   (${c.terms.length})</div>`;
     for (const x of c.terms) {
-      const second = d.lang !== "ar" ? x.ar : (x.ar ? x.en : "");
+      const second = !LN_RTL.includes(d.lang) ? x.ar : (x.ar ? x.en : "");
       const text = second && second !== x.name ? `●  ${x.name}   ${second}` : `●  ${x.name}`;
       html += `<div class="ln-row" data-term="${esc(x.id)}" data-tip="${esc(x.short)}">${esc(text)}</div>`;
     }
@@ -214,7 +207,7 @@ async function showTerm(id) {
   LN.current = id;
   const [colour, sign] = lnStyle(d.cat);
   const bright = lnBright(colour);
-  const arabic = d.lang === "ar";
+  const arabic = LN_RTL.includes(d.lang);       // Persian and Urdu read from the right as Arabic does
   const ar = scriptOf("arabic");
   const scale = Number(getComputedStyle(document.documentElement).getPropertyValue("--scale")) || 1;
   const arFont = (f, bold) => `font-family:${esc(ar.family)};font-size:${(ar.size * f * scale).toFixed(1)}pt;${bold ? "font-weight:700;" : ""}`;

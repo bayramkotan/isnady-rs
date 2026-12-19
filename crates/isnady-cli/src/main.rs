@@ -215,7 +215,8 @@ struct TermArgs {
     /// Words to look for in names and definitions
     #[arg(long)]
     search: Option<String>,
-    #[arg(long, default_value = "en", value_parser = ["en", "tr", "ar"])]
+    /// The glossary's fifteen languages (learn::languages, 2026-12-19)
+    #[arg(long, default_value = "en", value_parser = ["ar", "tr", "en", "de", "fr", "es", "pt", "ru", "id", "ms", "ur", "bn", "fa", "az", "uz"])]
     lang: String,
 }
 

@@ -76,7 +76,7 @@ jobs:
           - os: windows-latest
             name: windows-x86_64
             bundles: nsis,msi
-          - os: macos-15              # Apple silicon
+          - os: macos-14              # Apple silicon (0.8.37: the macos-15 runner of 0.8.36 was not acquired)
             name: macos-arm64
             bundles: app,dmg
           - os: macos-15-intel        # Intel

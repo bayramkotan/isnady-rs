@@ -350,15 +350,6 @@ fn set_setting(key: String, value: Value) -> Result<(), String> {
         }
     }
     config::set(&key, value.clone())?;
-    if key == "view.ui_language" {
-        let known: Value = serde_json::from_str(i18n::window_json()).map_err(err)?;
-        if known["learn_languages"]
-            .as_array()
-            .is_some_and(|a| a.contains(&value))
-        {
-            config::state_set("learn.language", value);
-        }
-    }
     if key == "view.content_languages" {
         config::state_forget("reader.languages.");
     }
@@ -3287,14 +3278,12 @@ fn learn_lang(lang: Option<String>) -> String {
     if let Some(l) = lang.filter(|l| learn::languages().iter().any(|(c, _)| c == l)) {
         return l;
     }
+    // the interface language when the glossary has it, else English: Learn has no chooser of its own (2026-12-19)
     let ui = i18n::ui_language();
     if learn::languages().iter().any(|(c, _)| *c == ui) {
         return ui;
     }
-    config::state_get("learn.language")
-        .and_then(|v| v.as_str().map(String::from))
-        .filter(|l| learn::languages().iter().any(|(c, _)| c == l))
-        .unwrap_or_else(|| "en".into())
+    "en".into()
 }
 
 /// Learn: the list — the articles of History and method and the terms by category, those that hold the words typed.
@@ -3328,12 +3317,6 @@ fn learn_list(lang: Option<String>, query: String) -> Value {
            "category_names": learn::categories().keys().map(|k| json!([k, learn::category(k, &lang)])).collect::<Vec<_>>()})
 }
 
-/// Learn: the language chosen on the page (kept for the session and the next start, learn.language).
-#[tauri::command]
-fn learn_set_language(lang: String) {
-    config::state_set("learn.language", json!(lang));
-}
-
 /// Learn: one term's card (learn_page.show_term).
 #[tauri::command]
 fn learn_term(lang: Option<String>, id: String) -> Value {
@@ -3342,9 +3325,11 @@ fn learn_term(lang: Option<String>, id: String) -> Value {
         return Value::Null;
     };
     let cat = learn::field(t, "cat");
-    let others: Vec<Value> = learn::languages()
+    // the term's name in English and Turkish beside the one shown (its Arabic stands large at the right)
+    let others: Vec<Value> = ["en", "tr"]
         .iter()
-        .filter(|(c, _)| *c != lang && c != "ar")
+        .filter(|c| **c != lang)
+        .filter_map(|c| learn::languages().iter().find(|(k, _)| k == c))
         .map(|(c, n)| json!([n, learn::name(t, c)]))
         .collect();
     let related: Vec<Value> = t["related"]
@@ -3762,7 +3747,6 @@ fn main() {
             bookmarks_change,
             bookmark_target,
             learn_list,
-            learn_set_language,
             learn_term,
             learn_article,
             learn_block,
