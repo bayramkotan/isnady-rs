@@ -224,6 +224,8 @@ pub struct CatalogArgs {
     format: Option<String>,
     /// add: file path or URL
     location: Option<String>,
+    /// languages: more language codes (iy catalog languages add ben fra ind)
+    more: Vec<String>,
     /// import: language code or name (repeatable; default ara, tur, eng)
     #[arg(long)]
     language: Vec<String>,
@@ -435,6 +437,7 @@ pub fn catalog_cmd(a: CatalogArgs) -> ExitCode {
             named.push(f.clone());
             named.extend(a.location.clone());
         }
+        named.extend(a.more.clone());
         named.extend(a.language.clone());
         let codes: Vec<String> = named
             .iter()

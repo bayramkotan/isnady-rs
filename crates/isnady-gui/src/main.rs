@@ -3720,6 +3720,14 @@ fn random_number(state: tauri::State<Data>, book: String) -> Result<Option<Strin
 
 fn main() {
     isnady_core::log::setup("window");
+    // at start, quietly: the same hadith across the books from isnady-data's pack when this database has books but no
+    // takhrij yet (or the pack's, kept up to date), so the roads need no iy ai build (0.8.39)
+    std::thread::spawn(|| {
+        std::thread::sleep(std::time::Duration::from_secs(5));
+        if let Ok(conn) = isnady_core::sources::store::connect_rw(None) {
+            isnady_core::sources::packs::takhrij(&conn, &|_| {}, false);
+        }
+    });
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(Data(Mutex::new(None)))

@@ -3,6 +3,18 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.39] — 2026-12-20
+
+- **The roads' takhrij comes ready from isnady-data (2026-12-20: "tabii desktop için de yap").** The narrations of the
+  same hadith across the books were found only by `iy ai build`; they now come as isnady-data's pack-takhrij.zip
+  (8.3 MB, 724,254 pairs for the 43 books, matched once where the data is published). After every import or removal
+  (`sources::imports::finish`) and once at the window's start, `sources::packs::takhrij` puts in the pairs whose two
+  hadith are here, by book and number, in a few seconds. A takhrij built here is kept; the pack's is marked
+  (core_meta takhrij_pack) and put in again as books come and go; `takhrij::build` clears the mark.
+- **`iy catalog languages add` takes any number of languages** (`iy catalog languages add ben fra ind rus tam urd`); it
+  stopped at two.
+- **Released together with isnady 0.8.39**, the same change in the Python isnady.
+
 ## [0.8.38] — 2026-12-19
 
 - **Get updates brings every language a book has, as in the Python isnady.** sources::catalog::updates offered a

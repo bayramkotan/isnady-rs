@@ -298,6 +298,12 @@ pub fn build(conn: &Connection, say: &dyn Fn(&str)) -> Result<Value, String> {
         [],
     )
     .map_err(e)?;
+    // matched here: no longer the pack's (packs::takhrij keeps it from then on, 0.8.39)
+    tx.execute_batch(
+        "CREATE TABLE IF NOT EXISTS core_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+         DELETE FROM core_meta WHERE key = 'takhrij_pack';",
+    )
+    .map_err(e)?;
     {
         let mut st = tx
             .prepare(
@@ -327,6 +333,15 @@ pub fn build(conn: &Connection, say: &dyn Fn(&str)) -> Result<Value, String> {
     Ok(
         json!({"method": METHOD_ID, "texts": n, "same": same, "same_report": report, "seconds": seconds}),
     )
+}
+
+/// "Takhrij ready: …", as `build` says it at its end (packs::takhrij says it too, 0.8.39).
+pub fn say_ready(say: &dyn Fn(&str), same: i64, report: i64) {
+    say_t(
+        say,
+        "Takhrij ready: {same:,} pairs of the same hadith, {same_report:,} probably the same report",
+        &[("same:,", thousands(same)), ("same_report:,", thousands(report))],
+    );
 }
 
 /// How many pairs there are (`status`).

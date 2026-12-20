@@ -113,6 +113,8 @@ fn bring_up_to_date(conn: &Connection, say: &dyn Fn(&str)) -> Result<Narrators, 
     crate::search::ensure_index(conn, say).map_err(|e| e.to_string())?;
     crate::reader::store::ensure_isnads(conn, say, false).map_err(|e| e.to_string())?;
     let stats = crate::reader::matcher::link_narrators(conn, say, false)?;
+    // the same hadith across the books, from isnady-data's pack (0.8.39): the roads ready with the books
+    super::packs::takhrij(conn, say, true);
     crate::cache::clear();
     Ok((stats.links > 0).then_some((stats.identified as i64, stats.links as i64)))
 }

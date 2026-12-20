@@ -881,3 +881,123 @@ fn add_one(
         }
     }
 }
+
+// ------------------------------------------------------------------ the same hadith across the books (0.8.39)
+const TAKHRIJ_MARK: &str = "takhrij_pack";
+
+/// The narrations of the same hadith across the books (takhrij) from pack-takhrij.zip, matched once where isnady-data
+/// is published, in place of comparing every text here (Bayram, 2026-12-20, of the phone: "Hazır/işlenmiş datanın
+/// içinde olması gerekiyordu … tabii desktop için de yap"). Its pairs go by book and number: those whose two hadith
+/// are here go in, in place of the takhrij there was. A takhrij matched here (iy ai build, or one the ready database
+/// brought) is kept: only one that came from the pack is put in again, after an import or a removal. The number of
+/// pairs, or None when there was nothing to do or the pack could not be had (never an error). `again` false (the
+/// window's start): not when the pack of this date is in already (`packs.takhrij`).
+pub fn takhrij(conn: &Connection, say: &dyn Fn(&str), again: bool) -> Option<usize> {
+    if mode() != "packs" {
+        return None;
+    }
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS core_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+        [],
+    )
+    .ok()?;
+    let have: i64 = conn
+        .query_row(
+            "SELECT COUNT(*) FROM hadith_relations WHERE method LIKE 'isnady-takhrij%'",
+            [],
+            |r| r.get(0),
+        )
+        .ok()?;
+    let mark: Option<String> = conn
+        .query_row(
+            "SELECT value FROM core_meta WHERE key = ?1",
+            [TAKHRIJ_MARK],
+            |r| r.get(0),
+        )
+        .optional()
+        .ok()?;
+    let books = conn
+        .query_row("SELECT 1 FROM hadiths LIMIT 1", [], |_| Ok(()))
+        .optional()
+        .ok()?
+        .is_some();
+    if !books || (have > 0 && mark.is_none()) {
+        return None;
+    }
+    let data = info()?;
+    let entry = data.get("takhrij").filter(|e| e.is_object())?.clone();
+    let date = data["date"].as_str().unwrap_or("").to_string();
+    if !again && have > 0 && mark.as_deref() == Some(date.as_str()) {
+        return None;
+    }
+    let step = (|| -> Result<usize, String> {
+        let db = fetch(&data, &entry, say)?;
+        let n = apply_takhrij(conn, &db)?;
+        conn.execute(
+            "INSERT OR REPLACE INTO core_meta (key, value) VALUES (?1, ?2)",
+            params![TAKHRIJ_MARK, date],
+        )
+        .map_err(|e| e.to_string())?;
+        Ok(n)
+    })();
+    match step {
+        Ok(n) => {
+            let (_, same, report) = crate::takhrij::status(conn);
+            crate::takhrij::say_ready(say, same, report);
+            Some(n)
+        }
+        Err(e) => {
+            // no takhrij from the pack: the roads wait for iy ai build, as before
+            crate::log::warning("import", &format!("⚠ pack-takhrij: {e}"));
+            None
+        }
+    }
+}
+
+/// pack-takhrij's pairs whose two hadith are here, by book and number (tools/build_packs.apply_takhrij).
+pub fn apply_takhrij(conn: &Connection, pack: &Path) -> Result<usize, String> {
+    let e = |x: rusqlite::Error| x.to_string();
+    conn.execute(
+        "ATTACH DATABASE ?1 AS tk",
+        [pack.to_string_lossy().to_string()],
+    )
+    .map_err(e)?;
+    let out = (|| -> Result<usize, String> {
+        let kind: Option<String> = conn
+            .query_row("SELECT value FROM tk._pack WHERE key = 'kind'", [], |r| {
+                r.get(0)
+            })
+            .optional()
+            .map_err(e)?;
+        if kind.as_deref() != Some("takhrij") {
+            return Err(format!("{}: not a takhrij pack", pack.display()));
+        }
+        let method: String = conn
+            .query_row("SELECT value FROM tk._pack WHERE key = 'method'", [], |r| {
+                r.get(0)
+            })
+            .map_err(e)?;
+        let tx = conn.unchecked_transaction().map_err(e)?;
+        tx.execute(
+            "DELETE FROM hadith_relations WHERE method LIKE 'isnady-takhrij%'",
+            [],
+        )
+        .map_err(e)?;
+        let n = tx
+            .execute(
+                "INSERT OR IGNORE INTO hadith_relations (hadith_a, hadith_b, kind, score, method) \
+                 SELECT MIN(ha.id, hb.id), MAX(ha.id, hb.id), r.kind, r.score, ?1 \
+                 FROM tk.pairs r \
+                 JOIN tk.books ba ON ba.id = r.book_a JOIN main.collections ca ON ca.key = ba.key \
+                 JOIN main.hadiths ha ON ha.collection_id = ca.id AND ha.number = r.number_a \
+                 JOIN tk.books bb ON bb.id = r.book_b JOIN main.collections cb ON cb.key = bb.key \
+                 JOIN main.hadiths hb ON hb.collection_id = cb.id AND hb.number = r.number_b",
+                [&method],
+            )
+            .map_err(e)?;
+        tx.commit().map_err(e)?;
+        Ok(n)
+    })();
+    let _ = conn.execute("DETACH DATABASE tk", []);
+    out
+}
