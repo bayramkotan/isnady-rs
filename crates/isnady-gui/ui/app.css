@@ -1409,3 +1409,9 @@ table.st-table.first-fit td:first-child { white-space: nowrap; }
 .vpill::before { width: 10px; height: 10px; border-radius: 0;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 61 25 85 15 75 39 100 50 75 61 85 85 61 75 50 100 39 75 15 85 25 61 0 50 25 39 15 15 39 25Z'/%3E%3C/svg%3E") center/contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 61 25 85 15 75 39 100 50 75 61 85 85 61 75 50 100 39 75 15 85 25 61 0 50 25 39 15 15 39 25Z'/%3E%3C/svg%3E") center/contain no-repeat; }
+
+/* a card's isnady ID (0.8.41): quiet, beside the book's name */
+.hcard-id { margin-inline-start: 10px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line, rgba(0,0,0,.12));
+  font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: .78em; letter-spacing: .02em; cursor: pointer;
+  background: transparent; color: var(--lapis, #2c5c8a); }
+.hcard-id:hover { background: var(--panel2, rgba(0,0,0,.04)); }

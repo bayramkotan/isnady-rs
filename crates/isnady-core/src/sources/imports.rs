@@ -115,6 +115,8 @@ fn bring_up_to_date(conn: &Connection, say: &dyn Fn(&str)) -> Result<Narrators, 
     let stats = crate::reader::matcher::link_narrators(conn, say, false)?;
     // the same hadith across the books, from isnady-data's pack (0.8.39): the roads ready with the books
     super::packs::takhrij(conn, say, true);
+    // and every hadith's isnady ID (0.8.41) for the books that came before them
+    super::packs::ids(conn, say, true);
     crate::cache::clear();
     Ok((stats.links > 0).then_some((stats.identified as i64, stats.links as i64)))
 }

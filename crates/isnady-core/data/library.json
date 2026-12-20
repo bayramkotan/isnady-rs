@@ -1,12 +1,12 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-20",
  "books": 43,
- "hadith": 240726,
+ "hadith": 240739,
  "narrators": 17930,
  "traditions": {
   "shia": {
    "books": 20,
-   "hadith": 50172
+   "hadith": 50185
   },
   "sunni": {
    "books": 23,
@@ -29,7 +29,7 @@
   "ghayba-tusi": 774,
   "ibn-khuzayma": 3069,
   "ibnmajah": 4338,
-  "istibsar": 5506,
+  "istibsar": 5514,
   "kafi": 14239,
   "kamil-ziyarat": 750,
   "kashshi": 1162,
@@ -51,7 +51,7 @@
   "sifat-shia": 71,
   "sunan-kubra": 22008,
   "tabarani-kabir": 22051,
-  "tahdhib": 13927,
+  "tahdhib": 13932,
   "tawhid": 575,
   "thawab": 1105,
   "tirmidhi": 3924,

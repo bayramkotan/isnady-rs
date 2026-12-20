@@ -1134,6 +1134,9 @@ fn card_json(
         "key": r.collection_key,
         "name": name,
         "number": r.number,
+        // its isnady ID (0.8.41) and where it opens on the web
+        "isnady_id": r.isnady_id,
+        "isnady_url": if r.isnady_id.is_empty() { String::new() } else { isnady_core::ids::url(&r.isnady_id) },
         "texts": texts.iter().map(|t| text_json(t, of_language)).collect::<Vec<_>>(),
         "folded": folded.iter().map(|t| text_json(t, of_language)).collect::<Vec<_>>(),
         "grades": r.grades.iter().map(|(g, v)| json!([g, v, isnady_core::grades::group(v)])).collect::<Vec<_>>(),
@@ -3726,6 +3729,8 @@ fn main() {
         std::thread::sleep(std::time::Duration::from_secs(5));
         if let Ok(conn) = isnady_core::sources::store::connect_rw(None) {
             isnady_core::sources::packs::takhrij(&conn, &|_| {}, false);
+            // the isnady IDs (0.8.41) of books installed before them, once per date of isnady-data
+            isnady_core::sources::packs::ids(&conn, &|_| {}, false);
         }
     });
     tauri::Builder::default()

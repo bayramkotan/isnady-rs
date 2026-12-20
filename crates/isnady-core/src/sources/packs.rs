@@ -1001,3 +1001,94 @@ pub fn apply_takhrij(conn: &Connection, pack: &Path) -> Result<usize, String> {
     let _ = conn.execute("DETACH DATABASE tk", []);
     out
 }
+
+// ------------------------------------------------------------------ the isnady IDs (0.8.41)
+const IDS_MARK: &str = "ids_pack";
+
+/// Every hadith's isnady ID (crate::ids) from pack-ids.zip, by book and number: for books installed before the IDs
+/// (a book pack or isnady-data's ids/ brings them with a book; isnady's packs.ids). The number given, or None when
+/// there was nothing to do or the pack could not be had (never an error). `again` false (the window's start): not
+/// when the pack of this date is in already.
+pub fn ids(conn: &Connection, say: &dyn Fn(&str), again: bool) -> Option<usize> {
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS core_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+        [],
+    )
+    .ok()?;
+    let mark: Option<String> = conn
+        .query_row(
+            "SELECT value FROM core_meta WHERE key = ?1",
+            [IDS_MARK],
+            |r| r.get(0),
+        )
+        .optional()
+        .ok()?;
+    let books = conn
+        .query_row("SELECT 1 FROM hadiths LIMIT 1", [], |_| Ok(()))
+        .optional()
+        .ok()?
+        .is_some();
+    if !books {
+        return None;
+    }
+    let data = info()?;
+    let entry = data.get("ids").filter(|e| e.is_object())?.clone();
+    let date = data["date"].as_str().unwrap_or("").to_string();
+    if !again && mark.as_deref() == Some(date.as_str()) {
+        return None;
+    }
+    let step = (|| -> Result<usize, String> {
+        let db = fetch(&data, &entry, say)?;
+        let n = apply_ids(conn, &db)?;
+        conn.execute(
+            "INSERT OR REPLACE INTO core_meta (key, value) VALUES (?1, ?2)",
+            params![IDS_MARK, date],
+        )
+        .map_err(|e| e.to_string())?;
+        Ok(n)
+    })();
+    match step {
+        Ok(n) => Some(n),
+        Err(e) => {
+            crate::log::warning("import", &format!("⚠ pack-ids: {e}"));
+            None
+        }
+    }
+}
+
+/// pack-ids' IDs of the hadith that are here, by book and number, in place of those there were.
+pub fn apply_ids(conn: &Connection, pack: &Path) -> Result<usize, String> {
+    let e = |x: rusqlite::Error| x.to_string();
+    conn.execute(
+        "ATTACH DATABASE ?1 AS ip",
+        [pack.to_string_lossy().to_string()],
+    )
+    .map_err(e)?;
+    let out = (|| -> Result<usize, String> {
+        let kind: Option<String> = conn
+            .query_row("SELECT value FROM ip._pack WHERE key = 'kind'", [], |r| {
+                r.get(0)
+            })
+            .optional()
+            .map_err(e)?;
+        if kind.as_deref() != Some("ids") {
+            return Err(format!("{}: not an ids pack", pack.display()));
+        }
+        let tx = conn.unchecked_transaction().map_err(e)?;
+        tx.execute("DELETE FROM hadith_refs WHERE scheme = 'isnady'", [])
+            .map_err(e)?;
+        let n = tx
+            .execute(
+                "INSERT OR IGNORE INTO hadith_refs (hadith_id, scheme, value) \
+                 SELECT h.id, 'isnady', x.id FROM ip.ids x JOIN ip.books b ON b.id = x.book \
+                 JOIN main.collections c ON c.key = b.key \
+                 JOIN main.hadiths h ON h.collection_id = c.id AND h.number = x.number",
+                [],
+            )
+            .map_err(e)?;
+        tx.commit().map_err(e)?;
+        Ok(n)
+    })();
+    let _ = conn.execute("DETACH DATABASE ip", []);
+    out
+}

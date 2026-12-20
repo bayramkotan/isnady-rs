@@ -3,7 +3,7 @@
 <h1 align="center">isnady-rs — isnady in Rust</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/isnady--rs-v0.8.40-1D4777?style=for-the-badge&logo=rust" alt="version">
+  <img src="https://img.shields.io/badge/isnady--rs-v0.8.41-1D4777?style=for-the-badge&logo=rust" alt="version">
   <a href="https://crates.io/crates/isnady"><img src="https://img.shields.io/crates/v/isnady?style=for-the-badge&logo=rust&label=crates.io" alt="crates.io"></a>
   <a href="https://github.com/bayramkotan/isnady-rs/releases/latest"><img src="https://img.shields.io/github/v/release/bayramkotan/isnady-rs?style=for-the-badge&label=release" alt="release"></a>
   <img src="https://img.shields.io/badge/licence-MIT-5B6878?style=for-the-badge" alt="MIT">
@@ -13,7 +13,7 @@
 database, the same settings and the same version number, and it gives the same answers. That is why this README is
 isnady's own, word for word, below the line. The Rust command is `iy-rs` where the Python one is `iy`.
 
-**Version 0.8.40 — what isnady-rs does today: everything the Python isnady does.** Every command of `iy` is a command
+**Version 0.8.41 — what isnady-rs does today: everything the Python isnady does.** Every command of `iy` is a command
 of `iy-rs` with the same options and the same output, word for word; every page, menu, dialog, theme and language of the
 Python window is in the window `isnady-rs`. The two programs import the same books into the same rows, read the same
 chains, identify the same narrators, learn the same meaning index (array for array), export the same files and take the
@@ -44,12 +44,12 @@ download`): everything already read, in one download.
 
 <p align="center">
   <a href="https://pypi.org/project/isnady/">
-    <img src="https://img.shields.io/badge/PyPI-v0.8.40-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
+    <img src="https://img.shields.io/badge/PyPI-v0.8.41-1D4777?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI">
   </a>
   <img src="https://img.shields.io/pypi/pyversions/isnady?style=for-the-badge&color=A47E24&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-5B6878?style=for-the-badge" alt="Platform">
   <a href="https://www.npmjs.com/package/isnady">
-    <img src="https://img.shields.io/badge/npm-v0.8.40-14304F?style=for-the-badge&logo=npm" alt="npm">
+    <img src="https://img.shields.io/badge/npm-v0.8.41-14304F?style=for-the-badge&logo=npm" alt="npm">
   </a>
   <a href="https://github.com/bayramkotan/isnady-data">
     <img src="https://img.shields.io/badge/data-isnady--data-2E6B4F?style=for-the-badge&logo=github" alt="isnady-data">
@@ -64,6 +64,7 @@ download`): everything already read, in one download.
   <a href="#-install">Install</a> •
   <a href="#-quick-start">Quick Start</a> •
   <a href="#-isnady-data--the-data">isnady-data</a> •
+  <a href="#-isnady-id--one-name-for-every-hadith">isnady ID</a> •
   <a href="#-search">Search</a> •
   <a href="#-share-a-hadith-as-a-picture">Share</a> •
   <a href="#-read-aloud">Read aloud</a> •
@@ -88,8 +89,8 @@ download`): everything already read, in one download.
   <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/search-arabic.png" alt="Searching النيات finds بالنيات in Sahih al-Bukhari 1, with the chain above the text" width="850">
 </p>
 
-> **Pre-alpha (0.8.40).** Search, chains of transmission, narrators, books, scholars, statistics and
-> the glossary work today, Sunni and Shia, on data you import in one click — **43 books, 240,726 hadith** — and any hadith can be
+> **Pre-alpha (0.8.41).** Search, chains of transmission, narrators, books, scholars, statistics and
+> the glossary work today, Sunni and Shia, on data you import in one click — **43 books, 240,739 hadith** — and any hadith can be
 > shared as a picture. Everything is built in the open, one piece at a time, by Kotan Tech.
 
 ---
@@ -101,13 +102,13 @@ isnady is two repositories that work as one:
 | | [**bayramkotan/isnady**](https://github.com/bayramkotan/isnady) — the application | [**bayramkotan/isnady-data**](https://github.com/bayramkotan/isnady-data) — the data |
 |---|---|---|
 | **What it is** | The program: a desktop window and a command line on one engine | Every book isnady reads — the Qur'an, the hadith, the sira, the lives of the scholars, the rijal — in one format |
-| **What is in it** | Search, the chain reader (Sunni and Shia), narrator identification, books, scholars, statistics, the glossary, meaning search | **The Qur'an** with 60 translations in 18 languages · **23 Sunni and 20 Shia hadith collections — 240,726 hadith** — in Arabic and up to eight translations, with their grades · **Ibn Hisham's *Sira*** · **al-Dhahabi's *Siyar* and *Tadhkira*** · **Ibn Hajar's *al-Isaba* and Ibn al-Athir's *Usd al-Ghaba*** · **Ibn Hajar's *Taqrib*** (8,824 narrators), **al-Najashi's *Rijal*** (1,269) and **al-Tusi's *Fihrist* and *Rijal*** (910 and 6,429) |
+| **What is in it** | Search, the chain reader (Sunni and Shia), narrator identification, books, scholars, statistics, the glossary, meaning search | **The Qur'an** with 60 translations in 18 languages · **23 Sunni and 20 Shia hadith collections — 240,739 hadith** — in Arabic and up to eight translations, with their grades · **Ibn Hisham's *Sira*** · **al-Dhahabi's *Siyar* and *Tadhkira*** · **Ibn Hajar's *al-Isaba* and Ibn al-Athir's *Usd al-Ghaba*** · **Ibn Hajar's *Taqrib*** (8,824 narrators), **al-Najashi's *Rijal*** (1,269) and **al-Tusi's *Fihrist* and *Rijal*** (910 and 6,429) |
 | **How you get it** | [PyPI](https://pypi.org/project/isnady/) (`pip install isnady`), the desktop applications of the [Releases](https://github.com/bayramkotan/isnady/releases/latest), or the one-line installers | Nothing to download by hand: isnady lists its books in **Data sources** and imports them in one click — or clone it and read it offline, or take a whole [ready database](https://github.com/bayramkotan/isnady-data/releases) |
 | **Licence** | MIT | each book its own, recorded with it (Help → Licences) |
 
 Every count isnady shows — the sidebar, the grades on the start page, the statistics, the phone and isnady.net —
-counts the same hadith: a hadith is the book's own Arabic text — the library's 43 books hold 240,726 (Sunni
-190,554, Shia 50,172), however many of them are on this computer. A number that has only a translation adds none,
+counts the same hadith: a hadith is the book's own Arabic text — the library's 43 books hold 240,739 (Sunni
+190,554, Shia 50,185), however many of them are on this computer. A number that has only a translation adds none,
 and the 123 numbers the sources keep with no text in any language (their words stand in the hadith before them:
 al-Nasa'i 85, the Muwatta 20, al-Tirmidhi 17, Ibn Majah 1) are not counted and not drawn as empty cards; the books
 themselves are not changed.
@@ -333,7 +334,7 @@ repository added to a book that you read in your other books. Nothing else is re
 | What | Books | Read in isnady |
 |---|---|---|
 | 📖 **The Qur'an** | The Arabic (Tanzil's text, verbatim) and **60 translations in 18 languages** — Turkish 20 (Diyanet İşleri, Diyanet Vakfı, Elmalılı Hamdi Yazır, Ali Bulaç, Süleyman Ateş, Hasan Basri Çantay …), English 12 (Saheeh International, Abdel Haleem, Mustafa Khattab …), Urdu, Indonesian, Bengali, French, Russian, Tamil, German, Persian, Spanish, Bosnian, Albanian, Azerbaijani, Uzbek, Kazakh, Tatar, Malay | Books → The Qur'an: each verse with the translations chosen, and the hadith that name it |
-| 📚 **Hadith** | 23 Sunni and 20 Shia collections — 240,726 hadith (below) | Search, Books, Isnad Chains, Statistics |
+| 📚 **Hadith** | 23 Sunni and 20 Shia collections — 240,739 hadith (below) | Search, Books, Isnad Chains, Statistics |
 | 📜 **Written sources** | 6 Sunni (the Sahifa of Hammam b. Munabbih 138, al-Sahifa al-Sadiqa 253, the sahifa of 'Ali, Abu Bakr's letter on zakat, the letter for 'Amr b. Hazm, writing in the chains) and 4 Shia (the Book of 'Ali, al-Jami'a, Mushaf Fatima as the Shia books relate it, the letters to the Imams) — each a list of where its hadith stand in the collections | Books, as a book of its own; Written sources |
 | 🕌 **Sira** | Ibn Hisham, *al-Sira al-Nabawiyya* (from Ibn Ishaq) — 264 chapters, 2,109 sections | Books, chapter by chapter |
 | 👥 **Tabaqat** | al-Dhahabi, *Siyar A'lam al-Nubala'* (5,851 lives) and *Tadhkirat al-Huffaz* (1,176 huffaz in 21 generations) · Ibn Hajar, *al-Isaba fi Tamyiz al-Sahaba* (12,303 entries) and Ibn al-Athir, *Usd al-Ghaba* (7,715), the Companions | Books; the text beside a narrator's written life; a Companion's entries beside his life; Hadith Scholars → Huffaz |
@@ -343,7 +344,7 @@ The hadith collections, Sunni and Shia apart:
 
 | | Sunni | Shia |
 |---|---|---|
-| **Hadith collections** | **23 books, 190,554 hadith.** Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' al-Tirmidhi, Sunan al-Nasa'i, Sunan Ibn Majah, the Muwatta — Arabic and up to eight translations (English, Turkish, Urdu, Indonesian, Bengali, French, Russian, Tamil), graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others · the Forty of al-Nawawi, Forty Hadith Qudsi, the Forty of Shah Waliullah · Musnad Ahmad ibn Hanbal (26,363) and Sunan al-Darimi, fully voweled · Riyad al-Salihin, al-Shama'il al-Muhammadiyya, Bulugh al-Maram, al-Adab al-Mufrad, Mishkat al-Masabih, Arabic and English · al-Hakim's **al-Mustadrak** (8,855), Arabic from the OpenITI corpus, his own word on each hadith as its grade · **five great collections** from the OpenITI corpus, Arabic: al-Bayhaqi's *al-Sunan al-Kubra* (22,008), Ibn Abi Shayba's *al-Musannaf* (37,862), 'Abd al-Razzaq's *al-Musannaf* (21,056), *Sahih Ibn Khuzayma* (3,069) and al-Tabarani's *al-Mu'jam al-Kabir* (22,051) | **20 books, 50,172 hadith.** **The Four Books:** al-Kulayni's **al-Kafi** (8 volumes, 14,241 hadith, al-Majlisi's grade on nearly every one, al-Behbudi's selection), al-Saduq's **Man La Yahduruhu al-Faqih** (4 volumes, 5,967) and al-Tusi's **Tahdhib al-Ahkam** (10 volumes, 13,932) and **al-Istibsar** (4 volumes, 5,514), these three in Arabic from the OpenITI corpus · al-Saduq's 'Uyun Akhbar al-Rida, al-Amali, al-Khisal, al-Tawhid, Ma'ani al-Akhbar, Thawab al-A'mal, Sifat al-Shi'a, Fada'il al-Shi'a · al-Mufid's al-Amali · Ibn Qulawayh's Kamil al-Ziyarat · al-Nu'mani's and al-Tusi's Kitab al-Ghayba · al-Ahwazi's al-Mu'min and al-Zuhd · al-Muhsini's Mu'jam al-Ahadith al-Mu'tabara — Arabic and English · the reports of al-Kashshi's *Ikhtiyar Ma'rifat al-Rijal* (1,162), each with its chain |
+| **Hadith collections** | **23 books, 190,554 hadith.** Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' al-Tirmidhi, Sunan al-Nasa'i, Sunan Ibn Majah, the Muwatta — Arabic and up to eight translations (English, Turkish, Urdu, Indonesian, Bengali, French, Russian, Tamil), graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others · the Forty of al-Nawawi, Forty Hadith Qudsi, the Forty of Shah Waliullah · Musnad Ahmad ibn Hanbal (26,363) and Sunan al-Darimi, fully voweled · Riyad al-Salihin, al-Shama'il al-Muhammadiyya, Bulugh al-Maram, al-Adab al-Mufrad, Mishkat al-Masabih, Arabic and English · al-Hakim's **al-Mustadrak** (8,855), Arabic from the OpenITI corpus, his own word on each hadith as its grade · **five great collections** from the OpenITI corpus, Arabic: al-Bayhaqi's *al-Sunan al-Kubra* (22,008), Ibn Abi Shayba's *al-Musannaf* (37,862), 'Abd al-Razzaq's *al-Musannaf* (21,056), *Sahih Ibn Khuzayma* (3,069) and al-Tabarani's *al-Mu'jam al-Kabir* (22,051) | **20 books, 50,185 hadith.** **The Four Books:** al-Kulayni's **al-Kafi** (8 volumes, 14,241 hadith, al-Majlisi's grade on nearly every one, al-Behbudi's selection), al-Saduq's **Man La Yahduruhu al-Faqih** (4 volumes, 5,967) and al-Tusi's **Tahdhib al-Ahkam** (10 volumes, 13,932) and **al-Istibsar** (4 volumes, 5,514), these three in Arabic from the OpenITI corpus · al-Saduq's 'Uyun Akhbar al-Rida, al-Amali, al-Khisal, al-Tawhid, Ma'ani al-Akhbar, Thawab al-A'mal, Sifat al-Shi'a, Fada'il al-Shi'a · al-Mufid's al-Amali · Ibn Qulawayh's Kamil al-Ziyarat · al-Nu'mani's and al-Tusi's Kitab al-Ghayba · al-Ahwazi's al-Mu'min and al-Zuhd · al-Muhsini's Mu'jam al-Ahadith al-Mu'tabara — Arabic and English · the reports of al-Kashshi's *Ikhtiyar Ma'rifat al-Rijal* (1,162), each with its chain |
 | **Narrators** | Ibn Hajar, *Taqrib al-Tahdhib* — 8,824 narrators: verdict, rank of twelve, tabaqa, death year, book marks | al-Najashi, *Rijal* — 1,269 authors and narrators; al-Tusi, *al-Fihrist* — 910 authors, and *Rijal* — 6,429 companions of the Prophet and the Imams: reliability and creed in the Imami terms; al-Kashshi, *Ikhtiyar Ma'rifat al-Rijal* — 498 men with the reports about them |
 
 ### How it is laid out
@@ -466,6 +467,83 @@ through a catalog that names its columns (format `table`); files and links of yo
 without authentication (credentials are never stored), are read as well.
 
 ---
+
+## 🆔 isnady ID — one name for every hadith
+
+Every hadith has an **isnady ID**: a short name such as `MUS.1196.2` that never changes. It is the book's code and the
+number the literature already cites the hadith by, so it reads like a scholar's reference — yet it is the same in every
+language, in the desktop app, isnady-rs, the phone, on isnady.net and in the data. Think of it as a DOI for a hadith.
+The whole story, with every book's code and the edition it follows, is on
+**[isnady.net/learn/isnady-id](https://isnady.net/learn/isnady-id)**.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bayramkotan/isnady/main/assets/screenshots/isnady-id.png" alt="A hadith card of Sahih Muslim with its isnady ID MUS.1196.2 beside the book's name; typing mus 1196.2 into the search box opened it" width="850">
+</p>
+
+| isnady ID | is | opens at |
+|---|---|---|
+| `BUK.1` | Sahih al-Bukhari 1 | [isnady.net/h/BUK.1](https://isnady.net/h/BUK.1) |
+| `MUS.1196.2` | Sahih Muslim 1196, its second narration (Fu'ad 'Abd al-Baqi's 1196.02) | [isnady.net/h/MUS.1196.2](https://isnady.net/h/MUS.1196.2) |
+| `MUS.M.5` | the fifth report of Muslim's introduction (*al-Muqaddima*) | [isnady.net/h/MUS.M.5](https://isnady.net/h/MUS.M.5) |
+| `TBK.10.10000` | al-Tabarani, *al-Mu'jam al-Kabir*, volume 10, number 10000 | [isnady.net/h/TBK.10.10000](https://isnady.net/h/TBK.10.10000) |
+| `KAF.1.1` | al-Kulayni, *al-Kafi*, volume 1, number 1 | [isnady.net/h/KAF.1.1](https://isnady.net/h/KAF.1.1) |
+
+**How to read one.** Parts joined by dots; Latin capitals, digits and dots only, and case does not matter
+(`mus 1196.2`, `MUS 1196.2` and `MUS.1196.2` are the same ID).
+
+| part | means | example |
+|---|---|---|
+| the code | the book: 2–5 Latin letters and digits, given to one book once and never to another | `MUS` |
+| the number | the hadith's number in the edition the literature cites that book by | `MUS.1196` |
+| a second number | a narration under the same number: the edition's 1196.02 is `.2` | `MUS.1196.2` |
+| volume and number | for the books cited by volume and number | `TBK.10.10000` |
+| `M` | the introduction (*al-Muqaddima*) of Sahih Muslim, which the edition does not number with the book | `MUS.M.5` |
+| `D` | the number in the cited edition is not known yet: `D` and the number in isnady-data — said openly, not guessed | `MUS.D128` |
+
+**What it corresponds to.** The reference scholars already write, in one fixed form: where the literature writes
+*al-Bukhari, no. 1* or *Muslim, no. 1196 (Fu'ad 'Abd al-Baqi)*, the ID writes `BUK.1` or `MUS.1196`. The numbers of
+the other editions stay with the hadith and the apps show them beside it; the ID replaces none of them and invents no
+numbering. (Muslim was the one book whose number in the apps was not the printed one: the source numbers it 1–7563 in
+a row, the printed edition 1–3033 with its narrations. The app's old number stays, named as what it is.) For a few
+books — Musnad Ahmad and Sunan al-Darimi among them — the number is still the one of isnady-data's source, not the
+best-known printed edition, and isnady-data's [`ids/books.json`](https://github.com/bayramkotan/isnady-data/tree/main/ids)
+says so for each.
+
+**Why we use it.** A hadith needs a name a reader can cite, a link can carry and a program can look up, and that stays
+the same for years. The ways it could be done:
+
+| the way | what would happen |
+|---|---|
+| one running number over all books (1, 2, 3 … 241,222) | a book added in between shifts every number after it; every saved reference and link breaks |
+| a new numbering of our own | it cuts the tie with the literature: no scholar cites *isnady 52311*, and no reader finds it in a printed book |
+| the book's name and number, as text | the name is spelled differently in every language (Buhârî, al-Bukhari, البخاري): one hadith, many names, no single form for an address, a search or the data |
+| the database's own row number | it can change with every publication of the data and differs between devices |
+| **isnady ID: the book's code and the literature's number** | **reads as the known reference, is short, is the same in every language, and never moves when books are added** |
+
+**The rules that keep it from breaking.** A code is given to one book once and never to another, even if that book is
+removed. A hadith keeps the ID it was first given, whatever is rebuilt. An ID whose hadith is gone is retired: kept in
+the list, never given to another hadith, and given back to the same hadith if it returns. A book added later starts in
+a code of its own; no other ID moves. When the cited edition's number of a `D` ID is found it is added beside it, and
+the `D` ID stays valid.
+
+**Where you see it.**
+
+| where | what you can do |
+|---|---|
+| isnady (this app) and [isnady-rs](https://github.com/bayramkotan/isnady-rs) | each hadith card shows its ID beside the book's name, a click opens it on isnady.net; type an ID into the search box and that hadith opens; copying a hadith's reference copies its ID, and Copy also offers the ID and its address alone |
+| isnady on the phone | the ID is under the book's name on a hadith's page; a tap copies it or its address, opens it on isnady.net or explains it |
+| [isnady.net](https://isnady.net) | `isnady.net/h/<ID>` opens the hadith's page; every hadith page shows its ID under the title |
+| the command line | `iy search MUS.1196.2` prints that hadith |
+| the data ([isnady-data](https://github.com/bayramkotan/isnady-data)) | the `ids/` folder: `books.json` (each code, its book and the edition it follows) and one file per code (each ID and the hadith's number); in the ready database and every book pack an ID is a `hadith_refs` row of the scheme `isnady`, and `pack-ids.zip` brings the IDs to installations whose books came before them |
+
+**How many.** Every number in the library has an ID. The apps count a hadith by its Arabic text:
+
+| | hadith |
+|---|--:|
+| with their Arabic text (Sunni 190,554, Shia 50,185) — the count the apps show | **240,739** |
+| a translation only, the Arabic not in the source yet (Muslim 201, Muwatta 98, al-Nasa'i 86, al-Tirmidhi 70, al-Bukhari 10, Ibn Majah 5, Abu Dawud 2, al-Kafi 2, Thawab al-A'mal 2) | 476 |
+| a number in the book without a text yet | 7 |
+| **numbered, each with an ID (43 books)** | **241,222** |
 
 ## 🔎 Search
 

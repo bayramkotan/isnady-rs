@@ -18,6 +18,7 @@ pub mod genealogy;
 pub mod grades;
 pub mod huffaz;
 pub mod i18n;
+pub mod ids;
 pub mod isnad;
 pub mod isnad_tree;
 pub mod learn;

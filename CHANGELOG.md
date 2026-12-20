@@ -3,6 +3,18 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.41] — 2026-12-20
+
+- **isnady ID on every hadith (2026-12-20: "kitaplara isnady ID vermemiz lazım. Yani DOI gibi bir şey" — "Ama bütün
+  uygulamalarda olacak").** As the Python isnady 0.8.41: each hadith card shows its isnady ID beside the book's name
+  (`MUS.1196.2`), a click opens it at isnady.net/h/<ID>; an ID typed into the search box opens that hadith, in the
+  window and with `iy search` (`isnady_core::ids`, `search::search`; `SearchResult::isnady_id`). The books installed
+  before the IDs get them from isnady-data's `pack-ids.zip` once per date, at the start and after an import
+  (`sources::packs::ids`).
+- **The library's numbers of 2026-12-20: 240,739 hadith with their Arabic text (Sunni 190,554, Shia 50,185)**
+  (`data/library.json`; 240,726 since 2026-12-10). README: "isnady ID — one name for every hadith".
+- **Released together with isnady 0.8.41.**
+
 ## [0.8.40] — 2026-12-20
 
 - **The ornaments of an old hadith book, kept quiet (2026-12-20: "desktopda da güzellikler yapmamız mümkün değil

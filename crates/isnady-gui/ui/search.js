@@ -942,7 +942,7 @@ function card(r) {
   const reference = `${r.key}:${r.number}`;
   // the number in a gilt eight-pointed star, then the book (0.8.40, as isnady-mobile 0.4.23; gui/ornaments.py)
   let html = `<div class="hcard-head">
-      ${medalHtml(r.number)}<span class="hcard-title">${esc(r.name)}</span>${r.score ? `<span class="hcard-number hcard-meaning" data-tip="${esc(t("How close this hadith is in meaning to the search, from 0 to 1: shared words and shared concepts learnt from the Arabic texts and their translations.\nA measure of closeness, not of authenticity."))}">meaning ${esc(r.score)}</span>` : ""}
+      ${medalHtml(r.number)}<span class="hcard-title">${esc(r.name)}</span>${r.isnady_id ? `<button class="hcard-number hcard-id linkbtn" data-url="${esc(r.isnady_url)}" data-tip="${esc(t("isnady ID: this hadith's name that never changes — the book's code and the number the literature cites it by. Type it in the search box, or open it at isnady.net/h/…") + "\n" + t("Click: open it at isnady.net"))}">${esc(r.isnady_id)}</button>` : ""}${r.score ? `<span class="hcard-number hcard-meaning" data-tip="${esc(t("How close this hadith is in meaning to the search, from 0 to 1: shared words and shared concepts learnt from the Arabic texts and their translations.\nA measure of closeness, not of authenticity."))}">meaning ${esc(r.score)}</span>` : ""}
       <span class="grow"></span>
       ${r.chains.some((c) => c.raw) ? speakerHtml(`${reference}|chain`, { label: t("Chain"), tip: t("Read the chain aloud: in Arabic, then in the words of the card's languages (Preferences → Read aloud)") }) : ""}
       ${starHtml(r.bookmarked, "hadith", `${r.name} ${r.number}`)}
@@ -1281,3 +1281,12 @@ function naturalLine(family, sample) {
   if (document.fonts && document.fonts.status === "loaded") NATURAL.set(key, ratio);
   return ratio;
 }
+
+// a card's isnady ID opens it at isnady.net/h/<ID> (0.8.41)
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest(".hcard-id[data-url]");
+  if (!b) return;
+  e.preventDefault();
+  e.stopPropagation();
+  invoke("open_url", { url: b.dataset.url });
+}, true);

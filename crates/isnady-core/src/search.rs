@@ -74,6 +74,8 @@ pub struct SearchResult {
     pub number: String,
     pub texts: Vec<TextHit>,
     pub grades: Vec<(String, String)>,
+    /// its isnady ID (crate::ids: MUS.1196.2), "" when the database has none
+    pub isnady_id: String,
 }
 
 #[derive(Debug, Clone)]
@@ -519,8 +521,26 @@ pub fn search(conn: &Connection, query: &SearchQuery) -> Result<SearchPage, Sear
     if !MODES.contains(&query.mode.as_str()) {
         return Err(SearchError::BadMode(query.mode.clone()));
     }
-    let typed = terms(query);
     let used_index = has_fts(conn);
+    // an isnady ID typed (MUS.1196.2): that hadith itself (0.8.41, as isnady's core/search.py)
+    if let Some(hid) = crate::ids::find(conn, &query.text) {
+        let results = if query.offset == 0 {
+            vec![load_result(conn, hid, &[], query)?]
+        } else {
+            vec![]
+        };
+        return Ok(SearchPage {
+            terms: vec![],
+            total: 1,
+            results,
+            used_index,
+            elapsed_ms: started.elapsed().as_millis(),
+            spellings: vec![],
+            hadith_ids: vec![hid],
+            before_grades: 0,
+        });
+    }
+    let typed = terms(query);
     if typed.is_empty() {
         return Ok(SearchPage {
             terms: vec![],
@@ -811,6 +831,7 @@ pub fn load_result(
         number,
         texts,
         grades,
+        isnady_id: crate::ids::of(conn, hadith_id),
     })
 }
 
