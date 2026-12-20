@@ -3,6 +3,15 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.40] — 2026-12-20
+
+- **The ornaments of an old hadith book, kept quiet (2026-12-20: "desktopda da güzellikler yapmamız mümkün değil
+  mi?").** As the Python isnady 0.8.40 and isnady-mobile 0.4.23: a hadith's number in a gilt eight-pointed star
+  medallion before its book (`medalHtml`), the Arabic on a leaf of paper under a gilt rosette (`.leaf`), the graders'
+  verdict as a seal (`.vpill`: a dashed ring inside its edge, a small star for its dot), rounder hadith cards (18 px).
+  Every colour is the theme's.
+- **Released together with isnady 0.8.40.**
+
 ## [0.8.39] — 2026-12-20
 
 - **The roads' takhrij comes ready from isnady-data (2026-12-20: "tabii desktop için de yap").** The narrations of the

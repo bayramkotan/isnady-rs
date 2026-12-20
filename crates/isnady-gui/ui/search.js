@@ -863,6 +863,19 @@ function highlight(text, spans) {
   return out + esc(chars.slice(last).join(""));
 }
 
+// the ornaments of an old hadith book, kept quiet (0.8.40; gui/ornaments.py; isnady-mobile 0.4.23). Bayram,
+// 2026-12-20: "desktop çok keskin hatları var mesela, desktopda da güzellikler yapmamız mümkün değil mi?"
+function star8(cx, cy, r) {
+  const q = (a) => [0, 1, 2, 3].map((k) => { const x = a + (k * Math.PI) / 2; return `${(cx + r * Math.cos(x)).toFixed(1)},${(cy + r * Math.sin(x)).toFixed(1)}`; }).join(" ");
+  return `<polygon points="${q(Math.PI / 4)}"/><polygon points="${q(0)}"/>`;
+}
+function medalHtml(number) {
+  const n = String(number);
+  const label = t("hadith {number}", { number: n });
+  return `<span class="hmedal len${Math.min(n.length, 5)}" data-tip="${esc(label)}" aria-label="${esc(label)}"><svg viewBox="0 0 100 100" aria-hidden="true">` +
+    `<g class="m1">${star8(50, 50, 46)}</g><g class="m0">${star8(50, 50, 43.4)}</g><circle class="m2" cx="50" cy="50" r="30"/></svg><b>${esc(n)}</b></span>`;
+}
+
 function textHtml(x, reference) {
   // its own speaker (0.8.23: "Mealler hepsi ayrı ayrı"), at the side the text starts on, with its language
   const say = reference && String(speakSetting("card.speakers", "on")) !== "off"
@@ -871,7 +884,8 @@ function textHtml(x, reference) {
   const body = highlight(x.language === "Turkish" ? x.text.replace(SH_BARE, "") : x.text, x.spans || []);
   const caption = `<div class="caption${x.direction === "rtl" ? " right" : ""}">${esc(t(x.language))}, ${esc(x.edition_key)}</div>`;
   const style = scriptStyle(x.script);
-  if (x.direction === "rtl") return `${say}<div class="tb rtl" dir="rtl" style="${esc(style)}">${body}</div>${caption}`;
+  // the Arabic on a leaf of paper, a gilt rosette at its head (0.8.40)
+  if (x.direction === "rtl") return `${say}<div class="leaf"><div class="tb rtl" dir="rtl" style="${esc(style)}">${body}</div></div>${caption}`;
   return `${say}<div class="translation"><div class="tb" style="${esc(style)}">${body}</div></div>${caption}`;
 }
 
@@ -926,8 +940,9 @@ function card(r) {
   const el = document.createElement("div");
   el.className = "hcard";
   const reference = `${r.key}:${r.number}`;
+  // the number in a gilt eight-pointed star, then the book (0.8.40, as isnady-mobile 0.4.23; gui/ornaments.py)
   let html = `<div class="hcard-head">
-      <span class="hcard-title">${esc(r.name)}</span><span class="hcard-number">${esc(t("hadith {number}", { number: r.number }))}</span>${r.score ? `<span class="hcard-number hcard-meaning" data-tip="${esc(t("How close this hadith is in meaning to the search, from 0 to 1: shared words and shared concepts learnt from the Arabic texts and their translations.\nA measure of closeness, not of authenticity."))}">meaning ${esc(r.score)}</span>` : ""}
+      ${medalHtml(r.number)}<span class="hcard-title">${esc(r.name)}</span>${r.score ? `<span class="hcard-number hcard-meaning" data-tip="${esc(t("How close this hadith is in meaning to the search, from 0 to 1: shared words and shared concepts learnt from the Arabic texts and their translations.\nA measure of closeness, not of authenticity."))}">meaning ${esc(r.score)}</span>` : ""}
       <span class="grow"></span>
       ${r.chains.some((c) => c.raw) ? speakerHtml(`${reference}|chain`, { label: t("Chain"), tip: t("Read the chain aloud: in Arabic, then in the words of the card's languages (Preferences → Read aloud)") }) : ""}
       ${starHtml(r.bookmarked, "hadith", `${r.name} ${r.number}`)}

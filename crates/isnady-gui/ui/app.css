@@ -320,10 +320,10 @@ button.example:hover { border-color: var(--gold); color: var(--gold); }
 
 /* a hadith (ResultCard) */
 .hcard {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r14); padding: 20px 26px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px 26px;
   display: flex; flex-direction: column; gap: 10px; flex: none;
 }
-.hcard-head { display: flex; align-items: baseline; gap: 0; }
+.hcard-head { display: flex; align-items: center; gap: 0; }
 .hcard-head .grow, .s-filters .grow { flex: 1; }
 .hcard-title { font-family: var(--heading); font-weight: 700; font-size: calc(15pt * var(--scale)); color: var(--ink); margin-inline-end: 8px; }
 .hcard-number { color: var(--muted); }
@@ -1380,3 +1380,32 @@ table.st-table.first-fit td:first-child { white-space: nowrap; }
 #nav .add-books { font-size: 9pt; color: var(--gold); height: 22px; line-height: 22px; margin-top: -4px;
   padding: 0 0 0 calc(var(--p16) + 2.3em + 3px); background: none; }
 #nav .add-books:hover { text-decoration: underline; background: none; }
+
+/* ---------------------------------------------------------------- the ornaments of an old hadith book (0.8.40)
+   gui/ornaments.py; isnady-mobile 0.4.23. Bayram, 2026-12-20: "desktopda da güzellikler yapmamız mümkün değil mi?" —
+   the number in a gilt eight-pointed star, the Arabic on a leaf of paper under a gilt rosette, the verdict as a seal.
+   Every colour is the theme's. */
+.hmedal { position: relative; flex: none; width: 52px; height: 52px; display: inline-grid; place-items: center; margin-inline-end: 12px; }
+.hmedal.len4 { width: 58px; height: 58px; }
+.hmedal.len5 { width: 64px; height: 64px; }
+.hmedal svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hmedal .m1 polygon { fill: var(--gold); }
+.hmedal .m0 polygon { fill: color-mix(in srgb, var(--gold) 10%, var(--surface)); }
+.hmedal .m2 { fill: none; stroke: color-mix(in srgb, var(--gold) 55%, var(--surface)); stroke-width: 1.6; stroke-dasharray: 1.6 3.4; }
+.hmedal b { position: relative; font-family: var(--heading); font-weight: 700; color: var(--lapis); font-size: 22px; line-height: 1; }
+.hmedal.len2 b { font-size: 19px; }
+.hmedal.len3 b { font-size: 15px; }
+.hmedal.len4 b { font-size: 13px; }
+.hmedal.len5 b { font-size: 11px; }
+
+.leaf { position: relative; background: color-mix(in srgb, var(--gold) 7%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--surface)); border-radius: 12px; padding: 26px 18px 12px; }
+.leaf::before { content: ""; position: absolute; top: 8px; left: 50%; width: 15px; height: 15px; margin-left: -7.5px; background: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 61 25 85 15 75 39 100 50 75 61 85 85 61 75 50 100 39 75 15 85 25 61 0 50 25 39 15 15 39 25Z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 61 25 85 15 75 39 100 50 75 61 85 85 61 75 50 100 39 75 15 85 25 61 0 50 25 39 15 15 39 25Z'/%3E%3C/svg%3E") center/contain no-repeat; }
+
+.vpill { position: relative; border: 1.5px solid var(--g); background: color-mix(in srgb, var(--g) 12%, transparent); padding: 4px 14px 4px 11px; }
+.vpill::after { content: ""; position: absolute; inset: 2.5px; border-radius: inherit; border: 1px dashed color-mix(in srgb, var(--g) 45%, transparent); pointer-events: none; }
+.vpill::before { width: 10px; height: 10px; border-radius: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 61 25 85 15 75 39 100 50 75 61 85 85 61 75 50 100 39 75 15 85 25 61 0 50 25 39 15 15 39 25Z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 61 25 85 15 75 39 100 50 75 61 85 85 61 75 50 100 39 75 15 85 25 61 0 50 25 39 15 15 39 25Z'/%3E%3C/svg%3E") center/contain no-repeat; }
