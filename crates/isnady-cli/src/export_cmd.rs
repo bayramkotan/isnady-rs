@@ -164,6 +164,7 @@ pub fn export_cmd(a: ExportArgs) -> ExitCode {
             every_grader: !a.differ,
             sahihayn: !a.no_sahihayn,
             chapters: chapters.iter().map(|c| c.1.id).collect(),
+            ..Default::default()
         });
     }
     let first = a.target.first().map(String::as_str);

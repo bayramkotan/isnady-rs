@@ -95,6 +95,25 @@ pub fn connect(path: Option<&Path>) -> Result<Connection, OpenError> {
         }
         return Ok(conn);
     }
+    // a table added within the schema (collection_groups, 2026-12-21): the Python isnady makes it on every start;
+    // a database it has not opened since is given it here, once
+    let has: bool = conn
+        .query_row(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'collection_groups'",
+            [],
+            |_| Ok(true),
+        )
+        .unwrap_or(false);
+    if !has {
+        drop(conn);
+        let _ = crate::sources::store::connect_rw(Some(&path));
+        let conn = Connection::open_with_flags(
+            &path,
+            OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX,
+        )?;
+        conn.busy_timeout(Duration::from_secs(30))?;
+        return Ok(conn);
+    }
     Ok(conn)
 }
 

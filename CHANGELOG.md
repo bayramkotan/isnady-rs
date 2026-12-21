@@ -3,6 +3,25 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.42] — 2026-12-21
+
+- **The shelves, as the Python isnady 0.8.42 (2026-12-21: "tamam o zaman yeni sürümü yap. Lütfen tüm her şeyi
+  güncelle").** isnady-rs reads the works beyond the hadith collections from isnady-data's `catalog.json` (`works`:
+  the sciences of hadith, 'aqida, fiqh, tafsir, the sciences of the Qur'an, history and lives, zuhd, language and
+  letters), each with its genre, tags and whose word each report is, and keeps for every book its shelf, genre, tags
+  and road in `collection_groups` (`sources::catalog::set_groups`, `sync_groups` after every update); a work in
+  several files is read whole (`isnady_book`). **Books** has a **Shelf** list and the roads Sunni, Shia, Zaydi and
+  Ibadi; a shelf of works stands genre by genre, a row names its genre and shows its tags. **Data sources** has
+  every shelf, the roads it has and its works genre by genre. **Search** has *All reports / Hadith / Athar* beside
+  Books, the book picker lists the Zaydi and Ibadi hadith and every shelf of works (folded), with *Other works*;
+  `iy search --shelf fiqh --words-of hadith`; the exported results say which. `iy learn booktypes` and the Learn
+  article *Kinds of books* with its two blocks counted here; `iy catalog list` with every shelf and road. The
+  grades and the Statistics count the Sunni and Shia hadith collections alone. The library's numbers of today:
+  166 hadith collections, 395,923 hadith, and 282 works with 382,416 reports (the status line says so). A ready
+  database in parts is joined as it comes, each part checked (`sources::store`), and a sha256 is read a megabyte
+  at a time (a 3 GB file was read whole into memory). Parity: the same output as the Python isnady for the new
+  cases (`tools/parity.py`).
+
 ## [0.8.41] — 2026-12-20
 
 - **isnady ID on every hadith (2026-12-20: "kitaplara isnady ID vermemiz lazım. Yani DOI gibi bir şey" — "Ama bütün

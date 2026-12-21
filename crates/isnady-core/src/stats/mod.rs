@@ -403,7 +403,9 @@ pub fn books_of(
     }
     Ok(books::all_books(conn, false)?
         .into_iter()
-        .filter(|b| (b.tradition == "shia") == shia)
+        // the hadith collections of the road alone: the works beyond them (tafsir, fiqh, zuhd …) and the Zaydi and
+        // Ibadi books are not measured with them (2026-12-21)
+        .filter(|b| b.kind == "hadith" && b.road == if shia { "shia" } else { "sunni" })
         .map(|b| {
             let t = works::book_title(&b.key, &b.name, "en");
             (ids[&b.key], b.key, t)

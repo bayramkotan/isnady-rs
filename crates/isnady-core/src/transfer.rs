@@ -483,6 +483,9 @@ pub struct SearchFilters {
     pub every_grader: bool,
     pub sahihayn: bool,
     pub chapters: Vec<i64>,
+    /// shelves and whose word (2026-12-21)
+    pub kinds: Vec<String>,
+    pub words: String,
 }
 
 fn search_ids(conn: &Connection, text: &str, f: Option<&SearchFilters>) -> Res<Vec<i64>> {
@@ -503,6 +506,8 @@ fn search_ids(conn: &Connection, text: &str, f: Option<&SearchFilters>) -> Res<V
         q.every_grader = f.every_grader;
         q.sahihayn = f.sahihayn;
         q.chapters = f.chapters.clone();
+        q.kinds = f.kinds.clone();
+        q.words = f.words.clone();
     }
     let page = crate::search::search(conn, &q).map_err(|e| e.to_string())?;
     if page.results.is_empty() {
@@ -573,6 +578,19 @@ pub fn search_method(conn: &Connection, query: &str, f: Option<&SearchFilters>) 
             })
             .collect();
         out.insert("chapters".into(), json!(names));
+    }
+    if f.words == "hadith" || f.words == "athar" {
+        out.insert(
+            "whose_words".into(),
+            json!(if f.words == "hadith" {
+                "the Prophet's: marfu and qudsi, and every report of a book that does not say"
+            } else {
+                "the Companions' and the Followers': mawquf and maqtu"
+            }),
+        );
+    }
+    if !f.kinds.is_empty() {
+        out.insert("shelves".into(), json!(f.kinds));
     }
     Value::Object(out)
 }

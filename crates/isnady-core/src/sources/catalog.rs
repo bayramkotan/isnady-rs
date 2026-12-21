@@ -13,7 +13,38 @@ use crate::stats::pyjson;
 use crate::{paths, quran};
 
 pub const LIBRARY_KINDS: [&str; 4] = ["quran", "sahifa", "sira", "tabaqat"];
-pub const KIND_ORDER: [&str; 6] = ["quran", "hadith", "sahifa", "sira", "tabaqat", "rijal"];
+/// The shelves of the works beyond the hadith collections (isnady-data "works", 2026-12-21).
+pub const WORK_KINDS: [&str; 8] = [
+    "usul",
+    "aqida",
+    "fiqh",
+    "tafsir",
+    "ulum-al-quran",
+    "tarikh",
+    "zuhd",
+    "adab",
+];
+pub const KIND_ORDER: [&str; 14] = [
+    "quran",
+    "hadith",
+    "sahifa",
+    "sira",
+    "tabaqat",
+    "rijal",
+    "usul",
+    "aqida",
+    "fiqh",
+    "tafsir",
+    "ulum-al-quran",
+    "tarikh",
+    "zuhd",
+    "adab",
+];
+/// The roads of the books: Sunni and Shia, and the hadith of the Zaydi and the Ibadi (2026-12-21).
+pub const ROADS: [&str; 4] = ["sunni", "shia", "zaydi", "ibadi"];
+/// Whose word a report is (refs.type): the Prophet's (a hadith wherever it stands), or a Companion's or a Follower's.
+pub const HADITH_TYPES: [&str; 2] = ["marfu", "qudsi"];
+pub const ATHAR_TYPES: [&str; 2] = ["mawquf", "maqtu"];
 
 #[derive(Debug, Clone, Default)]
 pub struct Entry {
@@ -51,11 +82,17 @@ pub struct Entry {
     pub entries_work: Option<String>,
     pub origin_name: String,
     pub origin_url: String,
+    /// how the book is grouped (isnady-data, 2026-12-21): its genre, its tags, how many of its reports are marfu,
+    /// qudsi, mawquf, maqtu (when the source says), and whether it is listed under "works"
+    pub genre: String,
+    pub tags: Vec<String>,
+    pub types: Option<Value>,
+    pub work: bool,
 }
 
 impl Entry {
     pub fn library(&self) -> bool {
-        LIBRARY_KINDS.contains(&self.kind.as_str())
+        LIBRARY_KINDS.contains(&self.kind.as_str()) && !self.work
     }
 }
 
@@ -161,6 +198,10 @@ pub fn entry_from_catalog(raw: &Value, repo_id: &str, base: &str) -> Option<Entr
         entries_work: st(raw, "entries"),
         origin_name: st(&origin, "name").unwrap_or_default(),
         origin_url: st(&origin, "url").unwrap_or_default(),
+        genre: st(raw, "genre").unwrap_or_default(),
+        tags: strings(raw, "tags"),
+        types: raw.get("types").filter(|t| !t.is_null()).cloned(),
+        work: raw.get("_work").and_then(Value::as_bool).unwrap_or(false),
         source_name,
         id,
         title,
@@ -228,6 +269,7 @@ fn user_entry(r: &Value) -> Entry {
         entries_work: st(r, "entries_work"),
         origin_name: st(r, "origin_name").unwrap_or_default(),
         origin_url: st(r, "origin_url").unwrap_or_default(),
+        ..Default::default()
     }
 }
 
@@ -792,24 +834,28 @@ pub fn remove_entry(conn: &Connection, entry: &Entry) -> rusqlite::Result<bool> 
     store::remove_source(conn, &entry.source_key)
 }
 
-/// The order of the repository's list: each kind, each road under it (as isnady-data's folders).
+/// The order of the repository's list: each kind, each road under it (as isnady-data's folders); the Zaydi and
+/// Ibadi hadith have their own road (2026-12-21).
 pub fn road(e: &Entry) -> &'static str {
     if e.kind == "quran" {
         ""
-    } else if e.tradition == "shia" {
-        "shia"
     } else {
-        "sunni"
+        match e.tradition.as_str() {
+            "shia" => "shia",
+            "zaydi" => "zaydi",
+            "ibadi" => "ibadi",
+            _ => "sunni",
+        }
     }
 }
 
 pub fn sort_for_list(entries: &mut [Entry]) {
     entries.sort_by_key(|e| {
-        let k = KIND_ORDER.iter().position(|x| *x == e.kind).unwrap_or(9);
-        let r = ["", "sunni", "shia"]
+        let k = KIND_ORDER.iter().position(|x| *x == e.kind).unwrap_or(99);
+        let r = ["", "sunni", "shia", "zaydi", "ibadi"]
             .iter()
             .position(|x| *x == road(e))
-            .unwrap_or(0);
+            .unwrap_or(9);
         (k, r)
     });
 }
@@ -893,17 +939,55 @@ pub fn request_for(
     }
 }
 
-/// The collection's tradition as the catalog gives it: Shia books apart from Sunni ones (`_set_tradition`).
+/// The collection's tradition as the catalog gives it: Shia books apart from Sunni ones, the other roads (the
+/// Zaydi, the Ibadi) "other" there; and how it is grouped: its shelf, genre, tags and road (`_set_tradition`).
 fn set_tradition(conn: &Connection, entry: &Entry) -> rusqlite::Result<()> {
-    if entry.kind == "hadith" && entry.builtin {
+    if entry.builtin && (entry.kind == "hadith" || entry.work) {
         if let Some(book) = &entry.book {
+            let road = if entry.tradition == "sunni" || entry.tradition == "shia" {
+                entry.tradition.as_str()
+            } else {
+                "other"
+            };
             conn.execute(
                 "UPDATE collections SET tradition = ? WHERE key = ?",
-                params![entry.tradition, book],
+                params![road, book],
             )?;
+            set_groups(conn, std::slice::from_ref(entry))?;
         }
     }
     Ok(())
+}
+
+/// collection_groups of the collections these catalog entries stand for, those imported: their shelf, genre, tags
+/// and road as the catalog says them (`catalog.set_groups`). Returns how many were written.
+pub fn set_groups(conn: &Connection, entries: &[Entry]) -> rusqlite::Result<usize> {
+    let mut n = 0;
+    let mut stmt = conn.prepare(
+        "INSERT INTO collection_groups (collection_id, kind, genre, tags, road)
+         SELECT c.id, ?, ?, ?, ? FROM collections c WHERE c.key = ?
+         ON CONFLICT(collection_id) DO UPDATE SET kind = excluded.kind, genre = excluded.genre,
+             tags = excluded.tags, road = excluded.road",
+    )?;
+    for e in entries {
+        let Some(book) = &e.book else { continue };
+        if e.kind != "hadith" && !e.work {
+            continue;
+        }
+        let genre = (!e.genre.is_empty()).then_some(e.genre.as_str());
+        let tags = pyjson::dumps(&json!(e.tags));
+        n += stmt.execute(params![e.kind, genre, tags, e.tradition, book])?;
+    }
+    Ok(n)
+}
+
+/// collection_groups of every built-in book imported, from the repository's catalog: the books imported before
+/// isnady grouped them get their shelf, genre and tags too (`catalog.sync_groups`).
+pub fn sync_groups(conn: &Connection) -> usize {
+    match builtin_entries(None) {
+        Ok(entries) => set_groups(conn, &entries).unwrap_or(0),
+        Err(_) => 0,
+    }
 }
 
 /// Note these books as imported now (`catalog.remember`).
@@ -1198,6 +1282,7 @@ pub fn update(
         .cloned()
         .collect();
     remember(conn, &kept)?;
+    sync_groups(conn); // the books imported before isnady grouped them (2026-12-21)
     Ok((imported, failed, narrators))
 }
 

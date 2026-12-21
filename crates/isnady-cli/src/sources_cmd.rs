@@ -252,16 +252,14 @@ pub struct CatalogArgs {
     repo: Option<String>,
 }
 
-fn kind_name(kind: &str) -> &str {
-    match kind {
-        "quran" => "The Qur'an",
-        "hadith" => "Hadith collections",
-        "sahifa" => "Written sources",
-        "sira" => "Sira",
-        "tabaqat" => "Tabaqat",
-        "rijal" => "Rijal",
-        k => k,
-    }
+/// A shelf's name as isnady-data's folders are labelled (`catalog.KIND_LABELS`, the works' shelves too).
+fn kind_name(kind: &str) -> String {
+    isnady_core::works::library()
+        .shelves
+        .labels
+        .get(kind)
+        .cloned()
+        .unwrap_or_else(|| kind.to_string())
 }
 
 fn capitalize(s: &str) -> String {

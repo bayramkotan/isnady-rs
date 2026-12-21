@@ -156,11 +156,14 @@ def books() -> str:
     import json as _json
     from importlib import resources
 
+    from isnady.core import catalog as core_catalog
     from isnady.core import chapters, sahifa, titles, works
     from isnady.core.repositories import bundled
 
+    own = bundled().get("isnady", {})
+    # the works beyond the hadith collections too (2026-12-21): their titles, and their keys known as books of their own
     catalog = {e["book"]: {"id": e.get("id", ""), "title": e.get("title", ""), "title_ar": e.get("title_ar", "")}
-               for e in bundled().get("isnady", {}).get("entries", []) if e.get("book")}
+               for e in own.get("entries", []) + own.get("works", []) if e.get("book")}
     tables = {}
     folder = resources.files("isnady.assets").joinpath("chapters")
     for f in sorted(folder.iterdir(), key=lambda x: x.name):
@@ -179,6 +182,11 @@ def books() -> str:
         "titles": {code: {"chapters": titles._table(code)["chapters"], "books": titles._table(code)["books"]}
                    for code in ("ar", "tr")},
         "edition_language": titles.EDITION_LANGUAGE,
+        # the shelves (core.catalog, 2026-12-21): their order and names, the genres, the tags and the roads
+        "shelves": {"order": list(core_catalog.KIND_ORDER), "work_kinds": list(core_catalog.WORK_KINDS),
+                    "labels": core_catalog.KIND_LABELS, "genres": core_catalog.GENRE_LABELS,
+                    "genre_order": list(core_catalog.GENRE_LABELS), "road_order": list(core_catalog.ROADS),
+                    "tags": core_catalog.TAG_LABELS, "roads": core_catalog.ROAD_LABELS},
     }
     return _json.dumps(out, ensure_ascii=False, indent=0, sort_keys=True) + "\n"
 

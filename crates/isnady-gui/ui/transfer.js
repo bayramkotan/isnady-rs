@@ -442,6 +442,7 @@ function exportSearch() {
     search: {
       mode: SEARCH.mode, whole_words: SEARCH.whole, collections: SEARCH.books || [], languages: SEARCH.languages || [],
       grades: SEARCH.grades, every_grader: SEARCH.every, sahihayn: SEARCH.sahihayn, chapters: SEARCH.chapters.map((c) => c.id),
+      words: SEARCH.words,
     },
   });
 }

@@ -578,7 +578,11 @@ pub fn corpus(conn: &Connection) -> rusqlite::Result<Vec<(String, Corpus)>> {
             .into_keys()
             .collect();
         let mut out = vec![];
-        let w = "COALESCE(c.tradition, 'sunni') = ?";
+        // the hadith collections only: the works beyond them (tafsir, fiqh, zuhd …, 2026-12-21) are counted on their
+        // shelves (the block "shelves")
+        let w =
+            "COALESCE(c.tradition, 'sunni') = ? AND NOT EXISTS (SELECT 1 FROM collection_groups g \
+                 WHERE g.collection_id = c.id AND g.kind <> 'hadith')";
         for road in ROADS {
             let mut d = Corpus::default();
             (d.books, d.hadith) = conn.query_row(
@@ -682,6 +686,45 @@ pub struct Mutawatir {
     pub hadith: i64,
     pub books: Vec<(String, i64)>,
     pub chains: i64,
+}
+
+/// A shelf, a road and a genre on it: its books, reports, the Prophet's words (marfu and qudsi) and athar (mawquf and
+/// maqtu) — a book whose reports are not marked has them under reports alone (`learn_history.shelves`, 2026-12-21).
+#[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
+pub struct Shelf {
+    pub kind: String,
+    pub road: String,
+    pub genre: String,
+    pub books: i64,
+    pub reports: i64,
+    pub prophet: i64,
+    pub athar: i64,
+}
+
+pub fn shelves(conn: &Connection) -> rusqlite::Result<Vec<Shelf>> {
+    cache::kept(conn, "learn-shelves", || {
+        let mut stmt = conn.prepare(
+            "SELECT COALESCE(g.kind, 'hadith'), COALESCE(g.road, c.tradition, 'sunni'), COALESCE(g.genre, ''),
+                    COUNT(DISTINCT c.id), COUNT(h.id), COALESCE(SUM(r.value IN ('marfu', 'qudsi')), 0),
+                    COALESCE(SUM(r.value IN ('mawquf', 'maqtu')), 0)
+             FROM hadiths h JOIN collections c ON c.id = h.collection_id
+             LEFT JOIN collection_groups g ON g.collection_id = c.id
+             LEFT JOIN hadith_refs r ON r.hadith_id = h.id AND r.scheme = 'type'
+             GROUP BY 1, 2, 3",
+        )?;
+        let rows = stmt.query_map([], |r| {
+            Ok(Shelf {
+                kind: r.get(0)?,
+                road: r.get(1)?,
+                genre: r.get(2)?,
+                books: r.get(3)?,
+                reports: r.get(4)?,
+                prophet: r.get(5)?,
+                athar: r.get(6)?,
+            })
+        })?;
+        rows.collect()
+    })
 }
 
 pub fn mutawatir(conn: &Connection) -> rusqlite::Result<Mutawatir> {
@@ -869,6 +912,86 @@ pub fn block(
         }
         return Ok(rows);
     }
+    if kind == "shelves" || kind == "words" {
+        let lib = &crate::works::library().shelves;
+        let in_lang = |text: &str| crate::i18n::t(lang, text, &[]);
+        let shelf_name = |k: &str| {
+            lib.labels
+                .get(k)
+                .map(|t| in_lang(t))
+                .unwrap_or_else(|| k.to_string())
+        };
+        let genre_name = |g: &str| {
+            lib.genres
+                .get(g)
+                .map(|t| in_lang(t))
+                .unwrap_or_else(|| g.to_string())
+        };
+        let data = shelves(conn)?;
+        let kinds: Vec<&str> = crate::sources::catalog::KIND_ORDER
+            .iter()
+            .copied()
+            .filter(|k| data.iter().any(|r| r.kind == *k))
+            .collect();
+        for k in kinds {
+            let mut mine: Vec<&Shelf> = data.iter().filter(|r| r.kind == k).collect();
+            mine.sort_by_key(|r| {
+                (
+                    lib.road_order
+                        .iter()
+                        .position(|x| *x == r.road)
+                        .unwrap_or(9),
+                    lib.genre_order
+                        .iter()
+                        .position(|x| *x == r.genre)
+                        .unwrap_or(99),
+                )
+            });
+            let books: i64 = mine.iter().map(|r| r.books).sum();
+            let reports: i64 = mine.iter().map(|r| r.reports).sum();
+            let prophet: i64 = mine.iter().map(|r| r.prophet).sum();
+            let athar: i64 = mine.iter().map(|r| r.athar).sum();
+            if kind == "shelves" {
+                rows.push((
+                    format!(
+                        "{} — {} {}, {} {}",
+                        shelf_name(k),
+                        thousands(books),
+                        l("books_unit"),
+                        thousands(reports),
+                        l("reports_unit")
+                    ),
+                    String::new(),
+                    String::new(),
+                ));
+                for r in mine {
+                    let mut name = if r.genre.is_empty() {
+                        l("no_genre")
+                    } else {
+                        genre_name(&r.genre)
+                    };
+                    if r.road != "sunni" {
+                        name += &format!(" ({})", l(&format!("road:{}", r.road)));
+                    }
+                    rows.push((
+                        name,
+                        thousands(r.books),
+                        format!("{} {}", thousands(r.reports), l("reports_unit")),
+                    ));
+                }
+            } else {
+                let unmarked = reports - prophet - athar;
+                rows.push((
+                    shelf_name(k),
+                    thousands(prophet),
+                    l("words_note")
+                        .replace("{athar}", &thousands(athar))
+                        .replace("{unmarked}", &thousands(unmarked)),
+                ));
+            }
+        }
+        return Ok(rows);
+    }
     if kind == "mutawatir" {
         let d = mutawatir(conn)?;
         if d.hadith != 0 {
@@ -906,8 +1029,8 @@ mod tests {
         assert_eq!(category("grades", "fa"), "درجات حدیث");
         assert!(search("сахих").iter().any(|x| field(x, "id") == "sahih"));
         assert!(!search("mursal").is_empty());
-        assert_eq!(articles().len(), 8);
-        // How isnady weighs a hadith (0.8.35): its pictures are blocks of their own, with a title in each language
+        assert_eq!(articles().len(), 9); // Kinds of books: shelves, genres, tags (2026-12-21)
+                                         // How isnady weighs a hadith (0.8.35): its pictures are blocks of their own, with a title in each language
         assert!(block(None, "figure:scale", "en")
             .expect("figure")
             .is_empty());

@@ -4,11 +4,24 @@
 // each narrator's entry opens the narrator.
 
 const BK = {
-  built: false, refreshing: null, shelf: "sunni", works: [], quran: null, work: null, chapter: null, order: [],
+  built: false, refreshing: null, shelf: "sunni", kind: "hadith", works: [], shelfOrder: [], shelfNames: {}, genreOrder: [], quran: null, work: null, chapter: null, order: [],
   items: [], shown: 0, token: 0, focus: null, nav: null, languages: [], readingTimer: null, findTimer: null,
 };
 const BK_BATCH = 12, BK_FIRST = 4, BK_PAGE = 60;
 const LIBRARY = ["sira", "tabaqat"];
+// the hadith collections and what stood with them on one shelf; the works beyond them each on its own (2026-12-21)
+const HADITH_SHELF = ["hadith", "sahifa", "rijal", ...LIBRARY];
+const BK_ROADS = ["sunni", "shia", "zaydi", "ibadi", "other"];
+const SHELF_SIGNS = { hadith: "📚", sira: "🕌", tabaqat: "👥", rijal: "⚖", usul: "🔎", aqida: "✦", fiqh: "⚖", tafsir: "📗",
+  "ulum-al-quran": "📘", tarikh: "🏛", zuhd: "🌿", adab: "✒" };
+function shelfOf(w) {
+  const shelf = w.shelf || w.kind;
+  return HADITH_SHELF.includes(shelf) ? "hadith" : shelf;
+}
+function roadOf(w) {
+  const road = w.road || w.tradition || "sunni";
+  return BK_ROADS.includes(road) ? road : "other";
+}
 
 function booksBuild() {
   if (BK.built) return;
@@ -19,6 +32,8 @@ function booksBuild() {
     <div class="bp-left">
       <div class="np-title">${esc(t("Books"))}</div>
       <div class="caption">${esc(t("Open a book and read it in its own order, chapter by chapter."))}</div>
+      <div class="bp-shelf" id="b-shelfbar"><span class="flabel">${esc(t("Shelf"))}</span>
+        <select id="b-shelf" data-tip="${esc(t("The hadith collections, or the works beyond them on their shelves: tafsir, fiqh, 'aqida, zuhd, history …"))}"></select></div>
       <div class="np-segs" id="b-roads"></div>
       <div class="bp-works" id="b-works"></div>
       <div class="flabel">${esc(t("Contents"))}</div>
@@ -48,12 +63,13 @@ function booksBuild() {
     </div>
     <div class="bp-right" id="b-quran" hidden></div>
   </div>`;
-  const roads = [["", "All"], ["sunni", "Sunni"], ["shia", "Shia"]];
+  const roads = [["", "All"], ["sunni", "Sunni"], ["shia", "Shia"], ["zaydi", "Zaydi"], ["ibadi", "Ibadi"]];
   $("b-roads").innerHTML = roads.map(([k, l]) => `<button class="seg" data-road="${k}">${esc(t(l))}</button>`).join("");
   $("b-roads").onclick = (e) => {
     const b = e.target.closest("button[data-road]");
     if (b) setShelf(b.dataset.road || null);
   };
+  $("b-shelf").onchange = () => setShelfKind($("b-shelf").value || null);
   BK.nav = hadithNavigator($("b-nav"), t("Show"), hadithTyped);
   $("b-works").addEventListener("click", (e) => {
     const row = e.target.closest(".bw[data-key]");
@@ -112,6 +128,9 @@ function booksRefresh(keepOpen) {
     BK.refreshing = (async () => {
       const d = await invoke("books_shelf");
       BK.works = d.works || [];
+      BK.shelfOrder = d.shelf_order || [];
+      BK.shelfNames = d.shelf_names || {};
+      BK.genreOrder = d.genre_order || [];
       BK.quran = d.quran;
       BK.lastWork = d.last_work;
       drawShelf();
@@ -129,47 +148,102 @@ function booksRefresh(keepOpen) {
   return BK.refreshing;
 }
 
-function shelfWorks() {
-  return BK.works.filter((w) => LIBRARY.includes(w.kind) || !BK.shelf || w.tradition === BK.shelf);
+// the books of the shelf chosen (hadith, tafsir, fiqh … or every shelf), then of the road chosen
+function kindWorks() {
+  return BK.works.filter((w) => BK.kind == null || shelfOf(w) === BK.kind);
 }
 
+function shelfWorks() {
+  return kindWorks().filter((w) => LIBRARY.includes(w.kind) || !BK.shelf || roadOf(w) === BK.shelf);
+}
+
+// the heading a book is under: the sira and tabaqat; each road's books and written sources; a shelf of works, genre by
+// genre (books_page.py group)
 function shelfGroup(w) {
-  if (LIBRARY.includes(w.kind)) return "library";
-  return w.kind === "sahifa" ? `${w.tradition}-sahifa` : w.tradition;
+  if (LIBRARY.includes(w.kind) || w.shelf === "sira") return "library";
+  if (shelfOf(w) === "hadith") return w.kind === "sahifa" ? `${roadOf(w)}-sahifa` : roadOf(w);
+  return `w:${shelfOf(w)}:${w.genre || ""}`;
+}
+
+const BK_ORDER = ["library", "sunni", "sunni-sahifa", "shia", "shia-sahifa", "zaydi", "ibadi", "other", "other-sahifa"];
+function groupRank(g) {
+  const i = BK_ORDER.indexOf(g);
+  if (i >= 0) return [i, 0];
+  const [, kind, genre] = g.split(":");
+  const k = BK.shelfOrder.indexOf(kind), n = BK.genreOrder.indexOf(genre);
+  return [BK_ORDER.length + (k < 0 ? 99 : k), n < 0 ? BK.genreOrder.length : n];
+}
+
+// the shelves there are, each with how many books it holds: the hadith collections first, then the works beyond them
+function drawShelfChoice() {
+  const counts = {};
+  for (const w of BK.works) counts[shelfOf(w)] = (counts[shelfOf(w)] || 0) + 1;
+  if (BK.kind != null && !counts[BK.kind]) BK.kind = counts.hadith ? "hadith" : null;
+  const kinds = ["hadith", ...BK.shelfOrder.filter((k) => !HADITH_SHELF.includes(k) && k !== "quran")].filter((k) => counts[k]);
+  for (const k of Object.keys(counts).sort()) if (!kinds.includes(k)) kinds.push(k);
+  $("b-shelfbar").hidden = kinds.length < 2;
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  $("b-shelf").innerHTML = kinds.map((k) => {
+    const name = k === "hadith" ? t("Hadith collections") : (BK.shelfNames[k] || k);
+    return `<option value="${esc(k)}"${k === BK.kind ? " selected" : ""}>${SHELF_SIGNS[k] || "•"}  ${esc(name)}  ·  ${counts[k]}</option>`;
+  }).join("") + `<option value=""${BK.kind == null ? " selected" : ""}>${esc(t("All shelves"))}  ·  ${total}</option>`;
+  // the roads this shelf has, and All
+  const roads = new Set(kindWorks().filter((w) => !LIBRARY.includes(w.kind)).map(roadOf));
+  for (const b of $("b-roads").children) b.hidden = !!b.dataset.road && !roads.has(b.dataset.road);
+  $("b-roads").hidden = roads.size < 2;
+  if (BK.shelf && !roads.has(BK.shelf)) BK.shelf = roads.size === 1 ? [...roads][0] : null;
 }
 
 function drawShelf() {
+  drawShelfChoice();
   for (const b of $("b-roads").children) b.classList.toggle("on", (b.dataset.road || null) === BK.shelf);
-  const order = ["library", "sunni", "sunni-sahifa", "shia", "shia-sahifa"];
   const shelf = shelfWorks().slice().sort((a, b) => {
-    const ga = order.indexOf(shelfGroup(a)), gb = order.indexOf(shelfGroup(b));
-    return (ga < 0 ? order.length : ga) - (gb < 0 ? order.length : gb);
+    const ga = groupRank(shelfGroup(a)), gb = groupRank(shelfGroup(b));
+    return ga[0] - gb[0] || ga[1] - gb[1];
   });
-  const heads = { sunni: "Sunni books · {count}", shia: "Shia books · {count}", library: "Sira and tabaqat · {count}",
+  const heads = { sunni: "Sunni books · {count}", shia: "Shia books · {count}", zaydi: "Zaydi books · {count}",
+    ibadi: "Ibadi books · {count}", library: "Sira and tabaqat · {count}",
     "sunni-sahifa": "Sunni written sources · {count}", "shia-sahifa": "Shia written sources · {count}" };
-  let html = `<div class="bw-head">${esc(t("The Qur'an"))}</div>`;
-  const q = BK.quran || {};
-  html += `<div class="bw" data-key="quran"><div class="bw-title">${esc(t("The Holy Qur'an"))}   القرآن الكريم</div>
-    <div class="caption">${esc(q.available ? t("114 suras · 6,236 verses · {n} translations", { n: q.translations }) : t("Not downloaded yet: click to download it (about 3 MB)"))}</div></div>`;
+  let html = "";
+  if (BK.kind == null || BK.kind === "hadith") {
+    html += `<div class="bw-head">${esc(t("The Qur'an"))}</div>`;
+    const q = BK.quran || {};
+    html += `<div class="bw" data-key="quran"><div class="bw-title">${esc(t("The Holy Qur'an"))}   القرآن الكريم</div>
+      <div class="caption">${esc(q.available ? t("114 suras · 6,236 verses · {n} translations", { n: q.translations }) : t("Not downloaded yet: click to download it (about 3 MB)"))}</div></div>`;
+  }
   let heading = null;
   for (const w of shelf) {
     const g = shelfGroup(w);
     if (g !== heading) {
       heading = g;
       const count = shelf.filter((x) => shelfGroup(x) === g).length;
-      html += `<div class="bw-head${g.startsWith("shia") ? " gold" : ""}">${esc(t(heads[g] || "Other books · {count}", { count }))}</div>`;
+      let text;
+      if (g.startsWith("w:")) {
+        const [, kind, genre] = g.split(":");
+        const shelfName = BK.shelfNames[kind] || kind, genreName = genre ? w.genre_label : "";
+        text = [shelfName, genreName !== shelfName ? genreName : "", String(count)].filter(Boolean).join(" · ");
+      } else text = t(heads[g] || "Other books · {count}", { count });
+      html += `<div class="bw-head${g.startsWith("shia") ? " gold" : ""}">${esc(text)}</div>`;
     }
-    const leaves = ["hadith", "sahifa"].includes(w.kind) ? t("{n:,} hadith", { n: w.leaves })
+    const work = shelfOf(w) !== "hadith" || w.shelf === "sira";       // a work beyond the hadith collections
+    const leaves = work ? t("{n:,} reports", { n: w.leaves })
+      : ["hadith", "sahifa"].includes(w.kind) ? t("{n:,} hadith", { n: w.leaves })
       : w.kind === "sira" ? t("{n:,} sections", { n: w.leaves }) : t("{n:,} entries", { n: w.leaves });
-    const facts = [esc(t(w.kind_label)), esc(leaves), esc(t("{n} chapters", { n: w.chapters }))];
+    // the genre in place of the kind where the catalog gives it (Sahih, Sunan, Musnad, Tafsir …)
+    const facts = [esc(w.genre_label || t(w.kind_label)), esc(leaves), esc(t("{n} chapters", { n: w.chapters }))];
     if (w.author) facts.unshift(esc(w.author));
-    if (w.tradition === "shia" && !LIBRARY.includes(w.kind)) facts.unshift(`<span class="gold"><b>${esc(t("Shia"))}</b></span>`);
+    const road = roadOf(w);
+    if (["shia", "zaydi", "ibadi"].includes(road) && !LIBRARY.includes(w.kind)) {
+      facts.unshift(`<span class="gold"><b>${esc(t({ shia: "Shia", zaydi: "Zaydi", ibadi: "Ibadi" }[road]))}</b></span>`);
+    }
     let left = "";
     if (w.last && (w.last.number || w.last.place)) {
       const where = w.last.number ? t("hadith {number}", { number: w.last.number }) : t("chapter {position}", { position: w.last.place });
       left = `<div class="caption">🔖 ${esc(t("You left off at {where}", { where }))}</div>`;
     }
-    html += `<div class="bw" data-key="${esc(w.key)}"><div class="bw-title">${esc(w.title)}</div><div class="caption">${facts.join(" · ")}</div>${left}</div>`;
+    // the tags, any number (The Six Books, qudsi, gharib …)
+    const tip = (w.tags || []).length ? ` data-tip="${esc(w.tags.join(" · "))}"` : "";
+    html += `<div class="bw" data-key="${esc(w.key)}"${tip}><div class="bw-title">${esc(w.title)}</div><div class="caption">${facts.join(" · ")}</div>${left}</div>`;
   }
   $("b-works").innerHTML = html;
   markWork();
@@ -185,6 +259,14 @@ function markWork() {
   }
 }
 
+// one shelf (hadith, tafsir, fiqh, zuhd …) or every shelf at once
+function setShelfKind(kind) {
+  BK.kind = kind;
+  drawShelf();
+  const keys = shelfWorks().map((w) => w.key);
+  if (!BK.work || !keys.includes(BK.work.key)) selectWork(keys[0] || "quran");
+}
+
 function setShelf(tradition) {
   BK.shelf = tradition;
   drawShelf();
@@ -198,10 +280,16 @@ async function selectWork(key, chapter, focus) {
     return;
   }
   const w = BK.works.find((x) => x.key === key);
-  if (w && BK.shelf && w.tradition !== BK.shelf && !LIBRARY.includes(w.kind)) {
-    BK.shelf = w.tradition;                 // a book of the other tradition was asked for: its shelf
-    drawShelf();
+  let again = false;
+  if (w && BK.kind != null && shelfOf(w) !== BK.kind) {
+    BK.kind = shelfOf(w);                   // a book of another shelf was asked for: that shelf
+    again = true;
   }
+  if (w && BK.shelf && roadOf(w) !== BK.shelf && !LIBRARY.includes(w.kind)) {
+    BK.shelf = roadOf(w);                   // a book of the other tradition was asked for: its shelf
+    again = true;
+  }
+  if (again) drawShelf();
   await openWork(key, chapter, focus);
 }
 

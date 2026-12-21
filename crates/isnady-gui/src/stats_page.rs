@@ -29,21 +29,14 @@ pub fn stats_scope(state: tauri::State<Data>) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
         let all = books::all_books(conn, false).map_err(err)?;
-        let mut groups = vec![];
-        for (t, label) in [("sunni", "Sunni"), ("shia", "Shia"), ("other", "Other")] {
-            let list: Vec<Value> = all
-                .iter()
-                .filter(|b| {
-                    let road = if ["sunni", "shia"].contains(&b.tradition.as_str()) { b.tradition.as_str() } else { "other" };
-                    road == t
-                })
-                .map(|b| json!({"key": b.key, "name": works::book_title(&b.key, &b.name, &lang), "count": b.count}))
-                .collect();
-            if !list.is_empty() {
-                groups.push(json!({"tradition": t, "label": label, "books": list}));
-            }
-        }
-        let sunni = all.iter().filter(|b| b.tradition != "shia").count();
+        // the hadith collections alone are measured: the works beyond them (tafsir, fiqh, zuhd …) and the Zaydi and
+        // Ibadi books are not (statistics_page.py, 2026-12-21)
+        let all: Vec<books::Book> = all
+            .into_iter()
+            .filter(|b| b.kind == "hadith" && (b.road == "sunni" || b.road == "shia"))
+            .collect();
+        let groups = crate::book_groups(&all, &lang);
+        let sunni = all.iter().filter(|b| b.road == "sunni").count();
         let counts: std::collections::HashMap<String, i64> = graders::books_with_grades(conn)
             .map_err(err)?
             .into_iter()

@@ -138,6 +138,8 @@ fn filters(v: &Value) -> Option<SearchFilters> {
             .as_array()
             .map(|a| a.iter().filter_map(Value::as_i64).collect())
             .unwrap_or_default(),
+        kinds: strings(&get("kinds")),
+        words: get("words").as_str().unwrap_or("").to_string(),
     })
 }
 

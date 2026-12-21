@@ -53,6 +53,11 @@ CASES = [
     ["search", "الصلاة", "--chapter", "riyad:3", "--limit", "3"],
     ["search", "قال", "--chapter", "bukhari:1", "--grade", "sahih", "--limit", "2"],
     ["search", "الصلاة", "--chapter", "riyad:nosuch"],
+    # the shelves and whose word (2026-12-21): the hadith collections alone, the Prophet's words, the athar
+    ["search", "الصلاة", "--shelf", "hadith", "--limit", "2"],
+    ["search", "الصلاة", "--words-of", "hadith", "--limit", "2"],
+    ["search", "الصلاة", "--words-of", "athar", "--limit", "2"],
+    ["search", "الصلاة", "--shelf", "zuhd", "--shelf", "fiqh"],
     ["search", "--recent"],
     ["search"],
     # the narrators and the scholars by name (S3, RS-WIN2b): both traditions, the closest first; close spellings,
@@ -201,6 +206,7 @@ CASES = [
     ["learn", "method", "--lang", "ar"],
     ["learn", "numbers"],
     ["learn", "weighing", "--lang", "tr"],
+    ["learn", "booktypes", "--lang", "tr"],
     ["learn", "nope"],
     # RS9 written sources, RS10 the Qur'an, RS14 settings, RS18 the cache and the log
     ["sahifa"],

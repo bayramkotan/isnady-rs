@@ -19,6 +19,36 @@
 ]
 ],
 "catalog": {
+"abd-ibn-humayd": {
+"id": "musnad_abd_ibn_humayd",
+"title": "Musnad 'Abd ibn Humayd",
+"title_ar": "مسند عبد بن حميد"
+},
+"abu-al-zubayr": {
+"id": "juz_ma_rawahu_abu_al_zubayr_an_ghayr_jabir_abu_al_shaykh",
+"title": "Juz' ma rawahu Abu al-Zubayr 'an ghayr Jabir — Abu al-Shaykh",
+"title_ar": "جزء ما رواه أبي الزبير عن غير جابر"
+},
+"abu-awana": {
+"id": "mustakhraj_abi_awana",
+"title": "Mustakhraj Abi 'Awana",
+"title_ar": "مستخرج أبي عوانة"
+},
+"abu-hanifa-abu-nuaym": {
+"id": "musnad_abi_hanifa_riwayat_abi_nuaym",
+"title": "Musnad Abi Hanifa (riwayat Abi Nu'aym)",
+"title_ar": "مسند أبي حنيفة رواية أبي نعيم"
+},
+"abu-hanifa-haskafi": {
+"id": "musnad_abi_hanifa_riwayat_al_haskafi",
+"title": "Musnad Abi Hanifa (riwayat al-Haskafi)",
+"title_ar": "مسند أبي حنيفة رواية الحصكفي"
+},
+"abu-yala": {
+"id": "musnad_abi_yala_al_mawsili",
+"title": "Musnad Abi Ya'la al-Mawsili",
+"title_ar": "مسند أبي يعلى الموصلي"
+},
 "abudawud": {
 "id": "sunan_abi_dawud",
 "title": "Sunan Abi Dawud",
@@ -29,10 +59,860 @@
 "title": "al-Adab al-Mufrad",
 "title_ar": "الأدب المفرد"
 },
+"adab-al-imla": {
+"id": "adab_al_imla_wa_l_istimla_ibn_al_samani",
+"title": "Adab al-Imla' wa-l-Istimla' — Ibn al-Sam'ani",
+"title_ar": "أدب الإملاء والاستملاء لابن السمعاني"
+},
+"adab-al-shafii": {
+"id": "adab_al_shafii_wa_manaqibuh_ibn_abi_hatim",
+"title": "Adab al-Shafi'i wa-Manaqibuh — Ibn Abi Hatim",
+"title_ar": "آداب الشافعي ومناقبه"
+},
+"adab-al-suhba": {
+"id": "adab_al_suhba_abu_abd_al_rahman_al_sulami",
+"title": "Adab al-Suhba — Abu 'Abd al-Rahman al-Sulami",
+"title_ar": "آداب الصحبة للسلمي"
+},
+"ahadith-affan": {
+"id": "ahadith_affan_ibn_muslim",
+"title": "Ahadith 'Affan ibn Muslim",
+"title_ar": "أحاديث عفان بن مسلم"
+},
+"ahadith-miia-ibn-tulun": {
+"id": "al_ahadith_al_mia_ibn_tulun",
+"title": "al-Ahadith al-Mi'a — Ibn Tulun",
+"title_ar": "الأحاديث المائة للحافظ العلامة محمد بن علي بن طولون"
+},
+"ahkam-al-idayn-firyabi": {
+"id": "ahkam_al_idayn_al_firyabi",
+"title": "Ahkam al-'Idayn — al-Firyabi",
+"title_ar": "أحكام العيدين للفريابي"
+},
+"ahkam-al-quran-jassas": {
+"id": "ahkam_al_quran_al_jassas",
+"title": "Ahkam al-Qur'an — al-Jassas",
+"title_ar": "أحكام القرآن للجصاص"
+},
+"ahkam-al-quran-tahawi": {
+"id": "ahkam_al_quran_al_tahawi",
+"title": "Ahkam al-Qur'an — al-Tahawi",
+"title_ar": "أحكام القرآن الكريم للطحاوي"
+},
+"ahl-al-milal-khallal": {
+"id": "ahl_al_milal_wa_l_ridda_from_al_jami_al_khallal",
+"title": "Ahl al-Milal wa-l-Ridda (from al-Jami') — al-Khallal",
+"title_ar": "أهل الملل والردة من الجامع للخلال"
+},
 "ahmad": {
 "id": "musnad_ahmad_ibn_hanbal",
 "title": "Musnad Ahmad ibn Hanbal",
 "title_ar": "مسند أحمد بن حنبل"
+},
+"akhbar-al-salat": {
+"id": "akhbar_al_salat_abd_al_ghani_al_maqdisi",
+"title": "Akhbar al-Salat — 'Abd al-Ghani al-Maqdisi",
+"title_ar": "أخبار الصلاة لعبد الغني المقدسي"
+},
+"akhbar-isbahan": {
+"id": "akhbar_isbahan_abu_nuaym",
+"title": "Akhbar Isbahan — Abu Nu'aym",
+"title_ar": "أخبار أصبهان لأبي نعيم"
+},
+"akhbar-makka-azraqi": {
+"id": "akhbar_makka_al_azraqi",
+"title": "Akhbar Makka — al-Azraqi",
+"title_ar": "أخبار مكة للأزرقي"
+},
+"akhbar-makka-fakihi": {
+"id": "akhbar_makka_al_fakihi",
+"title": "Akhbar Makka — al-Fakihi",
+"title_ar": "أخبار مكة للفاكهي"
+},
+"akhbar-wa-hikayat": {
+"id": "akhbar_wa_hikayat_al_ghassani",
+"title": "Akhbar wa-Hikayat — al-Ghassani",
+"title_ar": "أخبار وحكايات للغساني"
+},
+"akhlaq-al-nabi": {
+"id": "akhlaq_al_nabi_abu_al_shaykh",
+"title": "Akhlaq al-Nabi — Abu al-Shaykh",
+"title_ar": "أخلاق النبي لأبي الشيخ الأصبهاني"
+},
+"akhlaq-al-ulama": {
+"id": "akhlaq_al_ulama_al_ajurri",
+"title": "Akhlaq al-'Ulama' — al-Ajurri",
+"title_ar": "أخلاق العلماء للآجري"
+},
+"al-adab-bayhaqi": {
+"id": "al_adab_al_bayhaqi",
+"title": "al-Adab — al-Bayhaqi",
+"title_ar": "الآداب للبيهقي"
+},
+"al-adab-ibn-abi-shayba": {
+"id": "al_adab_ibn_abi_shayba",
+"title": "al-Adab — Ibn Abi Shayba",
+"title_ar": "الأدب لابن أبي شيبة"
+},
+"al-aghani": {
+"id": "al_aghani_abu_al_faraj_al_isfahani",
+"title": "al-Aghani — Abu al-Faraj al-Isfahani",
+"title_ar": "الأغاني لأبي الفرج الأصفهاني"
+},
+"al-ahad-wa-l-mathani": {
+"id": "al_ahad_wa_l_mathani_ibn_abi_asim",
+"title": "al-Ahad wa-l-Mathani — Ibn Abi 'Asim",
+"title_ar": "الآحاد والمثاني لابن أبي عاصم"
+},
+"al-ahwal": {
+"id": "al_ahwal_ibn_abi_al_dunya",
+"title": "al-Ahwal — Ibn Abi al-Dunya",
+"title_ar": "الأهوال لابن أبي الدنيا"
+},
+"al-amr-bi-l-maruf-ibn-abi-al-dunya": {
+"id": "al_amr_bi_l_maruf_wa_l_nahy_an_al_munkar_ibn_abi_al_dunya",
+"title": "al-Amr bi-l-Ma'ruf wa-l-Nahy 'an al-Munkar — Ibn Abi al-Dunya",
+"title_ar": "الأمر بالمعروف والنهي عن المنكر لابن أبي الدنيا"
+},
+"al-amr-bi-l-maruf-khallal": {
+"id": "al_amr_bi_l_maruf_wa_l_nahy_an_al_munkar_al_khallal",
+"title": "al-Amr bi-l-Ma'ruf wa-l-Nahy 'an al-Munkar — al-Khallal",
+"title_ar": "الأمر بالمعروف والنهي عن المنكر للخلال"
+},
+"al-amwal-abu-ubayd": {
+"id": "al_amwal_abu_ubayd_al_qasim_ibn_sallam",
+"title": "al-Amwal — Abu 'Ubayd al-Qasim ibn Sallam",
+"title_ar": "الأموال للقاسم بن سلام"
+},
+"al-amwal-ibn-zanjawayh": {
+"id": "al_amwal_ibn_zanjawayh",
+"title": "al-Amwal — Ibn Zanjawayh",
+"title_ar": "الأموال لابن زنجويه"
+},
+"al-anwar-fi-shamail": {
+"id": "al_anwar_fi_shamail_al_nabi_al_mukhtar_al_baghawi",
+"title": "al-Anwar fi Shama'il al-Nabi al-Mukhtar — al-Baghawi",
+"title_ar": "الأنوار في شمائل النبي المختار"
+},
+"al-aql-wa-fadluh": {
+"id": "al_aql_wa_fadluh_ibn_abi_al_dunya",
+"title": "al-'Aql wa-Fadluh — Ibn Abi al-Dunya",
+"title_ar": "العقل وفضله لابن أبي الدنيا"
+},
+"al-ashriba-ahmad": {
+"id": "al_ashriba_ahmad_ibn_hanbal",
+"title": "al-Ashriba — Ahmad ibn Hanbal",
+"title_ar": "الأشربة لأحمد بن حنبل"
+},
+"al-asma-al-mubhama": {
+"id": "al_asma_al_mubhama_al_khatib",
+"title": "al-Asma' al-Mubhama — al-Khatib",
+"title_ar": "الأسماء المبهمة والأنباء المحكمة"
+},
+"al-asma-wa-l-sifat": {
+"id": "al_asma_wa_l_sifat_al_bayhaqi",
+"title": "al-Asma' wa-l-Sifat — al-Bayhaqi",
+"title_ar": "الأسماء والصفات للبيهقي"
+},
+"al-athar-abu-yusuf": {
+"id": "al_athar_abu_yusuf",
+"title": "al-Athar — Abu Yusuf",
+"title_ar": "الآثار لأبي يوسف"
+},
+"al-athar-shaybani": {
+"id": "al_athar_muhammad_ibn_al_hasan_al_shaybani",
+"title": "al-Athar — Muhammad ibn al-Hasan al-Shaybani",
+"title_ar": "الآثار لمحمد بن الحسن الشيباني"
+},
+"al-awliya": {
+"id": "al_awliya_ibn_abi_al_dunya",
+"title": "al-Awliya' — Ibn Abi al-Dunya",
+"title_ar": "الأولياء لابن أبي الدنيا"
+},
+"al-awsat-fi-al-sunan": {
+"id": "al_awsat_fi_al_sunan_another_part_ibn_al_mundhir",
+"title": "al-Awsat fi al-Sunan (another part) — Ibn al-Mundhir",
+"title_ar": "الأوسط في السنن"
+},
+"al-awsat-ibn-al-mundhir": {
+"id": "al_awsat_fi_al_sunan_wa_l_ijma_wa_l_ikhtilaf_ibn_al_mundhir",
+"title": "al-Awsat fi al-Sunan wa-l-Ijma' wa-l-Ikhtilaf — Ibn al-Mundhir",
+"title_ar": "الأوسط في السنن والإجماع والاختلاف لابن المنذر"
+},
+"al-azama": {
+"id": "al_azama_abu_al_shaykh",
+"title": "al-'Azama — Abu al-Shaykh",
+"title_ar": "العظمة"
+},
+"al-bath-wa-l-nushur": {
+"id": "al_bath_wa_l_nushur_al_bayhaqi",
+"title": "al-Ba'th wa-l-Nushur — al-Bayhaqi",
+"title_ar": "البعث والنشور للبيهقي"
+},
+"al-bida-ibn-waddah": {
+"id": "al_bida_ibn_waddah",
+"title": "al-Bida' — Ibn Waddah",
+"title_ar": "البدع لابن وضاح"
+},
+"al-birr-wa-l-sila-ibn-al-jawzi": {
+"id": "al_birr_wa_l_sila_ibn_al_jawzi",
+"title": "al-Birr wa-l-Sila — Ibn al-Jawzi",
+"title_ar": "البر والصلة لابن الجوزي"
+},
+"al-birr-wa-l-sila-marwazi": {
+"id": "al_birr_wa_l_sila_al_husayn_al_marwazi",
+"title": "al-Birr wa-l-Sila — al-Husayn al-Marwazi",
+"title_ar": "البر والصلة للمروزي"
+},
+"al-bukhala": {
+"id": "al_bukhala_al_khatib",
+"title": "al-Bukhala' — al-Khatib",
+"title_ar": "البخلاء للخطيب البغدادي"
+},
+"al-daawat-al-kabir": {
+"id": "al_daawat_al_kabir_al_bayhaqi",
+"title": "al-Da'awat al-Kabir — al-Bayhaqi",
+"title_ar": "الدعوات الكبير للبيهقي"
+},
+"al-dhurriyya-al-tahira": {
+"id": "al_dhurriyya_al_tahira_al_dulabi",
+"title": "al-Dhurriyya al-Tahira — al-Dulabi",
+"title_ar": "الذرية الطاهرة النبوية"
+},
+"al-diyat-ibn-abi-asim": {
+"id": "al_diyat_ibn_abi_asim",
+"title": "al-Diyat — Ibn Abi 'Asim",
+"title_ar": "الديات لابن أبي عاصم"
+},
+"al-dua-ibn-fudayl": {
+"id": "al_dua_muhammad_ibn_fudayl",
+"title": "al-Du'a' — Muhammad ibn Fudayl",
+"title_ar": "الدعاء لمحمد بن فضيل الضبي"
+},
+"al-dua-tabarani": {
+"id": "al_dua_al_tabarani",
+"title": "al-Du'a' — al-Tabarani",
+"title_ar": "الدعاء للطبراني"
+},
+"al-faqih-wa-l-mutafaqqih": {
+"id": "al_faqih_wa_l_mutafaqqih_al_khatib",
+"title": "al-Faqih wa-l-Mutafaqqih — al-Khatib",
+"title_ar": "الفقيه والمتفقه للخطيب"
+},
+"al-faraj-bad-al-shidda": {
+"id": "al_faraj_bad_al_shidda_ibn_abi_al_dunya",
+"title": "al-Faraj ba'd al-Shidda — Ibn Abi al-Dunya",
+"title_ar": "الفرج بعد الشدة لابن أبي الدنيا"
+},
+"al-fasl-li-l-wasl": {
+"id": "al_fasl_li_l_wasl_al_mudraj_fi_al_naql_al_khatib",
+"title": "al-Fasl li-l-Wasl al-Mudraj fi al-Naql — al-Khatib",
+"title_ar": "الفصل للوصل المدرج في النقل"
+},
+"al-fitan-nuaym": {
+"id": "al_fitan_nuaym_ibn_hammad",
+"title": "al-Fitan — Nu'aym ibn Hammad",
+"title_ar": "الفتن لنعيم بن حماد"
+},
+"al-hamm-wa-l-huzn": {
+"id": "al_hamm_wa_l_huzn_ibn_abi_al_dunya",
+"title": "al-Hamm wa-l-Huzn — Ibn Abi al-Dunya",
+"title_ar": "الهم والحزن لابن أبي الدنيا"
+},
+"al-hathth-ala-al-tijara": {
+"id": "al_hathth_ala_al_tijara_wa_l_sinaa_al_khallal",
+"title": "al-Hathth 'ala al-Tijara wa-l-Sina'a — al-Khallal",
+"title_ar": "الحث على التجارة والصناعة للخلال"
+},
+"al-hilm": {
+"id": "al_hilm_ibn_abi_al_dunya",
+"title": "al-Hilm — Ibn Abi al-Dunya",
+"title_ar": "الحلم لابن أبي الدنيا"
+},
+"al-hujja-fi-bayan-al-mahajja": {
+"id": "al_hujja_fi_bayan_al_mahajja_qiwam_al_sunna_part_2",
+"title": "al-Hujja fi Bayan al-Mahajja — Qiwam al-Sunna, part 2",
+"title_ar": "الحجة في بيان المحجة وشرح عقيدة أهل السنة 2"
+},
+"al-ibana-al-kubra": {
+"id": "al_ibana_al_kubra_ibn_batta",
+"title": "al-Ibana al-Kubra — Ibn Batta",
+"title_ar": "الإبانة الكبرى لابن بطة"
+},
+"al-ikhwan": {
+"id": "al_ikhwan_ibn_abi_al_dunya",
+"title": "al-Ikhwan — Ibn Abi al-Dunya",
+"title_ar": "الإخوان لابن أبي الدنيا"
+},
+"al-ilal-ahmad": {
+"id": "al_ilal_wa_marifat_al_rijal_ahmad_ibn_hanbal",
+"title": "al-'Ilal wa-Ma'rifat al-Rijal — Ahmad ibn Hanbal",
+"title_ar": "الجامع في العلل ومعرفة الرجال لأحمد بن حنبل"
+},
+"al-ilm-abu-khaythama": {
+"id": "al_ilm_abu_khaythama",
+"title": "al-'Ilm — Abu Khaythama",
+"title_ar": "العلم لزهير بن حرب"
+},
+"al-ilma": {
+"id": "al_ilma_ila_marifat_usul_al_riwaya_al_qadi_iyad",
+"title": "al-Ilma' ila Ma'rifat Usul al-Riwaya — al-Qadi 'Iyad",
+"title_ar": "الإلماع إلى علم أصول الرواية لقاضي عياض"
+},
+"al-iman-ibn-abi-shayba": {
+"id": "al_iman_ibn_abi_shayba",
+"title": "al-Iman — Ibn Abi Shayba",
+"title_ar": "الإيمان لابن أبي شيبة"
+},
+"al-iman-ibn-manda": {
+"id": "al_iman_ibn_manda",
+"title": "al-Iman — Ibn Manda",
+"title_ar": "الإيمان لابن منده"
+},
+"al-iqna-ibn-al-mundhir": {
+"id": "al_iqna_ibn_al_mundhir",
+"title": "al-Iqna' — Ibn al-Mundhir",
+"title_ar": "الإقناع لابن المنذر"
+},
+"al-irshad-khalili": {
+"id": "al_irshad_fi_marifat_ulama_al_hadith_al_khalili",
+"title": "al-Irshad fi Ma'rifat 'Ulama' al-Hadith — al-Khalili",
+"title_ar": "الإرشاد في معرفة علماء الحديث لأبي يعلى الخليلي"
+},
+"al-ishraf": {
+"id": "al_ishraf_fi_manazil_al_ashraf_ibn_abi_al_dunya",
+"title": "al-Ishraf fi Manazil al-Ashraf — Ibn Abi al-Dunya",
+"title_ar": "الإشراف في منازل الأشراف"
+},
+"al-istiab": {
+"id": "al_istiab_fi_marifat_al_ashab_ibn_abd_al_barr",
+"title": "al-Isti'ab fi Ma'rifat al-Ashab — Ibn 'Abd al-Barr",
+"title_ar": "الاستيعاب في معرفة الأصحاب لابن عبد البر"
+},
+"al-istidhkar": {
+"id": "al_istidhkar_ibn_abd_al_barr",
+"title": "al-Istidhkar — Ibn 'Abd al-Barr",
+"title_ar": "الاستذكار"
+},
+"al-itibar-hazimi": {
+"id": "al_itibar_fi_al_nasikh_wa_l_mansukh_min_al_athar_al_hazimi",
+"title": "al-I'tibar fi al-Nasikh wa-l-Mansukh min al-Athar — al-Hazimi",
+"title_ar": "الاعتبار في الناسخ والمنسوخ من الآثار للحازمي"
+},
+"al-itiqad-bayhaqi": {
+"id": "al_itiqad_ila_sabil_al_rashad_al_bayhaqi",
+"title": "al-I'tiqad ila Sabil al-Rashad — al-Bayhaqi",
+"title_ar": "الاعتقاد إلى سبيل الرشاد للبيهقي"
+},
+"al-iyal": {
+"id": "al_iyal_ibn_abi_al_dunya",
+"title": "al-'Iyal — Ibn Abi al-Dunya",
+"title_ar": "العيال"
+},
+"al-jalis-al-salih": {
+"id": "al_jalis_al_salih_al_kafi_al_muafa_ibn_zakariyya",
+"title": "al-Jalis al-Salih al-Kafi — al-Mu'afa ibn Zakariyya",
+"title_ar": "الجليس الصالح الكافي والأنيس الناصح الشافي المعافى بن زكريا"
+},
+"al-jami-fi-tafsir-ibn-wahb": {
+"id": "al_jami_fi_tafsir_al_quran_ibn_wahb",
+"title": "al-Jami' fi Tafsir al-Qur'an — Ibn Wahb",
+"title_ar": "الجامع في تفسير القرآن"
+},
+"al-jami-li-akhlaq-al-rawi": {
+"id": "al_jami_li_akhlaq_al_rawi_wa_adab_al_sami_al_khatib",
+"title": "al-Jami' li-Akhlaq al-Rawi wa-Adab al-Sami' — al-Khatib",
+"title_ar": "الجامع لأخلاق الراوي وآداب السامع للخطيب"
+},
+"al-jarh-wa-l-tadil": {
+"id": "al_jarh_wa_l_tadil_ibn_abi_hatim",
+"title": "al-Jarh wa-l-Ta'dil — Ibn Abi Hatim",
+"title_ar": "الجرح والتعديل"
+},
+"al-jihad-ibn-abi-asim": {
+"id": "al_jihad_ibn_abi_asim",
+"title": "al-Jihad — Ibn Abi 'Asim",
+"title_ar": "الجهاد لابن أبي عاصم"
+},
+"al-jihad-ibn-al-mubarak": {
+"id": "al_jihad_ibn_al_mubarak",
+"title": "al-Jihad — Ibn al-Mubarak",
+"title_ar": "الجهاد لابن المبارك"
+},
+"al-ju": {
+"id": "al_ju_ibn_abi_al_dunya",
+"title": "al-Ju' — Ibn Abi al-Dunya",
+"title_ar": "الجوع لابن أبي الدنيا"
+},
+"al-kharaj-abu-yusuf": {
+"id": "al_kharaj_abu_yusuf",
+"title": "al-Kharaj — Abu Yusuf",
+"title_ar": "الخراج لأبي يوسف"
+},
+"al-kharaj-yahya-ibn-adam": {
+"id": "al_kharaj_yahya_ibn_adam",
+"title": "al-Kharaj — Yahya ibn Adam",
+"title_ar": "الخراج ليحيى بن آدم"
+},
+"al-kifaya-fi-ilm-al-riwaya": {
+"id": "al_kifaya_fi_ilm_al_riwaya_al_khatib",
+"title": "al-Kifaya fi 'Ilm al-Riwaya — al-Khatib",
+"title_ar": "الكفاية في علم الرواية للخطيب"
+},
+"al-kuna-wa-l-asma-dulabi": {
+"id": "al_kuna_wa_l_asma_al_dulabi",
+"title": "al-Kuna wa-l-Asma' — al-Dulabi",
+"title_ar": "الكني والأسماء للدولابي"
+},
+"al-manamat": {
+"id": "al_manamat_ibn_abi_al_dunya",
+"title": "al-Manamat — Ibn Abi al-Dunya",
+"title_ar": "المنامات لابن أبي الدنيا"
+},
+"al-manasik-ibn-abi-aruba": {
+"id": "al_manasik_said_ibn_abi_aruba",
+"title": "al-Manasik — Sa'id ibn Abi 'Aruba",
+"title_ar": "المناسك لسعيد بن أبي عروبة"
+},
+"al-marad-wa-l-kaffarat": {
+"id": "al_marad_wa_l_kaffarat_ibn_abi_al_dunya",
+"title": "al-Marad wa-l-Kaffarat — Ibn Abi al-Dunya",
+"title_ar": "المرض والكفارات لابن أبي الدنيا"
+},
+"al-marifa-wa-l-tarikh": {
+"id": "al_marifa_wa_l_tarikh_yaqub_ibn_sufyan",
+"title": "al-Ma'rifa wa-l-Tarikh — Ya'qub ibn Sufyan",
+"title_ar": "المعرفة والتاريخ ليعقوب بن سفيان"
+},
+"al-masahif": {
+"id": "al_masahif_ibn_abi_dawud",
+"title": "al-Masahif — Ibn Abi Dawud",
+"title_ar": "المصاحف لابن أبي داود"
+},
+"al-matar-wa-l-rad": {
+"id": "al_matar_wa_l_rad_wa_l_barq_ibn_abi_al_dunya",
+"title": "al-Matar wa-l-Ra'd wa-l-Barq — Ibn Abi al-Dunya",
+"title_ar": "المطر والرعد والبرق لابن أبي الدنيا"
+},
+"al-mihan": {
+"id": "al_mihan_abu_al_arab",
+"title": "al-Mihan — Abu al-'Arab",
+"title_ar": "كتاب المحن"
+},
+"al-mudawwana": {
+"id": "al_mudawwana_al_kubra_malik_ibn_anas",
+"title": "al-Mudawwana al-Kubra — Malik ibn Anas",
+"title_ar": "المدونة الكبرى لمالك بن أنس"
+},
+"al-muhaddith-al-fasil": {
+"id": "al_muhaddith_al_fasil_al_ramahurmuzi",
+"title": "al-Muhaddith al-Fasil — al-Ramahurmuzi",
+"title_ar": "المحدث الفاصل بين الرواي والواعي"
+},
+"al-muhalla": {
+"id": "al_muhalla_bi_l_athar_ibn_hazm",
+"title": "al-Muhalla bi-l-Athar — Ibn Hazm",
+"title_ar": "المحلى بالآثار لابن حزم"
+},
+"al-muhtadarin": {
+"id": "al_muhtadarin_ibn_abi_al_dunya",
+"title": "al-Muhtadarin — Ibn Abi al-Dunya",
+"title_ar": "المحتضرين لابن أبي الدنيا"
+},
+"al-mujalasa": {
+"id": "al_mujalasa_wa_jawahir_al_ilm_al_dinawari",
+"title": "al-Mujalasa wa-Jawahir al-'Ilm — al-Dinawari",
+"title_ar": "المجالسة وجواهر العلم للدينوري"
+},
+"al-muntazam": {
+"id": "al_muntazam_ibn_al_jawzi",
+"title": "al-Muntazam — Ibn al-Jawzi",
+"title_ar": "المنتظم في تاريخ الأمم لابن الجوزي"
+},
+"al-muruwwa": {
+"id": "al_muruwwa_ibn_al_marzuban",
+"title": "al-Muruwwa — Ibn al-Marzuban",
+"title_ar": "المروءة لابن المرزبان"
+},
+"al-mutamannin": {
+"id": "al_mutamannin_ibn_abi_al_dunya",
+"title": "al-Mutamannin — Ibn Abi al-Dunya",
+"title_ar": "المتمنين لابن أبي الدنيا"
+},
+"al-nasiha-li-l-rai": {
+"id": "al_nasiha_li_l_rai_wa_l_raiyya_al_tabrizi",
+"title": "al-Nasiha li-l-Ra'i wa-l-Ra'iyya — al-Tabrizi",
+"title_ar": "النصيحة للراعي والرعية للتبريزي"
+},
+"al-nasikh-abu-ubayd": {
+"id": "al_nasikh_wa_l_mansukh_abu_ubayd_al_qasim_ibn_sallam",
+"title": "al-Nasikh wa-l-Mansukh — Abu 'Ubayd al-Qasim ibn Sallam",
+"title_ar": "الناسخ والمنسوخ للقاسم بن سلام"
+},
+"al-nasikh-nahhas": {
+"id": "al_nasikh_wa_l_mansukh_al_nahhas",
+"title": "al-Nasikh wa-l-Mansukh — al-Nahhas",
+"title_ar": "الناسخ والمنسوخ للنحاس"
+},
+"al-qada-surayj": {
+"id": "al_qada_surayj_ibn_yunus",
+"title": "al-Qada' — Surayj ibn Yunus",
+"title_ar": "القضاء لسربج بن يونس البغدادي"
+},
+"al-qada-wa-l-qadar-bayhaqi": {
+"id": "al_qada_wa_l_qadar_al_bayhaqi",
+"title": "al-Qada' wa-l-Qadar — al-Bayhaqi",
+"title_ar": "القضاء والقدر للبيهقي"
+},
+"al-qadar-firyabi": {
+"id": "al_qadar_al_firyabi",
+"title": "al-Qadar — al-Firyabi",
+"title_ar": "القدر للفريابي"
+},
+"al-qiraa-khalf-al-imam-bayhaqi": {
+"id": "al_qiraa_khalf_al_imam_al_bayhaqi",
+"title": "al-Qira'a Khalf al-Imam — al-Bayhaqi",
+"title_ar": "القراءة خلف الإمام للبيهقي"
+},
+"al-qiraa-khalf-al-imam-bukhari": {
+"id": "al_qiraa_khalf_al_imam_al_bukhari",
+"title": "al-Qira'a Khalf al-Imam — al-Bukhari",
+"title_ar": "القراءة خلف الإمام للبخاري"
+},
+"al-qussas-wa-l-mudhakkirin": {
+"id": "al_qussas_wa_l_mudhakkirin_ibn_al_jawzi",
+"title": "al-Qussas wa-l-Mudhakkirin — Ibn al-Jawzi",
+"title_ar": "القصاص والمذكرين لابن الجوزي"
+},
+"al-radd-ala-al-jahmiyya-darimi": {
+"id": "al_radd_ala_al_jahmiyya_uthman_al_darimi",
+"title": "al-Radd 'ala al-Jahmiyya — 'Uthman al-Darimi",
+"title_ar": "الرد على الجهمية للدارمي"
+},
+"al-riqqa-wa-l-buka": {
+"id": "al_riqqa_wa_l_buka_ibn_abi_al_dunya",
+"title": "al-Riqqa wa-l-Buka' — Ibn Abi al-Dunya",
+"title_ar": "الرقة والبكاء لابن أبي الدنيا"
+},
+"al-ruya-daraqutni": {
+"id": "al_ruya_al_daraqutni",
+"title": "al-Ru'ya — al-Daraqutni",
+"title_ar": "الرؤيا للدارقطني"
+},
+"al-sabr": {
+"id": "al_sabr_wa_l_thawab_alayh_ibn_abi_al_dunya",
+"title": "al-Sabr wa-l-Thawab 'alayh — Ibn Abi al-Dunya",
+"title_ar": "الصبر والثواب عليه"
+},
+"al-samt": {
+"id": "al_samt_wa_adab_al_lisan_ibn_abi_al_dunya",
+"title": "al-Samt wa-Adab al-Lisan — Ibn Abi al-Dunya",
+"title_ar": "الصمت وآداب اللسان"
+},
+"al-sharia-ajurri": {
+"id": "al_sharia_al_ajurri",
+"title": "al-Shari'a — al-Ajurri",
+"title_ar": "الشريعة للآجري"
+},
+"al-shukr": {
+"id": "al_shukr_li_llah_ibn_abi_al_dunya",
+"title": "al-Shukr li-llah — Ibn Abi al-Dunya",
+"title_ar": "الشكر لله لابن أبي الدنيا"
+},
+"al-siyam-firyabi": {
+"id": "al_siyam_al_firyabi",
+"title": "al-Siyam — al-Firyabi",
+"title_ar": "الصيام للفريابي"
+},
+"al-siyar-fazari": {
+"id": "al_siyar_abu_ishaq_al_fazari",
+"title": "al-Siyar — Abu Ishaq al-Fazari",
+"title_ar": "السير لأبي إسحاق الفزاري"
+},
+"al-sunan-al-warida-fi-al-fitan": {
+"id": "al_sunan_al_warida_fi_al_fitan_al_dani",
+"title": "al-Sunan al-Warida fi al-Fitan — al-Dani",
+"title_ar": "السنن الواردة في الفتن للداني"
+},
+"al-sunna-abd-allah-ibn-ahmad": {
+"id": "al_sunna_abd_allah_ibn_ahmad",
+"title": "al-Sunna — 'Abd Allah ibn Ahmad",
+"title_ar": "السنة لعبد الله بن أحمد"
+},
+"al-sunna-ibn-abi-asim": {
+"id": "al_sunna_ibn_abi_asim",
+"title": "al-Sunna — Ibn Abi 'Asim",
+"title_ar": "السنة لابن أبي عاصم"
+},
+"al-sunna-khallal": {
+"id": "al_sunna_abu_bakr_al_khallal",
+"title": "al-Sunna — Abu Bakr al-Khallal",
+"title_ar": "السنة لأبي بكر بن الخلال"
+},
+"al-sunna-marwazi": {
+"id": "al_sunna_muhammad_ibn_nasr_al_marwazi",
+"title": "al-Sunna — Muhammad ibn Nasr al-Marwazi",
+"title_ar": "السنة للمروزي"
+},
+"al-tabsira": {
+"id": "al_tabsira_ibn_al_jawzi",
+"title": "al-Tabsira — Ibn al-Jawzi",
+"title_ar": "التبصرة لابن الجوزي"
+},
+"al-tadwin-fi-akhbar-qazwin": {
+"id": "al_tadwin_fi_akhbar_qazwin_al_rafii",
+"title": "al-Tadwin fi Akhbar Qazwin — al-Rafi'i",
+"title_ar": "التدوين في أخبار قزوين للرافعي"
+},
+"al-tahajjud": {
+"id": "al_tahajjud_wa_qiyam_al_layl_ibn_abi_al_dunya",
+"title": "al-Tahajjud wa-Qiyam al-Layl — Ibn Abi al-Dunya",
+"title_ar": "التهجد وقيام الليل لابن أبي الدنيا"
+},
+"al-tahqiq-ibn-al-jawzi": {
+"id": "al_tahqiq_fi_masail_al_khilaf_ibn_al_jawzi",
+"title": "al-Tahqiq fi Masa'il al-Khilaf — Ibn al-Jawzi",
+"title_ar": "التحقيق في مسائل الخلاف لابن الجوزي"
+},
+"al-tamhid": {
+"id": "al_tamhid_ibn_abd_al_barr",
+"title": "al-Tamhid — Ibn 'Abd al-Barr",
+"title_ar": "التمهيد لابن عبد البر"
+},
+"al-tarajjul-khallal": {
+"id": "al_tarajjul_from_the_masail_of_ahmad_al_khallal",
+"title": "al-Tarajjul, from the Masa'il of Ahmad — al-Khallal",
+"title_ar": "الترجل من مسائل الإمام أحمد"
+},
+"al-targhib-fi-al-dua": {
+"id": "al_targhib_fi_al_dua_abd_al_ghani_al_maqdisi",
+"title": "al-Targhib fi al-Du'a' — 'Abd al-Ghani al-Maqdisi",
+"title_ar": "الترغيب في الدعاء والحث عليه لعبد الغني المقدسي"
+},
+"al-targhib-ibn-shahin": {
+"id": "al_targhib_fi_fadail_al_amal_ibn_shahin",
+"title": "al-Targhib fi Fada'il al-A'mal — Ibn Shahin",
+"title_ar": "الترغيب في فضائل الأعمال لابن شاهين"
+},
+"al-tarikh-al-awsat": {
+"id": "al_tarikh_al_awsat_al_bukhari",
+"title": "al-Tarikh al-Awsat — al-Bukhari",
+"title_ar": "التاريخ الأوسط"
+},
+"al-tarikh-al-kabir": {
+"id": "al_tarikh_al_kabir_al_bukhari",
+"title": "al-Tarikh al-Kabir — al-Bukhari",
+"title_ar": "التاريخ الكبير للبخاري"
+},
+"al-tatfil": {
+"id": "al_tatfil_al_khatib",
+"title": "al-Tatfil — al-Khatib",
+"title_ar": "التطفيل للخطيب البغدادي"
+},
+"al-tawadu-wa-l-khumul": {
+"id": "al_tawadu_wa_l_khumul_ibn_abi_al_dunya",
+"title": "al-Tawadu' wa-l-Khumul — Ibn Abi al-Dunya",
+"title_ar": "التواضع والخمول لابن أبي الدنيا"
+},
+"al-tawba-ibn-abi-al-dunya": {
+"id": "al_tawba_ibn_abi_al_dunya",
+"title": "al-Tawba — Ibn Abi al-Dunya",
+"title_ar": "التوبة لابن أبي الدنيا"
+},
+"al-tawbikh-wa-l-tanbih": {
+"id": "al_tawbikh_wa_l_tanbih_abu_al_shaykh",
+"title": "al-Tawbikh wa-l-Tanbih — Abu al-Shaykh",
+"title_ar": "التوبيخ والتنبيه"
+},
+"al-tawhid-ibn-khuzayma": {
+"id": "al_tawhid_ibn_khuzayma",
+"title": "al-Tawhid — Ibn Khuzayma",
+"title_ar": "التوحيد لابن خزيمة"
+},
+"al-tawhid-ibn-manda": {
+"id": "al_tawhid_ibn_manda",
+"title": "al-Tawhid — Ibn Manda",
+"title_ar": "التوحيد لابن منده"
+},
+"al-thabat-inda-al-mamat": {
+"id": "al_thabat_ind_al_mamat_ibn_al_jawzi",
+"title": "al-Thabat 'ind al-Mamat — Ibn al-Jawzi",
+"title_ar": "الثبات عند الممات لابن الجوزي"
+},
+"al-thiqat-ibn-hibban": {
+"id": "al_thiqat_ibn_hibban",
+"title": "al-Thiqat — Ibn Hibban",
+"title_ar": "الثقات لابن حبان"
+},
+"al-tuhur-abu-ubayd": {
+"id": "al_tuhur_abu_ubayd_al_qasim_ibn_sallam",
+"title": "al-Tuhur — Abu 'Ubayd al-Qasim ibn Sallam",
+"title_ar": "الطهور للقاسم بن سلام"
+},
+"al-uluw-dhahabi": {
+"id": "al_uluw_li_l_aliyy_al_ghaffar_al_dhahabi",
+"title": "al-'Uluw li-l-'Aliyy al-Ghaffar — al-Dhahabi",
+"title_ar": "العلو للعلي الغفار الذهبي"
+},
+"al-umm": {
+"id": "al_umm_al_shafii",
+"title": "al-Umm — al-Shafi'i",
+"title_ar": "الأم للشافعي"
+},
+"al-uqubat": {
+"id": "al_uqubat_ibn_abi_al_dunya",
+"title": "al-'Uqubat — Ibn Abi al-Dunya",
+"title_ar": "العقوبات لابن أبي الدنيا"
+},
+"al-uzla": {
+"id": "al_uzla_al_khattabi",
+"title": "al-'Uzla — al-Khattabi",
+"title_ar": "العزلة للخطابي"
+},
+"al-wara-ahmad": {
+"id": "al_wara_ahmad_ibn_hanbal_riwayat_al_marwazi",
+"title": "al-Wara' — Ahmad ibn Hanbal (riwayat al-Marwazi)",
+"title_ar": "الورع لأحمد رواية المروزي"
+},
+"al-wara-ibn-abi-al-dunya": {
+"id": "al_wara_ibn_abi_al_dunya",
+"title": "al-Wara' — Ibn Abi al-Dunya",
+"title_ar": "الورع لابن أبي الدنيا"
+},
+"al-wasit-wahidi": {
+"id": "al_wasit_fi_tafsir_al_quran_al_majid_al_wahidi",
+"title": "al-Wasit fi Tafsir al-Qur'an al-Majid — al-Wahidi",
+"title_ar": "الوسيط في تفسير القرآن المجيد"
+},
+"al-wulat-wa-l-qudat": {
+"id": "al_wulat_wa_l_qudat_al_kindi",
+"title": "al-Wulat wa-l-Qudat — al-Kindi",
+"title_ar": "كتاب الولاة وكتاب القضاة للكندي"
+},
+"al-wuquf-khallal": {
+"id": "al_wuquf_from_the_masail_of_ahmad_al_khallal",
+"title": "al-Wuquf, from the Masa'il of Ahmad — al-Khallal",
+"title_ar": "الوقوف من مسائل الإمام أحمد"
+},
+"al-ziyadat-ala-al-muzani": {
+"id": "al_ziyadat_ala_kitab_al_muzani_ibn_ziyad_al_naysaburi",
+"title": "al-Ziyadat 'ala Kitab al-Muzani — Ibn Ziyad al-Naysaburi",
+"title_ar": "الزيادات على كتاب المزني"
+},
+"al-zuhd-abu-dawud": {
+"id": "al_zuhd_abu_dawud",
+"title": "al-Zuhd — Abu Dawud",
+"title_ar": "الزهد لأبي داود"
+},
+"al-zuhd-abu-hatim": {
+"id": "al_zuhd_abu_hatim_al_razi",
+"title": "al-Zuhd — Abu Hatim al-Razi",
+"title_ar": "الزهد لأبي حاتم الرازي"
+},
+"al-zuhd-ahmad": {
+"id": "al_zuhd_ahmad_ibn_hanbal",
+"title": "al-Zuhd — Ahmad ibn Hanbal",
+"title_ar": "الزهد لأحمد بن حنبل"
+},
+"al-zuhd-al-kabir-bayhaqi": {
+"id": "al_zuhd_al_kabir_al_bayhaqi",
+"title": "al-Zuhd al-Kabir — al-Bayhaqi",
+"title_ar": "الزهد الكبير للبيهقي"
+},
+"al-zuhd-asad-ibn-musa": {
+"id": "al_zuhd_asad_ibn_musa",
+"title": "al-Zuhd — Asad ibn Musa",
+"title_ar": "الزهد لأسد بن موسى"
+},
+"al-zuhd-hannad": {
+"id": "al_zuhd_hannad_ibn_al_sari",
+"title": "al-Zuhd — Hannad ibn al-Sari",
+"title_ar": "الزهد لهناد بن السري"
+},
+"al-zuhd-ibn-abi-al-dunya": {
+"id": "al_zuhd_ibn_abi_al_dunya",
+"title": "al-Zuhd — Ibn Abi al-Dunya",
+"title_ar": "الزهد لابن أبي الدنيا"
+},
+"al-zuhd-ibn-abi-asim": {
+"id": "al_zuhd_ibn_abi_asim",
+"title": "al-Zuhd — Ibn Abi 'Asim",
+"title_ar": "الزهد لابن أبي عاصم"
+},
+"al-zuhd-ibn-al-arabi": {
+"id": "al_zuhd_wa_sifat_al_zahidin_ibn_al_arabi",
+"title": "al-Zuhd wa-Sifat al-Zahidin — Ibn al-A'rabi",
+"title_ar": "الزهد وصفة الزاهدين لابن الأعرابي"
+},
+"al-zuhd-ibn-al-mubarak": {
+"id": "al_zuhd_wa_l_raqaiq_ibn_al_mubarak",
+"title": "al-Zuhd wa-l-Raqa'iq — Ibn al-Mubarak",
+"title_ar": "الزهد والرقائق لابن المبارك"
+},
+"al-zuhd-khatib": {
+"id": "al_zuhd_wa_l_raqaiq_al_khatib",
+"title": "al-Zuhd wa-l-Raqa'iq — al-Khatib",
+"title_ar": "الزهد والرقائق للخطيب البغدادي"
+},
+"al-zuhd-muafa": {
+"id": "al_zuhd_al_muafa_ibn_imran",
+"title": "al-Zuhd — al-Mu'afa ibn 'Imran",
+"title_ar": "الزهد للمعافى بن عمران الموصلي"
+},
+"al-zuhd-nuaym-ibn-hammad": {
+"id": "al_zuhd_nuaym_ibn_hammad",
+"title": "al-Zuhd — Nu'aym ibn Hammad",
+"title_ar": "الزهد لنعيم بن حماد"
+},
+"al-zuhd-waki": {
+"id": "al_zuhd_waki_ibn_al_jarrah",
+"title": "al-Zuhd — Waki' ibn al-Jarrah",
+"title_ar": "الزهد لوكيع بن الجراح"
+},
+"amal-al-yawm-wa-l-layla": {
+"id": "amal_al_yawm_wa_l_layla_ibn_al_sunni",
+"title": "'Amal al-Yawm wa-l-Layla — Ibn al-Sunni",
+"title_ar": "عمل اليوم والليلة لابن السني"
+},
+"amali-abd-al-razzaq": {
+"id": "al_amali_fi_athar_al_sahaba_abd_al_razzaq",
+"title": "al-Amali fi Athar al-Sahaba — 'Abd al-Razzaq",
+"title_ar": "الأمالي في آثار الصحابة لعبد الرزاق الصنعاني"
+},
+"amali-abi-ishaq": {
+"id": "amali_abi_ishaq_al_hashimi",
+"title": "Amali Abi Ishaq al-Hashimi",
+"title_ar": "أمالي أبي إسحاق"
+},
+"amali-ibn-al-bakhtari": {
+"id": "six_majalis_of_the_amali_of_ibn_al_bakhtari",
+"title": "Six Majalis of the Amali of Ibn al-Bakhtari",
+"title_ar": "جزء فيه ستة مجالس من أمالي ابن البختري"
+},
+"amali-ibn-bishran": {
+"id": "amali_ibn_bishran",
+"title": "Amali Ibn Bishran",
+"title_ar": "أمالي ابن بشران"
+},
+"amali-ibn-bishran-2": {
+"id": "amali_ibn_bishran_other_majalis",
+"title": "Amali Ibn Bishran (other majalis)",
+"title_ar": "أمالي ابن بشران ( مجالس أخرى )"
+},
+"amali-ibn-manda": {
+"id": "majalis_min_amali_ibn_manda",
+"title": "Majalis min Amali Ibn Manda",
+"title_ar": "مجالس من أمالي أبي عبد الله بن منده"
+},
+"amali-ibn-samun": {
+"id": "amali_ibn_samun_al_waiz",
+"title": "Amali Ibn Sam'un al-Wa'iz",
+"title_ar": "أمالي ابن سمعون الواعظ"
+},
+"amali-mahamili": {
+"id": "amali_al_mahamili_riwayat_ibn_yahya_al_bayyi",
+"title": "Amali al-Mahamili (riwayat Ibn Yahya al-Bayyi')",
+"title_ar": "أمالي المحاملي رواية ابن يحيى البيع"
 },
 "amali-mufid": {
 "id": "al_amali_al_shaykh_al_mufid",
@@ -44,6 +924,126 @@
 "title": "al-Amali — al-Saduq",
 "title_ar": "الأمالي (الصدوق)"
 },
+"amali-shajari": {
+"id": "al_amali_al_khamisiyya_al_shajari",
+"title": "al-Amali al-Khamisiyya — al-Shajari",
+"title_ar": "الأمالي الخميسية للشجري"
+},
+"amali-zajjaji": {
+"id": "amali_al_zajjaji",
+"title": "Amali al-Zajjaji",
+"title_ar": "أمالي الزجاج"
+},
+"amthal-al-hadith-abu-al-shaykh": {
+"id": "amthal_al_hadith_abu_al_shaykh",
+"title": "Amthal al-Hadith — Abu al-Shaykh",
+"title_ar": "أمثال الحديث لأبي الشيخ الأصبهاني"
+},
+"amthal-al-hadith-ramahurmuzi": {
+"id": "amthal_al_hadith_al_ramahurmuzi",
+"title": "Amthal al-Hadith — al-Ramahurmuzi",
+"title_ar": "أمثال الحديث للرامهرمزي"
+},
+"ansab-al-ashraf": {
+"id": "ansab_al_ashraf_al_baladhuri",
+"title": "Ansab al-Ashraf — al-Baladhuri",
+"title_ar": "أنساب الأشراف للبلاذري"
+},
+"arbain-bayhaqi": {
+"id": "al_arbaun_al_sughra_al_bayhaqi",
+"title": "al-Arba'un al-Sughra — al-Bayhaqi",
+"title_ar": "الأربعون الصغرى للبيهقي"
+},
+"arbain-ibn-al-mufaddal": {
+"id": "al_arbaun_al_murattaba_ala_tabaqat_al_arbain_ibn_al_mufaddal",
+"title": "al-Arba'un al-Murattaba 'ala Tabaqat al-Arba'in — Ibn al-Mufaddal",
+"title_ar": "الأربعين المرتبة على طبقات الأربعين لابن المفضل المقدسي"
+},
+"arbain-malini": {
+"id": "al_arbaun_fi_shuyukh_al_sufiyya_al_malini",
+"title": "al-Arba'un fi Shuyukh al-Sufiyya — al-Malini",
+"title_ar": "الأربعون في شيوخ الصوفية للماليني"
+},
+"arbain-musawat": {
+"id": "al_arbaun_min_al_musawat_ibn_asakir",
+"title": "al-Arba'un min al-Musawat — Ibn 'Asakir",
+"title_ar": "الأربعون حديثا من المساواة"
+},
+"asbab-al-nuzul-wahidi": {
+"id": "asbab_al_nuzul_al_wahidi",
+"title": "Asbab al-Nuzul — al-Wahidi",
+"title_ar": "أسباب النزول الواحدي"
+},
+"athar-atima": {
+"id": "al_athar_al_marwiyya_fi_al_atima_al_sariyya_ibn_bashkuwal",
+"title": "al-Athar al-Marwiyya fi al-At'ima al-Sariyya — Ibn Bashkuwal",
+"title_ar": "الآثار المروية في الأطعمة العطرية"
+},
+"awail-abu-aruba": {
+"id": "al_awail_abu_aruba_al_harrani",
+"title": "al-Awa'il — Abu 'Aruba al-Harrani",
+"title_ar": "الأوائل"
+},
+"awail-ibn-abi-asim": {
+"id": "al_awail_ibn_abi_asim",
+"title": "al-Awa'il — Ibn Abi 'Asim",
+"title_ar": "الأوائل لابن أبي عاصم"
+},
+"awali-malik-abu-ahmad": {
+"id": "awali_malik_abu_ahmad_al_hakim",
+"title": "'Awali Malik — Abu Ahmad al-Hakim",
+"title_ar": "عوالي مالك بن أنس لأبي أحمد الحاكم"
+},
+"awali-malik-ibn-al-hajib": {
+"id": "awali_malik_riwayat_ibn_al_hajib",
+"title": "'Awali Malik — riwayat Ibn al-Hajib",
+"title_ar": "عوالي مالك بن أنس رواية ابن الحاجب"
+},
+"bahr-al-fawaid": {
+"id": "bahr_al_fawaid_maani_al_akhyar_al_kalabadhi",
+"title": "Bahr al-Fawa'id (Ma'ani al-Akhyar) — al-Kalabadhi",
+"title_ar": "بحر الفوائد المسمى بمعاني الأخيار للكلاباذي"
+},
+"bayan-khata-man-akhta": {
+"id": "bayan_khata_man_akhtaa_ala_al_shafii_al_bayhaqi",
+"title": "Bayan Khata' man Akhta'a 'ala al-Shafi'i — al-Bayhaqi",
+"title_ar": "بيان خطأ من أخطأ على الشافعي"
+},
+"bayhaqi-madkhal": {
+"id": "al_madkhal_ila_al_sunan_al_kubra_al_bayhaqi",
+"title": "al-Madkhal ila al-Sunan al-Kubra — al-Bayhaqi",
+"title_ar": "المدخل إلى السنن الكبرى للبيهقي"
+},
+"bayhaqi-marifa": {
+"id": "marifat_al_sunan_wa_l_athar_al_bayhaqi",
+"title": "Ma'rifat al-Sunan wa-l-Athar — al-Bayhaqi",
+"title_ar": "معرفة السنن والآثار للبيهقي"
+},
+"bayhaqi-saghir": {
+"id": "al_sunan_al_saghir_al_bayhaqi",
+"title": "al-Sunan al-Saghir — al-Bayhaqi",
+"title_ar": "السنن الصغير للبيهقي"
+},
+"bazzar": {
+"id": "al_bahr_al_zakhkhar_musnad_al_bazzar",
+"title": "al-Bahr al-Zakhkhar (Musnad al-Bazzar)",
+"title_ar": "البحر الزخار بمسند البزار"
+},
+"bazzar-10-13": {
+"id": "al_bahr_al_zakhkhar_musnad_al_bazzar_volumes_10_13",
+"title": "al-Bahr al-Zakhkhar (Musnad al-Bazzar), volumes 10-13",
+"title_ar": "البحر الزخار بمسند البزار 10-13"
+},
+"bughyat-al-bahith": {
+"id": "bughyat_al_bahith_an_zawaid_musnad_al_harith_al_haythami",
+"title": "Bughyat al-Bahith 'an Zawa'id Musnad al-Harith — al-Haythami",
+"title_ar": "بغية الباحث عن زوائد مسند الحارث"
+},
+"bughyat-al-multamis": {
+"id": "bughyat_al_multamis_al_alai",
+"title": "Bughyat al-Multamis — al-'Ala'i",
+"title_ar": "بغية الملتمس"
+},
 "bukhari": {
 "id": "sahih_al_bukhari",
 "title": "Sahih al-Bukhari",
@@ -53,6 +1053,31 @@
 "id": "bulugh_al_maram_ibn_hajar_al_asqalani",
 "title": "Bulugh al-Maram",
 "title_ar": "بلوغ المرام"
+},
+"dalail-al-nubuwwa-abu-nuaym": {
+"id": "dalail_al_nubuwwa_abu_nuaym",
+"title": "Dala'il al-Nubuwwa — Abu Nu'aym",
+"title_ar": "دلائل النبوة لأبي نعيم"
+},
+"dalail-al-nubuwwa-bayhaqi": {
+"id": "dalail_al_nubuwwa_al_bayhaqi",
+"title": "Dala'il al-Nubuwwa — al-Bayhaqi",
+"title_ar": "دلائل النبوة للبيهقي"
+},
+"dalail-al-nubuwwa-qiwam-al-sunna": {
+"id": "dalail_al_nubuwwa_qiwam_al_sunna",
+"title": "Dala'il al-Nubuwwa — Qiwam al-Sunna",
+"title_ar": "دلائل النبوة لقوام السنة"
+},
+"dalail-fi-gharib-al-hadith": {
+"id": "al_dalail_fi_gharib_al_hadith_al_saraqusti",
+"title": "al-Dala'il fi Gharib al-Hadith — al-Saraqusti",
+"title_ar": "الدلائل في غريب الحديث"
+},
+"daraqutni": {
+"id": "sunan_al_daraqutni",
+"title": "Sunan al-Daraqutni",
+"title_ar": "سنن الدارقطني"
 },
 "darimi": {
 "id": "sunan_al_darimi",
@@ -64,15 +1089,155 @@
 "title": "Forty Hadith of Shah Waliullah Dehlawi",
 "title_ar": "أربعون الدهلوي"
 },
+"dhamm-al-ghiba": {
+"id": "dhamm_al_ghiba_wa_l_namima_ibn_abi_al_dunya",
+"title": "Dhamm al-Ghiba wa-l-Namima — Ibn Abi al-Dunya",
+"title_ar": "ذم الغيبة والنميمة لابن أبي الدنيا"
+},
+"dhamm-al-hawa": {
+"id": "dhamm_al_hawa_ibn_al_jawzi",
+"title": "Dhamm al-Hawa — Ibn al-Jawzi",
+"title_ar": "ذم الهوى لابن الجوزي"
+},
+"dhamm-al-kalam": {
+"id": "dhamm_al_kalam_wa_ahlih_al_harawi_al_ansari",
+"title": "Dhamm al-Kalam wa-Ahlih — al-Harawi al-Ansari",
+"title_ar": "ذم الكلام وأهله لعبد الله الأنصاري"
+},
+"dhamm-al-malahi": {
+"id": "dhamm_al_malahi_ibn_abi_al_dunya",
+"title": "Dhamm al-Malahi — Ibn Abi al-Dunya",
+"title_ar": "ذم الملاهي لابن أبي الدنيا"
+},
+"dhayl-tarikh-baghdad": {
+"id": "dhayl_tarikh_baghdad_ibn_al_najjar",
+"title": "Dhayl Tarikh Baghdad — Ibn al-Najjar",
+"title_ar": "ذيل تاريخ بغداد لابن النجار"
+},
+"fadail-al-awqat": {
+"id": "fadail_al_awqat_al_bayhaqi",
+"title": "Fada'il al-Awqat — al-Bayhaqi",
+"title_ar": "فضائل الأوقات للبيهقي"
+},
+"fadail-al-khulafa": {
+"id": "fadail_al_khulafa_al_rashidin_abu_nuaym",
+"title": "Fada'il al-Khulafa' al-Rashidin — Abu Nu'aym",
+"title_ar": "فضائل الخلفاء الراشدين لأبي نعيم"
+},
+"fadail-al-quran-abu-ubayd": {
+"id": "fadail_al_quran_abu_ubayd_al_qasim_ibn_sallam",
+"title": "Fada'il al-Qur'an — Abu 'Ubayd al-Qasim ibn Sallam",
+"title_ar": "فضائل القرآن للقاسم بن سلام"
+},
+"fadail-al-quran-firyabi": {
+"id": "fadail_al_quran_al_firyabi",
+"title": "Fada'il al-Qur'an — al-Firyabi",
+"title_ar": "فضائل القرآن للفريابي"
+},
+"fadail-al-quran-ibn-al-durays": {
+"id": "fadail_al_quran_ibn_al_durays",
+"title": "Fada'il al-Qur'an — Ibn al-Durays",
+"title_ar": "فضائل القرآن لابن الضريس"
+},
+"fadail-al-quran-razi": {
+"id": "fadail_al_quran_wa_tilawatih_abu_al_fadl_al_razi",
+"title": "Fada'il al-Qur'an wa-Tilawatih — Abu al-Fadl al-Razi",
+"title_ar": "فضائل القرآن وتلاوته للرازي"
+},
+"fadail-al-sahaba-ahmad": {
+"id": "fadail_al_sahaba_ahmad_ibn_hanbal",
+"title": "Fada'il al-Sahaba — Ahmad ibn Hanbal",
+"title_ar": "فضائل الصحابة لأحمد بن حنبل"
+},
+"fadail-al-salat-abu-nuaym-fadl": {
+"id": "fadail_al_salat_al_fadl_ibn_dukayn",
+"title": "Fada'il al-Salat — al-Fadl ibn Dukayn",
+"title_ar": "فضائل الصلاة للفضل بن دكين"
+},
 "fadail-shia": {
 "id": "fadail_al_shia_al_shaykh_al_saduq",
 "title": "Fada'il al-Shi'a — al-Saduq",
 "title_ar": "فضائل الشيعة"
 },
+"fadail-uthman": {
+"id": "fadail_uthman_ibn_affan_abd_allah_ibn_ahmad",
+"title": "Fada'il 'Uthman ibn 'Affan — 'Abd Allah ibn Ahmad",
+"title_ar": "فضائل عثمان بن عفان لعبد الله بن أحمد"
+},
 "faqih": {
 "id": "man_la_yahduruhu_al_faqih_al_shaykh_al_saduq",
 "title": "Man La Yahduruhu al-Faqih — al-Saduq",
 "title_ar": "من لا يحضره الفقيه"
+},
+"fawaid-al-iraqiyyin": {
+"id": "fawaid_al_iraqiyyin_al_naqqash",
+"title": "Fawa'id al-'Iraqiyyin — al-Naqqash",
+"title_ar": "فوائد العراقيين للنقاش"
+},
+"fawaid-fakihi": {
+"id": "fawaid_abi_muhammad_al_fakihi",
+"title": "Fawa'id Abi Muhammad al-Fakihi",
+"title_ar": "فوائد أبي محمد الفاكهي"
+},
+"fawaid-harbi": {
+"id": "al_fawaid_al_muntaqat_an_al_shuyukh_al_awali_al_harbi",
+"title": "al-Fawa'id al-Muntaqat 'an al-Shuyukh al-'Awali — al-Harbi",
+"title_ar": "الفوائد المنتقاة عن الشيوخ العوالي للحربي"
+},
+"fawaid-ibn-akhi-mimi": {
+"id": "fawaid_ibn_akhi_mimi_al_daqqaq",
+"title": "Fawa'id Ibn Akhi Mimi al-Daqqaq",
+"title_ar": "فوائد ابن أخي ميمي الدقاق"
+},
+"fawaid-ibn-al-bakhtari-11": {
+"id": "fawaid_ibn_al_bakhtari_juz_11",
+"title": "Fawa'id Ibn al-Bakhtari (juz' 11)",
+"title_ar": "الجزء الحادي عشر من فوائد ابن البختري"
+},
+"fawaid-ibn-bishran": {
+"id": "fawaid_ibn_bishran_juz_1_2",
+"title": "Fawa'id Ibn Bishran (juz' 1-2)",
+"title_ar": "الجزء الأول والثاني من فوائد ابن بشران"
+},
+"fawaid-ibn-hayyan": {
+"id": "fawaid_ibn_hayyan_abu_al_shaykh",
+"title": "Fawa'id Ibn Hayyan — Abu al-Shaykh",
+"title_ar": "فوائد ابن حيان"
+},
+"fawaid-tammam": {
+"id": "fawaid_tammam_al_razi",
+"title": "Fawa'id Tammam al-Razi",
+"title_ar": "فوائد تمام الرازي"
+},
+"futuh-al-buldan": {
+"id": "futuh_al_buldan_al_baladhuri",
+"title": "Futuh al-Buldan — al-Baladhuri",
+"title_ar": "البلدان وفتوحها وأحكامها للبلاذري"
+},
+"gharaib-malik": {
+"id": "gharaib_malik_ibn_anas_ibn_al_muzaffar",
+"title": "Ghara'ib Malik ibn Anas — Ibn al-Muzaffar",
+"title_ar": "غرائب مالك بن أنس"
+},
+"gharib-al-hadith-abu-ubayd": {
+"id": "gharib_al_hadith_abu_ubayd_al_qasim_ibn_sallam",
+"title": "Gharib al-Hadith — Abu 'Ubayd al-Qasim ibn Sallam",
+"title_ar": "غريب الحديث للهروي"
+},
+"gharib-al-hadith-harbi": {
+"id": "gharib_al_hadith_ibrahim_al_harbi",
+"title": "Gharib al-Hadith — Ibrahim al-Harbi",
+"title_ar": "غريب الحديث للحربي"
+},
+"gharib-al-hadith-khattabi": {
+"id": "gharib_al_hadith_al_khattabi",
+"title": "Gharib al-Hadith — al-Khattabi",
+"title_ar": "غريب الحديث للخطابي"
+},
+"ghawamid-al-asma-al-mubhama": {
+"id": "ghawamid_al_asma_al_mubhama_ibn_bashkuwal",
+"title": "Ghawamid al-Asma' al-Mubhama — Ibn Bashkuwal",
+"title_ar": "غوامض الأسماء المبهمة لابن بشكوال"
 },
 "ghayba-numani": {
 "id": "kitab_al_ghayba_ibn_abi_zaynab_al_numani",
@@ -84,20 +1249,205 @@
 "title": "Kitab al-Ghayba — al-Tusi",
 "title_ar": "كتاب الغيبة (الطوسي)"
 },
+"ghaylaniyyat": {
+"id": "al_ghaylaniyyat_abu_bakr_al_shafii",
+"title": "al-Ghaylaniyyat — Abu Bakr al-Shafi'i",
+"title_ar": "الفوائد الشهير بالغيلانيات لأبي بكر الشافعي"
+},
+"hadith-abi-al-fadl-zuhri": {
+"id": "hadith_abi_al_fadl_al_zuhri",
+"title": "Hadith Abi al-Fadl al-Zuhri",
+"title_ar": "حديث أبي الفضل الزهري"
+},
+"hadith-hisham-ibn-ammar": {
+"id": "hadith_hisham_ibn_ammar",
+"title": "Hadith Hisham ibn 'Ammar",
+"title_ar": "حديث هشام بن عمار"
+},
+"hadith-ibn-al-bakhtari-4": {
+"id": "hadith_ibn_al_bakhtari_juz_4",
+"title": "Hadith Ibn al-Bakhtari (juz' 4)",
+"title_ar": "الجزء الرابع من حديث ابن البختري"
+},
+"hadith-ibn-main": {
+"id": "hadith_yahya_ibn_main_riwayat_al_marwazi",
+"title": "Hadith Yahya ibn Ma'in (riwayat al-Marwazi)",
+"title_ar": "حديث يحيى بن معين رواية أبي بكر المروزي"
+},
+"hadith-ismail-ibn-jafar": {
+"id": "hadith_ismail_ibn_jafar",
+"title": "Hadith Isma'il ibn Ja'far",
+"title_ar": "حديث إسماعيل بن جعفر"
+},
+"hajjat-al-wada-ibn-hazm": {
+"id": "hajjat_al_wada_ibn_hazm",
+"title": "Hajjat al-Wada' — Ibn Hazm",
+"title_ar": "حجة الوداع لابن حزم"
+},
+"hawatif-al-jinan": {
+"id": "hawatif_al_jinan_ibn_abi_al_dunya",
+"title": "Hawatif al-Jinan — Ibn Abi al-Dunya",
+"title_ar": "هواتف الجنان لابن أبي الدنيا"
+},
+"hilyat-al-awliya": {
+"id": "hilyat_al_awliya_abu_nuaym",
+"title": "Hilyat al-Awliya' — Abu Nu'aym",
+"title_ar": "حلية الأولياء لأبي نعيم"
+},
+"humaydi": {
+"id": "musnad_al_humaydi",
+"title": "Musnad al-Humaydi",
+"title_ar": "مسند الحميدي"
+},
+"husn-al-zann-bi-llah": {
+"id": "husn_al_zann_bi_llah_ibn_abi_al_dunya",
+"title": "Husn al-Zann bi-llah — Ibn Abi al-Dunya",
+"title_ar": "حسن الظن بالله لابن أبي الدنيا"
+},
+"ibn-al-jad": {
+"id": "musnad_ibn_al_jad",
+"title": "Musnad Ibn al-Ja'd",
+"title_ar": "مسند ابن الجعد"
+},
+"ibn-al-jarud": {
+"id": "al_muntaqa_ibn_al_jarud",
+"title": "al-Muntaqa — Ibn al-Jarud",
+"title_ar": "المنتقى من السنن المسندة"
+},
+"ibn-hibban": {
+"id": "sahih_ibn_hibban",
+"title": "Sahih Ibn Hibban",
+"title_ar": "صحيح ابن حبان"
+},
 "ibn-khuzayma": {
 "id": "sahih_ibn_khuzayma",
 "title": "Sahih Ibn Khuzayma",
 "title_ar": "صحيح ابن خزيمة"
+},
+"ibn-marduyah-tabarani": {
+"id": "juz_ibn_marduyah_min_hadith_al_tabarani",
+"title": "Juz' Ibn Marduyah min Hadith al-Tabarani",
+"title_ar": "جزء فيه ما انتقى ابن مردويه على أبي القاسم الطبراني لابن مردويه"
+},
+"ibn-rahawayh": {
+"id": "musnad_ishaq_ibn_rahawayh",
+"title": "Musnad Ishaq ibn Rahawayh",
+"title_ar": "مسند إسحاق بن راهويه"
 },
 "ibnmajah": {
 "id": "sunan_ibn_majah",
 "title": "Sunan Ibn Majah",
 "title_ar": "سنن ابن ماجه"
 },
+"ikhtilaf-al-hadith-shafii": {
+"id": "ikhtilaf_al_hadith_al_shafii",
+"title": "Ikhtilaf al-Hadith — al-Shafi'i",
+"title_ar": "اختلاف الحديث للشافعي"
+},
+"ilam-al-alim-ibn-al-jawzi": {
+"id": "ilam_al_alim_bad_rusukhih_bi_nasikh_al_hadith_wa_mansukhih_ibn_al_jawzi",
+"title": "I'lam al-'Alim ba'd Rusukhih bi-Nasikh al-Hadith wa-Mansukhih — Ibn al-Jawzi",
+"title_ar": "إعلام العالم بعد رسوخه بناسخ الحديث ومنسوخه"
+},
+"iqtida-al-ilm-al-amal": {
+"id": "iqtida_al_ilm_al_amal_al_khatib",
+"title": "Iqtida' al-'Ilm al-'Amal — al-Khatib",
+"title_ar": "اقتضاء العلم العمل للخطيب"
+},
+"islah-al-mal": {
+"id": "islah_al_mal_ibn_abi_al_dunya",
+"title": "Islah al-Mal — Ibn Abi al-Dunya",
+"title_ar": "إصلاح المال لابن أبي الدنيا"
+},
 "istibsar": {
 "id": "al_istibsar_al_shaykh_al_tusi",
 "title": "al-Istibsar — al-Tusi",
 "title_ar": "الاستبصار"
+},
+"istina-al-maruf": {
+"id": "istina_al_maruf_ibn_abi_al_dunya",
+"title": "Istina' al-Ma'ruf — Ibn Abi al-Dunya",
+"title_ar": "اصطناع المعروف"
+},
+"ithaf-khiyara": {
+"id": "ithaf_al_khiyara_al_mahara_al_busiri",
+"title": "Ithaf al-Khiyara al-Mahara — al-Busiri",
+"title_ar": "إتحاف الخيرة المهرة بزوائد المسانيد العشرة"
+},
+"itharat-al-fawaid": {
+"id": "itharat_al_fawaid_ibn_abd_al_barr",
+"title": "Itharat al-Fawa'id — Ibn 'Abd al-Barr",
+"title_ar": "إثارة الفوائد"
+},
+"ithbat-adhab-al-qabr": {
+"id": "ithbat_adhab_al_qabr_al_bayhaqi",
+"title": "Ithbat 'Adhab al-Qabr — al-Bayhaqi",
+"title_ar": "إثبات عذاب القبر وسؤال الملكين"
+},
+"itilal-al-qulub": {
+"id": "itilal_al_qulub_al_kharaiti",
+"title": "I'tilal al-Qulub — al-Khara'iti",
+"title_ar": "اعتلال القلوب للخرائطي"
+},
+"jami-bayan-al-ilm": {
+"id": "jami_bayan_al_ilm_wa_fadlih_ibn_abd_al_barr",
+"title": "Jami' Bayan al-'Ilm wa-Fadlih — Ibn 'Abd al-Barr",
+"title_ar": "جامع بيان العلم وفضله لابن عبد البر"
+},
+"jami-ibn-wahb": {
+"id": "al_jami_fi_al_hadith_ibn_wahb",
+"title": "al-Jami' fi al-Hadith — Ibn Wahb",
+"title_ar": "الجامع في الحديث لابن وهب"
+},
+"jami-mamar": {
+"id": "al_jami_mamar_ibn_rashid",
+"title": "al-Jami' — Ma'mar ibn Rashid",
+"title_ar": "الجامع لمعمر بن راشد"
+},
+"juz-abi-al-jahm": {
+"id": "juz_abi_al_jahm",
+"title": "Juz' Abi al-Jahm",
+"title_ar": "جزء أبي جهم البغدادي"
+},
+"juz-abi-al-tahir": {
+"id": "juz_abi_al_tahir_al_dhuhli",
+"title": "Juz' Abi al-Tahir al-Dhuhli",
+"title_ar": "جزء أبي الطاهر"
+},
+"juz-alf-dinar": {
+"id": "juz_al_alf_dinar_al_qatii",
+"title": "Juz' al-Alf Dinar — al-Qati'i",
+"title_ar": "جزء الألف دينار للقطيعي"
+},
+"juz-hanbal": {
+"id": "juz_hanbal_ibn_ishaq",
+"title": "Juz' Hanbal ibn Ishaq",
+"title_ar": "جزء حنبل بن إسحاق"
+},
+"juz-ibn-al-muqri": {
+"id": "juz_min_hadith_abi_bakr_ibn_al_muqri",
+"title": "Juz' min Hadith Abi Bakr ibn al-Muqri'",
+"title_ar": "جزء من حديث أبي بكر بن المقرئ"
+},
+"juz-ibn-ism": {
+"id": "juz_abi_al_abbas_ibn_ism",
+"title": "Juz' Abi al-'Abbas ibn 'Ism",
+"title_ar": "جزء أبي العباس بن عصم"
+},
+"juz-ibn-rashiq": {
+"id": "juz_al_hasan_ibn_rashiq",
+"title": "Juz' al-Hasan ibn Rashiq",
+"title_ar": "جزء الحسن بن رشيق"
+},
+"juz-luwayn": {
+"id": "juz_luwayn_al_missisi",
+"title": "Juz' Luwayn al-Missisi",
+"title_ar": "جزء من حديث لوين المصيصي"
+},
+"juz-sadan": {
+"id": "juz_sadan_ibn_nasr",
+"title": "Juz' Sa'dan ibn Nasr",
+"title_ar": "جزء أبي عثمان سعدان بن نصر بن منصور المخرمي"
 },
 "kafi": {
 "id": "al_kafi_al_kulayni",
@@ -109,10 +1459,25 @@
 "title": "Kamil al-Ziyarat — Ibn Qulawayh",
 "title_ar": "كامل الزيارات"
 },
+"karamat-al-awliya-lalakai": {
+"id": "karamat_awliya_allah_al_lalakai",
+"title": "Karamat Awliya' Allah — al-Lalaka'i",
+"title_ar": "كرامات أولياء الله عز وجل للالكائي"
+},
+"kashf-al-astar": {
+"id": "kashf_al_astar_an_zawaid_al_bazzar_al_haythami",
+"title": "Kashf al-Astar 'an Zawa'id al-Bazzar — al-Haythami",
+"title_ar": "كشف الأستار"
+},
 "kashshi": {
 "id": "akhbar_al_rijal_al_kashshi",
 "title": "Ikhtiyar Ma'rifat al-Rijal (its reports) — al-Kashshi",
 "title_ar": "اختيار معرفة الرجال (أخباره)"
+},
+"khalq-afal-al-ibad": {
+"id": "khalq_afal_al_ibad_al_bukhari",
+"title": "Khalq Af'al al-'Ibad — al-Bukhari",
+"title_ar": "خلق أفعال العباد للبخاري"
 },
 "khisal": {
 "id": "al_khisal_al_shaykh_al_saduq",
@@ -124,20 +1489,220 @@
 "title": "Ma'ani al-Akhbar — al-Saduq",
 "title_ar": "معاني الأخبار"
 },
+"maani-al-quran-farra": {
+"id": "maani_al_quran_al_farra",
+"title": "Ma'ani al-Qur'an — al-Farra'",
+"title_ar": "معاني القرآن للفراء"
+},
+"mafarid-abu-yala": {
+"id": "al_mafarid_an_rasul_allah_abu_yala",
+"title": "al-Mafarid 'an Rasul Allah — Abu Ya'la",
+"title_ar": "المفاريد عن رسول الله صلى الله عليه وسلم لأبي يعلى الموصلي"
+},
+"makarim-al-akhlaq-ibn-abi-al-dunya": {
+"id": "makarim_al_akhlaq_ibn_abi_al_dunya",
+"title": "Makarim al-Akhlaq — Ibn Abi al-Dunya",
+"title_ar": "مكارم الأخلاق لابن أبي الدنيا"
+},
+"makarim-al-akhlaq-kharaiti": {
+"id": "makarim_al_akhlaq_al_kharaiti",
+"title": "Makarim al-Akhlaq — al-Khara'iti",
+"title_ar": "مكارم الأخلاق للخرائطي"
+},
+"makarim-al-akhlaq-tabarani": {
+"id": "makarim_al_akhlaq_al_tabarani",
+"title": "Makarim al-Akhlaq — al-Tabarani",
+"title_ar": "مكارم الأخلاق للطبراني"
+},
 "malik": {
 "id": "muwatta_malik_ibn_anas",
 "title": "Muwatta Malik",
 "title_ar": "موطأ مالك"
+},
+"manaqib-abi-hanifa-dhahabi": {
+"id": "manaqib_al_imam_abi_hanifa_wa_sahibayh_al_dhahabi",
+"title": "Manaqib al-Imam Abi Hanifa wa-Sahibayh — al-Dhahabi",
+"title_ar": "مناقب الإمام أبي حنيفة وصاحبيه"
+},
+"maqsad-ali": {
+"id": "al_maqsad_al_ali_fi_zawaid_abi_yala_al_haythami",
+"title": "al-Maqsad al-'Ali fi Zawa'id Abi Ya'la — al-Haythami",
+"title_ar": "المقصد العلي في زوائد أبي يعلى الموصلي جزء"
+},
+"marasil-abu-dawud": {
+"id": "al_marasil_abu_dawud",
+"title": "al-Marasil — Abu Dawud",
+"title_ar": "المراسيل مع الأسانيد لأبي داود"
+},
+"marasil-ibn-abi-hatim": {
+"id": "al_marasil_ibn_abi_hatim",
+"title": "al-Marasil — Ibn Abi Hatim",
+"title_ar": "المراسيل لابن أبي حاتم"
+},
+"marifat-al-sahaba-abu-nuaym": {
+"id": "marifat_al_sahaba_abu_nuaym",
+"title": "Ma'rifat al-Sahaba — Abu Nu'aym",
+"title_ar": "معرفة الصحابة لأبي نعيم"
+},
+"marifat-al-sahaba-ibn-manda": {
+"id": "marifat_al_sahaba_ibn_manda",
+"title": "Ma'rifat al-Sahaba — Ibn Manda",
+"title_ar": "معرفة الصحابة"
+},
+"marifat-ulum-al-hadith": {
+"id": "marifat_ulum_al_hadith_al_hakim",
+"title": "Ma'rifat 'Ulum al-Hadith — al-Hakim",
+"title_ar": "معرفة علوم الحديث للحاكم"
+},
+"masail-ahmad-abu-dawud": {
+"id": "masail_ahmad_related_by_abu_dawud",
+"title": "Masa'il Ahmad, related by Abu Dawud",
+"title_ar": "مسائل أحمد لأبي داود السجستاني"
+},
+"masawi-al-akhlaq": {
+"id": "masawi_al_akhlaq_al_kharaiti",
+"title": "Masawi' al-Akhlaq — al-Khara'iti",
+"title_ar": "مساوئ الأخلاق للخرائطي"
+},
+"mashyakha-ibn-al-bukhari": {
+"id": "mashyakhat_ibn_al_bukhari",
+"title": "Mashyakhat Ibn al-Bukhari",
+"title_ar": "مشيخة ابن البخاري"
+},
+"mashyakha-ibn-jamaa": {
+"id": "mashyakhat_ibn_jamaa",
+"title": "Mashyakhat Ibn Jama'a",
+"title_ar": "مشيخة ابن جماعة"
+},
+"mashyakha-ibn-tahman": {
+"id": "mashyakhat_ibn_tahman",
+"title": "Mashyakhat Ibn Tahman",
+"title_ar": "مشيخة ابن طهمان"
+},
+"mashyakha-razi": {
+"id": "mashyakhat_muhammad_al_razi_ibn_al_hattab_al_silafi",
+"title": "Mashyakhat Muhammad al-Razi Ibn al-Hattab — al-Silafi",
+"title_ar": "مشيخة محمد الرازي ابن الحطاب"
+},
+"mashyakha-shuhda": {
+"id": "al_umda_min_al_fawaid_mashyakhat_shuhda",
+"title": "al-'Umda min al-Fawa'id (Mashyakhat Shuhda)",
+"title_ar": "العمدة من الفوائد والآثار الصحاح في مشيخة شهدة"
+},
+"matalib-aliya": {
+"id": "al_matalib_al_aliya_ibn_hajar",
+"title": "al-Matalib al-'Aliya — Ibn Hajar",
+"title_ar": "المطالب العالية بزوائد المسانيد الثمانية لابن حجر"
+},
+"mihrawaniyyat": {
+"id": "al_mihrawaniyyat",
+"title": "al-Mihrawaniyyat",
+"title_ar": "المهروانيات والفوائد المنتخبة الصحاح والغرائب ليوسف بن محمد"
 },
 "mishkat": {
 "id": "mishkat_al_masabih_al_khatib_al_tabrizi",
 "title": "Mishkat al-Masabih",
 "title_ar": "مشكاة المصابيح"
 },
+"mudarat-al-nas": {
+"id": "mudarat_al_nas_ibn_abi_al_dunya",
+"title": "Mudarat al-Nas — Ibn Abi al-Dunya",
+"title_ar": "مداراة الناس لابن أبي الدنيا"
+},
+"mudih-awham-al-jam": {
+"id": "mudih_awham_al_jam_wa_l_tafriq_al_khatib",
+"title": "Mudih Awham al-Jam' wa-l-Tafriq — al-Khatib",
+"title_ar": "موضح أوهام الجمع والتفريق للخطيب"
+},
+"muhasabat-al-nafs": {
+"id": "muhasabat_al_nafs_ibn_abi_al_dunya",
+"title": "Muhasabat al-Nafs — Ibn Abi al-Dunya",
+"title_ar": "محاسبة النفس لابن أبي الدنيا"
+},
+"mujabu-al-dawa": {
+"id": "mujabu_al_dawa_ibn_abi_al_dunya",
+"title": "Mujabu al-Da'wa — Ibn Abi al-Dunya",
+"title_ar": "مجابو الدعوة لابن أبي الدنيا"
+},
+"mujam-abu-yala": {
+"id": "mujam_abi_yala",
+"title": "Mu'jam Abi Ya'la",
+"title_ar": "معجم أبي يعلى الموصلي"
+},
+"mujam-al-safar": {
+"id": "mujam_al_safar_al_silafi",
+"title": "Mu'jam al-Safar — al-Silafi",
+"title_ar": "معجم السفر للسلفي"
+},
+"mujam-dhahabi": {
+"id": "mujam_al_shuyukh_al_kabir_al_dhahabi",
+"title": "Mu'jam al-Shuyukh al-Kabir — al-Dhahabi",
+"title_ar": "معجم الشيوخ الكبير للذهبي"
+},
+"mujam-ibn-al-arabi": {
+"id": "mujam_ibn_al_arabi",
+"title": "Mu'jam Ibn al-A'rabi",
+"title_ar": "معجم ابن الأعرابي"
+},
+"mujam-ibn-al-muqri": {
+"id": "mujam_ibn_al_muqri",
+"title": "Mu'jam Ibn al-Muqri'",
+"title_ar": "معجم ابن المقرئ"
+},
+"mujam-ibn-al-samani": {
+"id": "al_muntakhab_min_mujam_shuyukh_ibn_al_samani",
+"title": "al-Muntakhab min Mu'jam Shuyukh Ibn al-Sam'ani",
+"title_ar": "المنتخب من معجم شيوخ ابن السمعاني"
+},
+"mujam-ibn-jumay": {
+"id": "mujam_al_shuyukh_ibn_jumay_al_saydawi",
+"title": "Mu'jam al-Shuyukh — Ibn Jumay' al-Saydawi",
+"title_ar": "معجم الشيوخ لابن جميع الصيداوي"
+},
+"mujam-ibn-qani": {
+"id": "mujam_al_sahaba_ibn_qani",
+"title": "Mu'jam al-Sahaba — Ibn Qani'",
+"title_ar": "معجم الصحابة لابن قانع"
+},
+"mujam-ismaili": {
+"id": "mujam_asami_shuyukh_abi_bakr_al_ismaili",
+"title": "Mu'jam Asami Shuyukh Abi Bakr al-Isma'ili",
+"title_ar": "معجم أسامي شيوخ أبي بكر الإسماعيلي"
+},
+"mujam-mukhtass": {
+"id": "al_mujam_al_mukhtass_bi_l_muhaddithin_al_dhahabi",
+"title": "al-Mu'jam al-Mukhtass bi-l-Muhaddithin — al-Dhahabi",
+"title_ar": "المعجم المختص بالمحدثين الذهبي"
+},
 "mujam-mutabara": {
 "id": "mujam_al_ahadith_al_mutabara_asif_al_muhsini",
 "title": "Mu'jam al-Ahadith al-Mu'tabara — al-Muhsini",
 "title_ar": "معجم الأحاديث المعتبرة"
+},
+"mujam-sadafi": {
+"id": "mujam_ashab_al_qadi_abi_ali_al_sadafi_ibn_al_abbar",
+"title": "Mu'jam Ashab al-Qadi Abi 'Ali al-Sadafi — Ibn al-Abbar",
+"title_ar": "معجم أصحاب القاضي أبي علي الصدفي"
+},
+"mujam-subki": {
+"id": "mujam_al_shuyukh_taj_al_din_al_subki",
+"title": "Mu'jam al-Shuyukh — Taj al-Din al-Subki",
+"title_ar": "معجم الشيوخ لتاج الدين السبكي"
+},
+"mukhtara": {
+"id": "al_ahadith_al_mukhtara_al_diya_al_maqdisi",
+"title": "al-Ahadith al-Mukhtara — al-Diya' al-Maqdisi",
+"title_ar": "الأحاديث المختارة"
+},
+"mukhtasar-ahkam": {
+"id": "mukhtasar_al_ahkam_mustakhraj_ala_jami_al_tirmidhi_al_tusi",
+"title": "Mukhtasar al-Ahkam (Mustakhraj 'ala Jami' al-Tirmidhi) — al-Tusi",
+"title_ar": "مختصر الأحكام المستخرج على جامع الترمذي"
+},
+"mukhtasar-qiyam-al-layl": {
+"id": "mukhtasar_qiyam_al_layl_muhammad_ibn_nasr_al_marwazi",
+"title": "Mukhtasar Qiyam al-Layl — Muhammad ibn Nasr al-Marwazi",
+"title_ar": "مختصر قيام الليل للمروزي"
 },
 "mumin": {
 "id": "kitab_al_mumin_al_husayn_ibn_said_al_ahwazi",
@@ -159,60 +1724,505 @@
 "title": "Sahih Muslim",
 "title_ar": "صحيح مسلم"
 },
+"musnad-abu-bakr": {
+"id": "musnad_abi_bakr_al_siddiq_al_marwazi",
+"title": "Musnad Abi Bakr al-Siddiq — al-Marwazi",
+"title_ar": "مسند أبي بكر الصديق للمروزي"
+},
+"musnad-abu-hurayra-2": {
+"id": "musnad_abi_hurayra_juz_2_ibrahim_ibn_harb",
+"title": "Musnad Abi Hurayra (juz' 2) — Ibrahim ibn Harb",
+"title_ar": "الجزء الثاني من مسند أبي هريرة"
+},
+"musnad-aisha": {
+"id": "musnad_aisha_ibn_abi_dawud",
+"title": "Musnad 'A'isha — Ibn Abi Dawud",
+"title_ar": "مسند عائشة لابن أبي داود"
+},
+"musnad-al-rabi": {
+"id": "musnad_al_rabi_ibn_habib",
+"title": "Musnad al-Rabi' ibn Habib",
+"title_ar": "مسند الربيع بن حبيب"
+},
+"musnad-ibn-abi-shayba": {
+"id": "musnad_ibn_abi_shayba",
+"title": "Musnad Ibn Abi Shayba",
+"title_ar": "مسند ابن أبي شيبة"
+},
+"musnad-ibn-mubarak": {
+"id": "musnad_abd_allah_ibn_al_mubarak",
+"title": "Musnad 'Abd Allah ibn al-Mubarak",
+"title_ar": "مسند عبد الله بن المبارك"
+},
+"musnad-ibn-umar": {
+"id": "musnad_abd_allah_ibn_umar_abu_umayya_al_tarsusi",
+"title": "Musnad 'Abd Allah ibn 'Umar — Abu Umayya al-Tarsusi",
+"title_ar": "مسند عبد الله بن عمر للطرسوسي"
+},
+"musnad-muwatta-jawhari": {
+"id": "musnad_al_muwatta_al_jawhari",
+"title": "Musnad al-Muwatta' — al-Jawhari",
+"title_ar": "مسند الموطأ للجوهري"
+},
+"musnad-saad": {
+"id": "musnad_sad_ibn_abi_waqqas_al_dawraqi",
+"title": "Musnad Sa'd ibn Abi Waqqas — al-Dawraqi",
+"title_ar": "مسند سعد بن أبي وقاص للدورقي"
+},
+"musnad-sarraj": {
+"id": "musnad_al_sarraj",
+"title": "Musnad al-Sarraj",
+"title_ar": "مسند السراج"
+},
+"musnad-shafii": {
+"id": "musnad_al_shafii",
+"title": "Musnad al-Shafi'i",
+"title_ar": "مسند الشافعي"
+},
+"musnad-shafii-sanjar": {
+"id": "musnad_al_shafii_tartib_sanjar",
+"title": "Musnad al-Shafi'i (tartib Sanjar)",
+"title_ar": "مسند الإمام الشافعي ( ترتيب سنجر)"
+},
+"musnad-shamiyyin": {
+"id": "musnad_al_shamiyyin_al_tabarani",
+"title": "Musnad al-Shamiyyin — al-Tabarani",
+"title_ar": "مسند الشاميين للطبراني"
+},
+"musnad-shihab": {
+"id": "musnad_al_shihab_al_qudai",
+"title": "Musnad al-Shihab — al-Quda'i",
+"title_ar": "مسند الشهاب"
+},
+"musnad-uqba": {
+"id": "musnad_uqba_ibn_amir_ibn_qutlubugha",
+"title": "Musnad 'Uqba ibn 'Amir — Ibn Qutlubugha",
+"title_ar": "مسند عقبة بن عامر"
+},
+"musnad-zayd": {
+"id": "musnad_zayd_ibn_ali",
+"title": "Musnad Zayd ibn 'Ali",
+"title_ar": "مسند زيد"
+},
 "mustadrak": {
 "id": "al_mustadrak_ala_al_sahihayn_al_hakim",
 "title": "al-Mustadrak 'ala al-Sahihayn",
 "title_ar": "المستدرك على الصحيحين"
+},
+"mustakhraj-abu-nuaym": {
+"id": "al_musnad_al_mustakhraj_ala_sahih_muslim_abu_nuaym",
+"title": "al-Musnad al-Mustakhraj 'ala Sahih Muslim — Abu Nu'aym",
+"title_ar": "المسند المستخرج على صحيح مسلم لأبي نعيم"
+},
+"muthir-al-gharam": {
+"id": "muthir_al_gharam_al_sakin_ibn_al_jawzi",
+"title": "Muthir al-Gharam al-Sakin — Ibn al-Jawzi",
+"title_ar": "مثير الغرام الساكن إلى أشرف الأماكن لابن الجوزي"
+},
+"muwatta-abu-musab": {
+"id": "al_muwatta_riwayat_abi_musab_al_zuhri",
+"title": "al-Muwatta' — riwayat Abi Mus'ab al-Zuhri",
+"title_ar": "موطأ مالك برواية أبي مصعب الزهري"
+},
+"muwatta-ibn-wahb": {
+"id": "al_muwatta_abd_allah_ibn_wahb",
+"title": "al-Muwatta' — 'Abd Allah ibn Wahb",
+"title_ar": "موطأ عبد الله بن وهب"
+},
+"muwatta-shaybani": {
+"id": "al_muwatta_riwayat_muhammad_ibn_al_hasan_al_shaybani",
+"title": "al-Muwatta' — riwayat Muhammad ibn al-Hasan al-Shaybani",
+"title_ar": "موطأ مالك برواية محمد بن الحسن الشيباني"
+},
+"naqd-ala-al-marisi": {
+"id": "naqd_al_imam_abi_said_ala_al_marisi_uthman_al_darimi",
+"title": "Naqd al-Imam Abi Sa'id 'ala al-Marisi — 'Uthman al-Darimi",
+"title_ar": "نقض الإمام أبي سعيد على المريسي العنيد"
 },
 "nasai": {
 "id": "sunan_al_nasai",
 "title": "Sunan al-Nasa'i",
 "title_ar": "سنن النسائي"
 },
+"nasai-kubra": {
+"id": "al_sunan_al_kubra_al_nasai",
+"title": "al-Sunan al-Kubra — al-Nasa'i",
+"title_ar": "السنن الكبرى للنسائي"
+},
+"nasikh-al-hadith-ibn-shahin": {
+"id": "nasikh_al_hadith_wa_mansukhuh_ibn_shahin",
+"title": "Nasikh al-Hadith wa-Mansukhuh — Ibn Shahin",
+"title_ar": "ناسخ الحديث ومنسوخه لابن شاهين"
+},
+"nawasikh-al-quran": {
+"id": "nawasikh_al_quran_ibn_al_jawzi",
+"title": "Nawasikh al-Qur'an — Ibn al-Jawzi",
+"title_ar": "نواسخ القرآن لابن الجوزي"
+},
 "nawawi": {
 "id": "al_arbain_al_nawawiyya",
 "title": "Forty Hadith of al-Nawawi",
 "title_ar": "الأربعون النووية"
+},
+"nazm-al-laali": {
+"id": "nazm_al_laali_bi_l_mia_al_awali_ibn_hajar",
+"title": "Nazm al-La'ali bi-l-Mi'a al-'Awali — Ibn Hajar",
+"title_ar": "نظم الآلي بالمائة العوالي"
+},
+"nuskhat-ibrahim-ibn-sad": {
+"id": "juz_min_nuskhat_ibrahim_ibn_sad",
+"title": "Juz' min Nuskhat Ibrahim ibn Sa'd",
+"title_ar": "جزء من نسخة إبراهيم بن سعد"
+},
+"qada-al-hawaij": {
+"id": "qada_al_hawaij_ibn_abi_al_dunya",
+"title": "Qada' al-Hawa'ij — Ibn Abi al-Dunya",
+"title_ar": "قضاء الحوائج لابن أبي الدنيا"
+},
+"qasr-al-amal": {
+"id": "qasr_al_amal_ibn_abi_al_dunya",
+"title": "Qasr al-Amal — Ibn Abi al-Dunya",
+"title_ar": "قصر الأمل لابن أبي الدنيا"
+},
+"qiraat-al-nabi-duri": {
+"id": "qiraat_al_nabi_al_duri",
+"title": "Qira'at al-Nabi — al-Duri",
+"title_ar": "قراءة النبي للدوري"
 },
 "qudsi": {
 "id": "al_arbain_al_qudsiyya",
 "title": "Forty Hadith Qudsi",
 "title_ar": "الأربعون القدسية"
 },
+"rawdat-al-uqala": {
+"id": "rawdat_al_uqala_ibn_hibban",
+"title": "Rawdat al-'Uqala' — Ibn Hibban",
+"title_ar": "روضة العقلاء لابن حبان"
+},
 "riyad": {
 "id": "riyad_al_salihin_al_nawawi",
 "title": "Riyad al-Salihin",
 "title_ar": "رياض الصالحين"
+},
+"ruyani": {
+"id": "musnad_al_ruyani",
+"title": "Musnad al-Ruyani",
+"title_ar": "مسند الروياني"
+},
+"said-ibn-mansur": {
+"id": "sunan_said_ibn_mansur",
+"title": "Sunan Sa'id ibn Mansur",
+"title_ar": "سنن سعيد بن منصور"
 },
 "shamail": {
 "id": "al_shamail_al_muhammadiyya_al_tirmidhi",
 "title": "al-Shama'il al-Muhammadiyya",
 "title_ar": "الشمائل المحمدية"
 },
+"sharaf-ashab-al-hadith": {
+"id": "sharaf_ashab_al_hadith_al_khatib",
+"title": "Sharaf Ashab al-Hadith — al-Khatib",
+"title_ar": "شرف أصحاب الحديث للخطيب"
+},
+"sharh-al-sunna-baghawi": {
+"id": "sharh_al_sunna_al_baghawi",
+"title": "Sharh al-Sunna — al-Baghawi",
+"title_ar": "شرح السنة"
+},
+"sharh-maani-al-athar": {
+"id": "sharh_maani_al_athar_al_tahawi",
+"title": "Sharh Ma'ani al-Athar — al-Tahawi",
+"title_ar": "شرح معاني الآثار للطحاوي"
+},
+"sharh-madhahib-ahl-al-sunna": {
+"id": "sharh_madhahib_ahl_al_sunna_ibn_shahin",
+"title": "Sharh Madhahib Ahl al-Sunna — Ibn Shahin",
+"title_ar": "شرح مذاهب أهل السنة لابن شاهين"
+},
+"sharh-mushkil-al-athar": {
+"id": "sharh_mushkil_al_athar_al_tahawi",
+"title": "Sharh Mushkil al-Athar — al-Tahawi",
+"title_ar": "مشكل الآثار للطحاوي"
+},
+"sharh-usul-itiqad-lalakai": {
+"id": "sharh_usul_itiqad_ahl_al_sunna_wa_l_jamaa_al_lalakai",
+"title": "Sharh Usul I'tiqad Ahl al-Sunna wa-l-Jama'a — al-Lalaka'i",
+"title_ar": "شرح أصول اعتقاد أهل السنة والجماعة للالكائي"
+},
+"shashi": {
+"id": "al_musnad_al_haytham_ibn_kulayb_al_shashi",
+"title": "al-Musnad — al-Haytham ibn Kulayb al-Shashi",
+"title_ar": "المسند للشاشي"
+},
+"shuab-al-iman": {
+"id": "shuab_al_iman_al_bayhaqi",
+"title": "Shu'ab al-Iman — al-Bayhaqi",
+"title_ar": "شعب الإيمان للبيهقي"
+},
+"shukr-allah-kharaiti": {
+"id": "shukr_allah_ala_niamih_al_kharaiti",
+"title": "Shukr Allah 'ala Ni'amih — al-Khara'iti",
+"title_ar": "شكر الله على نعمه للخرائطي"
+},
+"sifat-al-janna-abu-nuaym": {
+"id": "sifat_al_janna_abu_nuaym",
+"title": "Sifat al-Janna — Abu Nu'aym",
+"title_ar": "صفة الجنة لأبي نعيم"
+},
+"sifat-al-janna-ibn-abi-al-dunya": {
+"id": "sifat_al_janna_ibn_abi_al_dunya",
+"title": "Sifat al-Janna — Ibn Abi al-Dunya",
+"title_ar": "صفة الجنة لابن أبي الدنيا"
+},
+"sifat-al-nar": {
+"id": "sifat_al_nar_ibn_abi_al_dunya",
+"title": "Sifat al-Nar — Ibn Abi al-Dunya",
+"title_ar": "صفة النار لابن أبي الدنيا"
+},
+"sifat-al-nifaq-abu-nuaym": {
+"id": "sifat_al_nifaq_wa_nat_al_munafiqin_abu_nuaym",
+"title": "Sifat al-Nifaq wa-Na't al-Munafiqin — Abu Nu'aym",
+"title_ar": "صفة النفاق ونعت المنافقين لأبي نعيم"
+},
+"sifat-al-nifaq-firyabi": {
+"id": "sifat_al_nifaq_wa_dhamm_al_munafiqin_al_firyabi",
+"title": "Sifat al-Nifaq wa-Dhamm al-Munafiqin — al-Firyabi",
+"title_ar": "صفة النفاق وذم المنافقين للفريابي"
+},
 "sifat-shia": {
 "id": "sifat_al_shia_al_shaykh_al_saduq",
 "title": "Sifat al-Shi'a — al-Saduq",
 "title_ar": "صفات الشيعة"
+},
+"siyar-al-salaf": {
+"id": "siyar_al_salaf_al_salihin_qiwam_al_sunna",
+"title": "Siyar al-Salaf al-Salihin — Qiwam al-Sunna",
+"title_ar": "سير السلف الصالحين لإسماعيل بن محمد الأصبهاني"
 },
 "sunan-kubra": {
 "id": "al_sunan_al_kubra_al_bayhaqi",
 "title": "al-Sunan al-Kubra — al-Bayhaqi",
 "title_ar": "السنن الكبرى"
 },
+"sunan-mathura": {
+"id": "al_sunan_al_mathura_al_shafii_riwayat_al_muzani",
+"title": "al-Sunan al-Ma'thura — al-Shafi'i (riwayat al-Muzani)",
+"title_ar": "السنن المأثورة رواية المزني"
+},
+"tabaqat-al-hanabila": {
+"id": "tabaqat_al_hanabila_ibn_abi_yala",
+"title": "Tabaqat al-Hanabila — Ibn Abi Ya'la",
+"title_ar": "طبقات الحنابلة"
+},
+"tabaqat-al-muhaddithin-bi-isbahan": {
+"id": "tabaqat_al_muhaddithin_bi_isbahan_abu_al_shaykh",
+"title": "Tabaqat al-Muhaddithin bi-Isbahan — Abu al-Shaykh",
+"title_ar": "طبقات المحدثين بأصبهان والواردين عليها"
+},
+"tabaqat-al-shafiiyya-al-kubra": {
+"id": "tabaqat_al_shafiiyya_al_kubra_al_subki",
+"title": "Tabaqat al-Shafi'iyya al-Kubra — al-Subki",
+"title_ar": "طبقات الشافعية الكبرى"
+},
+"tabaqat-ibn-sad": {
+"id": "al_tabaqat_al_kubra_ibn_sad",
+"title": "al-Tabaqat al-Kubra — Ibn Sa'd",
+"title_ar": "الطبقات الكبرى لابن سعد"
+},
+"tabarani-awsat": {
+"id": "al_mujam_al_awsat_al_tabarani",
+"title": "al-Mu'jam al-Awsat — al-Tabarani",
+"title_ar": "المعجم الأوسط للطبراني"
+},
 "tabarani-kabir": {
 "id": "al_mujam_al_kabir_al_tabarani",
 "title": "al-Mu'jam al-Kabir — al-Tabarani",
 "title_ar": "المعجم الكبير"
+},
+"tabarani-saghir": {
+"id": "al_mujam_al_saghir_al_tabarani",
+"title": "al-Mu'jam al-Saghir — al-Tabarani",
+"title_ar": "المعجم الصغير للطبراني"
+},
+"tabyin-kadhib-al-muftari": {
+"id": "tabyin_kadhib_al_muftari_ibn_asakir",
+"title": "Tabyin Kadhib al-Muftari — Ibn 'Asakir",
+"title_ar": "تبيين كذب المفتري فيما نسب إلى الأشعري"
+},
+"tafsir-abd-al-razzaq": {
+"id": "tafsir_abd_al_razzaq",
+"title": "Tafsir 'Abd al-Razzaq",
+"title_ar": "تفسير القرآن لعبد الرزاق الصنعاني"
+},
+"tafsir-al-baghawi": {
+"id": "maalim_al_tanzil_al_baghawi",
+"title": "Ma'alim al-Tanzil — al-Baghawi",
+"title_ar": "معالم التنزيل تفسير البغوي"
+},
+"tafsir-al-tabari": {
+"id": "jami_al_bayan_an_tawil_ay_al_quran_al_tabari",
+"title": "Jami' al-Bayan 'an Ta'wil Ay al-Qur'an — al-Tabari",
+"title_ar": "جامع البيان عن تأويل آي القرآن"
+},
+"tafsir-al-thawri": {
+"id": "tafsir_sufyan_al_thawri",
+"title": "Tafsir Sufyan al-Thawri",
+"title_ar": "تفسير سفيان الثوري"
+},
+"tafsir-ibn-abi-hatim": {
+"id": "tafsir_ibn_abi_hatim",
+"title": "Tafsir Ibn Abi Hatim",
+"title_ar": "تفسير ابن أبي حاتم"
+},
+"tafsir-ibn-abi-zamanin": {
+"id": "tafsir_al_quran_al_aziz_ibn_abi_zamanin",
+"title": "Tafsir al-Qur'an al-'Aziz — Ibn Abi Zamanin",
+"title_ar": "تفسير القرآن العزيز"
+},
+"tafsir-ibn-al-mundhir": {
+"id": "tafsir_ibn_al_mundhir",
+"title": "Tafsir Ibn al-Mundhir",
+"title_ar": "تفسير القرآن لابن المنذر"
+},
+"tafsir-mujahid": {
+"id": "tafsir_mujahid",
+"title": "Tafsir Mujahid",
+"title_ar": "تفسير مجاهد"
+},
+"tafsir-said-ibn-mansur": {
+"id": "al_tafsir_from_the_sunan_of_said_ibn_mansur",
+"title": "al-Tafsir from the Sunan of Sa'id ibn Mansur",
+"title_ar": "التفسير من سنن سعيد بن منصور"
+},
+"tafsir-yahya-ibn-sallam": {
+"id": "tafsir_yahya_ibn_sallam",
+"title": "Tafsir Yahya ibn Sallam",
+"title_ar": "تفسير يحيى بن سلام"
+},
+"taghliq-al-taliq": {
+"id": "taghliq_al_taliq_ibn_hajar",
+"title": "Taghliq al-Ta'liq — Ibn Hajar",
+"title_ar": "تغليق التعليق لابن حجر"
 },
 "tahdhib": {
 "id": "tahdhib_al_ahkam_al_shaykh_al_tusi",
 "title": "Tahdhib al-Ahkam — al-Tusi",
 "title_ar": "تهذيب الأحكام"
 },
+"tahdhib-al-athar": {
+"id": "tahdhib_al_athar_al_tabari",
+"title": "Tahdhib al-Athar — al-Tabari",
+"title_ar": "تهذيب الآثار للطبري"
+},
+"tahdhib-al-kamal": {
+"id": "tahdhib_al_kamal_al_mizzi",
+"title": "Tahdhib al-Kamal — al-Mizzi",
+"title_ar": "تهذيب الكمال للمزي"
+},
+"talbis-iblis": {
+"id": "talbis_iblis_ibn_al_jawzi",
+"title": "Talbis Iblis — Ibn al-Jawzi",
+"title_ar": "تلبيس إبليس لابن الجوزي"
+},
+"talkhis-al-mutashabih": {
+"id": "talkhis_al_mutashabih_fi_al_rasm_al_khatib",
+"title": "Talkhis al-Mutashabih fi al-Rasm — al-Khatib",
+"title_ar": "تلخيص المتشابه في الرسم"
+},
+"tanbih-al-ghafilin": {
+"id": "tanbih_al_ghafilin_abu_al_layth_al_samarqandi",
+"title": "Tanbih al-Ghafilin — Abu al-Layth al-Samarqandi",
+"title_ar": "تنبيه الغافلين بأحاديث سيد الأنبياء والمرسلين لسمرقندي"
+},
+"taqyid-al-ilm": {
+"id": "taqyid_al_ilm_al_khatib",
+"title": "Taqyid al-'Ilm — al-Khatib",
+"title_ar": "تقييد العلم للخطيب"
+},
+"tarikh-abu-zura": {
+"id": "tarikh_abi_zura_al_dimashqi",
+"title": "Tarikh Abi Zur'a al-Dimashqi",
+"title_ar": "تاريخ أبي زرعة الدمشقي"
+},
+"tarikh-al-islam": {
+"id": "tarikh_al_islam_al_dhahabi",
+"title": "Tarikh al-Islam — al-Dhahabi",
+"title_ar": "تاريخ الإسلام الذهبي"
+},
+"tarikh-al-madina-ibn-shabba": {
+"id": "tarikh_al_madina_ibn_shabba",
+"title": "Tarikh al-Madina — Ibn Shabba",
+"title_ar": "تاريخ المدينة لابن شبة"
+},
+"tarikh-al-tabari": {
+"id": "tarikh_al_tabari",
+"title": "Tarikh al-Tabari",
+"title_ar": "تاريخ الطبري"
+},
+"tarikh-baghdad": {
+"id": "tarikh_baghdad_al_khatib",
+"title": "Tarikh Baghdad — al-Khatib",
+"title_ar": "تاريخ بغداد للخطيب البغدادي"
+},
+"tarikh-darayya": {
+"id": "tarikh_darayya_al_khawlani",
+"title": "Tarikh Darayya — al-Khawlani",
+"title_ar": "تاريخ داريا ومن نزل بها من الصحابة والتابعين للخولاني"
+},
+"tarikh-dimashq": {
+"id": "tarikh_dimashq_ibn_asakir",
+"title": "Tarikh Dimashq — Ibn 'Asakir",
+"title_ar": "تاريخ دمشق لابن عساكر"
+},
+"tarikh-ibn-abi-khaythama": {
+"id": "tarikh_ibn_abi_khaythama",
+"title": "Tarikh Ibn Abi Khaythama",
+"title_ar": "تاريخ ابن أبي خيثمة"
+},
+"tarikh-jurjan": {
+"id": "tarikh_jurjan_al_sahmi",
+"title": "Tarikh Jurjan — al-Sahmi",
+"title_ar": "تاريخ جرجان للسهمي"
+},
+"tarikh-khalifa": {
+"id": "tarikh_khalifa_ibn_khayyat",
+"title": "Tarikh Khalifa ibn Khayyat",
+"title_ar": "تاريخ خليفة بن خياط"
+},
+"tarikh-wasit": {
+"id": "tarikh_wasit_aslam_ibn_sahl",
+"title": "Tarikh Wasit — Aslam ibn Sahl",
+"title_ar": "تاريخ واسط لأسلم بن سهل الرزاز"
+},
+"tashifat-al-muhaddithin": {
+"id": "tashifat_al_muhaddithin_al_askari",
+"title": "Tashifat al-Muhaddithin — al-'Askari",
+"title_ar": "تصحيفات المحدثين"
+},
+"tathbit-al-imama": {
+"id": "tathbit_al_imama_wa_tartib_al_khilafa_abu_nuaym",
+"title": "Tathbit al-Imama wa-Tartib al-Khilafa — Abu Nu'aym",
+"title_ar": "تثبيت الإمامة وترتيب الخلافة لأبي نعيم"
+},
 "tawhid": {
 "id": "al_tawhid_al_shaykh_al_saduq",
 "title": "al-Tawhid — al-Saduq",
 "title_ar": "التوحيد"
+},
+"tawil-mukhtalif-al-hadith": {
+"id": "tawil_mukhtalif_al_hadith_ibn_qutayba",
+"title": "Ta'wil Mukhtalif al-Hadith — Ibn Qutayba",
+"title_ar": "تأويل مختلف الحديث لابن قتيبة"
+},
+"tayalisi": {
+"id": "musnad_abi_dawud_al_tayalisi",
+"title": "Musnad Abi Dawud al-Tayalisi",
+"title_ar": "مسند أبي داود الطيالسي"
+},
+"tazim-qadr-al-salat": {
+"id": "tazim_qadr_al_salat_muhammad_ibn_nasr_al_marwazi",
+"title": "Ta'zim Qadr al-Salat — Muhammad ibn Nasr al-Marwazi",
+"title_ar": "تعظيم قدر الصلاة للمروزي"
 },
 "thawab": {
 "id": "thawab_al_amal_wa_iqab_al_amal_al_shaykh_al_saduq",
@@ -224,10 +2234,25 @@
 "title": "Jami' al-Tirmidhi",
 "title_ar": "جامع الترمذي"
 },
+"turuq-man-kadhaba": {
+"id": "turuq_hadith_man_kadhaba_alayya_al_tabarani",
+"title": "Turuq Hadith Man Kadhaba 'Alayya — al-Tabarani",
+"title_ar": "طرق حديث من كذب علي متعمدا للطبراني"
+},
+"tuyuriyyat": {
+"id": "al_tuyuriyyat",
+"title": "al-Tuyuriyyat",
+"title_ar": "الطيوريات"
+},
 "uyun": {
 "id": "uyun_akhbar_al_rida_al_shaykh_al_saduq",
 "title": "ʿUyun Akhbar al-Rida — al-Saduq",
 "title_ar": "عيون أخبار الرضا"
+},
+"uyun-al-athar": {
+"id": "uyun_al_athar_ibn_sayyid_al_nas",
+"title": "'Uyun al-Athar — Ibn Sayyid al-Nas",
+"title_ar": "عيون الأثر"
 },
 "zuhd": {
 "id": "kitab_al_zuhd_al_husayn_ibn_said_al_ahwazi",
@@ -18906,6 +20931,176 @@
 "sahifat_ali_ibn_abi_talib": "sunni",
 "sahifat_hammam_ibn_munabbih": "sunni"
 },
+"shelves": {
+"genre_order": [
+"sahih",
+"mustakhraj",
+"mustadrak",
+"sunan",
+"jami",
+"muwatta",
+"musannaf",
+"musnad",
+"zawaid",
+"mujam",
+"mashyakha",
+"juz",
+"fawaid",
+"arbain",
+"amali",
+"ahkam",
+"selection",
+"thematic",
+"ulum-al-hadith",
+"aqida",
+"fiqh",
+"tafsir",
+"ulum-al-quran",
+"sira",
+"tarajim",
+"manaqib",
+"zuhd",
+"akhlaq",
+"mawduat"
+],
+"genres": {
+"ahkam": "Ahkam (hadith of the rulings)",
+"akhlaq": "Akhlaq",
+"amali": "Amali",
+"aqida": "'Aqida",
+"arbain": "Arba'un (forty)",
+"fawaid": "Fawa'id",
+"fiqh": "Fiqh",
+"jami": "Jami'",
+"juz": "Juz'",
+"manaqib": "Virtues of the Companions",
+"mashyakha": "Mashyakha",
+"mawduat": "Fabricated reports",
+"mujam": "Mu'jam",
+"musannaf": "Musannaf",
+"musnad": "Musnad",
+"mustadrak": "Mustadrak",
+"mustakhraj": "Mustakhraj",
+"muwatta": "Muwatta'",
+"sahih": "Sahih",
+"selection": "Selection (muntakhab)",
+"sira": "Sira and Shama'il",
+"sunan": "Sunan",
+"tafsir": "Tafsir",
+"tarajim": "Lives and histories",
+"thematic": "Book on one subject",
+"ulum-al-hadith": "Sciences of hadith",
+"ulum-al-quran": "Sciences of the Qur'an",
+"zawaid": "Zawa'id",
+"zuhd": "Zuhd and raqa'iq"
+},
+"labels": {
+"adab": "Language and letters",
+"aqida": "Belief ('aqida)",
+"fiqh": "Fiqh",
+"hadith": "Hadith collections",
+"quran": "The Qur'an",
+"rijal": "Rijal",
+"sahifa": "Written sources",
+"sira": "Sira",
+"tabaqat": "Tabaqat",
+"tafsir": "Tafsir",
+"tarikh": "History and lives",
+"ulum-al-quran": "Sciences of the Qur'an",
+"usul": "Sciences of hadith",
+"zuhd": "Zuhd and akhlaq"
+},
+"order": [
+"quran",
+"hadith",
+"sahifa",
+"sira",
+"tabaqat",
+"rijal",
+"usul",
+"aqida",
+"fiqh",
+"tafsir",
+"ulum-al-quran",
+"tarikh",
+"zuhd",
+"adab"
+],
+"road_order": [
+"sunni",
+"shia",
+"zaydi",
+"ibadi"
+],
+"roads": {
+"ibadi": "Ibadi",
+"shia": "Shia",
+"sunni": "Sunni",
+"zaydi": "Zaydi"
+},
+"tags": {
+"adab": "Adab",
+"ahkam": "Rulings",
+"akhbar": "Reports (akhbar)",
+"akhira": "The hereafter",
+"amwal": "Wealth and taxes",
+"aqida": "Belief ('aqida)",
+"asbab-al-nuzul": "Occasions of revelation",
+"athar": "Much athar (Companions, Followers)",
+"awail": "Firsts (awa'il)",
+"awali": "High chains ('awali)",
+"city": "History of a city",
+"dalail": "Proofs of prophethood",
+"dua": "Supplication",
+"fadail": "Virtues (fada'il)",
+"fadail-quran": "Virtues of the Qur'an",
+"fiqh": "Fiqh",
+"fitan": "Trials (fitan)",
+"gharaib": "Rare reports (ghara'ib)",
+"gharib": "Rare words (gharib)",
+"hajj": "Pilgrimage",
+"ibadi": "Ibadi",
+"ilal": "Hidden defects ('ilal)",
+"ilm": "Knowledge",
+"iman": "Faith (iman)",
+"jihad": "Jihad and siyar",
+"kutub-arbaa": "The Four Books (Shia)",
+"kutub-sitta": "The Six Books",
+"kutub-tisa": "The Nine Books",
+"marasil": "Mursal reports",
+"mubhamat": "Unnamed people (mubhamat)",
+"mukhtalif": "Reports that seem to differ",
+"nasikh-mansukh": "Abrogating and abrogated",
+"qadar": "Decree (qadar)",
+"qudsi": "Hadith qudsi",
+"rijal": "Narrators (rijal)",
+"sahaba": "The Companions",
+"salat": "Prayer",
+"selection": "Selection",
+"shamail": "Shama'il",
+"sira": "Sira",
+"siyam": "Fasting",
+"sunna": "The Sunna",
+"tabaqat": "Tabaqat",
+"targhib": "Reward and warning (targhib)",
+"tarikh": "History",
+"tawhid": "Tawhid",
+"usul": "Principles (usul)",
+"zaydi": "Zaydi",
+"ziyara": "Visiting (ziyara)",
+"zuhd": "Zuhd"
+},
+"work_kinds": [
+"usul",
+"aqida",
+"fiqh",
+"tafsir",
+"ulum-al-quran",
+"tarikh",
+"zuhd",
+"adab"
+]
+},
 "titles": {
 "ar": {
 "books": {
@@ -19612,60 +21807,469 @@
 },
 "tr": {
 "books": {
+"abd-ibn-humayd": "Müsned-i Abd b. Humeyd",
+"abu-al-zubayr": "Cüz'ü mâ revâhu Ebü'z-Zübeyr an gayri Câbir (Ebü'ş-Şeyh)",
+"abu-awana": "Müstahrecü Ebî Avâne",
+"abu-hanifa-abu-nuaym": "Müsned-i Ebû Hanîfe (Ebû Nuaym rivayeti)",
+"abu-hanifa-haskafi": "Müsned-i Ebû Hanîfe (Haskefî rivayeti)",
+"abu-yala": "Müsned-i Ebû Ya'lâ el-Mevsılî",
 "abudawud": "Sünen-i Ebû Dâvûd",
 "adab": "el-Edebü'l-Müfred",
+"adab-al-imla": "Edebü'l-İmlâ ve'l-İstimlâ (İbnü's-Sem'ânî)",
+"adab-al-shafii": "Âdâbü'ş-Şâfiî ve Menâkıbüh (İbn Ebû Hâtim)",
+"adab-al-suhba": "Âdâbü's-Sohbe (Sülemî)",
+"ahadith-affan": "Ehâdîsü Affân b. Müslim",
+"ahadith-miia-ibn-tulun": "el-Ehâdîsü'l-Mie (İbn Tûlûn)",
+"ahkam-al-idayn-firyabi": "Ahkâmü'l-Îdeyn (Firyâbî)",
+"ahkam-al-quran-jassas": "Ahkâmü'l-Kur'ân (Cessâs)",
+"ahkam-al-quran-tahawi": "Ahkâmü'l-Kur'ân (Tahâvî)",
+"ahl-al-milal-khallal": "Ehlü'l-Milel ve'r-Ridde (el-Câmi'den, Hallâl)",
 "ahmad": "Müsned-i Ahmed b. Hanbel",
+"akhbar-al-salat": "Ahbârü's-Salât (Abdülganî el-Makdisî)",
+"akhbar-isbahan": "Ahbâru İsbahân (Ebû Nuaym)",
+"akhbar-makka-azraqi": "Ahbâru Mekke (Ezrakī)",
+"akhbar-makka-fakihi": "Ahbâru Mekke (Fâkihî)",
+"akhbar-wa-hikayat": "Ahbâr ve Hikâyât (Gassânî)",
+"akhlaq-al-nabi": "Ahlâku'n-Nebî (Ebü'ş-Şeyh)",
+"akhlaq-al-ulama": "Ahlâku'l-Ulemâ (Âcürrî)",
+"al-adab-bayhaqi": "el-Âdâb (Beyhakî)",
+"al-adab-ibn-abi-shayba": "el-Edeb (İbn Ebû Şeybe)",
+"al-aghani": "el-Egānî (Ebü'l-Ferec el-İsfahânî)",
+"al-ahad-wa-l-mathani": "el-Âhâd ve'l-Mesânî (İbn Ebû Âsım)",
+"al-ahwal": "el-Ehvâl (İbn Ebü'd-Dünyâ)",
+"al-amr-bi-l-maruf-ibn-abi-al-dunya": "el-Emr bi'l-Ma'rûf ve'n-Nehy ani'l-Münker (İbn Ebü'd-Dünyâ)",
+"al-amr-bi-l-maruf-khallal": "el-Emr bi'l-Ma'rûf ve'n-Nehy ani'l-Münker (Hallâl)",
+"al-amwal-abu-ubayd": "el-Emvâl (Ebû Ubeyd Kāsım b. Sellâm)",
+"al-amwal-ibn-zanjawayh": "el-Emvâl (İbn Zencûye)",
+"al-anwar-fi-shamail": "el-Envâr fî Şemâili'n-Nebiyyi'l-Muhtâr (Begavî)",
+"al-aql-wa-fadluh": "el-Akl ve Fazlüh (İbn Ebü'd-Dünyâ)",
+"al-ashriba-ahmad": "el-Eşribe (Ahmed b. Hanbel)",
+"al-asma-al-mubhama": "el-Esmâü'l-Mübheme (Hatîb)",
+"al-asma-wa-l-sifat": "el-Esmâ ve's-Sıfât (Beyhakî)",
+"al-athar-abu-yusuf": "el-Âsâr (Ebû Yûsuf)",
+"al-athar-shaybani": "el-Âsâr (Muhammed b. Hasan eş-Şeybânî)",
+"al-awliya": "el-Evliyâ (İbn Ebü'd-Dünyâ)",
+"al-awsat-fi-al-sunan": "el-Evsat fi's-Sünen (diğer kısım, İbnü'l-Münzir)",
+"al-awsat-ibn-al-mundhir": "el-Evsat fi's-Sünen ve'l-İcmâ' ve'l-İhtilâf (İbnü'l-Münzir)",
+"al-azama": "el-Azame (Ebü'ş-Şeyh)",
+"al-bath-wa-l-nushur": "el-Ba's ve'n-Nüşûr (Beyhakî)",
+"al-bida-ibn-waddah": "el-Bida' (İbn Vazzâh)",
+"al-birr-wa-l-sila-ibn-al-jawzi": "el-Birr ve's-Sıla (İbnü'l-Cevzî)",
+"al-birr-wa-l-sila-marwazi": "el-Birr ve's-Sıla (Hüseyin el-Mervezî)",
+"al-bukhala": "el-Buhalâ (Hatîb)",
+"al-daawat-al-kabir": "ed-Deavâtü'l-Kebîr (Beyhakî)",
+"al-dhurriyya-al-tahira": "ez-Zürriyyetü't-Tâhire (Dûlâbî)",
+"al-diyat-ibn-abi-asim": "ed-Diyât (İbn Ebû Âsım)",
+"al-dua-ibn-fudayl": "ed-Duâ (Muhammed b. Fudayl)",
+"al-dua-tabarani": "ed-Duâ (Taberânî)",
+"al-faqih-wa-l-mutafaqqih": "el-Fakīh ve'l-Mütefakkıh (Hatîb)",
+"al-faraj-bad-al-shidda": "el-Ferec ba'de'ş-Şidde (İbn Ebü'd-Dünyâ)",
+"al-fasl-li-l-wasl": "el-Fasl li'l-Vasli'l-Müdrec fi'n-Nakl (Hatîb)",
+"al-fitan-nuaym": "el-Fiten (Nuaym b. Hammâd)",
+"al-hamm-wa-l-huzn": "el-Hem ve'l-Hüzn (İbn Ebü'd-Dünyâ)",
+"al-hathth-ala-al-tijara": "el-Hass ale't-Ticâre ve's-Sınâa (Hallâl)",
+"al-hilm": "el-Hilm (İbn Ebü'd-Dünyâ)",
+"al-hujja-fi-bayan-al-mahajja": "el-Hücce fî Beyâni'l-Mehacce (Kıvâmüssünne, 2. kısım)",
+"al-ibana-al-kubra": "el-İbânetü'l-Kübrâ (İbn Batta)",
+"al-ikhwan": "el-İhvân (İbn Ebü'd-Dünyâ)",
+"al-ilal-ahmad": "el-İlel ve Ma'rifetü'r-Ricâl (Ahmed b. Hanbel)",
+"al-ilm-abu-khaythama": "el-İlm (Ebû Hayseme)",
+"al-ilma": "el-İlmâ' ilâ Ma'rifeti Usûli'r-Rivâye (Kādî İyâz)",
+"al-iman-ibn-abi-shayba": "el-Îmân (İbn Ebû Şeybe)",
+"al-iman-ibn-manda": "el-Îmân (İbn Mende)",
+"al-iqna-ibn-al-mundhir": "el-İknâ' (İbnü'l-Münzir)",
+"al-irshad-khalili": "el-İrşâd fî Ma'rifeti Ulemâi'l-Hadîs (Halîlî)",
+"al-ishraf": "el-İşrâf fî Menâzili'l-Eşrâf (İbn Ebü'd-Dünyâ)",
+"al-istiab": "el-İstîâb fî Ma'rifeti'l-Ashâb (İbn Abdülber)",
+"al-istidhkar": "el-İstizkâr (İbn Abdülber)",
+"al-itibar-hazimi": "el-İ'tibâr fi'n-Nâsih ve'l-Mensûh mine'l-Âsâr (Hâzimî)",
+"al-itiqad-bayhaqi": "el-İ'tikād ilâ Sebîli'r-Reşâd (Beyhakî)",
+"al-iyal": "el-Iyâl (İbn Ebü'd-Dünyâ)",
+"al-jalis-al-salih": "el-Celîsü's-Sâlihu'l-Kâfî (Muâfâ b. Zekeriyyâ)",
+"al-jami-fi-tafsir-ibn-wahb": "el-Câmi' fî Tefsîri'l-Kur'ân (İbn Vehb)",
+"al-jami-li-akhlaq-al-rawi": "el-Câmi' li-Ahlâkı'r-Râvî ve Âdâbi's-Sâmi' (Hatîb)",
+"al-jarh-wa-l-tadil": "el-Cerh ve't-Ta'dîl (İbn Ebû Hâtim)",
+"al-jihad-ibn-abi-asim": "el-Cihâd (İbn Ebû Âsım)",
+"al-jihad-ibn-al-mubarak": "el-Cihâd (İbnü'l-Mübârek)",
+"al-ju": "el-Cû' (İbn Ebü'd-Dünyâ)",
+"al-kharaj-abu-yusuf": "el-Harâc (Ebû Yûsuf)",
+"al-kharaj-yahya-ibn-adam": "el-Harâc (Yahyâ b. Âdem)",
+"al-kifaya-fi-ilm-al-riwaya": "el-Kifâye fî İlmi'r-Rivâye (Hatîb)",
+"al-kuna-wa-l-asma-dulabi": "el-Künâ ve'l-Esmâ (Dûlâbî)",
+"al-manamat": "el-Menâmât (İbn Ebü'd-Dünyâ)",
+"al-manasik-ibn-abi-aruba": "el-Menâsik (Saîd b. Ebû Arûbe)",
+"al-marad-wa-l-kaffarat": "el-Maraz ve'l-Keffârât (İbn Ebü'd-Dünyâ)",
+"al-marifa-wa-l-tarikh": "el-Ma'rife ve't-Târîh (Ya'kūb b. Süfyân)",
+"al-masahif": "el-Mesâhif (İbn Ebû Dâvûd)",
+"al-matar-wa-l-rad": "el-Matar ve'r-Ra'd ve'l-Berk (İbn Ebü'd-Dünyâ)",
+"al-mihan": "el-Mihen (Ebü'l-Arab)",
+"al-mudawwana": "el-Müdevvenetü'l-Kübrâ (Mâlik b. Enes)",
+"al-muhaddith-al-fasil": "el-Muhaddisü'l-Fâsıl (Râmhürmüzî)",
+"al-muhalla": "el-Muhallâ bi'l-Âsâr (İbn Hazm)",
+"al-muhtadarin": "el-Muhtadarîn (İbn Ebü'd-Dünyâ)",
+"al-mujalasa": "el-Mücâlese ve Cevâhirü'l-İlm (Dîneverî)",
+"al-muntazam": "el-Muntazam (İbnü'l-Cevzî)",
+"al-muruwwa": "el-Mürûe (İbnü'l-Merzübân)",
+"al-mutamannin": "el-Mütemennîn (İbn Ebü'd-Dünyâ)",
+"al-nasiha-li-l-rai": "en-Nasîha li'r-Râî ve'r-Raiyye (Tebrîzî)",
+"al-nasikh-abu-ubayd": "en-Nâsih ve'l-Mensûh (Ebû Ubeyd Kāsım b. Sellâm)",
+"al-nasikh-nahhas": "en-Nâsih ve'l-Mensûh (Nehhâs)",
+"al-qada-surayj": "el-Kazâ (Süreyc b. Yûnus)",
+"al-qada-wa-l-qadar-bayhaqi": "el-Kazâ ve'l-Kader (Beyhakî)",
+"al-qadar-firyabi": "el-Kader (Firyâbî)",
+"al-qiraa-khalf-al-imam-bayhaqi": "el-Kırâa Halfe'l-İmâm (Beyhakî)",
+"al-qiraa-khalf-al-imam-bukhari": "el-Kırâa Halfe'l-İmâm (Buhârî)",
+"al-qussas-wa-l-mudhakkirin": "el-Kussâs ve'l-Müzekkirîn (İbnü'l-Cevzî)",
+"al-radd-ala-al-jahmiyya-darimi": "er-Red ale'l-Cehmiyye (Osman b. Saîd ed-Dârimî)",
+"al-riqqa-wa-l-buka": "er-Rikka ve'l-Bükâ (İbn Ebü'd-Dünyâ)",
+"al-ruya-daraqutni": "er-Rü'ye (Dârekutnî)",
+"al-sabr": "es-Sabr ve's-Sevâb aleyh (İbn Ebü'd-Dünyâ)",
+"al-samt": "es-Samt ve Âdâbü'l-Lisân (İbn Ebü'd-Dünyâ)",
+"al-sharia-ajurri": "eş-Şerîa (Âcürrî)",
+"al-shukr": "eş-Şükr lillâh (İbn Ebü'd-Dünyâ)",
+"al-siyam-firyabi": "es-Sıyâm (Firyâbî)",
+"al-siyar-fazari": "es-Siyer (Ebû İshak el-Fezârî)",
+"al-sunan-al-warida-fi-al-fitan": "es-Sünenü'l-Vâride fi'l-Fiten (Dânî)",
+"al-sunna-abd-allah-ibn-ahmad": "es-Sünne (Abdullah b. Ahmed)",
+"al-sunna-ibn-abi-asim": "es-Sünne (İbn Ebû Âsım)",
+"al-sunna-khallal": "es-Sünne (Ebû Bekir el-Hallâl)",
+"al-sunna-marwazi": "es-Sünne (Muhammed b. Nasr el-Mervezî)",
+"al-tabsira": "et-Tabsıra (İbnü'l-Cevzî)",
+"al-tadwin-fi-akhbar-qazwin": "et-Tedvîn fî Ahbâri Kazvîn (Râfiî)",
+"al-tahajjud": "et-Teheccüd ve Kıyâmü'l-Leyl (İbn Ebü'd-Dünyâ)",
+"al-tahqiq-ibn-al-jawzi": "et-Tahkīk fî Mesâili'l-Hilâf (İbnü'l-Cevzî)",
+"al-tamhid": "et-Temhîd (İbn Abdülber)",
+"al-tarajjul-khallal": "et-Teraccül, Ahmed'in Mesâil'inden (Hallâl)",
+"al-targhib-fi-al-dua": "et-Tergīb fi'd-Duâ (Abdülganî el-Makdisî)",
+"al-targhib-ibn-shahin": "et-Tergīb fî Fezâili'l-A'mâl (İbn Şâhîn)",
+"al-tarikh-al-awsat": "et-Târîhu'l-Evsat (Buhârî)",
+"al-tarikh-al-kabir": "et-Târîhu'l-Kebîr (Buhârî)",
+"al-tatfil": "et-Tatfîl (Hatîb)",
+"al-tawadu-wa-l-khumul": "et-Tevâzu' ve'l-Humûl (İbn Ebü'd-Dünyâ)",
+"al-tawba-ibn-abi-al-dunya": "et-Tevbe (İbn Ebü'd-Dünyâ)",
+"al-tawbikh-wa-l-tanbih": "et-Tevbîh ve't-Tenbîh (Ebü'ş-Şeyh)",
+"al-tawhid-ibn-khuzayma": "et-Tevhîd (İbn Huzeyme)",
+"al-tawhid-ibn-manda": "et-Tevhîd (İbn Mende)",
+"al-thabat-inda-al-mamat": "es-Sebât inde'l-Memât (İbnü'l-Cevzî)",
+"al-thiqat-ibn-hibban": "es-Sikāt (İbn Hibbân)",
+"al-tuhur-abu-ubayd": "et-Tuhûr (Ebû Ubeyd Kāsım b. Sellâm)",
+"al-uluw-dhahabi": "el-Ulüv li'l-Aliyyi'l-Gaffâr (Zehebî)",
+"al-umm": "el-Üm (Şâfiî)",
+"al-uqubat": "el-Ukūbât (İbn Ebü'd-Dünyâ)",
+"al-uzla": "el-Uzle (Hattâbî)",
+"al-wara-ahmad": "el-Vera' (Ahmed b. Hanbel, Mervezî rivayeti)",
+"al-wara-ibn-abi-al-dunya": "el-Vera' (İbn Ebü'd-Dünyâ)",
+"al-wasit-wahidi": "el-Vasît fî Tefsîri'l-Kur'âni'l-Mecîd (Vâhidî)",
+"al-wulat-wa-l-qudat": "el-Vülât ve'l-Kudât (Kindî)",
+"al-wuquf-khallal": "el-Vukūf, Ahmed'in Mesâil'inden (Hallâl)",
+"al-ziyadat-ala-al-muzani": "ez-Ziyâdât alâ Kitâbi'l-Müzenî (İbn Ziyâd en-Nîsâbûrî)",
+"al-zuhd-abu-dawud": "ez-Zühd (Ebû Dâvûd)",
+"al-zuhd-abu-hatim": "ez-Zühd (Ebû Hâtim er-Râzî)",
+"al-zuhd-ahmad": "ez-Zühd (Ahmed b. Hanbel)",
+"al-zuhd-al-kabir-bayhaqi": "ez-Zühdü'l-Kebîr (Beyhakî)",
+"al-zuhd-asad-ibn-musa": "ez-Zühd (Esed b. Mûsâ)",
+"al-zuhd-hannad": "ez-Zühd (Hennâd b. Serî)",
+"al-zuhd-ibn-abi-al-dunya": "ez-Zühd (İbn Ebü'd-Dünyâ)",
+"al-zuhd-ibn-abi-asim": "ez-Zühd (İbn Ebû Âsım)",
+"al-zuhd-ibn-al-arabi": "ez-Zühd ve Sıfatü'z-Zâhidîn (İbnü'l-A'râbî)",
+"al-zuhd-ibn-al-mubarak": "ez-Zühd ve'r-Rekāik (İbnü'l-Mübârek)",
+"al-zuhd-khatib": "ez-Zühd ve'r-Rekāik (Hatîb)",
+"al-zuhd-muafa": "ez-Zühd (Muâfâ b. İmrân)",
+"al-zuhd-nuaym-ibn-hammad": "ez-Zühd (Nuaym b. Hammâd)",
+"al-zuhd-waki": "ez-Zühd (Vekî' b. Cerrâh)",
 "al_jamia_fi_al_kutub_al_shiiyya": "el-Câmia (Şiî kitaplarda)",
 "al_kitaba_fi_al_asanid_ahl_al_sunna": "Senedlerde yazı (Sünnî kitaplar)",
 "al_mukataba_maa_al_aimma": "İmamlarla mükâtebe (Şiî kitaplar)",
 "al_quran_al_karim": "Kur'ân-ı Kerîm",
 "al_sahifa_al_sadiqa_abd_allah_ibn_amr": "es-Sahîfetü's-Sâdıka (Abdullah b. Amr)",
 "al_sira_al_nabawiyya_ibn_hisham": "İbn Hişâm, es-Sîretü'n-Nebeviyye",
+"amal-al-yawm-wa-l-layla": "Amelü'l-Yevm ve'l-Leyle (İbnü's-Sünnî)",
+"amali-abd-al-razzaq": "el-Emâlî fî Âsâri's-Sahâbe (Abdürrezzâk)",
+"amali-abi-ishaq": "Emâlî Ebî İshak el-Hâşimî",
+"amali-ibn-al-bakhtari": "İbnü'l-Bahterî'nin Emâlî'sinden altı meclis",
+"amali-ibn-bishran": "Emâlî İbn Bişrân",
+"amali-ibn-bishran-2": "Emâlî İbn Bişrân (diğer meclisler)",
+"amali-ibn-manda": "Mecâlis min Emâlî İbn Mende",
+"amali-ibn-samun": "Emâlî İbn Sem'ûn el-Vâiz",
+"amali-mahamili": "Emâlî'l-Mehâmilî (İbn Yahyâ el-Beyyi' rivayeti)",
 "amali-mufid": "el-Emâlî (Müfîd)",
 "amali-saduq": "el-Emâlî (Sadûk)",
+"amali-shajari": "el-Emâli'l-Hamîsiyye (Şecerî)",
+"amali-zajjaji": "Emâlî'z-Zeccâcî",
+"amthal-al-hadith-abu-al-shaykh": "Emsâlü'l-Hadîs (Ebü'ş-Şeyh)",
+"amthal-al-hadith-ramahurmuzi": "Emsâlü'l-Hadîs (Râmhürmüzî)",
+"ansab-al-ashraf": "Ensâbü'l-Eşrâf (Belâzürî)",
+"arbain-bayhaqi": "el-Erbaûnü's-Suğrâ (Beyhakî)",
+"arbain-ibn-al-mufaddal": "el-Erbaûnü'l-Müretteb alâ Tabakâti'l-Erbaîn (İbnü'l-Mufaddal)",
+"arbain-malini": "el-Erbaûn fî Şüyûhi's-Sûfiyye (Mâlînî)",
+"arbain-musawat": "el-Erbaûn mine'l-Müsâvât (İbn Asâkir)",
+"asbab-al-nuzul-wahidi": "Esbâbü'n-Nüzûl (Vâhidî)",
+"athar-atima": "el-Âsârü'l-Merviyye fi'l-Et'imeti's-Sariyye (İbn Beşküvâl)",
+"awail-abu-aruba": "el-Evâil (Ebû Arûbe el-Harrânî)",
+"awail-ibn-abi-asim": "el-Evâil (İbn Ebû Âsım)",
+"awali-malik-abu-ahmad": "Avâlî Mâlik (Ebû Ahmed el-Hâkim)",
+"awali-malik-ibn-al-hajib": "Avâlî Mâlik (İbnü'l-Hâcib rivayeti)",
+"bahr-al-fawaid": "Bahrü'l-Fevâid (Meâni'l-Ahyâr, Kelâbâzî)",
+"bayan-khata-man-akhta": "Beyânü Hata'i men Ahtae ale'ş-Şâfiî (Beyhakî)",
+"bayhaqi-madkhal": "el-Medhal ile's-Süneni'l-Kübrâ (Beyhakî)",
+"bayhaqi-marifa": "Ma'rifetü's-Sünen ve'l-Âsâr (Beyhakî)",
+"bayhaqi-saghir": "es-Sünenü's-Sağîr (Beyhakî)",
+"bazzar": "el-Bahrü'z-Zehhâr (Müsned-i Bezzâr)",
+"bazzar-10-13": "el-Bahrü'z-Zehhâr (Müsned-i Bezzâr), 10-13. ciltler",
+"bughyat-al-bahith": "Buğyetü'l-Bâhis an Zevâidi Müsnedi'l-Hâris (Heysemî)",
+"bughyat-al-multamis": "Buğyetü'l-Mültemis (Alâî)",
 "bukhari": "Sahîh-i Buhârî",
 "bulugh": "Bulûğü'l-Merâm",
+"dalail-al-nubuwwa-abu-nuaym": "Delâilü'n-Nübüvve (Ebû Nuaym)",
+"dalail-al-nubuwwa-bayhaqi": "Delâilü'n-Nübüvve (Beyhakî)",
+"dalail-al-nubuwwa-qiwam-al-sunna": "Delâilü'n-Nübüvve (Kıvâmüssünne)",
+"dalail-fi-gharib-al-hadith": "ed-Delâil fî Garîbi'l-Hadîs (Serakustî)",
+"daraqutni": "Sünen-i Dârekutnî",
 "darimi": "Sünen-i Dârimî",
 "dehlawi": "Şah Veliyyullah Dihlevî'nin Kırk Hadisi",
+"dhamm-al-ghiba": "Zemmü'l-Gıybe ve'n-Nemîme (İbn Ebü'd-Dünyâ)",
+"dhamm-al-hawa": "Zemmü'l-Hevâ (İbnü'l-Cevzî)",
+"dhamm-al-kalam": "Zemmü'l-Kelâm ve Ehlih (Herevî)",
+"dhamm-al-malahi": "Zemmü'l-Melâhî (İbn Ebü'd-Dünyâ)",
+"dhayl-tarikh-baghdad": "Zeylü Târîhi Bağdâd (İbnü'n-Neccâr)",
+"fadail-al-awqat": "Fezâilü'l-Evkāt (Beyhakî)",
+"fadail-al-khulafa": "Fezâilü'l-Hulefâi'r-Râşidîn (Ebû Nuaym)",
+"fadail-al-quran-abu-ubayd": "Fezâilü'l-Kur'ân (Ebû Ubeyd Kāsım b. Sellâm)",
+"fadail-al-quran-firyabi": "Fezâilü'l-Kur'ân (Firyâbî)",
+"fadail-al-quran-ibn-al-durays": "Fezâilü'l-Kur'ân (İbnü'd-Dureys)",
+"fadail-al-quran-razi": "Fezâilü'l-Kur'ân ve Tilâvetih (Ebü'l-Fazl er-Râzî)",
+"fadail-al-sahaba-ahmad": "Fezâilü's-Sahâbe (Ahmed b. Hanbel)",
+"fadail-al-salat-abu-nuaym-fadl": "Fezâilü's-Salât (Fazl b. Dükeyn)",
 "fadail-shia": "Fezâilü'ş-Şîa",
+"fadail-uthman": "Fezâilü Osmân b. Affân (Abdullah b. Ahmed)",
+"faqih": "Men lâ yahduruhü'l-fakīh (Sadûk)",
+"fawaid-al-iraqiyyin": "Fevâidü'l-Irâkıyyîn (Nakkâş)",
+"fawaid-fakihi": "Fevâidü Ebî Muhammed el-Fâkihî",
+"fawaid-harbi": "el-Fevâidü'l-Müntekât ani'ş-Şüyûhi'l-Avâlî (Harbî)",
+"fawaid-ibn-akhi-mimi": "Fevâidü İbn Ahî Mîmî ed-Dakkāk",
+"fawaid-ibn-al-bakhtari-11": "Fevâidü İbni'l-Bahterî (11. cüz)",
+"fawaid-ibn-bishran": "Fevâidü İbn Bişrân (1-2. cüz)",
+"fawaid-ibn-hayyan": "Fevâidü İbn Hayyân (Ebü'ş-Şeyh)",
+"fawaid-tammam": "Fevâidü Temmâm er-Râzî",
+"futuh-al-buldan": "Fütûhu'l-Büldân (Belâzürî)",
+"gharaib-malik": "Garâibü Mâlik b. Enes (İbnü'l-Muzaffer)",
+"gharib-al-hadith-abu-ubayd": "Garîbü'l-Hadîs (Ebû Ubeyd Kāsım b. Sellâm)",
+"gharib-al-hadith-harbi": "Garîbü'l-Hadîs (İbrâhim el-Harbî)",
+"gharib-al-hadith-khattabi": "Garîbü'l-Hadîs (Hattâbî)",
+"ghawamid-al-asma-al-mubhama": "Gavâmizü'l-Esmâi'l-Mübheme (İbn Beşküvâl)",
 "ghayba-numani": "Kitâbü'l-Gaybe (Nu'mânî)",
 "ghayba-tusi": "Kitâbü'l-Gaybe (Tûsî)",
+"ghaylaniyyat": "el-Gaylâniyyât (Ebû Bekir eş-Şâfiî)",
+"hadith-abi-al-fadl-zuhri": "Hadîsü Ebi'l-Fazl ez-Zührî",
+"hadith-hisham-ibn-ammar": "Hadîsü Hişâm b. Ammâr",
+"hadith-ibn-al-bakhtari-4": "Hadîsü İbni'l-Bahterî (4. cüz)",
+"hadith-ibn-main": "Hadîsü Yahyâ b. Maîn (Mervezî rivayeti)",
+"hadith-ismail-ibn-jafar": "Hadîsü İsmâîl b. Ca'fer",
+"hajjat-al-wada-ibn-hazm": "Haccetü'l-Vedâ' (İbn Hazm)",
+"hawatif-al-jinan": "Hevâtifü'l-Cinân (İbn Ebü'd-Dünyâ)",
+"hilyat-al-awliya": "Hilyetü'l-Evliyâ (Ebû Nuaym)",
+"humaydi": "Müsned-i Humeydî",
+"husn-al-zann-bi-llah": "Hüsnü'z-Zan billâh (İbn Ebü'd-Dünyâ)",
+"ibn-al-jad": "Müsned-i İbnü'l-Ca'd",
+"ibn-al-jarud": "el-Müntekâ (İbnü'l-Cârûd)",
+"ibn-hibban": "Sahîh-i İbn Hibbân",
 "ibn-khuzayma": "Sahîh-i İbn Huzeyme",
+"ibn-marduyah-tabarani": "Cüz'ü İbn Merdûye min Hadîsi't-Taberânî",
+"ibn-rahawayh": "Müsned-i İshak b. Râhûye",
 "ibnmajah": "Sünen-i İbn Mâce",
+"ikhtilaf-al-hadith-shafii": "İhtilâfü'l-Hadîs (Şâfiî)",
+"ilam-al-alim-ibn-al-jawzi": "İ'lâmü'l-Âlim ba'de Rusûhih bi-Nâsihi'l-Hadîs ve Mensûhih (İbnü'l-Cevzî)",
+"iqtida-al-ilm-al-amal": "İktizâü'l-İlmi'l-Amel (Hatîb)",
+"islah-al-mal": "Islâhu'l-Mâl (İbn Ebü'd-Dünyâ)",
+"istibsar": "el-İstibsâr (Tûsî)",
+"istina-al-maruf": "İstinâu'l-Ma'rûf (İbn Ebü'd-Dünyâ)",
+"ithaf-khiyara": "İthâfü'l-Hıyere'l-Mehere (Bûsîrî)",
+"itharat-al-fawaid": "İsâretü'l-Fevâid (İbn Abdülber)",
+"ithbat-adhab-al-qabr": "İsbâtü Azâbi'l-Kabr (Beyhakî)",
+"itilal-al-qulub": "İ'tilâlü'l-Kulûb (Harâitî)",
+"jami-bayan-al-ilm": "Câmiu Beyâni'l-İlm ve Fazlih (İbn Abdülber)",
+"jami-ibn-wahb": "el-Câmi' fi'l-Hadîs (İbn Vehb)",
+"jami-mamar": "el-Câmi' (Ma'mer b. Râşid)",
+"juz-abi-al-jahm": "Cüz'ü Ebi'l-Cehm",
+"juz-abi-al-tahir": "Cüz'ü Ebi't-Tâhir ez-Zühlî",
+"juz-alf-dinar": "Cüz'ü'l-Elf Dînâr (Katîî)",
+"juz-hanbal": "Cüz'ü Hanbel b. İshak",
+"juz-ibn-al-muqri": "Cüz' min Hadîsi Ebî Bekr b. el-Mukri'",
+"juz-ibn-ism": "Cüz'ü Ebi'l-Abbâs b. Ism",
+"juz-ibn-rashiq": "Cüz'ü'l-Hasen b. Reşîk",
+"juz-luwayn": "Cüz'ü Lüveyn el-Massîsî",
+"juz-sadan": "Cüz'ü Sa'dân b. Nasr",
 "kafi": "el-Kâfî",
 "kamil-ziyarat": "Kâmilü'z-Ziyârât",
+"karamat-al-awliya-lalakai": "Kerâmâtü Evliyâillâh (Lâlekâî)",
+"kashf-al-astar": "Keşfü'l-Estâr an Zevâidi'l-Bezzâr (Heysemî)",
+"kashshi": "İhtiyâru Ma'rifeti'r-Ricâl (Keşşî; rivayetleri)",
+"khalq-afal-al-ibad": "Halku Ef'âli'l-İbâd (Buhârî)",
 "khisal": "el-Hisâl",
 "kitab_al_sadaqa_abi_bakr": "Hz. Ebû Bekir'in zekât mektubu",
 "kitab_ali_fi_al_kutub_al_shiiyya": "Kitâbu Alî (Şiî kitaplarda)",
 "kitab_amr_ibn_hazm": "Amr b. Hazm'a yazılan mektup",
 "maani": "Meâni'l-Ahbâr",
+"maani-al-quran-farra": "Meâni'l-Kur'ân (Ferrâ)",
+"mafarid-abu-yala": "el-Mefârîd an Resûlillâh (Ebû Ya'lâ)",
+"makarim-al-akhlaq-ibn-abi-al-dunya": "Mekârimü'l-Ahlâk (İbn Ebü'd-Dünyâ)",
+"makarim-al-akhlaq-kharaiti": "Mekârimü'l-Ahlâk (Harâitî)",
+"makarim-al-akhlaq-tabarani": "Mekârimü'l-Ahlâk (Taberânî)",
 "malik": "Muvatta'",
+"manaqib-abi-hanifa-dhahabi": "Menâkıbü'l-İmâm Ebî Hanîfe ve Sâhibeyh (Zehebî)",
+"maqsad-ali": "el-Maksadü'l-Âlî fî Zevâidi Ebî Ya'lâ (Heysemî)",
+"marasil-abu-dawud": "el-Merâsîl (Ebû Dâvûd)",
+"marasil-ibn-abi-hatim": "el-Merâsîl (İbn Ebû Hâtim)",
+"marifat-al-sahaba-abu-nuaym": "Ma'rifetü's-Sahâbe (Ebû Nuaym)",
+"marifat-al-sahaba-ibn-manda": "Ma'rifetü's-Sahâbe (İbn Mende)",
+"marifat-ulum-al-hadith": "Ma'rifetü Ulûmi'l-Hadîs (Hâkim)",
+"masail-ahmad-abu-dawud": "Mesâilü Ahmed (Ebû Dâvûd rivayeti)",
+"masawi-al-akhlaq": "Mesâviü'l-Ahlâk (Harâitî)",
+"mashyakha-ibn-al-bukhari": "Meşyahatü İbni'l-Buhârî",
+"mashyakha-ibn-jamaa": "Meşyahatü İbn Cemâa",
+"mashyakha-ibn-tahman": "Meşyahatü İbn Tahmân",
+"mashyakha-razi": "Meşyahatü Muhammed er-Râzî İbnü'l-Hattâb (Silefî)",
+"mashyakha-shuhda": "el-Umde mine'l-Fevâid (Meşyahatü Şühde)",
+"matalib-aliya": "el-Metâlibü'l-Âliye (İbn Hacer)",
+"mihrawaniyyat": "el-Mihrevâniyyât",
 "mishkat": "Mişkâtü'l-Mesâbîh",
+"mudarat-al-nas": "Müdâratü'n-Nâs (İbn Ebü'd-Dünyâ)",
+"mudih-awham-al-jam": "Mûzıhu Evhâmi'l-Cem' ve't-Tefrîk (Hatîb)",
+"muhasabat-al-nafs": "Muhâsebetü'n-Nefs (İbn Ebü'd-Dünyâ)",
+"mujabu-al-dawa": "Mücâbü'd-Da've (İbn Ebü'd-Dünyâ)",
+"mujam-abu-yala": "Mu'cemü Ebî Ya'lâ",
+"mujam-al-safar": "Mu'cemü's-Sefer (Silefî)",
+"mujam-dhahabi": "Mu'cemü'ş-Şüyûhi'l-Kebîr (Zehebî)",
+"mujam-ibn-al-arabi": "Mu'cemü İbni'l-A'râbî",
+"mujam-ibn-al-muqri": "Mu'cemü İbni'l-Mukri'",
+"mujam-ibn-al-samani": "el-Müntehab min Mu'cemi Şüyûhi İbni's-Sem'ânî",
+"mujam-ibn-jumay": "Mu'cemü'ş-Şüyûh (İbn Cümey' es-Saydâvî)",
+"mujam-ibn-qani": "Mu'cemü's-Sahâbe (İbn Kâni')",
+"mujam-ismaili": "Mu'cemü Esâmî Şüyûhi Ebî Bekr el-İsmâîlî",
+"mujam-mukhtass": "el-Mu'cemü'l-Muhtas bi'l-Muhaddisîn (Zehebî)",
 "mujam-mutabara": "Mu'cemü'l-Ehâdîsi'l-Mu'tebere",
+"mujam-sadafi": "Mu'cemü Ashâbi'l-Kâdî Ebî Alî es-Sadefî (İbnü'l-Ebbâr)",
+"mujam-subki": "Mu'cemü'ş-Şüyûh (Tâceddin es-Sübkî)",
+"mukhtara": "el-Ehâdîsü'l-Muhtâre (Ziyâeddin el-Makdisî)",
+"mukhtasar-ahkam": "Muhtasarü'l-Ahkâm (Tûsî)",
+"mukhtasar-qiyam-al-layl": "Muhtasaru Kıyâmi'l-Leyl (Muhammed b. Nasr el-Mervezî)",
 "mumin": "Kitâbü'l-Mü'min",
 "musannaf-abd-al-razzaq": "el-Musannef (Abdürrezzâk)",
 "musannaf-ibn-abi-shayba": "el-Musannef (İbn Ebî Şeybe)",
 "mushaf_fatima_fi_al_kutub_al_shiiyya": "Mushaf-ı Fâtıma (Şiî kitapların anlattığı)",
 "muslim": "Sahîh-i Müslim",
+"musnad-abu-bakr": "Müsned-i Ebû Bekir es-Sıddîk (Mervezî)",
+"musnad-abu-hurayra-2": "Müsned-i Ebû Hüreyre (2. cüz, İbrâhim b. Harb)",
+"musnad-aisha": "Müsned-i Âişe (İbn Ebû Dâvûd)",
+"musnad-al-rabi": "Müsnedü'r-Rebî' b. Habîb",
+"musnad-ibn-abi-shayba": "Müsned-i İbn Ebû Şeybe",
+"musnad-ibn-mubarak": "Müsned-i Abdullah b. Mübârek",
+"musnad-ibn-umar": "Müsned-i Abdullah b. Ömer (Ebû Ümeyye et-Tarsûsî)",
+"musnad-muwatta-jawhari": "Müsnedü'l-Muvatta' (Cevherî)",
+"musnad-saad": "Müsned-i Sa'd b. Ebû Vakkâs (Devrakî)",
+"musnad-sarraj": "Müsned-i Serrâc",
+"musnad-shafii": "Müsned-i Şâfiî",
+"musnad-shafii-sanjar": "Müsned-i Şâfiî (Sencer tertibi)",
+"musnad-shamiyyin": "Müsnedü'ş-Şâmiyyîn (Taberânî)",
+"musnad-shihab": "Müsnedü'ş-Şihâb (Kudâî)",
+"musnad-uqba": "Müsned-i Ukbe b. Âmir (İbn Kutluboğa)",
+"musnad-zayd": "Müsned-i Zeyd b. Alî",
 "mustadrak": "el-Müstedrek ale's-Sahîhayn",
+"mustakhraj-abu-nuaym": "el-Müsnedü'l-Müstahrec alâ Sahîhi Müslim (Ebû Nuaym)",
+"muthir-al-gharam": "Müsîrü'l-Garâmi's-Sâkin (İbnü'l-Cevzî)",
+"muwatta-abu-musab": "el-Muvatta' (Ebû Mus'ab ez-Zührî rivayeti)",
+"muwatta-ibn-wahb": "el-Muvatta' (Abdullah b. Vehb)",
+"muwatta-shaybani": "el-Muvatta' (Muhammed b. Hasan eş-Şeybânî rivayeti)",
+"naqd-ala-al-marisi": "Nakzü'l-İmâm Ebî Saîd ale'l-Merîsî (Osman b. Saîd ed-Dârimî)",
 "nasai": "Sünen-i Nesâî",
+"nasai-kubra": "es-Sünenü'l-Kübrâ (Nesâî)",
+"nasikh-al-hadith-ibn-shahin": "Nâsihu'l-Hadîs ve Mensûhuh (İbn Şâhîn)",
+"nawasikh-al-quran": "Nevâsihu'l-Kur'ân (İbnü'l-Cevzî)",
 "nawawi": "Nevevî'nin Kırk Hadisi",
+"nazm-al-laali": "Nazmü'l-Leâlî bi'l-Mieti'l-Avâlî (İbn Hacer)",
+"nuskhat-ibrahim-ibn-sad": "Cüz' min Nüshati İbrâhîm b. Sa'd",
+"qada-al-hawaij": "Kazâü'l-Havâic (İbn Ebü'd-Dünyâ)",
+"qasr-al-amal": "Kasru'l-Emel (İbn Ebü'd-Dünyâ)",
+"qiraat-al-nabi-duri": "Kırâatü'n-Nebî (Dûrî)",
 "qudsi": "Kırk Kudsî Hadis",
+"rawdat-al-uqala": "Ravzatü'l-Ukalâ (İbn Hibbân)",
 "rijal_al_najashi_ahmad_ibn_ali_al_najashi": "Necâşî, Ricâl",
 "riyad": "Riyâzü's-Sâlihîn",
+"ruyani": "Müsned-i Rûyânî",
 "sahifat_ali_ibn_abi_talib": "Hz. Ali'nin sahîfesi",
 "sahifat_hammam_ibn_munabbih": "Hemmâm b. Münebbih'in Sahîfesi",
+"said-ibn-mansur": "Sünen-i Saîd b. Mansûr",
 "shamail": "Şemâil-i Muhammediyye",
+"sharaf-ashab-al-hadith": "Şerefü Ashâbi'l-Hadîs (Hatîb)",
+"sharh-al-sunna-baghawi": "Şerhu's-Sünne (Begavî)",
+"sharh-maani-al-athar": "Şerhu Meâni'l-Âsâr (Tahâvî)",
+"sharh-madhahib-ahl-al-sunna": "Şerhu Mezâhibi Ehli's-Sünne (İbn Şâhîn)",
+"sharh-mushkil-al-athar": "Şerhu Müşkili'l-Âsâr (Tahâvî)",
+"sharh-usul-itiqad-lalakai": "Şerhu Usûli İ'tikādi Ehli's-Sünne ve'l-Cemâa (Lâlekâî)",
+"shashi": "el-Müsned (Heysem b. Küleyb eş-Şâşî)",
+"shuab-al-iman": "Şuabü'l-Îmân (Beyhakî)",
+"shukr-allah-kharaiti": "Şükrullâh alâ Niamih (Harâitî)",
+"sifat-al-janna-abu-nuaym": "Sıfatü'l-Cenne (Ebû Nuaym)",
+"sifat-al-janna-ibn-abi-al-dunya": "Sıfatü'l-Cenne (İbn Ebü'd-Dünyâ)",
+"sifat-al-nar": "Sıfatü'n-Nâr (İbn Ebü'd-Dünyâ)",
+"sifat-al-nifaq-abu-nuaym": "Sıfatü'n-Nifâk ve Na'tü'l-Münâfıkîn (Ebû Nuaym)",
+"sifat-al-nifaq-firyabi": "Sıfatü'n-Nifâk ve Zemmü'l-Münâfıkîn (Firyâbî)",
 "sifat-shia": "Sıfâtü'ş-Şîa",
+"siyar-al-salaf": "Siyerü's-Selefi's-Sâlihîn (Kıvâmüssünne)",
 "siyar_alam_al_nubala_al_dhahabi": "Zehebî, Siyeru a'lâmi'n-nübelâ",
 "sunan-kubra": "es-Sünenü'l-Kübrâ (Beyhakî)",
+"sunan-mathura": "es-Sünenü'l-Me'sûre (Şâfiî, Müzenî rivayeti)",
+"tabaqat-al-hanabila": "Tabakātü'l-Hanâbile (İbn Ebû Ya'lâ)",
+"tabaqat-al-muhaddithin-bi-isbahan": "Tabakātü'l-Muhaddisîn bi-İsbahân (Ebü'ş-Şeyh)",
+"tabaqat-al-shafiiyya-al-kubra": "Tabakātü'ş-Şâfiiyyeti'l-Kübrâ (Sübkî)",
+"tabaqat-ibn-sad": "et-Tabakātü'l-Kübrâ (İbn Sa'd)",
+"tabarani-awsat": "el-Mu'cemü'l-Evsat (Taberânî)",
 "tabarani-kabir": "el-Mu'cemü'l-Kebîr (Taberânî)",
+"tabarani-saghir": "el-Mu'cemü's-Sağîr (Taberânî)",
+"tabyin-kadhib-al-muftari": "Tebyînü Kizbi'l-Müfterî (İbn Asâkir)",
 "tadhkirat_al_huffaz_al_dhahabi": "Zehebî, Tezkiretü'l-huffâz",
+"tafsir-abd-al-razzaq": "Tefsîru Abdürrezzâk",
+"tafsir-al-baghawi": "Meâlimü't-Tenzîl (Begavî)",
+"tafsir-al-tabari": "Câmiu'l-Beyân an Te'vîli Âyi'l-Kur'ân (Taberî)",
+"tafsir-al-thawri": "Tefsîru Süfyân es-Sevrî",
+"tafsir-ibn-abi-hatim": "Tefsîru İbn Ebû Hâtim",
+"tafsir-ibn-abi-zamanin": "Tefsîru'l-Kur'âni'l-Azîz (İbn Ebû Zemenîn)",
+"tafsir-ibn-al-mundhir": "Tefsîru İbni'l-Münzir",
+"tafsir-mujahid": "Tefsîru Mücâhid",
+"tafsir-said-ibn-mansur": "et-Tefsîr (Saîd b. Mansûr'un Sünen'inden)",
+"tafsir-yahya-ibn-sallam": "Tefsîru Yahyâ b. Sellâm",
+"taghliq-al-taliq": "Tağlîku't-Ta'lîk (İbn Hacer)",
+"tahdhib": "Tehzîbü'l-Ahkâm (Tûsî)",
+"tahdhib-al-athar": "Tehzîbü'l-Âsâr (Taberî)",
+"tahdhib-al-kamal": "Tehzîbü'l-Kemâl (Mizzî)",
+"talbis-iblis": "Telbîsü İblîs (İbnü'l-Cevzî)",
+"talkhis-al-mutashabih": "Telhîsü'l-Müteşâbih fi'r-Resm (Hatîb)",
+"tanbih-al-ghafilin": "Tenbîhü'l-Gāfilîn (Ebü'l-Leys es-Semerkandî)",
 "taqrib_al_tahdhib_ibn_hajar_al_asqalani": "İbn Hacer, Takrîbü't-Tehzîb",
+"taqyid-al-ilm": "Takyîdü'l-İlm (Hatîb)",
+"tarikh-abu-zura": "Târîhu Ebî Zür'a ed-Dımaşkī",
+"tarikh-al-islam": "Târîhu'l-İslâm (Zehebî)",
+"tarikh-al-madina-ibn-shabba": "Târîhu'l-Medîne (İbn Şebbe)",
+"tarikh-al-tabari": "Târîhu't-Taberî",
+"tarikh-baghdad": "Târîhu Bağdâd (Hatîb)",
+"tarikh-darayya": "Târîhu Dâreyyâ (Havlânî)",
+"tarikh-dimashq": "Târîhu Dımaşk (İbn Asâkir)",
+"tarikh-ibn-abi-khaythama": "Târîhu İbn Ebû Hayseme",
+"tarikh-jurjan": "Târîhu Cürcân (Sehmî)",
+"tarikh-khalifa": "Târîhu Halîfe b. Hayyât",
+"tarikh-wasit": "Târîhu Vâsıt (Eslem b. Sehl)",
+"tashifat-al-muhaddithin": "Tashîfâtü'l-Muhaddisîn (Askerî)",
+"tathbit-al-imama": "Tesbîtü'l-İmâme ve Tertîbü'l-Hilâfe (Ebû Nuaym)",
 "tawhid": "et-Tevhîd",
+"tawil-mukhtalif-al-hadith": "Te'vîlü Muhtelifi'l-Hadîs (İbn Kuteybe)",
+"tayalisi": "Müsned-i Ebû Dâvûd et-Tayâlisî",
+"tazim-qadr-al-salat": "Ta'zîmu Kadri's-Salât (Muhammed b. Nasr el-Mervezî)",
 "thawab": "Sevâbü'l-A'mâl ve İkâbü'l-A'mâl",
 "tirmidhi": "Sünen-i Tirmizî",
+"turuq-man-kadhaba": "Turuku Hadîsi \"Men kezebe aleyye\" (Taberânî)",
+"tuyuriyyat": "et-Tuyûriyyât",
 "uyun": "Uyûnü Ahbâri'r-Rızâ",
+"uyun-al-athar": "Uyûnü'l-Eser (İbn Seyyidinnâs)",
 "zuhd": "Kitâbü'z-Zühd"
 },
 "chapters": {

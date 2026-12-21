@@ -244,9 +244,19 @@ fn check(path: &Path) -> Result<ReadyInfo, String> {
 }
 
 fn sha256_hex(path: &Path) -> std::io::Result<String> {
-    // the same digest as hashlib.sha256 (a small, plain implementation: one file, once)
-    let data = std::fs::read(path)?;
-    Ok(sha256::hex(&data))
+    // the same digest as hashlib.sha256, read a megabyte at a time (a small, plain implementation)
+    use std::io::Read as _;
+    let mut f = std::fs::File::open(path)?;
+    let mut d = sha256::Hasher::default();
+    let mut block = vec![0u8; 1 << 20];
+    loop {
+        let n = f.read(&mut block)?;
+        if n == 0 {
+            break;
+        }
+        d.update(&block[..n]);
+    }
+    Ok(d.hex())
 }
 
 /// Check a database file (isnady.db, or a zip holding it) and stage it for the next start (`ready.stage`).
@@ -378,6 +388,17 @@ pub struct ReadyOffer {
     pub file: String,
     pub url: String,
     pub usable: bool,
+    /// a zip over GitHub's 2 GiB comes in parts (tools/publish_database.py, 2026-12-21), each with its address
+    pub parts: Vec<ReadyPart>,
+}
+
+/// One part of a ready database's zip.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct ReadyPart {
+    pub file: String,
+    pub size: u64,
+    pub sha256: String,
+    pub url: String,
 }
 
 /// Read isnady-data's database.json: the url made absolute, `usable` when this isnady can open it.
@@ -409,6 +430,27 @@ pub fn available(timeout: Option<u64>) -> Result<ReadyOffer, String> {
                 .unwrap_or_default()
         });
     let schema = int("schema");
+    let parts = v
+        .get("parts")
+        .and_then(|x| x.as_array())
+        .into_iter()
+        .flatten()
+        .filter_map(|p| {
+            let s = |k: &str| p.get(k).and_then(|x| x.as_str()).unwrap_or("").to_string();
+            let at = Some(s("url"))
+                .filter(|x| !x.is_empty())
+                .unwrap_or_else(|| s("file"));
+            if at.is_empty() {
+                return None;
+            }
+            Some(ReadyPart {
+                file: s("file"),
+                size: p.get("size").and_then(|x| x.as_u64()).unwrap_or(0),
+                sha256: s("sha256"),
+                url: super::resolve(&where_, &at),
+            })
+        })
+        .collect();
     Ok(ReadyOffer {
         date: text("date"),
         schema,
@@ -422,6 +464,7 @@ pub fn available(timeout: Option<u64>) -> Result<ReadyOffer, String> {
         file,
         url,
         usable: schema <= tables().schema_version,
+        parts,
     })
 }
 
@@ -459,8 +502,12 @@ pub fn download(
     let target = incoming_path().with_file_name(&name);
     let part = target.with_file_name(format!("{name}.part"));
     let result = (|| {
-        let got = super::save_to(&offer.url, &part, progress, None)
-            .map_err(|e| format!("The ready database could not be downloaded: {}", e.0))?;
+        let got = if offer.parts.is_empty() {
+            super::save_to(&offer.url, &part, progress, None)
+        } else {
+            fetch_parts(offer, &part, progress)
+        }
+        .map_err(|e| format!("The ready database could not be downloaded: {}", e.0))?;
         if offer.size > 0 && got != offer.size {
             return Err(format!(
                 "The download is incomplete ({} of {} bytes); try again.",
@@ -482,6 +529,59 @@ pub fn download(
     let _ = std::fs::remove_file(&part);
     let _ = std::fs::remove_file(&target);
     result
+}
+
+/// The zip's parts one after the other into one file, each checked against its own sha256; when a part cannot be had
+/// from any copy of isnady-data, the whole zip from "url" (isnady.net keeps it joined) (`ready._fetch_parts`).
+fn fetch_parts(
+    offer: &ReadyOffer,
+    target: &Path,
+    progress: &mut dyn FnMut(u64, u64),
+) -> Result<u64, super::ResourceError> {
+    use std::io::Write as _;
+    let total = offer.size;
+    let joined = (|| -> Result<u64, super::ResourceError> {
+        let err = |e: std::io::Error| super::ResourceError(e.to_string());
+        let mut out = std::fs::File::create(target).map_err(err)?;
+        let mut done = 0u64;
+        let piece = target.with_file_name(format!(
+            "{}.piece",
+            target
+                .file_name()
+                .map(|n| n.to_string_lossy().to_string())
+                .unwrap_or_default()
+        ));
+        for p in &offer.parts {
+            let base = done;
+            let got = (|| {
+                let got =
+                    super::save_to(&p.url, &piece, &mut |d, _| progress(base + d, total), None)?;
+                if p.size > 0 && got != p.size {
+                    return Err(super::ResourceError(format!(
+                        "{} is incomplete ({got} of {} bytes)",
+                        p.file, p.size
+                    )));
+                }
+                if !p.sha256.is_empty() && sha256_hex(&piece).map_err(err)? != p.sha256 {
+                    return Err(super::ResourceError(format!(
+                        "{} does not match its sha256",
+                        p.file
+                    )));
+                }
+                let mut f = std::fs::File::open(&piece).map_err(err)?;
+                std::io::copy(&mut f, &mut out).map_err(err)?;
+                Ok(got)
+            })();
+            let _ = std::fs::remove_file(&piece);
+            done += got?;
+        }
+        out.flush().map_err(err)?;
+        Ok(done)
+    })();
+    match joined {
+        Ok(n) => Ok(n),
+        Err(_) => super::save_to(&offer.url, target, progress, None),
+    }
 }
 
 /// Whether a source with this key is imported.
@@ -509,59 +609,108 @@ pub(crate) mod sha256 {
         0xc67178f2,
     ];
 
+    /// A running digest: data in blocks of any size, the hex at the end — a file of gigabytes is read a megabyte at a
+    /// time, never held whole (the ready database is over 2 GB, 2026-12-21).
+    pub struct Hasher {
+        h: [u32; 8],
+        buf: Vec<u8>,
+        len: u64,
+    }
+
+    impl Default for Hasher {
+        fn default() -> Self {
+            Hasher {
+                h: [
+                    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c,
+                    0x1f83d9ab, 0x5be0cd19,
+                ],
+                buf: Vec::with_capacity(128),
+                len: 0,
+            }
+        }
+    }
+
+    impl Hasher {
+        pub fn update(&mut self, mut data: &[u8]) {
+            self.len = self.len.wrapping_add(data.len() as u64);
+            if !self.buf.is_empty() {
+                let need = 64 - self.buf.len();
+                let take = need.min(data.len());
+                self.buf.extend_from_slice(&data[..take]);
+                data = &data[take..];
+                if self.buf.len() == 64 {
+                    let block: [u8; 64] = self.buf[..].try_into().unwrap();
+                    compress(&mut self.h, &block);
+                    self.buf.clear();
+                }
+            }
+            let mut chunks = data.chunks_exact(64);
+            for block in &mut chunks {
+                compress(&mut self.h, block.try_into().unwrap());
+            }
+            self.buf.extend_from_slice(chunks.remainder());
+        }
+
+        pub fn hex(mut self) -> String {
+            let bits = self.len.wrapping_mul(8);
+            let mut tail = std::mem::take(&mut self.buf);
+            tail.push(0x80);
+            while tail.len() % 64 != 56 {
+                tail.push(0);
+            }
+            tail.extend_from_slice(&bits.to_be_bytes());
+            for block in tail.chunks(64) {
+                compress(&mut self.h, block.try_into().unwrap());
+            }
+            self.h.iter().map(|x| format!("{x:08x}")).collect()
+        }
+    }
+
+    fn compress(h: &mut [u32; 8], chunk: &[u8; 64]) {
+        let mut w = [0u32; 64];
+        for (i, word) in chunk.chunks(4).enumerate() {
+            w[i] = u32::from_be_bytes([word[0], word[1], word[2], word[3]]);
+        }
+        for i in 16..64 {
+            let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
+            let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
+            w[i] = w[i - 16]
+                .wrapping_add(s0)
+                .wrapping_add(w[i - 7])
+                .wrapping_add(s1);
+        }
+        let mut v = *h;
+        for i in 0..64 {
+            let s1 = v[4].rotate_right(6) ^ v[4].rotate_right(11) ^ v[4].rotate_right(25);
+            let ch = (v[4] & v[5]) ^ (!v[4] & v[6]);
+            let t1 = v[7]
+                .wrapping_add(s1)
+                .wrapping_add(ch)
+                .wrapping_add(K[i])
+                .wrapping_add(w[i]);
+            let s0 = v[0].rotate_right(2) ^ v[0].rotate_right(13) ^ v[0].rotate_right(22);
+            let maj = (v[0] & v[1]) ^ (v[0] & v[2]) ^ (v[1] & v[2]);
+            let t2 = s0.wrapping_add(maj);
+            v = [
+                t1.wrapping_add(t2),
+                v[0],
+                v[1],
+                v[2],
+                v[3].wrapping_add(t1),
+                v[4],
+                v[5],
+                v[6],
+            ];
+        }
+        for i in 0..8 {
+            h[i] = h[i].wrapping_add(v[i]);
+        }
+    }
+
     pub fn hex(data: &[u8]) -> String {
-        let mut h: [u32; 8] = [
-            0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
-            0x5be0cd19,
-        ];
-        let mut msg = data.to_vec();
-        let bits = (data.len() as u64).wrapping_mul(8);
-        msg.push(0x80);
-        while msg.len() % 64 != 56 {
-            msg.push(0);
-        }
-        msg.extend_from_slice(&bits.to_be_bytes());
-        for chunk in msg.chunks(64) {
-            let mut w = [0u32; 64];
-            for (i, word) in chunk.chunks(4).enumerate() {
-                w[i] = u32::from_be_bytes([word[0], word[1], word[2], word[3]]);
-            }
-            for i in 16..64 {
-                let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
-                let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
-                w[i] = w[i - 16]
-                    .wrapping_add(s0)
-                    .wrapping_add(w[i - 7])
-                    .wrapping_add(s1);
-            }
-            let mut v = h;
-            for i in 0..64 {
-                let s1 = v[4].rotate_right(6) ^ v[4].rotate_right(11) ^ v[4].rotate_right(25);
-                let ch = (v[4] & v[5]) ^ (!v[4] & v[6]);
-                let t1 = v[7]
-                    .wrapping_add(s1)
-                    .wrapping_add(ch)
-                    .wrapping_add(K[i])
-                    .wrapping_add(w[i]);
-                let s0 = v[0].rotate_right(2) ^ v[0].rotate_right(13) ^ v[0].rotate_right(22);
-                let maj = (v[0] & v[1]) ^ (v[0] & v[2]) ^ (v[1] & v[2]);
-                let t2 = s0.wrapping_add(maj);
-                v = [
-                    t1.wrapping_add(t2),
-                    v[0],
-                    v[1],
-                    v[2],
-                    v[3].wrapping_add(t1),
-                    v[4],
-                    v[5],
-                    v[6],
-                ];
-            }
-            for i in 0..8 {
-                h[i] = h[i].wrapping_add(v[i]);
-            }
-        }
-        h.iter().map(|x| format!("{x:08x}")).collect()
+        let mut d = Hasher::default();
+        d.update(data);
+        d.hex()
     }
 
     #[cfg(test)]
@@ -571,5 +720,14 @@ pub(crate) mod sha256 {
             hex(b"abc"),
             "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
         );
+        // in blocks of any size, the same digest
+        let data: Vec<u8> = (0..1000u32).map(|i| (i * 7 % 251) as u8).collect();
+        for step in [1, 3, 63, 64, 65, 200] {
+            let mut d = Hasher::default();
+            for c in data.chunks(step) {
+                d.update(c);
+            }
+            assert_eq!(d.hex(), hex(&data));
+        }
     }
 }

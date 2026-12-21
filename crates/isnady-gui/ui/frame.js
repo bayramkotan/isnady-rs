@@ -18,6 +18,9 @@ let LIB_COUNTS = { books: 0, hadith: 0, narrators: 0, traditions: {}, per_book: 
 function libraryLine(installed) {
   let text = n_("{hadith:,} hadith in {n} book", "{hadith:,} hadith in {n} books", LIB_COUNTS.books, { hadith: LIB_COUNTS.hadith });
   if (installed != null && installed < LIB_COUNTS.books) text += " · " + t("{k} of the {n} books on this computer", { k: installed, n: LIB_COUNTS.books });
+  // the works beyond the hadith collections, on their shelves (2026-12-21)
+  const works = (LIB_COUNTS.works || {}).books || 0;
+  if (works) text += " · " + n_("{n} work of tafsir, fiqh, zuhd …", "{n} works of tafsir, fiqh, zuhd …", works, {});
   return text;
 }
 

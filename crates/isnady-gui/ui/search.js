@@ -8,6 +8,9 @@ const PAGE_SIZE = 25;
 const MODE_LABELS = [["all", "All words"], ["any", "Any word"], ["phrase", "Exact phrase"], ["meaning", "By meaning (AI)"]];
 const EXAMPLES = ["النيات", "الصلاة", "niyet", "komşu"];
 const KINDS = [["hadith", "Hadith"], ["narrators", "Narrators"], ["scholars", "Scholars"]];
+// every report, the Prophet's words ﷺ, or the athar (2026-12-21)
+const WORDS = [["", "All reports"], ["hadith", "Hadith"], ["athar", "Athar"]];
+const ROAD_NAMES = { sunni: "Sunni", shia: "Shia", zaydi: "Zaydi", ibadi: "Ibadi", other: "Other" };
 const KIND_TEXT = {   // placeholder, start-page title, start-page lead, examples
   hadith: ["Search the hadith: a word or phrase in Arabic, Turkish or English (? an unknown letter, * any letters)", "Search the hadith", "", EXAMPLES],
   narrators: ["Search the narrators by name: Arabic, English or Turkish spelling", "Search the narrators",
@@ -26,7 +29,7 @@ const TO_US = new Set(["haddathana", "haddathani", "akhbarana", "akhbarani", "an
 const SHIA_COLOR = { 1: 2, 2: 4, 3: 5, 4: 9 };
 
 const SEARCH = {
-  kind: "hadith", mode: "all", whole: false, tradition: "",
+  kind: "hadith", mode: "all", whole: false, tradition: "", words: "",
   books: null,            // null: every book; else the keys chosen
   // the graders agree (GR-HEAD, 0.8.11): a "da'if" search found hadith another grader called sahih
   grades: [], every: true, sahihayn: true,
@@ -57,6 +60,7 @@ function buildSearchPage() {
         <span class="gap"></span><span class="flabel">${esc(t("Books"))}</span>
         <button id="s-books" class="picker" data-tip="${esc(t("Search all books, or tick the ones to search"))}"></button>
         <button id="s-chapter" class="picker active" hidden></button>
+        <button id="s-words" class="combo" data-tip="${esc(t("Hadith: the words of the Prophet ﷺ wherever they stand — in a hadith collection, a tafsir, a book of fiqh or of zuhd (marfu' and qudsi; every report of a book that does not say whose word it is).\nAthar: the words of the Companions and the Followers (mawquf and maqtu')."))}"></button>
         <span class="gap"></span><span class="flabel">${esc(t("Grade"))}</span>
         <button id="s-grades" class="picker"></button>
         <span class="gap"></span><span class="flabel">${esc(t("Language"))}</span>
@@ -81,6 +85,11 @@ function buildSearchPage() {
   });
   $("s-tradition").onclick = () => comboPopup($("s-tradition"), TRADITIONS, SEARCH.tradition, (v) => {
     SEARCH.tradition = v;
+    labelCombos();
+    rerunIfSearched();
+  });
+  $("s-words").onclick = () => comboPopup($("s-words"), WORDS, SEARCH.words, (v) => {
+    SEARCH.words = v;
     labelCombos();
     rerunIfSearched();
   });
@@ -135,6 +144,7 @@ function labelCombos() {
   $("s-kind").innerHTML = comboHtml(KINDS, SEARCH.kind);
   $("s-mode").innerHTML = comboHtml(MODE_LABELS, SEARCH.mode);
   $("s-tradition").innerHTML = comboHtml(TRADITIONS, SEARCH.tradition);
+  $("s-words").innerHTML = comboHtml(WORDS, SEARCH.words);
   $("q").placeholder = t(KIND_TEXT[SEARCH.kind][0]);
   $("s-hadith-filters").hidden = SEARCH.kind !== "hadith";
   $("s-people-filters").hidden = SEARCH.kind !== "narrators";
@@ -149,7 +159,7 @@ function labelPickers() {
   else {
     const chosen = new Set(SEARCH.books);
     const whole = SEARCH.groups.find((g) => g.books.length === chosen.size && g.books.every((b) => chosen.has(b.key)));
-    if (whole) text = `${t(whole.label)} (${chosen.size})`;
+    if (whole) text = `${whole.label} (${chosen.size})`;
     else if (chosen.size === 1) text = (SEARCH.groups.flatMap((g) => g.books).find((b) => b.key === SEARCH.books[0]) || {}).name;
     else text = t("{n} books", { n: chosen.size });
   }
@@ -270,14 +280,18 @@ function wireTree(el) {
 function openBookPicker() {
   const everything = SEARCH.groups.flatMap((g) => g.books.map((b) => b.key));
   const chosen = new Set(SEARCH.books || everything);
-  const tree = SEARCH.groups.map((g) => `<div class="pgroup">
-      ${checkRow(t("{group} collections", { group: t(g.label) }), false, "", true)}
+  // a road's collections open, a shelf of works folded under its heading (2026-12-21)
+  const tree = SEARCH.groups.map((g) => `<div class="pgroup${g.road ? "" : " folded"}">
+      <div class="phead"><span class="pfold" role="button" aria-label="${esc(t("Show"))}"></span>${checkRow(`${g.label}  ·  ${g.books.length}`, false, "", true)}</div>
       <div class="pkids">${g.books.map((b) => checkRow(`${b.name}  (${b.count.toLocaleString("en-US")})`, chosen.has(b.key), `data-key="${esc(b.key)}"`)).join("")}</div></div>`).join("");
-  const quick = [[t("All"), everything], ...SEARCH.groups.map((g) => [t(g.label), g.books.map((b) => b.key)]), [t("None"), []]];
+  const works = SEARCH.groups.filter((g) => !g.road).flatMap((g) => g.books.map((b) => b.key));
+  const quick = [[t("All"), everything], ...SEARCH.groups.filter((g) => g.road).map((g) => [t(ROAD_NAMES[g.tradition] || g.tradition), g.books.map((b) => b.key)]),
+    ...(works.length ? [[t("Other works"), works]] : []), [t("None"), []]];
   pickerPopup($("s-books"), `<div class="ptree">${tree}</div>
     <div class="row">${quick.map(([label], i) => `<button class="quiet" data-quick="${i}">${esc(label)}</button>`).join("")}
       <span class="grow"></span><button class="primary small" data-done>${esc(t("Search these"))}</button></div>`, (el, close) => {
     const sync = wireTree(el);
+    for (const f of el.querySelectorAll(".pfold")) f.onclick = () => f.closest(".pgroup").classList.toggle("folded");
     for (const b of el.querySelectorAll("[data-quick]")) {
       b.onclick = () => {
         const keys = new Set(quick[Number(b.dataset.quick)][1]);
@@ -380,7 +394,7 @@ function searchFor(text, kind) {
 
 // the page as it opens (NAV1): no words, every filter at its default, the welcome with the recent searches
 function goHome() {
-  Object.assign(SEARCH, { mode: "all", tradition: "", whole: false, books: null, grades: [], every: true, sahihayn: true, chapters: [] });
+  Object.assign(SEARCH, { mode: "all", tradition: "", words: "", whole: false, books: null, grades: [], every: true, sahihayn: true, chapters: [] });
   $("whole").checked = false;
   $("whole").disabled = false;
   $("s-chapter").hidden = true;
@@ -463,7 +477,7 @@ function fetchPage(offset, remember) {
   return invoke("find", {
     text: $("q").value.trim(), mode: SEARCH.mode, wholeWords: SEARCH.whole, books: SEARCH.books || [],
     languages: SEARCH.languages, grades: SEARCH.grades, every: SEARCH.every, sahihayn: SEARCH.sahihayn,
-    chapters: SEARCH.chapters.map((c) => c.id), offset, limit: PAGE_SIZE, remember: !!remember,
+    chapters: SEARCH.chapters.map((c) => c.id), offset, limit: PAGE_SIZE, remember: !!remember, words: SEARCH.words,
   });
 }
 

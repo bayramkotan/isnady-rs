@@ -47,6 +47,44 @@ pub struct Library {
     pub chapters: HashMap<String, Toc>,
     pub titles: HashMap<String, Titles>,
     pub edition_language: HashMap<String, String>,
+    /// the shelves (core.catalog, 2026-12-21): their names, the genres, the tags and the roads
+    pub shelves: Shelves,
+}
+
+#[derive(Deserialize)]
+pub struct Shelves {
+    pub order: Vec<String>,
+    pub work_kinds: Vec<String>,
+    pub labels: HashMap<String, String>,
+    pub genres: HashMap<String, String>,
+    pub tags: HashMap<String, String>,
+    pub roads: HashMap<String, String>,
+    pub genre_order: Vec<String>,
+    pub road_order: Vec<String>,
+}
+
+/// A shelf's name in the interface language (`catalog.shelf_label`).
+pub fn shelf_label(kind: &str, lang: &str) -> String {
+    match library().shelves.labels.get(kind) {
+        Some(l) => crate::i18n::t(lang, l, &[]),
+        None => kind.to_string(),
+    }
+}
+
+/// A genre's name in the interface language ("" for none, `catalog.genre_label`).
+pub fn genre_label(genre: &str, lang: &str) -> String {
+    match library().shelves.genres.get(genre) {
+        Some(l) => crate::i18n::t(lang, l, &[]),
+        None => genre.to_string(),
+    }
+}
+
+/// A tag's name in the interface language (`catalog.tag_label`).
+pub fn tag_label(tag: &str, lang: &str) -> String {
+    match library().shelves.tags.get(tag) {
+        Some(l) => crate::i18n::t(lang, l, &[]),
+        None => tag.to_string(),
+    }
 }
 
 pub fn library() -> &'static Library {
@@ -603,6 +641,12 @@ pub struct Work {
     pub leaves: i64,
     pub chapters: i64,
     pub tradition: String,
+    /// its shelf (hadith for the hadith collections, else tafsir, fiqh, zuhd …), genre, tags and road (sunni, shia,
+    /// zaydi, ibadi, other) — collection_groups, 2026-12-21
+    pub shelf: String,
+    pub genre: String,
+    pub tags: Vec<String>,
+    pub road: String,
 }
 
 /// Every book on the shelf, each with its tradition: the Sunni ones first (hadith collections in reading order,
@@ -614,8 +658,9 @@ pub fn list_works(conn: &Connection, lang: &str) -> rusqlite::Result<Vec<Work>> 
                      AND NOT EXISTS (SELECT 1 FROM work_nodes p WHERE p.id = n.parent_id AND p.label LIKE 'par:%')),
                   (SELECT COUNT(*) FROM work_nodes n WHERE n.work_id = w.id AND n.parent_id IS NULL),
                   COALESCE((SELECT c.tradition FROM collections c WHERE c.id = w.collection_id),
-                           (SELECT p.tradition FROM persons p WHERE p.source_id = w.source_id LIMIT 1), 'sunni')
-           FROM works w",
+                           (SELECT p.tradition FROM persons p WHERE p.source_id = w.source_id LIMIT 1), 'sunni'),
+                  g.kind, g.genre, g.tags, g.road
+           FROM works w LEFT JOIN collection_groups g ON g.collection_id = w.collection_id",
     )?;
     let rows: Vec<Work> = st
         .query_map([], |r| {
@@ -629,6 +674,13 @@ pub fn list_works(conn: &Connection, lang: &str) -> rusqlite::Result<Vec<Work>> 
                 leaves: r.get(6)?,
                 chapters: r.get(7)?,
                 tradition: r.get::<_, Option<String>>(8)?.unwrap_or_default(),
+                shelf: r.get::<_, Option<String>>(9)?.unwrap_or_default(),
+                genre: r.get::<_, Option<String>>(10)?.unwrap_or_default(),
+                tags: r
+                    .get::<_, Option<String>>(11)?
+                    .and_then(|t| serde_json::from_str(&t).ok())
+                    .unwrap_or_default(),
+                road: r.get::<_, Option<String>>(12)?.unwrap_or_default(),
             })
         })?
         .collect::<Result<_, _>>()?;
@@ -655,6 +707,12 @@ pub fn list_works(conn: &Connection, lang: &str) -> rusqlite::Result<Vec<Work>> 
             }
             if w.tradition != "sunni" && w.tradition != "shia" {
                 w.tradition = "other".into();
+            }
+            if w.shelf.is_empty() {
+                w.shelf = w.kind.clone();
+            }
+            if w.road.is_empty() {
+                w.road = w.tradition.clone();
             }
             w
         })

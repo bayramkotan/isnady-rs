@@ -6,7 +6,11 @@
 const SRC = { kind: "hadith", road: "all", data: null, busy: false, status: "" };
 // the kinds of book, as isnady-data's folders are (0.7.3): (kind, sign, name)
 const SRC_KINDS = [["quran", "📖", "The Qur'an"], ["hadith", "📚", "Hadith collections"], ["sahifa", "📜", "Written sources"],
-  ["sira", "🕌", "Sira"], ["tabaqat", "👥", "Tabaqat"], ["rijal", "⚖", "Rijal"]];
+  ["sira", "🕌", "Sira"], ["tabaqat", "👥", "Tabaqat"], ["rijal", "⚖", "Rijal"], ["usul", "🔎", "Sciences of hadith"],
+  ["aqida", "✦", "Belief ('aqida)"], ["fiqh", "⚖", "Fiqh"], ["tafsir", "📗", "Tafsir"], ["ulum-al-quran", "📘", "Sciences of the Qur'an"],
+  ["tarikh", "🏛", "History and lives"], ["zuhd", "🌿", "Zuhd and akhlaq"], ["adab", "✒", "Language and letters"]];
+// every road a shelf can have (Sunni, Shia, and the Zaydi and Ibadi hadith, 2026-12-21)
+const SRC_ROADS = [["sunni", "Sunni"], ["shia", "Shia"], ["zaydi", "Zaydi"], ["ibadi", "Ibadi"]];
 const SRC_ONE = { quran: "Qur'an", hadith: "Hadith collection", sahifa: "Written source", sira: "Sira", tabaqat: "Tabaqat", rijal: "Rijal" };
 
 function pfSources() {
@@ -172,7 +176,7 @@ function srcDraw() {
   const d = SRC.data;
   if (!page || !d) return;
   const entries = d.entries;
-  let html = `<div class="lead">${esc(t("isnady reads every book from a REPOSITORY: its own by default (isnady-data). Its books stand in one folder per kind — the Qur'an, hadith, written sources, sira, tabaqat, rijal — and in each the Sunni road and the Shia road have their own. This page shows them the same way: choose a kind, then a road. Every book has the same buttons and its languages. The same from the command line: iy repo, iy catalog."))}</div>`;
+  let html = `<div class="lead">${esc(t("isnady reads every book from a REPOSITORY: its own by default (isnady-data). Its books stand in one folder per kind — the Qur'an, hadith, written sources, sira, tabaqat, rijal, and the works beyond the hadith collections: the sciences of hadith, 'aqida, fiqh, tafsir, history, zuhd … — and in each every road has its own: Sunni, Shia, and the Zaydi and Ibadi hadith. This page shows them the same way: choose a kind, then a road. Every book has the same buttons and its languages. The same from the command line: iy repo, iy catalog."))}</div>`;
   html += srcRepoCard(d);
   html += srcFetchCard(d);
   if (SRC.busy) html += `<div class="src-progress"><i></i></div>`;
@@ -189,9 +193,10 @@ function srcDraw() {
     html += `<div class="src-bar">${kinds.map(([kind, sign, name]) => `<button class="seg${kind === SRC.kind ? " on" : ""}" data-kind="${kind}" data-tip="${esc(t("In the repository: {folder}", { folder: `isnady-data/${kind}/` }))}">${esc(`${sign}  ${t(name)}  ·  ${entries.filter((e) => e.kind === kind).length}`)}</button>`).join("")}</div>`;
   }
   const shown = entries.filter((e) => e.kind === SRC.kind);
-  const roads = ["sunni", "shia"].filter((r) => shown.some((e) => e.road === r));
+  const roads = SRC_ROADS.map((r) => r[0]).filter((r) => shown.some((e) => e.road === r));
   if (roads.length > 1) {
-    html += `<div class="src-bar">${[["all", "Both roads"], ["sunni", "Sunni"], ["shia", "Shia"]].map(([k, x]) => `<button class="seg${SRC.road === k ? " on" : ""}" data-road="${k}">${esc(t(x))}</button>`).join("")}</div>`;
+    const bar = [["all", roads.length === 2 ? "Both roads" : "All roads"], ...SRC_ROADS.filter((r) => roads.includes(r[0]))];
+    html += `<div class="src-bar">${bar.map(([k, x]) => `<button class="seg${SRC.road === k ? " on" : ""}" data-road="${k}">${esc(t(x))}</button>`).join("")}</div>`;
   } else if (!["all", ...roads].includes(SRC.road)) {
     SRC.road = "all";
   }
@@ -201,10 +206,22 @@ function srcDraw() {
     const group = shown.filter((e) => road === null || e.road === road);
     if (!group.length || (road !== null && !["all", road].includes(SRC.road))) continue;
     const folder = road ? `${SRC.kind}/${road}/` : `${SRC.kind}/`;
-    const color = road ? ` style="color:var(--${road === "shia" ? "gold" : "lapis"});padding-top:8px"` : "";
-    html += `<div class="ncard-title src-band"${color}>${esc(`${sign}  ${t(kindName)}` + (road ? ` · ${road === "sunni" ? t("Sunni") : t("Shia")}` : "") + `  ·  ${group.length}`)}</div>`;
+    const color = road ? ` style="color:var(--${road === "sunni" ? "lapis" : "gold"});padding-top:8px"` : "";
+    const roadName = road ? t((SRC_ROADS.find((r) => r[0] === road) || [0, road])[1]) : "";
+    html += `<div class="ncard-title src-band"${color}>${esc(`${sign}  ${t(kindName)}` + (road ? ` · ${roadName}` : "") + `  ·  ${group.length}`)}</div>`;
     html += `<div class="caption">${esc(t("In the repository: {folder}", { folder: `isnady-data/${folder}` }))}</div>`;
-    html += group.map(srcCard).join("");
+    // the works genre by genre, each under its own small heading (2026-12-21)
+    const genres = [];
+    for (const e of group) if (e.work && !genres.includes(e.genre)) genres.push(e.genre);
+    if (!genres.length) html += group.map(srcCard).join("");
+    else {
+      html += group.filter((e) => !e.work).map(srcCard).join("");
+      for (const g of genres) {
+        const mine = group.filter((e) => e.work && e.genre === g);
+        html += `<div class="flabel src-genre">${esc(`${mine[0].genre_label || g || t("Other books")}  ·  ${mine.length}`)}</div>`;
+        html += mine.map(srcCard).join("");
+      }
+    }
   }
   if (SRC.kind === "hadith" && shown.length) html += srcLanguagesCard(d);
   html += `<div class="ncard-title src-big">${esc(t("Your sources"))}</div>`;

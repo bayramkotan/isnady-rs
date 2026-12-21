@@ -60,12 +60,43 @@ pub fn prefetch(location: &str, options: &Options) {
             };
             let offered = offered(&book);
             for code in wanted_languages(&book, &options) {
-                if let Some(file) = offered[&code].get("file").and_then(Value::as_str) {
-                    fetch_ahead(&resolve(&base, file), None);
+                for file in files(&offered[&code]) {
+                    if !file.is_empty() {
+                        fetch_ahead(&resolve(&base, &file), None);
+                    }
                 }
             }
         })),
     );
+}
+
+/// A language's files: one ("file"), or a large one in parts ("files": ara-1.json, ara-2.json …, 2026-12-21).
+fn files(meta: &Value) -> Vec<String> {
+    let parts: Vec<String> = meta
+        .get("files")
+        .and_then(Value::as_array)
+        .map(|a| {
+            a.iter()
+                .filter_map(Value::as_str)
+                .map(str::to_string)
+                .collect()
+        })
+        .unwrap_or_default();
+    if parts.is_empty() {
+        vec![s(meta, "file").unwrap_or("").to_string()]
+    } else {
+        parts
+    }
+}
+
+/// collections.tradition: sunni or shia; the other roads (the Zaydi, the Ibadi) are "other" there, and their own name
+/// stands in collection_groups.road.
+fn road(tradition: &str) -> &str {
+    if tradition == "sunni" || tradition == "shia" {
+        tradition
+    } else {
+        "other"
+    }
 }
 
 fn s<'a>(v: &'a Value, k: &str) -> Option<&'a str> {
@@ -125,19 +156,33 @@ pub fn run(
     let mut texts_by_lang: Vec<(String, Value)> = vec![];
     for code in &wanted {
         let meta = &offered[code];
-        let where_ = resolve(&source.location, s(meta, "file").unwrap_or(""));
         say(&format!(
             "Downloading {title} ({})",
             s(meta, "name").unwrap_or(code)
         ));
-        texts_by_lang.push((code.clone(), read_json(&where_, &source.auth, None)?));
+        // a language in parts: their texts are one book's
+        let mut data = Value::Null;
+        for file in files(meta) {
+            let part = read_json(&resolve(&source.location, &file), &source.auth, None)?;
+            if data.is_null() {
+                data = part;
+            } else if let (Some(all), Some(more)) = (
+                data.get_mut("texts").and_then(Value::as_object_mut),
+                part.get("texts").and_then(Value::as_object),
+            ) {
+                for (k, v) in more {
+                    all.insert(k.clone(), v.clone());
+                }
+            }
+        }
+        texts_by_lang.push((code.clone(), data));
     }
 
     let tx = conn.unchecked_transaction()?;
     tx.execute(
         "INSERT INTO collections (key, name, tradition) VALUES (?, ?, ?)
          ON CONFLICT(key) DO UPDATE SET name = excluded.name, tradition = excluded.tradition",
-        params![key, title, s(&book, "tradition").unwrap_or("sunni")],
+        params![key, title, road(s(&book, "tradition").unwrap_or("sunni"))],
     )?;
     let cid: i64 = tx.query_row("SELECT id FROM collections WHERE key = ?", [&key], |r| {
         r.get(0)
@@ -246,7 +291,7 @@ pub fn run(
                 s(meta, "direction").unwrap_or("ltr"),
                 sql(meta.get("author").unwrap_or(&Value::Null)),
                 sql(book.get("credit").unwrap_or(&Value::Null)),
-                resolve(&source.location, s(meta, "file").unwrap_or("")),
+                resolve(&source.location, &files(meta)[0]),
                 now_iso()
             ],
         )?;

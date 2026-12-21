@@ -12,7 +12,12 @@ use std::sync::OnceLock;
 
 use crate::config;
 
-const TRADITIONS: [&str; 3] = ["sunni", "shia", "other"];
+/// The roads in their order: the Sunni and the Shia collections, the Zaydi and the Ibadi hadith (2026-12-21), any other.
+pub const TRADITIONS: [&str; 5] = ["sunni", "shia", "zaydi", "ibadi", "other"];
+/// A hadith collection (c: collections): not one of the works beyond them on their shelves (collection_groups,
+/// 2026-12-21) — the grades, the statistics and the library count these alone.
+pub const HADITH_SHELF: &str =
+    "NOT EXISTS (SELECT 1 FROM collection_groups g WHERE g.collection_id = c.id AND g.kind <> 'hadith')";
 const CANON_SUNNI: [&str; 9] = [
     "bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik", "ahmad", "darimi",
 ];
@@ -25,6 +30,11 @@ pub struct Book {
     pub tradition: String,
     pub count: i64,
     pub active: bool,
+    /// its shelf (hadith, tafsir, fiqh …), genre, tags and road (collection_groups, 2026-12-21)
+    pub kind: String,
+    pub genre: String,
+    pub tags: Vec<String>,
+    pub road: String,
 }
 
 fn re(pattern: &str) -> Regex {
@@ -42,21 +52,38 @@ pub fn sort_name(name: &str) -> String {
     lead.replace(&n, "").to_string()
 }
 
-fn sort_key(b: &Book) -> (usize, usize, String, String) {
-    let tradition = if b.tradition == "sunni" || b.tradition == "shia" {
-        b.tradition.as_str()
-    } else {
-        "other"
-    };
-    let order = TRADITIONS.iter().position(|t| *t == tradition).unwrap_or(2);
-    let canon: &[&str] = match tradition {
-        "sunni" => &CANON_SUNNI,
-        "shia" => &CANON_SHIA,
+/// The hadith collections first, road by road; then the works beyond them, shelf by shelf (2026-12-21).
+fn sort_key(b: &Book) -> (usize, usize, usize, String, String) {
+    use crate::sources::catalog::KIND_ORDER;
+    let shelf = KIND_ORDER
+        .iter()
+        .position(|k| *k == b.kind)
+        .unwrap_or(KIND_ORDER.len());
+    let order = TRADITIONS
+        .iter()
+        .position(|t| *t == b.road)
+        .unwrap_or(TRADITIONS.len());
+    let canon: &[&str] = match (b.kind.as_str(), b.tradition.as_str()) {
+        ("hadith", "sunni") => &CANON_SUNNI,
+        ("hadith", "shia") => &CANON_SHIA,
         _ => &[],
     };
     let base = b.key.split('-').next().unwrap_or("");
     let rank = canon.iter().position(|k| *k == base).unwrap_or(canon.len());
-    (order, rank, sort_name(&b.name), b.key.clone())
+    (shelf, order, rank, sort_name(&b.name), b.key.clone())
+}
+
+/// The group a book is listed in: its road for a hadith collection (sunni, shia, zaydi, ibadi, other), its shelf for
+/// a work beyond them (`books.group_of`).
+pub fn group_of(b: &Book) -> String {
+    if b.kind != "hadith" {
+        return b.kind.clone();
+    }
+    if TRADITIONS.contains(&b.road.as_str()) {
+        b.road.clone()
+    } else {
+        "other".into()
+    }
 }
 
 fn keys(name: &str) -> HashSet<String> {
@@ -132,9 +159,12 @@ pub fn set_active(keys: &[String], active: bool) -> Result<(), String> {
 pub fn all_books(conn: &Connection, include_inactive: bool) -> rusqlite::Result<Vec<Book>> {
     let (off, on) = (disabled(), enabled());
     // the hadith of the book's own text, as the library counts them (library.rs, 0.8.25)
+    // each book's shelf, genre, tags and road (collection_groups, 2026-12-21): a book without a row is a hadith book
     let mut stmt = conn.prepare(&format!(
-        "SELECT c.key, c.name, c.tradition, COUNT(DISTINCT h.id) FROM collections c
+        "SELECT c.key, c.name, c.tradition, COUNT(DISTINCT h.id), COALESCE(g.kind, 'hadith'), g.genre,
+                COALESCE(g.tags, '[]'), g.road FROM collections c
          JOIN hadiths h ON h.collection_id = c.id
+         LEFT JOIN collection_groups g ON g.collection_id = c.id
          WHERE {}
          GROUP BY c.id",
         crate::library::ORIGINAL_TEXT
@@ -143,14 +173,23 @@ pub fn all_books(conn: &Connection, include_inactive: bool) -> rusqlite::Result<
         .query_map([], |r| {
             let key: String = r.get(0)?;
             let tradition: Option<String> = r.get(2)?;
+            let tradition = tradition
+                .filter(|t| !t.is_empty())
+                .unwrap_or_else(|| "sunni".into());
+            let tags: String = r.get(6)?;
+            let road: Option<String> = r.get(7)?;
             Ok(Book {
                 active: !is_off(&key, &off, &on),
                 key,
                 name: r.get(1)?,
-                tradition: tradition
+                road: road
                     .filter(|t| !t.is_empty())
-                    .unwrap_or_else(|| "sunni".into()),
+                    .unwrap_or_else(|| tradition.clone()),
+                tradition,
                 count: r.get(3)?,
+                kind: r.get(4)?,
+                genre: r.get::<_, Option<String>>(5)?.unwrap_or_default(),
+                tags: serde_json::from_str(&tags).unwrap_or_default(),
             })
         })?
         .collect::<Result<_, _>>()?;

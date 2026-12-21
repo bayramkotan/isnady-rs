@@ -398,7 +398,13 @@ button.speaker.on .w2 { animation: speaker-wave 1.1s ease-in-out 0.35s infinite;
 }
 .picker-pop .ptree { min-width: 420px; max-height: 460px; overflow-y: auto; border: 1px solid var(--border); padding: 4px 6px; background: var(--surface); }
 .picker-pop .ptree.grades { min-width: 380px; max-height: 300px; }
-.picker-pop .pgroup > .head { font-weight: 700; padding: 3px 0; }
+.picker-pop .pgroup > .head, .picker-pop .phead .head { font-weight: 700; padding: 3px 0; }
+/* a shelf of works folds under its heading (2026-12-21) */
+.picker-pop .phead { display: flex; align-items: center; gap: 2px; }
+.picker-pop .pfold { width: 18px; height: 18px; flex: none; cursor: pointer; display: grid; place-items: center; }
+.picker-pop .pfold::before { content: ""; border: 4px solid transparent; border-top-color: var(--muted); border-bottom: 0; transition: transform .12s; }
+.picker-pop .pgroup.folded .pfold::before { transform: rotate(-90deg); }
+.picker-pop .pgroup.folded > .pkids { display: none; }
 .picker-pop .pkids { display: flex; flex-direction: column; padding-inline-start: 22px; }
 .picker-pop .pkids label { padding: 3px 0; }
 .picker-pop .row { display: flex; align-items: center; gap: 6px; }
@@ -977,6 +983,10 @@ button.pd-cancel .x { color: #B3261E; margin-inline-end: 4px; }
   width: 400px; flex: none; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; min-height: 0;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--r14); padding: 16px 18px 14px;
 }
+/* the shelf: the hadith collections or a shelf of works (2026-12-21) */
+.bp-shelf { display: flex; align-items: center; gap: 8px; }
+.bp-shelf select { flex: 1; min-width: 0; }
+.bp-shelf[hidden], .np-segs[hidden], .np-segs > [hidden] { display: none; }
 .bp-works { min-height: 250px; max-height: 340px; flex: none; overflow-y: auto; overflow-x: hidden; }
 .bw-head { color: var(--muted); font-size: 8.5pt; font-weight: 600; letter-spacing: .3px; padding: 10px 10px 2px; white-space: nowrap; }
 .bw-head.gold, .bw .gold { color: var(--gold); }
@@ -1165,6 +1175,7 @@ table.st-table.first-fit td:first-child { white-space: nowrap; }
 .src-buttons { justify-content: flex-end; }
 .src-big { font-size: calc(15pt * var(--scale)); }
 .src-band { font-size: calc(16pt * var(--scale)); }
+.src-genre { margin: 12px 0 2px; }
 .src-chead { display: flex; gap: 10px; align-items: center; }
 .src-name { flex: 3; }
 .src-ar { flex: 2; font-family: var(--arabic); font-size: calc(17pt * var(--scale)); color: var(--arabic-ink, var(--ink)); direction: rtl; }

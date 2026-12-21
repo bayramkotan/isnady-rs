@@ -488,7 +488,7 @@ pub fn catalog(repo: &Repository, refresh: bool) -> Result<(Value, From), Resour
                 .and_then(|t| serde_json::from_str::<Value>(&t).ok())
             {
                 Some(saved) => {
-                    !["library", "quran"]
+                    !["library", "quran", "works"]
                         .iter()
                         .any(|k| ship.get(*k).is_some() && saved.get(*k).is_none())
                         && layout(ship) == layout(&saved)
@@ -542,6 +542,22 @@ pub fn entries(repo: &Repository, refresh: bool) -> Result<Vec<Entry>, ResourceE
             if let Some(e) = entry_from_catalog(raw, &repo.id, &base) {
                 out.push(e);
             }
+        }
+    }
+    // "works" (2026-12-21): the books beyond the hadith collections, each on the shelf of its kind — apart from
+    // "entries" too, so that an isnady before 0.8.42 neither lists nor imports them
+    for raw in cat
+        .get("works")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+    {
+        let mut raw = raw.clone();
+        if let Some(o) = raw.as_object_mut() {
+            o.insert("_work".into(), Value::Bool(true));
+        }
+        if let Some(e) = entry_from_catalog(&raw, &repo.id, &base) {
+            out.push(e);
         }
     }
     Ok(out)

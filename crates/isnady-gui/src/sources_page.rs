@@ -155,6 +155,9 @@ fn card(
     Ok(json!({
         "id": e.id, "repo": e.repo, "builtin": e.builtin, "kind": e.kind, "auth_kind": e.auth_kind, "road": if e.kind == "quran" { Value::Null } else { json!(catalog::road(e)) },
         "name": name, "title": e.title, "title_ar": e.title_ar, "license": e.license,
+        // a work beyond the hadith collections and its genre (isnady-data "works", 2026-12-21)
+        "work": e.work, "genre": e.genre,
+        "genre_label": if e.genre.is_empty() { String::new() } else { works::genre_label(&e.genre, lang) },
         "shareable": tier_for_license(e.license.as_deref()) != "C", "compiler": e.compiler, "size": e.size,
         "hadith": e.hadith, "origin_name": e.origin_name, "origin_url": e.origin_url, "ours": sources::repos::is_own(&e.repo),
         "about": desc, "location": e.location, "book": e.book, "languages": e.languages,
@@ -395,6 +398,17 @@ fn offer_of(v: &Value) -> Result<store::ReadyOffer, String> {
         file: text("file"),
         url: text("url"),
         usable: v["usable"].as_bool().unwrap_or(false),
+        parts: v["parts"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|p| store::ReadyPart {
+                file: p["file"].as_str().unwrap_or("").to_string(),
+                size: p["size"].as_u64().unwrap_or(0),
+                sha256: p["sha256"].as_str().unwrap_or("").to_string(),
+                url: p["url"].as_str().unwrap_or("").to_string(),
+            })
+            .collect(),
     })
 }
 

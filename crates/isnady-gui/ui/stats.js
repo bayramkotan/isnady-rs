@@ -452,7 +452,7 @@ async function statisticsRefresh() {
   html += `<option value="">${esc(t("All Sunni books ({n})", { n: s.sunni }))}</option>`;
   if (s.shia) html += `<option value="@shia">${esc(t("All Shia books ({shia})", { shia: s.shia }))}</option>`;
   for (const g of s.groups) {
-    html += `<optgroup label="${esc(t("{group} collections", { group: t(g.label) }))}">`;
+    html += `<optgroup label="${esc(g.label)}">`;
     for (const b of g.books) html += `<option value="${esc(b.key)}">${esc(`${b.name} (${stTh(b.count)})`)}</option>`;
     html += "</optgroup>";
   }

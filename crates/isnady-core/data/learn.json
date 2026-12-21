@@ -5304,6 +5304,46 @@
 "en": "Figure",
 "tr": "Resim",
 "ar": "صورة"
+},
+"books_unit": {
+"tr": "kitap",
+"en": "books",
+"ar": "كتاب"
+},
+"reports_unit": {
+"tr": "rivayet",
+"en": "reports",
+"ar": "رواية"
+},
+"no_genre": {
+"tr": "Türü yazılmamış",
+"en": "No genre given",
+"ar": "بلا صنف"
+},
+"road:shia": {
+"tr": "Şiî",
+"en": "Shia",
+"ar": "الشيعة"
+},
+"road:zaydi": {
+"tr": "Zeydî",
+"en": "Zaydi",
+"ar": "الزيدية"
+},
+"road:ibadi": {
+"tr": "İbâzî",
+"en": "Ibadi",
+"ar": "الإباضية"
+},
+"road:other": {
+"tr": "diğer",
+"en": "other",
+"ar": "أخرى"
+},
+"words_note": {
+"tr": "Peygamber'in ﷺ sözü · {athar} âsâr · {unmarked} işaretlenmemiş",
+"en": "the Prophet's words ﷺ · {athar} athar · {unmarked} not marked",
+"ar": "قول النبي ﷺ · {athar} من الآثار · {unmarked} غير معلَّم"
 }
 },
 "timeline": [
@@ -5734,6 +5774,139 @@
 "tr": "İbnü's-Salâh, Mukaddime; İbn Hacer, Nuhbetü'l-fiker ve Nüzhetü'n-nazar; Suyûtî, Tedrîbü'r-râvî; Buhârî, Müslim (yaygın numaralandırma).",
 "en": "Ibn al-Salah, Muqaddima; Ibn Hajar, Nukhbat al-Fikar and Nuzhat al-Nazar; al-Suyuti, Tadrib al-Rawi; al-Bukhari, Muslim (common numbering).",
 "ar": "ابن الصلاح، المقدمة؛ ابن حجر، نخبة الفكر ونزهة النظر؛ السيوطي، تدريب الراوي؛ البخاري ومسلم (بالترقيم الشائع)."
+}
+},
+{
+"id": "booktypes",
+"title": {
+"tr": "Kitap türleri: raflar, türler, etiketler",
+"en": "Kinds of books: shelves, genres, tags",
+"ar": "أنواع الكتب: الرفوف والأصناف والوسوم"
+},
+"lead": {
+"tr": "isnady her kitabı ne olduğuna göre yerleştirir: tek bir rafa (hadis, tefsir, fıkıh, zühd …), rafın içinde tek bir türe (sahîh, sünen, müsned …) ve istediği kadar etikete (Kütüb-i Sitte, kudsî, garîb …). Her rivayetin de kime ait olduğu yazılır: Peygamber'in ﷺ sözü hangi kitapta durursa dursun hadistir.",
+"en": "isnady places every book by what it is: on one shelf (hadith, tafsir, fiqh, zuhd …), under one genre on it (sahih, sunan, musnad …) and with any number of tags (the Six Books, qudsi, gharib …). For every report it also says whose word it is: a word of the Prophet ﷺ is a hadith in whatever book it stands.",
+"ar": "يضع isnady كل كتاب بحسب ما هو: على رفّ واحد (الحديث، التفسير، الفقه، الزهد …)، وتحت صنف واحد فيه (الصحيح، السنن، المسند …)، ومعه ما شاء من الوسوم (الكتب الستة، القدسي، الغريب …). ويُذكر لكل رواية قائلها: فقول النبي ﷺ حديث في أي كتاب ورد."
+},
+"sections": [
+{
+"heading": {
+"tr": "Raflar",
+"en": "The shelves",
+"ar": "الرفوف"
+},
+"text": {
+"tr": [
+"Hadis koleksiyonları isnady'nin merkezindedir; ama hadisler yalnız onlarda durmaz. Taberî tefsirinde, Tahâvî fıkıhta, İbn Asâkir târihte, İbnü'l-Mübârek zühdde hadisi senediyle rivayet eder. Bu eserler kendi raflarında durur ve her rivayeti senediyle okunur."
+],
+"en": [
+"The hadith collections are at the centre of isnady, but the hadith do not stand in them alone. Al-Tabari in his tafsir, al-Tahawi in fiqh, Ibn 'Asakir in history and Ibn al-Mubarak in zuhd narrate hadith with their chains. These works stand on shelves of their own, and every report in them is read with its chain."
+],
+"ar": [
+"كتب الحديث في قلب isnady، لكن الحديث لا يقتصر عليها: فالطبري في تفسيره، والطحاوي في الفقه، وابن عساكر في التاريخ، وابن المبارك في الزهد يروون الحديث بأسانيده. ولهذه الكتب رفوفها، وتُقرأ كل رواية فيها بإسنادها."
+]
+},
+"block": "diagram:shelves"
+},
+{
+"heading": {
+"tr": "Bu bilgisayardaki raflar",
+"en": "The shelves on this computer",
+"ar": "الرفوف على هذا الحاسوب"
+},
+"text": {
+"tr": [
+"Aşağıdaki sayılar içe aktarılan kitaplardan sayılır: her raf, rafın içinde her tür, kitap sayısı ve rivayet sayısı."
+],
+"en": [
+"The numbers below are counted from the books imported: every shelf, every genre on it, its books and its reports."
+],
+"ar": [
+"الأرقام أدناه معدودة من الكتب المستوردة: كل رفّ، وكل صنف فيه، وعدد كتبه ورواياته."
+]
+},
+"block": "shelves"
+},
+{
+"heading": {
+"tr": "Hadis kitaplarının türleri",
+"en": "The genres of the hadith books",
+"ar": "أصناف كتب الحديث"
+},
+"text": {
+"tr": [
+"Muhaddisler kitaplarını farklı düzenlerle derlediler: konulara göre, râvilere göre, başka bir kitabın üzerine ya da küçük cüzler hâlinde. Türün adı kitabın nasıl okunacağını söyler: bir müsnedde aynı konunun hadisleri dağınıktır, bir sünende bir aradadır. Bir kitabın tek bir türü vardır; isnady bu türleri Kettânî'nin er-Risâletü'l-müstatrafe'sindeki adlarla verir."
+],
+"en": [
+"The scholars of hadith arranged their books in different orders: by subject, by narrator, on another book, or in small parts. The genre's name tells how a book is read: in a musnad the hadith of one subject are scattered, in a sunan they stand together. A book has one genre; isnady gives the genres by the names al-Kattani uses in al-Risala al-Mustatrafa."
+],
+"ar": [
+"رتّب المحدثون كتبهم ترتيبات مختلفة: على الأبواب، وعلى الرجال، وعلى كتاب آخر، وفي أجزاء صغيرة. واسم الصنف يدل على طريقة قراءة الكتاب: ففي المسند تتفرق أحاديث الباب الواحد، وفي السنن تجتمع. ولكل كتاب صنف واحد، ويذكر isnady الأصناف بأسمائها في الرسالة المستطرفة للكتاني."
+]
+},
+"block": "diagram:genres"
+},
+{
+"heading": {
+"tr": "Etiketler",
+"en": "Tags",
+"ar": "الوسوم"
+},
+"text": {
+"tr": [
+"Bir kitap türünün yanında birden çok etiket taşıyabilir. Sahîh-i Buhârî'nin türü sahîhtir; Kütüb-i Sitte ve Kütüb-i Tis'a etiketlerini taşır. Etiketler kitabın hangi gruplara girdiğini (Kütüb-i Sitte, Kütüb-i Erbaa), içinde neyin çok olduğunu (kudsî, âsâr, âlî isnad) ya da konusunu (garîb, nâsih-mensûh, dua, fiten, şehir târihi) söyler. Kitaplar sayfasında kitabın üzerine gelince etiketleri görünür."
+],
+"en": [
+"Besides its genre a book may carry several tags. Sahih al-Bukhari's genre is sahih; it carries the tags of the Six Books and the Nine Books. The tags say which groups a book belongs to (the Six Books, the Four Books), what it has much of (qudsi, athar, high chains) or what its subject is (gharib, abrogation, supplication, trials, the history of a city). On the Books page a book's tags show when the pointer rests on it."
+],
+"ar": [
+"قد يحمل الكتاب مع صنفه وسومًا عدة. فصحيح البخاري صنفه الصحيح، ويحمل وسمي الكتب الستة والكتب التسعة. وتدل الوسوم على المجموعات التي ينتمي إليها الكتاب (الكتب الستة، الكتب الأربعة)، أو ما يكثر فيه (القدسي، الآثار، العوالي)، أو موضوعه (الغريب، الناسخ والمنسوخ، الدعاء، الفتن، تاريخ مدينة). وتظهر وسوم الكتاب في صفحة الكتب عند الوقوف عليه."
+]
+}
+},
+{
+"heading": {
+"tr": "Söz kime ait",
+"en": "Whose word it is",
+"ar": "قائل الكلام"
+},
+"text": {
+"tr": [
+"Her rivayet kime ulaştığına göre adlandırılır: Peygamber'e ﷺ ulaşan merfû, sahâbîde kalan mevkûf, tâbiîde kalan maktû'dur (İbn Hacer, Nüzhetü'n-nazar). Kudsî hadis de merfûdur. isnady bu ayrımı rivayet rivayet tutar. Aramada Hadis seçilince Peygamber'in ﷺ sözleri hangi kitapta olursa olsun bulunur. Eser seçilince sahâbe ve tâbiûn sözleri gelir. Rivayetleri ayrı ayrı işaretlenmemiş kitapların hepsi Hadis'te sayılır."
+],
+"en": [
+"Every report is named by whom it reaches: marfu' when it reaches the Prophet ﷺ, mawquf when it stops at a Companion, maqtu' when it stops at a Follower (Ibn Hajar, Nuzhat al-Nazar); a hadith qudsi is marfu' too. isnady keeps this report by report. Choosing Hadith in the search finds the words of the Prophet ﷺ in whatever book they stand; choosing Athar finds the words of the Companions and the Followers. The books whose reports are not marked one by one are counted under Hadith whole."
+],
+"ar": [
+"تُسمّى كل رواية بمن تنتهي إليه: المرفوع ما انتهى إلى النبي ﷺ، والموقوف ما وقف على الصحابي، والمقطوع ما وقف على التابعي (ابن حجر، نزهة النظر)، والحديث القدسي مرفوع أيضًا. ويحفظ isnady ذلك رواية رواية: فإذا اختير «الحديث» في البحث وُجدت أقوال النبي ﷺ في أي كتاب وردت، وإذا اختير «الآثار» وُجدت أقوال الصحابة والتابعين. والكتب التي لم تُعلَّم رواياتها واحدة واحدة تُعدّ كلها في «الحديث»."
+]
+},
+"block": "diagram:by_whom"
+},
+{
+"heading": {
+"tr": "Raf raf: Peygamber'in ﷺ sözü ve âsâr",
+"en": "Shelf by shelf: the Prophet's words ﷺ and the athar",
+"ar": "رفًّا رفًّا: قول النبي ﷺ والآثار"
+},
+"text": {
+"tr": [
+"Her rafta kaç rivayetin Peygamber'e ﷺ ulaştığı (merfû ve kudsî), kaçının âsâr olduğu (mevkûf ve maktû') ve kaçının işaretlenmediği."
+],
+"en": [
+"On every shelf how many reports reach the Prophet ﷺ (marfu' and qudsi), how many are athar (mawquf and maqtu') and how many are not marked."
+],
+"ar": [
+"في كل رفّ: كم رواية تنتهي إلى النبي ﷺ (المرفوع والقدسي)، وكم منها آثار (الموقوف والمقطوع)، وكم لم يُعلَّم."
+]
+},
+"block": "words"
+}
+],
+"sources": {
+"tr": "Kettânî, er-Risâletü'l-müstatrafe (hadis kitaplarının türleri); İbn Hacer, Nüzhetü'n-nazar (merfû, mevkûf, maktû'); İbnü's-Salâh, Mukaddime; hadith-kg, Emad Jumaah (CC BY 4.0: eserlerin sınıfları ve rivayetlerin kime ait olduğu); isnady-data'nın catalog.json'u (raf, tür, etiket).",
+"en": "al-Kattani, al-Risala al-Mustatrafa (the genres of the hadith books); Ibn Hajar, Nuzhat al-Nazar (marfu', mawquf, maqtu'); Ibn al-Salah, al-Muqaddima; hadith-kg by Emad Jumaah (CC BY 4.0: the classes of the works and whose word each report is); the catalog.json of isnady-data (shelf, genre, tags).",
+"ar": "الكتاني، الرسالة المستطرفة (أصناف كتب الحديث)؛ ابن حجر، نزهة النظر (المرفوع والموقوف والمقطوع)؛ ابن الصلاح، المقدمة؛ hadith-kg لعماد جمعة (CC BY 4.0: تصنيف الكتب وقائل كل رواية)؛ ملف catalog.json في isnady-data (الرف والصنف والوسوم)."
 }
 },
 {
@@ -7189,6 +7362,418 @@
 }
 }
 ]
+},
+"shelves": {
+"kind": "tree",
+"title": {
+"tr": "Raflar: isnady'deki kitaplar ne tür kitaplar",
+"en": "The shelves: what kind of books isnady holds",
+"ar": "الرفوف: أصناف الكتب في isnady"
+},
+"root": {
+"label": {
+"tr": "Kitaplar (isnady-data)",
+"en": "The books (isnady-data)",
+"ar": "الكتب (isnady-data)"
+},
+"note": {
+"tr": "Her kitap tek bir rafta durur; rafın içinde Sünnî, Şiî, Zeydî ve İbâzî yollar ayrı tutulur",
+"en": "Every book stands on one shelf; on it the Sunni, Shia, Zaydi and Ibadi roads are kept apart",
+"ar": "لكل كتاب رفّ واحد، وتُفصل فيه طرق أهل السنة والشيعة والزيدية والإباضية"
+},
+"children": [
+{
+"label": {
+"tr": "Hadis",
+"en": "Hadith",
+"ar": "الحديث"
+},
+"note": {
+"tr": "Peygamber'in ﷺ sözleri senedleriyle",
+"en": "the words of the Prophet ﷺ with their chains",
+"ar": "أقوال النبي ﷺ بأسانيدها"
+},
+"children": [
+{
+"label": {
+"tr": "Hadis koleksiyonları",
+"en": "Hadith collections",
+"ar": "كتب الحديث"
+},
+"note": {
+"tr": "Sahîh, sünen, müsned, mu'cem, cüz' …",
+"en": "sahih, sunan, musnad, mu'jam, juz' …",
+"ar": "الصحاح والسنن والمسانيد والمعاجم والأجزاء …"
+}
+},
+{
+"label": {
+"tr": "Yazılı kaynaklar",
+"en": "Written sources",
+"ar": "الصحف"
+},
+"note": {
+"tr": "Hemmâm b. Münebbih'in sahîfesi gibi",
+"en": "such as the Sahifa of Hammam b. Munabbih",
+"ar": "كصحيفة همام بن منبه"
+}
+},
+{
+"label": {
+"tr": "Hadis usûlü ve ricâl",
+"en": "Sciences of hadith and rijal",
+"ar": "علوم الحديث والرجال"
+},
+"note": {
+"tr": "ilel, garîbü'l-hadîs, muhtelifü'l-hadîs, râvi kitapları",
+"en": "'ilal, gharib, mukhtalif, the books of narrators",
+"ar": "العلل والغريب ومختلف الحديث وكتب الرجال"
+}
+}
+]
+},
+{
+"label": {
+"tr": "Kur'ân",
+"en": "The Qur'an",
+"ar": "القرآن"
+},
+"note": {
+"tr": "Kur'ân'ın açıklanması",
+"en": "explaining the Qur'an",
+"ar": "بيان القرآن"
+},
+"children": [
+{
+"label": {
+"tr": "Tefsir",
+"en": "Tafsir",
+"ar": "التفسير"
+},
+"note": {
+"tr": "âyet âyet, sahâbe ve tâbiûn sözleriyle (Taberî, İbn Ebû Hâtim)",
+"en": "verse by verse, with the words of the Companions and the Followers (al-Tabari, Ibn Abi Hatim)",
+"ar": "آية آية بأقوال الصحابة والتابعين (الطبري، ابن أبي حاتم)"
+}
+},
+{
+"label": {
+"tr": "Kur'ân ilimleri",
+"en": "Sciences of the Qur'an",
+"ar": "علوم القرآن"
+},
+"note": {
+"tr": "nâsih-mensûh, esbâbü'n-nüzûl, kırâat, mushaflar",
+"en": "abrogation, occasions of revelation, readings, the codices",
+"ar": "الناسخ والمنسوخ وأسباب النزول والقراءات والمصاحف"
+}
+}
+]
+},
+{
+"label": {
+"tr": "Din ilimleri",
+"en": "The sciences of the religion",
+"ar": "علوم الدين"
+},
+"note": {
+"tr": "hadisle delillendirilen konular",
+"en": "subjects argued from the hadith",
+"ar": "أبواب يُستدل لها بالحديث"
+},
+"children": [
+{
+"label": {
+"tr": "Akîde",
+"en": "'Aqida",
+"ar": "العقيدة"
+},
+"note": {
+"tr": "îmân, sünnet, kader, tevhid kitapları",
+"en": "books of faith, the Sunna, decree, tawhid",
+"ar": "كتب الإيمان والسنة والقدر والتوحيد"
+}
+},
+{
+"label": {
+"tr": "Fıkıh",
+"en": "Fiqh",
+"ar": "الفقه"
+},
+"note": {
+"tr": "ahkâm, emvâl, kazâ; Tahâvî'nin Şerhu Meâni'l-âsâr'ı",
+"en": "rulings, wealth, judgeship; al-Tahawi's Sharh Ma'ani al-Athar",
+"ar": "الأحكام والأموال والقضاء؛ شرح معاني الآثار للطحاوي"
+}
+}
+]
+},
+{
+"label": {
+"tr": "Hayatlar ve ahlâk",
+"en": "Lives and conduct",
+"ar": "السير والأخلاق"
+},
+"note": {
+"tr": "rivayetle anlatılan hayatlar, tarih ve edep",
+"en": "lives, history and manners told by report",
+"ar": "السير والتاريخ والآداب بالرواية"
+},
+"children": [
+{
+"label": {
+"tr": "Siyer, tabakât ve târih",
+"en": "Sira, tabaqat and history",
+"ar": "السيرة والطبقات والتاريخ"
+},
+"note": {
+"tr": "delâil, şemâil, şehir târihleri (Târîh-i Dımaşk)",
+"en": "proofs of prophethood, shama'il, histories of cities (Tarikh Dimashq)",
+"ar": "الدلائل والشمائل وتواريخ المدن (تاريخ دمشق)"
+}
+},
+{
+"label": {
+"tr": "Zühd ve ahlâk",
+"en": "Zuhd and akhlaq",
+"ar": "الزهد والأخلاق"
+},
+"note": {
+"tr": "rekâik, dua, âdâb",
+"en": "raqa'iq, supplication, manners",
+"ar": "الرقائق والدعاء والآداب"
+}
+},
+{
+"label": {
+"tr": "Dil ve edebiyat",
+"en": "Language and letters",
+"ar": "الأدب واللغة"
+},
+"note": {
+"tr": "Zeccâcî'nin Emâlî'si gibi",
+"en": "such as al-Zajjaji's Amali",
+"ar": "كأمالي الزجاجي"
+}
+}
+]
+}
+]
+}
+},
+"genres": {
+"kind": "tree",
+"title": {
+"tr": "Hadis kitaplarının türleri: nasıl dizildikleri",
+"en": "The genres of the hadith books: how they are arranged",
+"ar": "أصناف كتب الحديث: بحسب ترتيبها"
+},
+"root": {
+"label": {
+"tr": "Hadis koleksiyonu",
+"en": "A hadith collection",
+"ar": "كتاب حديث"
+},
+"note": {
+"tr": "Bir türü vardır; etiketleri birden çok olabilir",
+"en": "It has one genre; it may carry several tags",
+"ar": "له صنف واحد، وقد تكون له وسوم عدة"
+},
+"children": [
+{
+"label": {
+"tr": "Konulara (bablara) göre",
+"en": "By subject (chapters)",
+"ar": "على الأبواب"
+},
+"children": [
+{
+"label": {
+"tr": "Câmi'",
+"en": "Jami'",
+"ar": "الجامع"
+},
+"note": {
+"tr": "dinin bütün bablarını toplar: akâid, ahkâm, rekâik, âdâb, tefsir, siyer, fiten, menâkıb — Tirmizî, Ma'mer b. Râşid",
+"en": "gathers every chapter of the religion: belief, rulings, softening of hearts, manners, tafsir, sira, trials, virtues — al-Tirmidhi, Ma'mar ibn Rashid",
+"ar": "يجمع أبواب الدين كلها: العقائد والأحكام والرقاق والآداب والتفسير والسير والفتن والمناقب — الترمذي ومعمر بن راشد"
+}
+},
+{
+"label": {
+"tr": "Sünen",
+"en": "Sunan",
+"ar": "السنن"
+},
+"note": {
+"tr": "fıkıh bablarına göre, çoğu merfû — Ebû Dâvûd, Nesâî, İbn Mâce",
+"en": "by the chapters of fiqh, mostly marfu' — Abu Dawud, al-Nasa'i, Ibn Majah",
+"ar": "على أبواب الفقه، وأكثرها مرفوع — أبو داود والنسائي وابن ماجه"
+}
+},
+{
+"label": {
+"tr": "Muvatta' ve musannef",
+"en": "Muwatta' and musannaf",
+"ar": "الموطآت والمصنفات"
+},
+"note": {
+"tr": "fıkıh bablarına göre, sahâbe ve tâbiûn sözleriyle birlikte — Mâlik, Abdürrezzâk, İbn Ebû Şeybe",
+"en": "by the chapters of fiqh, with the words of the Companions and the Followers — Malik, 'Abd al-Razzaq, Ibn Abi Shayba",
+"ar": "على أبواب الفقه مع أقوال الصحابة والتابعين — مالك وعبد الرزاق وابن أبي شيبة"
+}
+},
+{
+"label": {
+"tr": "Sahîh",
+"en": "Sahih",
+"ar": "الصحيح"
+},
+"note": {
+"tr": "yalnız derleyicinin sahih bulduğu — Buhârî, Müslim, İbn Huzeyme, İbn Hibbân",
+"en": "only what its compiler held sound — al-Bukhari, Muslim, Ibn Khuzayma, Ibn Hibban",
+"ar": "ما صح عند جامعه وحده — البخاري ومسلم وابن خزيمة وابن حبان"
+}
+}
+]
+},
+{
+"label": {
+"tr": "Râviye göre",
+"en": "By narrator",
+"ar": "على الرجال"
+},
+"children": [
+{
+"label": {
+"tr": "Müsned",
+"en": "Musnad",
+"ar": "المسند"
+},
+"note": {
+"tr": "sahâbî sahâbî — Ahmed b. Hanbel, Tayâlisî, Ebû Ya'lâ",
+"en": "Companion by Companion — Ahmad ibn Hanbal, al-Tayalisi, Abu Ya'la",
+"ar": "على مسانيد الصحابة — أحمد والطيالسي وأبو يعلى"
+}
+},
+{
+"label": {
+"tr": "Mu'cem",
+"en": "Mu'jam",
+"ar": "المعجم"
+},
+"note": {
+"tr": "sahâbe ya da şeyhler alfabe sırasıyla — Taberânî",
+"en": "Companions or teachers in the order of the alphabet — al-Tabarani",
+"ar": "الصحابة أو الشيوخ على حروف المعجم — الطبراني"
+}
+},
+{
+"label": {
+"tr": "Meşyaha",
+"en": "Mashyakha",
+"ar": "المشيخة"
+},
+"note": {
+"tr": "derleyicinin şeyhleri ve her birinden duydukları",
+"en": "the compiler's teachers and what he heard from each",
+"ar": "شيوخ المؤلف وما سمعه من كل منهم"
+}
+}
+]
+},
+{
+"label": {
+"tr": "Bir kitabın üzerine",
+"en": "Built on another book",
+"ar": "على كتاب آخر"
+},
+"children": [
+{
+"label": {
+"tr": "Müstahrec",
+"en": "Mustakhraj",
+"ar": "المستخرج"
+},
+"note": {
+"tr": "bir kitabın hadislerini kendi senedleriyle — Ebû Avâne, Müslim üzerine",
+"en": "a book's hadith by the compiler's own chains — Abu 'Awana on Muslim",
+"ar": "أحاديث كتاب بأسانيد المؤلف — أبو عوانة على مسلم"
+}
+},
+{
+"label": {
+"tr": "Müstedrek",
+"en": "Mustadrak",
+"ar": "المستدرك"
+},
+"note": {
+"tr": "bir kitabın şartına uyup onda olmayanlar — Hâkim, Buhârî ve Müslim üzerine",
+"en": "what meets a book's conditions but is not in it — al-Hakim on al-Bukhari and Muslim",
+"ar": "ما كان على شرط كتاب ولم يخرجه — الحاكم على الشيخين"
+}
+},
+{
+"label": {
+"tr": "Zevâid",
+"en": "Zawa'id",
+"ar": "الزوائد"
+},
+"note": {
+"tr": "bir kitabın ötekilerde olmayan hadisleri — Heysemî, Bûsîrî, İbn Hacer",
+"en": "the hadith of a book not in the others — al-Haythami, al-Busiri, Ibn Hajar",
+"ar": "ما زاد به كتاب على غيره — الهيثمي والبوصيري وابن حجر"
+}
+}
+]
+},
+{
+"label": {
+"tr": "Küçük derlemeler",
+"en": "Small collections",
+"ar": "الأجزاء الصغيرة"
+},
+"children": [
+{
+"label": {
+"tr": "Cüz' ve fevâid",
+"en": "Juz' and fawa'id",
+"ar": "الأجزاء والفوائد"
+},
+"note": {
+"tr": "bir râvinin ya da bir konunun hadisleri; şeyhin seçtiği nadir rivayetler",
+"en": "the hadith of one narrator or one subject; rare reports a teacher chose",
+"ar": "حديث راوٍ أو باب واحد؛ وما انتقاه الشيخ من الغرائب"
+}
+},
+{
+"label": {
+"tr": "Emâlî",
+"en": "Amali",
+"ar": "الأمالي"
+},
+"note": {
+"tr": "meclis meclis yazdırılan",
+"en": "dictated session by session",
+"ar": "ما أُملي مجلسًا مجلسًا"
+}
+},
+{
+"label": {
+"tr": "Erbaîn",
+"en": "Arba'un",
+"ar": "الأربعينات"
+},
+"note": {
+"tr": "kırk hadis — Nevevî, Beyhakî",
+"en": "forty hadith — al-Nawawi, al-Bayhaqi",
+"ar": "أربعون حديثًا — النووي والبيهقي"
+}
+}
+]
+}
+]
+}
 }
 },
 "figures": {

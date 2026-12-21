@@ -336,7 +336,7 @@ pub fn tradition_of(conn: &Connection, key: &str) -> String {
 pub fn counts(
     conn: &Connection,
 ) -> rusqlite::Result<std::collections::BTreeMap<String, std::collections::BTreeMap<String, i64>>> {
-    crate::cache::kept(conn, "grade-counts-3", || {
+    crate::cache::kept(conn, "grade-counts-4", || {
         let mut given: HashMap<i64, Vec<String>> = HashMap::new();
         let mut stmt = conn.prepare("SELECT hadith_id, grade FROM grades")?;
         let rows = stmt.query_map([], |r| {
@@ -352,11 +352,14 @@ pub fn counts(
         let mut out: std::collections::BTreeMap<String, std::collections::BTreeMap<String, i64>> =
             Default::default();
         let mut stmt = conn.prepare(&format!(
-            // the hadith of the book's own text, as the library and the sidebar count them (library.rs, 0.8.25)
+            // the hadith of the book's own text, as the library and the sidebar count them (library.rs, 0.8.25); the
+            // hadith collections of the two roads alone: not the works beyond them, not the Zaydi and Ibadi books,
+            // which neither scale grades (2026-12-21)
             "SELECT h.id, c.key, COALESCE(c.tradition, 'sunni') FROM hadiths h \
              JOIN collections c ON c.id = h.collection_id \
-             WHERE {}",
-            crate::library::ORIGINAL_TEXT
+             WHERE {} AND {} AND COALESCE(c.tradition, 'sunni') IN ('sunni', 'shia')",
+            crate::library::ORIGINAL_TEXT,
+            crate::books::HADITH_SHELF
         ))?;
         let rows = stmt.query_map([], |r| {
             Ok((

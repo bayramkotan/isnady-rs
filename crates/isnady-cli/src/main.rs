@@ -502,6 +502,15 @@ struct SearchArgs {
     /// Language name, e.g. Turkish (repeatable)
     #[arg(long = "language")]
     language: Vec<String>,
+    /// Only the books of this shelf (repeatable): hadith, rijal, usul, aqida, fiqh, tafsir, ulum-al-quran, sira,
+    /// tarikh, zuhd, adab, tabaqat
+    #[arg(long = "shelf", value_name = "SHELF", value_parser = clap::builder::PossibleValuesParser::new(
+        ["hadith", "sira", "tabaqat", "rijal", "usul", "aqida", "fiqh", "tafsir", "ulum-al-quran", "tarikh", "zuhd", "adab"]))]
+    shelf: Vec<String>,
+    /// hadith: the words of the Prophet, in whatever book they stand (marfu, qudsi, and every report of a book that
+    /// does not say); athar: the words of the Companions and the Followers (mawquf, maqtu)
+    #[arg(long = "words-of", value_parser = ["hadith", "athar"])]
+    words_of: Option<String>,
     #[arg(long, default_value_t = 10)]
     limit: usize,
     #[arg(long, default_value_t = 0)]
@@ -2888,6 +2897,8 @@ fn search_cmd(a: SearchArgs) -> ExitCode {
     q.grades = a.grade.clone();
     q.every_grader = !a.differ;
     q.sahihayn = !a.no_sahihayn;
+    q.kinds = a.shelf.clone();
+    q.words = a.words_of.clone().unwrap_or_default();
     let Some(chapters) = chapters_given(&conn, &a.chapter) else {
         return ExitCode::from(1);
     };

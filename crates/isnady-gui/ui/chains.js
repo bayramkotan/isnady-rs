@@ -97,7 +97,7 @@ function bookPopup() {
   let html = "";
   CH.groups.forEach((g, i) => {
     if (i) html += '<div class="sep"></div>';
-    html += `<div class="mi head"><span class="lb">${esc(t("{group} collections", { group: t(g.label) }))}</span></div>`;
+    html += `<div class="mi head"><span class="lb">${esc(g.label)}</span></div>`;
     for (const b of g.books) {
       html += `<div class="mi${b.key === CH.book ? " on" : ""}" data-v="${esc(b.key)}"><span class="lb">${esc(bookName(b.key))}</span></div>`;
     }

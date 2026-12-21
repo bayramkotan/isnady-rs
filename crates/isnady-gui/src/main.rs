@@ -654,6 +654,54 @@ fn licences(state: tauri::State<Data>) -> Value {
     json!({"sources": sources})
 }
 
+/// The books in groups (core.books.grouped): the hadith collections road by road (Sunni, Shia, Zaydi, Ibadi, any
+/// other), then the works beyond them shelf by shelf (2026-12-21); a road's heading "Sunni collections", a shelf's its
+/// name — in the interface language. Search, Chains and Statistics choose their books from it.
+pub(crate) fn book_groups(all: &[books::Book], lang: &str) -> Vec<Value> {
+    let mut order: Vec<(String, String, bool)> = [
+        ("sunni", "Sunni"),
+        ("shia", "Shia"),
+        ("zaydi", "Zaydi"),
+        ("ibadi", "Ibadi"),
+        ("other", "Other"),
+    ]
+    .iter()
+    .map(|(k, l)| {
+        let group = i18n::t(lang, l, &[]);
+        (
+            k.to_string(),
+            i18n::t(lang, "{group} collections", &[("group", group)]),
+            true,
+        )
+    })
+    .collect();
+    for k in isnady_core::sources::catalog::KIND_ORDER {
+        if k != "hadith" {
+            order.push((k.to_string(), works::shelf_label(k, lang), false));
+        }
+    }
+    let mut seen: Vec<String> = all.iter().map(books::group_of).collect();
+    seen.sort();
+    seen.dedup();
+    for g in &seen {
+        if !order.iter().any(|o| &o.0 == g) {
+            order.push((g.clone(), g.clone(), false));
+        }
+    }
+    let mut groups = vec![];
+    for (t, label, road) in order {
+        let list: Vec<Value> = all
+            .iter()
+            .filter(|b| books::group_of(b) == t)
+            .map(|b| json!({"key": b.key, "name": works::book_title(&b.key, &b.name, lang), "count": b.count}))
+            .collect();
+        if !list.is_empty() {
+            groups.push(json!({"tradition": t, "label": label, "road": road, "books": list}));
+        }
+    }
+    groups
+}
+
 /// What the Search page needs before a search (gui/search_page.py _fill_filters, _show_start): the books grouped
 /// Sunni, Shia and other (core.books.grouped), the languages of the texts and those the data repository has more
 /// of, the recent searches, how many hadith there are, whether any narrators are imported.
@@ -666,24 +714,7 @@ fn search_start(state: tauri::State<Data>) -> Result<Value, String> {
         .unwrap_or_default();
     with_db(&state, |conn| {
         let all = books::all_books(conn, false).map_err(err)?;
-        let mut groups = vec![];
-        for (t, label) in [("sunni", "Sunni"), ("shia", "Shia"), ("other", "Other")] {
-            let list: Vec<Value> = all
-                .iter()
-                .filter(|b| {
-                    let road = if ["sunni", "shia"].contains(&b.tradition.as_str()) {
-                        b.tradition.as_str()
-                    } else {
-                        "other"
-                    };
-                    road == t
-                })
-                .map(|b| json!({"key": b.key, "name": works::book_title(&b.key, &b.name, &lang), "count": b.count}))
-                .collect();
-            if !list.is_empty() {
-                groups.push(json!({"tradition": t, "label": label, "books": list}));
-            }
-        }
+        let groups = book_groups(&all, &lang);
         let languages = content_languages_of(conn)?;
         let more = books::more_languages(conn, &languages, &names);
         let hadith: i64 = conn
@@ -928,6 +959,7 @@ fn find(
     offset: usize,
     limit: usize,
     remember: bool,
+    words: Option<String>,
 ) -> Result<Value, String> {
     if text.trim().is_empty() {
         return Ok(json!({"total": 0, "results": [], "elapsed_ms": 0, "spellings": ""}));
@@ -946,6 +978,8 @@ fn find(
         q.every_grader = every;
         q.sahihayn = sahihayn;
         q.chapters = chapters;
+        // every report, the Prophet's words, or the athar (2026-12-21)
+        q.words = words.unwrap_or_default();
         q.offset = offset;
         q.limit = limit;
         if q.mode == "meaning" {
@@ -1782,16 +1816,29 @@ fn books_shelf(state: tauri::State<Data>) -> Result<Value, String> {
                         s.tr.clone()
                     }
                 });
+                // its shelf, genre, tags and road (collection_groups, 2026-12-21), named in the interface language
+                let road = if w.road.is_empty() { w.tradition.clone() } else { w.road.clone() };
                 json!({
                     "key": w.key, "title": w.title, "kind": w.kind, "tradition": w.tradition,
                     "kind_label": labels.get(&w.kind).cloned().unwrap_or_else(|| "Book".into()),
                     "leaves": w.leaves, "chapters": w.chapters, "author": author,
                     "last": readmarks::last(&w.key).map(|p| json!({"number": p.number, "place": p.place})),
+                    "shelf": w.shelf, "genre": w.genre, "road": road,
+                    "genre_label": if w.genre.is_empty() { String::new() } else { works::genre_label(&w.genre, &lang) },
+                    "tags": w.tags.iter().map(|t| works::tag_label(t, &lang)).collect::<Vec<_>>(),
                 })
             })
             .collect();
+        let sh = &works::library().shelves;
+        let shelves: serde_json::Map<String, Value> = sh
+            .labels
+            .keys()
+            .map(|k| (k.clone(), json!(works::shelf_label(k, &lang))))
+            .collect();
         Ok(json!({
             "works": out,
+            // the shelves in catalog order with their names, the genres' order (the headings of a shelf of works)
+            "shelf_order": sh.order, "shelf_names": shelves, "genre_order": sh.genre_order,
             "quran": {"available": quran::available(), "translations": quran::translations()},
             "last_work": config::state_get("reader.last_work"),
         }))

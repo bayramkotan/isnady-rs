@@ -32,6 +32,11 @@ pub struct SearchQuery {
     pub sahihayn: bool,
     /// chapter ids (work_nodes): only the hadith in them and in the chapters under them
     pub chapters: Vec<i64>,
+    /// shelves (catalog::KIND_ORDER: hadith, fiqh, tafsir …); empty = every shelf (2026-12-21)
+    pub kinds: Vec<String>,
+    /// whose word: "hadith" = the Prophet's (marfu, qudsi, and every report of a book that does not say), "athar" =
+    /// a Companion's or a Follower's (mawquf, maqtu); "" = both
+    pub words: String,
     pub limit: usize,
     pub offset: usize,
 }
@@ -49,6 +54,8 @@ impl SearchQuery {
             every_grader: true,
             sahihayn: true,
             chapters: vec![],
+            kinds: vec![],
+            words: String::new(),
             limit: 25,
             offset: 0,
         }
@@ -515,6 +522,34 @@ fn to_original(
         .collect()
 }
 
+/// The condition for the shelves and whose word chosen (2026-12-21), over h (hadiths) and g (collection_groups, LEFT
+/// JOINed: a book without a row is a hadith book); its values appended to params; "" when neither is chosen
+/// (`search.shelf_sql`). A word of the Prophet is a hadith wherever it stands.
+pub fn shelf_sql(query: &SearchQuery, params: &mut Vec<String>) -> String {
+    use crate::sources::catalog::ATHAR_TYPES;
+    let mut parts = vec![];
+    if !query.kinds.is_empty() {
+        parts.push(format!(
+            "COALESCE(g.kind, 'hadith') IN ({})",
+            vec!["?"; query.kinds.len()].join(",")
+        ));
+        params.extend(query.kinds.iter().cloned());
+    }
+    if query.words == "hadith" || query.words == "athar" {
+        let athar = format!(
+            "EXISTS (SELECT 1 FROM hadith_refs r WHERE r.hadith_id = h.id AND r.scheme = 'type' AND r.value IN ({}))",
+            vec!["?"; ATHAR_TYPES.len()].join(",")
+        );
+        parts.push(if query.words == "athar" {
+            athar
+        } else {
+            format!("NOT {athar}")
+        });
+        params.extend(ATHAR_TYPES.iter().map(|x| x.to_string()));
+    }
+    parts.join(" AND ")
+}
+
 // ------------------------------------------------------------------ search
 pub fn search(conn: &Connection, query: &SearchQuery) -> Result<SearchPage, SearchError> {
     let started = Instant::now();
@@ -650,6 +685,10 @@ fn search_terms(
         ));
         params.extend(query.languages.iter().cloned());
     }
+    let shelf = shelf_sql(query, &mut params);
+    if !shelf.is_empty() {
+        wheres.push(shelf);
+    }
     let sql = format!(
         "SELECT t.hadith_id, n.norm
          FROM text_norm n
@@ -657,6 +696,7 @@ fn search_terms(
          JOIN editions e ON e.id = t.edition_id
          JOIN hadiths h ON h.id = t.hadith_id
          JOIN collections c ON c.id = h.collection_id
+         LEFT JOIN collection_groups g ON g.collection_id = c.id
          WHERE {}
          ORDER BY {}, h.number_sort, h.number",
         wheres.join(" AND "),
