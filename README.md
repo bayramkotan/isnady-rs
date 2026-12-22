@@ -523,16 +523,16 @@ repository with an isnady catalog, a Hugging Face dataset, a URL or a folder (`i
 
 | Repository | Holds | Licence |
 |---|---|---|
+| [OpenITI](https://github.com/OpenITI) | al-Saduq's Faqih, al-Tusi's Tahdhib and Istibsar; the Taqrib, al-Najashi's Rijal, al-Tusi's Fihrist and Rijal, al-Kashshi's Ikhtiyar; Ibn Hajar's Isaba, Ibn al-Athir's Usd al-Ghaba | not stated |
+| [LK Hadith Corpus](https://github.com/ShathaTm/LK-Hadith-Corpus) (Leeds University & King Saud University) | the six books, isnad and matn marked apart | not stated |
+| [lib.eshia.ir](https://lib.eshia.ir) | al-Tusi's Mashyakha of al-Tahdhib and al-Istibsar, from the printed edition (in isnady-data beside each book) | not stated |
+| [Hadith-Data-Sets](https://github.com/abdelrahmaan/Hadith-Data-Sets) | the nine books, Arabic | not stated |
+| [Open Hadith Data](https://github.com/mhashim6/Open-Hadith-Data) | the nine books, voweled Arabic | ODbL |
+| [hadith-kg](https://huggingface.co/datasets/emadjumaah/hadith-kg) (Hugging Face, Emad Jumaah) | 122 hadith books after the Six — Ibn Hibban, al-Nasa'i's Kubra, al-Daraqutni, the musnads of al-Tayalisi, al-Humaydi, al-Bazzar and Abu Ya'la, al-Tabarani's Awsat and Saghir, the mu'jams, ajza' and amali (in isnady-data, each hadith with its page in the printed edition) | CC BY 4.0 |
 | [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api) | 10 collections, Arabic + 8 languages, grades | Unlicense |
 | [Thaqalayn](https://github.com/MohammedArab1/ThaqalaynAPI) | 16 Shia collections, Arabic + English | not stated |
-| [Open Hadith Data](https://github.com/mhashim6/Open-Hadith-Data) | the nine books, voweled Arabic | ODbL |
 | [hadith-json](https://github.com/AhmedBaset/hadith-json) | 17 books, Arabic + English | not stated |
-| [LK Hadith Corpus](https://github.com/ShathaTm/LK-Hadith-Corpus) | the six books, isnad and matn marked apart | not stated |
 | [meeAtif/hadith_datasets](https://huggingface.co/datasets/meeAtif/hadith_datasets) (Hugging Face) | the six books, Arabic + English | MIT (as declared) |
-| [Hadith-Data-Sets](https://github.com/abdelrahmaan/Hadith-Data-Sets) | the nine books, Arabic | not stated |
-| [OpenITI](https://github.com/OpenITI) | al-Saduq's Faqih, al-Tusi's Tahdhib and Istibsar; the Taqrib, al-Najashi's Rijal, al-Tusi's Fihrist and Rijal, al-Kashshi's Ikhtiyar; Ibn Hajar's Isaba, Ibn al-Athir's Usd al-Ghaba | not stated |
-| [lib.eshia.ir](https://lib.eshia.ir) | al-Tusi's Mashyakha of al-Tahdhib and al-Istibsar, from the printed edition (in isnady-data beside each book) | not stated |
-| [hadith-kg](https://huggingface.co/datasets/emadjumaah/hadith-kg) (Hugging Face, Emad Jumaah) | 122 hadith books after the Six — Ibn Hibban, al-Nasa'i's Kubra, al-Daraqutni, the musnads of al-Tayalisi, al-Humaydi, al-Bazzar and Abu Ya'la, al-Tabarani's Awsat and Saghir, the mu'jams, ajza' and amali (in isnady-data, each hadith with its page in the printed edition) | CC BY 4.0 |
 
 Every source records a licence **tier** — **A** may be redistributed, **B** under its conditions,
 **C** may not — and **Help → Licences** lists them all. Any CSV or JSON table of hadith can be read
