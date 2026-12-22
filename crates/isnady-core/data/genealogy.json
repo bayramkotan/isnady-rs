@@ -472,6 +472,7 @@
 {
 "id": "maryam",
 "parent": "imran_y",
+"female": true,
 "en": "Mary (Maryam)",
 "tr": "Meryem",
 "ar": "مريم",
@@ -999,6 +1000,7 @@
 {
 "id": "zaynab",
 "parent": "muhammad",
+"female": true,
 "en": "Zaynab",
 "tr": "Zeyneb",
 "ar": "زينب",
@@ -1007,6 +1009,7 @@
 {
 "id": "ruqayya",
 "parent": "muhammad",
+"female": true,
 "en": "Ruqayya",
 "tr": "Rukiyye",
 "ar": "رقية",
@@ -1015,6 +1018,7 @@
 {
 "id": "ummkulthum",
 "parent": "muhammad",
+"female": true,
 "en": "Umm Kulthum",
 "tr": "Ümmü Gülsüm",
 "ar": "أم كلثوم",
@@ -1023,6 +1027,7 @@
 {
 "id": "fatima",
 "parent": "muhammad",
+"female": true,
 "en": "Fatima al-Zahra'",
 "tr": "Hz. Fâtıma",
 "ar": "فاطمة الزهراء",

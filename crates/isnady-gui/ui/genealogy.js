@@ -332,7 +332,7 @@ async function showTreeNode(id) {
     for (let n = node; n; n = n.parent ? tree.nodes[n.parent] : null) line.unshift(n);
     if (line.length > 1) {
       const parent = line[line.length - 2];
-      h += `<div class="lead">${esc(t("Son of {parent}", { parent: parent.name }) + (node.gap ? " — " + t("generations between not known") : ""))}</div>`;
+      h += `<div class="lead">${esc(childOf(node, parent.name) + (node.gap ? " — " + t("generations between not known") : ""))}</div>`;
     }
     const kids = node.children.map((c) => tree.nodes[c].name);
     if (kids.length) h += `<div class="lead">${esc(t("Children shown: {names}", { names: kids.join(", ") }))}</div>`;
@@ -442,7 +442,7 @@ async function showSeyyid(focus, note) {
 // a person of a lineage: his father in it and the documents that prove the link, or that none was given
 function seyyidNode(node) {
   const parent = node.parent && GT.tree.nodes[node.parent];
-  let h = parent ? `<div class="lead">${esc(t("Son of {parent}", { parent: parent.name }))}</div>` : "";
+  let h = parent ? `<div class="lead">${esc(childOf(node, parent.name))}</div>` : "";
   if (node.claim) return h + `<div class="lead" style="color:${GT_CLAIM}">╌ ${esc(t("A claim: no document was given for this link. It is not shown as proven."))}</div>`;
   h += `<div class="lead" style="color:${GT_PROVEN}"><b>━ ${esc(t("Proven by a document of the archives"))}</b></div>`;
   for (const d of node.proofs || []) {
@@ -547,4 +547,9 @@ async function openGenealogyAt(person, which) {
 
 function openGenealogy(person, which) {
   return place(["genealogy", person, which], () => openGenealogyAt(person, which));
+}
+
+// "Son of …" or, for a woman (Maryam, Fatima …), "Daughter of …" (genealogy_page._child_of, 2026-12-21)
+function childOf(node, parentName) {
+  return t(node && node.female ? "Daughter of {parent}" : "Son of {parent}", { parent: parentName });
 }

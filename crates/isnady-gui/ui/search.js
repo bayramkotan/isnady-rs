@@ -527,6 +527,8 @@ async function showStart() {
         <div class="recent">${rows.map((r) => `<button class="example small" data-word="${esc(r.text)}" data-kind="${esc(r.kind)}">${esc(r.kind === "hadith" ? r.text : `${r.text}  · ${t(names[r.kind] || r.kind)}`)}</button>`).join("")}</div>`;
     }
   }
+  // the library at a glance: the hadith large, the works and the totals small (0.8.43, gui/library_card.py)
+  if (kind === "hadith" && SEARCH.hadith && !SEARCH.error) body += libraryCardHtml();
   // how many hadith of each grade (GR-HEAD, 0.8.11)
   if (kind === "hadith" && SEARCH.hadith && !SEARCH.error) {
     try { body += gradeCountsHtml(await invoke("grade_counts")); } catch { /* the start page is drawn without it */ }
@@ -535,6 +537,7 @@ async function showStart() {
       <div class="hero-arabic" lang="ar">وَمَا يَنْطِقُ عَنِ الْهَوَى</div>
       <div class="hero-title">${esc(t(KIND_TEXT[kind][1]))}</div>${body}</div>`;
   for (const b of $("s-body").querySelectorAll("[data-word]")) b.onclick = () => searchFor(b.dataset.word, b.dataset.kind);
+  if ($("s-lib-works")) $("s-lib-works").onclick = () => openTerm("article:booktypes");
   for (const b of $("s-body").querySelectorAll("[data-fav]")) {
     b.onclick = async () => {
       const r = await invoke("bookmark_target", { id: b.dataset.fav });
@@ -929,6 +932,25 @@ function verdictHtml(v) {
       : t("What its graders said, each grade of its scale once. Each grader's own words are under the chain.");
   return `<div class="verdict${v.differ ? " differ" : ""}" data-tip="${esc(tip)}">${pills}${notes.length ? `<span class="vnote">${esc(notes.join(" · "))}</span>` : ""}</div>`;
 }
+// the library at a glance (gui/library_card.py, 0.8.43): Bayram, 2026-12-22: "önceliğimiz hadis ve hadis kitapları …
+// bunları büyük göstereceğiz. Ama diğer kaynakları küçükte olsa göstermemiz lazım. Ne olduklarını da açıklamamız lazım."
+function libraryCardHtml() {
+  const L = LIB_COUNTS || {};
+  if (!L.hadith) return "";
+  const fig = (n, label) => (n ? `<div class="lc-fig"><b>${Number(n).toLocaleString("en-US")}</b><span>${esc(label)}</span></div>` : "");
+  const w = L.works || {};
+  const works = w.books || 0, reports = w.reports || 0;
+  let small = "";
+  if (works) {
+    small = `<div class="lc-small">${esc(t("Beside the hadith books, and counted apart: {works} works of tafsir, fiqh, zuhd, history and other fields, with {reports:,} reports.", { works, reports }))}
+      ${esc(t("Many of their reports are sayings of the Companions and the Successors, or hadith already in the hadith books with other chains; so they are counted apart, and the hadith count is that of the hadith books."))}
+      ${esc(t("In all: {books} books, {texts:,} texts.", { books: (L.books || 0) + works, texts: (L.hadith || 0) + reports }))}</div>
+      <div><button class="linkbtn" id="s-lib-works">${esc(t("What are the works? ▸"))}</button></div>`;
+  }
+  return `<div class="libcard"><div class="gc-title">${esc(t("The library"))}</div>
+    <div class="lc-figs">${fig(L.hadith, t("Hadith"))}${fig(L.books, t("Hadith books"))}${fig(L.narrators, t("Narrators"))}</div>${small}</div>`;
+}
+
 // how many hadith of each grade, the Sunni books and the Shia books apart (grade_band.GradeCounts)
 function gradeCountsHtml(c) {
   const road = (key, title, codes) => {

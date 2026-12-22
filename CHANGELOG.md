@@ -3,6 +3,17 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.43] — 2026-12-22
+
+- **Isa's mother, the Prophet's daughters (2026-12-21: "seçerelerde İsa a.s.'ın babası Meryem diye görünüyor").**
+  The women of the written trees are marked as women (`assets/genealogy/trees.json` "female": Maryam, Zaynab, Ruqayya,
+  Umm Kulthum, Fatima; `genealogy::Node::female`): Genealogies says "Daughter of Muhammad ﷺ" for the daughters of
+  the Prophet ﷺ, where it said "Son of", and Isa stays "Son of Maryam". In fifteen languages.
+- **The library at a glance, as the Python isnady 0.8.43.** The start page has a card for the library: 395,923
+  hadith, 166 hadith books, 17,930 narrators large, and under them, small, the 282 works with their 382,416 reports,
+  counted apart and said why, and the totals, 448 books and 778,339 texts; "What are the works?" opens Learn → Kinds
+  of books. The interface catalogs from the Python isnady. The README has the table The library in numbers.
+
 ## [0.8.42] — 2026-12-21
 
 - **The shelves, as the Python isnady 0.8.42 (2026-12-21: "tamam o zaman yeni sürümü yap. Lütfen tüm her şeyi

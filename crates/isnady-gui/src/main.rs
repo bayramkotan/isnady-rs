@@ -2961,7 +2961,7 @@ fn tree_json(tree: &genealogy::Tree, lang: &str) -> Value {
                 "en": n.names.get("en"), "tr": n.names.get("tr"),
                 "kind": n.kind, "parent": n.parent, "gap": n.gap, "disputed": n.disputed.is_some().then(|| n.text("disputed", lang)),
                 "note": n.note.is_some().then(|| n.text("note", lang)), "person": n.person_id, "count": n.count,
-                "children": n.children, "lineage": n.lineage, "claim": n.claim,
+                "children": n.children, "lineage": n.lineage, "claim": n.claim, "female": n.female,
                 // SEY1: each document of the link as where it is, its date, its kind, its note, its picture
                 "proofs": n.proofs.as_ref().map(|v| v.iter().map(|d| json!({
                     "ref": isnady_core::seyyid::proof_ref(d),

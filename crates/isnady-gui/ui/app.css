@@ -1242,6 +1242,14 @@ table.st-table.first-fit td:first-child { white-space: nowrap; }
 .vpill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .vnote { color: var(--muted); font-weight: 600; font-size: 9pt; }
 .verdict.differ .vnote { color: #C8564A; }
+/* the library at a glance (0.8.43, gui/library_card.py): the hadith large, the works and the totals small */
+.libcard { margin-top: 26px; max-width: 720px; background: var(--surface); border: 1px solid var(--border); border-radius: calc(10px * var(--round, 1));
+  padding: 16px 22px; display: grid; gap: 10px; text-align: start; }
+.lc-figs { display: flex; gap: 34px; flex-wrap: wrap; }
+.lc-fig { display: grid; }
+.lc-fig b { font-family: var(--heading, inherit); font-size: 24pt; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.lc-fig span { color: var(--muted); }
+.lc-small { color: var(--muted); font-size: 9pt; line-height: 1.45; }
 .gcount { margin-top: 26px; max-width: 720px; background: var(--surface); border: 1px solid var(--border); border-radius: calc(10px * var(--round, 1));
   padding: 16px 22px; display: grid; gap: 12px; text-align: start; }
 .gc-title { font-family: var(--heading, inherit); font-size: 14pt; font-weight: 700; }

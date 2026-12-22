@@ -41,6 +41,8 @@ pub struct Node {
     pub proofs: Option<Vec<Value>>,
     /// the seyyid lineage the node belongs to (SEY1)
     pub lineage: Option<String>,
+    /// a woman (Maryam, Fatima …): "daughter of", and her son's "mother" (2026-12-21)
+    pub female: bool,
 }
 
 impl Node {
@@ -121,6 +123,8 @@ struct RawNode {
     disputed: Option<HashMap<String, String>>,
     #[serde(default)]
     note: Option<HashMap<String, String>>,
+    #[serde(default)]
+    female: bool,
 }
 
 #[derive(Deserialize)]
@@ -197,6 +201,7 @@ pub fn written(key: &str, lang: &str) -> Option<Tree> {
             claim: false,
             proofs: None,
             lineage: None,
+            female: x.female,
         });
     }
     for id in tree.order.clone() {
@@ -248,6 +253,7 @@ pub fn seyyid(lineages: &[Value], lang: &str) -> Tree {
             claim: false,
             proofs: None,
             lineage: None,
+            female: false,
         };
     for (key, parent, kind) in [
         ("muhammad", None, "prophet"),
@@ -261,6 +267,7 @@ pub fn seyyid(lineages: &[Value], lang: &str) -> Tree {
             .map(|(k, v)| (k.to_string(), v.to_string()))
             .collect();
         let mut node = blank(key, names, kind, parent.map(String::from));
+        node.female = x.female;
         if key == "hasan" || key == "husayn" {
             node.note = Some(
                 [
@@ -520,6 +527,7 @@ fn person_node(
         claim: false,
         proofs: None,
         lineage: None,
+        female: false,
     }
 }
 
