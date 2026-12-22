@@ -76,18 +76,30 @@ jobs:
           - os: windows-latest
             name: windows-x86_64
             bundles: nsis,msi
-          - os: macos-26              # Apple silicon (0.8.37: macos-15 was not acquired in 0.8.36, macos-14 is retired)
+          # Apple silicon, built on an Intel Mac for aarch64-apple-darwin (0.8.43: GitHub's Apple silicon runners,
+          # macos-15 and macos-26, were not acquired again and again); optional: should it fail, the release still
+          # comes out with the other systems and this one is added later
+          - os: macos-15-intel
             name: macos-arm64
             bundles: app,dmg
+            target: aarch64-apple-darwin
+            optional: true
           - os: macos-15-intel        # Intel
             name: macos-x86_64
             bundles: app,dmg
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
+    continue-on-error: ${{ matrix.optional == true }}
+    env:
+      # where cargo writes for this system: target/release, or target/<triple>/release when built for another
+      ISNADY_RS_RELEASE_DIR: ${{ matrix.target && format('target/{0}/release', matrix.target) || 'target/release' }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
+      - name: The other system's Rust (built for another processor)
+        if: matrix.target
+        run: rustup target add ${{ matrix.target }}
       - name: The window's libraries and the AppImage's tools (Linux)
         if: runner.os == 'Linux'
         run: >
@@ -102,12 +114,14 @@ jobs:
       - name: tauri-cli (the window's bundler)
         run: cargo install tauri-cli --version "^2" --locked
       - name: Test
+        # built for another processor the tests cannot run here; checks.yml ran them on every system
+        if: ${{ !matrix.target }}
         run: cargo test --release --locked
       - name: iy-rs
-        run: cargo build --release --locked -p isnady
+        run: cargo build --release --locked -p isnady ${{ matrix.target && format('--target {0}', matrix.target) || '' }}
       - name: The window, bundled
         working-directory: crates/isnady-gui
-        run: cargo tauri build --ci --bundles ${{ matrix.bundles }} -- --locked
+        run: cargo tauri build --ci --bundles ${{ matrix.bundles }} ${{ matrix.target && format('--target {0}', matrix.target) || '' }} -- --locked
       - name: Gather the files under their release names
         shell: bash
         run: python tools/release_files.py "${{ matrix.name }}" dist
@@ -115,9 +129,15 @@ jobs:
         shell: bash
         run: |
           version=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
-          exe=target/release/iy-rs; [ "${{ runner.os }}" = Windows ] && exe=target/release/iy-rs.exe
-          "$exe" -V | tee version.txt
-          grep -q "$version" version.txt
+          exe="$ISNADY_RS_RELEASE_DIR/iy-rs"; [ "${{ runner.os }}" = Windows ] && exe="$ISNADY_RS_RELEASE_DIR/iy-rs.exe"
+          if [ -n "${{ matrix.target }}" ]; then
+            # an Apple silicon program does not run on an Intel Mac: that it is one, and carries the number, is checked
+            file "$exe" | tee arch.txt; grep -q arm64 arch.txt
+            grep -aq "$version" "$exe"
+          else
+            "$exe" -V | tee version.txt
+            grep -q "$version" version.txt
+          fi
           ls -l dist
       # one more try (2026-12-15: macOS Intel twice "Failed to CreateArtifact: Unable to make request: ENOTFOUND",
       # GitHub's address not found for a moment, and the release stopped there)

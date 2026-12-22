@@ -33,8 +33,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macos-26: macos-15 (Apple silicon) was not acquired three times in 0.8.43; the build of release.yml is on macos-26 too
-        os: [ubuntu-latest, windows-latest, macos-26]
+        # an Intel Mac: GitHub's Apple silicon runners (macos-15, macos-26) were not acquired again and again in 0.8.43,
+        # and a release must not wait on them; the Apple silicon build is made on an Intel Mac too (release.yml)
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:

@@ -17,6 +17,7 @@ A folder named isnady-data beside a portable copy (the AppImage, the .exe, the .
 setting there, as in the Python isnady's portable applications.
 """
 
+import os
 import shutil
 import subprocess
 import sys
@@ -25,7 +26,9 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RELEASE = ROOT / "target" / "release"
+# target/release, or target/<triple>/release for a build made for another processor (release.yml sets it: Apple
+# silicon is built on an Intel Mac)
+RELEASE = ROOT / os.environ.get("ISNADY_RS_RELEASE_DIR", "target/release")
 BUNDLE = RELEASE / "bundle"
 DOCS = ("README.md", "PARITY.md", "LICENSE")
 
