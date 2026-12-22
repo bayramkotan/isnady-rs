@@ -1967,8 +1967,8 @@
 "source_name": "isnady-data: Sahih al-Bukhari",
 "source_key": "isnady-bukhari",
 "description": "Compiled by al-Bukhari (d. 256). Arabic and 8 translations (English, Turkish, Urdu, Indonesian, Bengali, French, Russian, Tamil); graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others where they graded it.",
-"sha256": "7ad731e982ff7f83b995543b34a6e7498186cd08aa38168f8e640a9ad1d915a5",
-"size": 581346,
+"sha256": "b356932d9c7df17d26ebba0971d98752aabbb89b1e77a63487b89df66a31ee2c",
+"size": 78912872,
 "genre": "sahih",
 "tags": [
 "kutub-sitta",
@@ -2000,8 +2000,8 @@
 "source_name": "isnady-data: Sahih Muslim",
 "source_key": "isnady-muslim",
 "description": "Compiled by Muslim (d. 261). Arabic and 8 translations (English, Turkish, Urdu, Indonesian, Bengali, French, Russian, Tamil); graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others where they graded it.",
-"sha256": "c3f0930269e81fe5d3913970a15341aa41c0edb382cc9623be5a328257cdc605",
-"size": 589408,
+"sha256": "238c86079715949c10a9752158b3aa4d1ed5b1b55aaf774af8795cf990d82002",
+"size": 50781119,
 "genre": "sahih",
 "tags": [
 "kutub-sitta",
@@ -2032,8 +2032,8 @@
 "source_name": "isnady-data: Sunan Abi Dawud",
 "source_key": "isnady-abudawud",
 "description": "Compiled by Abu Dawud (d. 275). Arabic and 7 translations (English, Turkish, Urdu, Indonesian, Bengali, French, Russian); graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others where they graded it.",
-"sha256": "6e9ec50e01408138ff1c694623a0c7dcc30ab19533ce58bdcbf0b4ecf6b774b9",
-"size": 1107071,
+"sha256": "0a311b5c9e9989a27e4e7029f00a174ec98b7309edd1f9dcaec174931f60cfe9",
+"size": 30938177,
 "genre": "sunan",
 "tags": [
 "kutub-sitta",
@@ -2062,8 +2062,8 @@
 "source_name": "isnady-data: Jami' al-Tirmidhi",
 "source_key": "isnady-tirmidhi",
 "description": "Compiled by al-Tirmidhi (d. 279). Arabic and 5 translations (English, Turkish, Urdu, Indonesian, Bengali); graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others where they graded it.",
-"sha256": "273765d18b7675a82368a98526f3db28405cdd96b3a9862d2ab3d8ca545fab2d",
-"size": 774477,
+"sha256": "794cbd29e6e93bb14873b9fec5b5c15a8b7d17e23866ad893a16028ca4786263",
+"size": 25308018,
 "genre": "jami",
 "tags": [
 "kutub-sitta",
@@ -2093,8 +2093,8 @@
 "source_name": "isnady-data: Sunan al-Nasa'i",
 "source_key": "isnady-nasai",
 "description": "Compiled by al-Nasa'i (d. 303). Arabic and 6 translations (English, Turkish, Urdu, Indonesian, Bengali, French); graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others where they graded it.",
-"sha256": "09a56a79432ebac872a9fbefd5769a94c5c449e38c7ea25865a826b907f434dc",
-"size": 958845,
+"sha256": "c0ad87e82112e394a6555a78acfc203616a7b814fa9f51566e0e17c54920441a",
+"size": 23068573,
 "genre": "sunan",
 "tags": [
 "kutub-sitta",
@@ -2124,8 +2124,8 @@
 "source_name": "isnady-data: Sunan Ibn Majah",
 "source_key": "isnady-ibnmajah",
 "description": "Compiled by Ibn Maja (d. 273). Arabic and 6 translations (English, Turkish, Urdu, Indonesian, Bengali, French); graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others where they graded it.",
-"sha256": "33cc77ecfc6ea64c784f2a3eba7c9b0d16efbc77117d688d0f0dfae2bd2321ee",
-"size": 878712,
+"sha256": "70eaa0755b19116e8156a23bea5592c20bed333068df6d254b97ac31c74260f9",
+"size": 20332069,
 "genre": "sunan",
 "tags": [
 "kutub-sitta",
@@ -2155,8 +2155,8 @@
 "source_name": "isnady-data: Muwatta Malik",
 "source_key": "isnady-malik",
 "description": "Compiled by Malik (d. 179). Arabic and 6 translations (English, Turkish, Urdu, Indonesian, Bengali, French); graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others where they graded it.",
-"sha256": "f0c8f251326d181ec5a495ff0ee9c2459c4dd054df4d9dc3aa5e874ef27315cd",
-"size": 224840,
+"sha256": "7b9159d56ee2ffc854d8c5923f724286339fb0e240d14e690d050f02759ee99b",
+"size": 9473469,
 "genre": "muwatta",
 "tags": [
 "kutub-tisa"
@@ -2183,8 +2183,8 @@
 "source_name": "isnady-data: Forty Hadith of al-Nawawi",
 "source_key": "isnady-nawawi",
 "description": "Compiled by al-Nawawi (d. 676). Arabic and 4 translations (English, Turkish, Bengali, French); graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others where they graded it.",
-"sha256": "0dec89c1dea98ecb4cf5d1f1cbfac842676a930c7b0ccbf4d1ffaedfc254a847",
-"size": 46852,
+"sha256": "7cd5d2159211ed2a0f10fb9622587583b94c33da85a15a84ca30c9b64894b4d5",
+"size": 188494,
 "genre": "arbain",
 "tags": []
 },
@@ -2207,8 +2207,8 @@
 "source_name": "isnady-data: Forty Hadith Qudsi",
 "source_key": "isnady-qudsi",
 "description": "Arabic and 2 translations (English, French); graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others where they graded it.",
-"sha256": "622c9eccf5fa8d29c16b6be881b1fe1c3cba11ecaf6dbbd49422a6f34ecd0ccf",
-"size": 3102,
+"sha256": "1dd3397ce2a9dc1ef99094923da37c70994f1af705051f1d356a4df65cb9a5b2",
+"size": 119116,
 "genre": "arbain",
 "tags": [
 "qudsi"
@@ -2233,8 +2233,8 @@
 "source_name": "isnady-data: Forty Hadith of Shah Waliullah Dehlawi",
 "source_key": "isnady-dehlawi",
 "description": "Compiled by Shah Waliullah (d. 1176). Arabic and 2 translations (English, French); graded by al-Albani, Shu'ayb al-Arna'ut, Zubair 'Ali Za'i and others where they graded it.",
-"sha256": "7f578113eebc3ef2298f3c01adca3b6c524e88d75244e0e16385182613332486",
-"size": 3212,
+"sha256": "9f401a91dafc110901eb850144fe403b02d9010976e1943767774cb0891b6b44",
+"size": 11688,
 "genre": "arbain",
 "tags": []
 },
@@ -2255,8 +2255,8 @@
 "source_name": "isnady-data: Musnad Ahmad ibn Hanbal",
 "source_key": "isnady-ahmad",
 "description": "Compiled by Ahmad ibn Hanbal (d. 241). Arabic with full diacritics.",
-"sha256": "179bb63425478addd446d5847d1bb52a1706af28aa5b849867d06ef16fe508e0",
-"size": 742601,
+"sha256": "3353294e4b6e36ce39589dc76dbf1a08134ef2489ee83b0926a83bc7c8030157",
+"size": 25343430,
 "genre": "musnad",
 "tags": [
 "kutub-tisa"
@@ -2279,8 +2279,8 @@
 "source_name": "isnady-data: Sunan al-Darimi",
 "source_key": "isnady-darimi",
 "description": "Compiled by al-Darimi (d. 255). Arabic with full diacritics.",
-"sha256": "7ff53f1cacd0433ad0dda7413445794cc7eac1f72d6a0eee032b75ff33e421b9",
-"size": 88957,
+"sha256": "96925afdf08357c8bd7d3beff0274acc259458de19754f14d1409de624a8d219",
+"size": 2657890,
 "genre": "sunan",
 "tags": [
 "kutub-tisa"
@@ -2304,8 +2304,8 @@
 "source_name": "isnady-data: Riyad al-Salihin",
 "source_key": "isnady-riyad",
 "description": "Compiled by al-Nawawi (d. 676). Arabic and English, by chapter.",
-"sha256": "6abde05207c4da57f080382d9a73c4f24edbc33701f11e8646f190d66c7a677a",
-"size": 61301,
+"sha256": "ba48f1dd3bf91252474b2bdf5ae99615ef14fb16681bbdf595ba6f78a256dfd5",
+"size": 1974039,
 "genre": "selection",
 "tags": [
 "adab",
@@ -2330,8 +2330,8 @@
 "source_name": "isnady-data: al-Shama'il al-Muhammadiyya",
 "source_key": "isnady-shamail",
 "description": "Compiled by al-Tirmidhi (d. 279). Arabic and English, by chapter.",
-"sha256": "94c87044f086a779e987205d52fe93ed85ebffb68ba0d3ea2b5e31d2be5e569e",
-"size": 12923,
+"sha256": "f5cbd485761c12ae974dbf03ef87c0319291a825c731e76ac7026e9e7ecfcfd7",
+"size": 495749,
 "genre": "thematic",
 "tags": [
 "shamail",
@@ -2356,8 +2356,8 @@
 "source_name": "isnady-data: Bulugh al-Maram",
 "source_key": "isnady-bulugh",
 "description": "Compiled by Ibn Hajar (d. 852). Arabic and English, by chapter.",
-"sha256": "c58840066eea9a32524d9e936496206d28031a04f61a2a2f338564673fe65704",
-"size": 56790,
+"sha256": "b21cad9ca779d385e2d1f50885c01fb78356b322006a8c0add84a165e4b7ccdf",
+"size": 1884069,
 "genre": "ahkam",
 "tags": [
 "selection"
@@ -2381,8 +2381,8 @@
 "source_name": "isnady-data: al-Adab al-Mufrad",
 "source_key": "isnady-adab",
 "description": "Compiled by al-Bukhari (d. 256). Arabic and English, by chapter.",
-"sha256": "b0bb1911f7eecd55cb41206ab611a33ecedabae2b40ee2843f468e4197dc10c5",
-"size": 42979,
+"sha256": "d2c1a37b5ef2f8a87a62d2409a12a18b87f68db57bd5a3b465667e0f1c475f85",
+"size": 1629750,
 "genre": "thematic",
 "tags": [
 "adab"
@@ -2406,8 +2406,8 @@
 "source_name": "isnady-data: Mishkat al-Masabih",
 "source_key": "isnady-mishkat",
 "description": "Compiled by al-Khatib al-Tabrizi (d. 741). Arabic and English, by chapter.",
-"sha256": "d5dce9f7744b0f4a49a89f86d839969e65fc357535a6419c6e170cba10f6a231",
-"size": 146278,
+"sha256": "56bca883bddc107e2578c8811dd06420a2298cae144dadd7738442ea64c90e20",
+"size": 4998602,
 "genre": "selection",
 "tags": []
 },
@@ -2428,8 +2428,8 @@
 "source_name": "isnady-data: al-Mustadrak 'ala al-Sahihayn",
 "source_key": "isnady-mustadrak",
 "description": "Compiled by al-Hakim al-Naysaburi (d. 405): the hadith he held sound by the conditions of al-Bukhari and Muslim, or sound in their chain, that the two did not give. Arabic, as the OpenITI corpus has it ('Ata's edition); numbered as the edition numbers them; al-Hakim's own word on each hadith (\"هذا حديث صحيح على شرط الشيخين ولم يخرجاه\") kept in its text and as its grade.",
-"sha256": "cbd25ed4675b535873604bdacc8d970d9d0f8f8b436e83f41507b0a06c3020ed",
-"size": 811137,
+"sha256": "3bc310b2277a394ea59cea7dbffd96660ff25ec5d87689d784bf379b9ce8be15",
+"size": 8013844,
 "genre": "mustadrak",
 "tags": []
 },
@@ -2450,8 +2450,8 @@
 "source_name": "isnady-data: al-Sunan al-Kubra — al-Bayhaqi",
 "source_key": "isnady-sunan-kubra",
 "description": "Compiled by al-Bayhaqi (d. 458): the hadith of the rulings, chapter by chapter, with his chains and his words on them. Arabic, as the OpenITI corpus has it; numbered as the edition numbers them.",
-"sha256": "e1355425518d85d9ac18bc18d1ece596c2b19ba89ad644d2e7e4e30ecc877f11",
-"size": 810029,
+"sha256": "28338343dde532ab991aea849d6d4dbb9be3d55a2c3e3419ee82b327a5657a2b",
+"size": 19010132,
 "genre": "sunan",
 "tags": []
 },
@@ -2472,8 +2472,8 @@
 "source_name": "isnady-data: al-Musannaf — Ibn Abi Shayba",
 "source_key": "isnady-musannaf-ibn-abi-shayba",
 "description": "Compiled by Abu Bakr Ibn Abi Shayba (d. 235): the hadith and the words of the Companions and the Followers, chapter by chapter. Arabic, as the OpenITI corpus has it; numbered as the edition numbers them.",
-"sha256": "aa993b6421a7ee785b52c13c50c8d59fcfa9a3a8b470f3351b2ad7c526c919ce",
-"size": 1408114,
+"sha256": "a4eeb8dffc028b11b9c7f50972dd3c56c75bffd101d9f2ddc1e0ebde7574bfb3",
+"size": 12767819,
 "genre": "musannaf",
 "tags": [
 "athar"
@@ -2496,8 +2496,8 @@
 "source_name": "isnady-data: al-Musannaf — 'Abd al-Razzaq",
 "source_key": "isnady-musannaf-abd-al-razzaq",
 "description": "Compiled by 'Abd al-Razzaq al-San'ani (d. 211): the hadith and the words of the Companions and the Followers, chapter by chapter. Arabic, as the OpenITI corpus has it; numbered as the edition numbers them.",
-"sha256": "029e462bfe48a5a3d0331160354b0fbe47775b165ae25d0a128928716e0ac53d",
-"size": 768060,
+"sha256": "cc4045eb57ea3021d31aa8a43eae3e552b0e710d342422a1f8dc105619e9a83b",
+"size": 8234050,
 "genre": "musannaf",
 "tags": [
 "athar"
@@ -2520,8 +2520,8 @@
 "source_name": "isnady-data: Sahih Ibn Khuzayma",
 "source_key": "isnady-ibn-khuzayma",
 "description": "Compiled by Ibn Khuzayma (d. 311), the hadith he held sound, under his long chapter headings. Arabic, as the OpenITI corpus has it (the copy of his grandson Abu Tahir); numbered as the edition numbers them; his own words kept in their places.",
-"sha256": "bdbdce174184265c518154069bfcfc30d9cf5ca2d575cb673c7f64f0decf9cda",
-"size": 106929,
+"sha256": "f5b6ebeeb907148dfb487c3356eefcd8f6c44e7e42b37fbe2b4899e0b6cd011a",
+"size": 2848929,
 "genre": "sahih",
 "tags": []
 },
@@ -2542,8 +2542,8 @@
 "source_name": "isnady-data: al-Mu'jam al-Kabir — al-Tabarani",
 "source_key": "isnady-tabarani-kabir",
 "description": "Compiled by al-Tabarani (d. 360): the hadith ordered by the Companions who narrate them, each under his name. Arabic, as the OpenITI corpus has it; numbered volume:hadith as the edition numbers them (its volumes 13-16 and 21 are lost).",
-"sha256": "52c13d0ed655cb8faf1fc279a6b8f379fca7804e0e7a36edb6e20d4244a7cb0c",
-"size": 896650,
+"sha256": "9ce0dc47b97475516625a88b0110504f6c989e6ab049e43edb72e4a11bad3e33",
+"size": 14107998,
 "genre": "mujam",
 "tags": []
 },
@@ -2572,8 +2572,8 @@
 "mawquf": 144,
 "maqtu": 7
 },
-"sha256": "90f7f054d06f08c48befd2e434594bda05efc3fdea2cdd96e43bbad6a5916431",
-"size": 9945382
+"sha256": "9493a16306a354ae95504afd322eb379a6d54092e6ed8ce3a1d7c93dcc8359e8",
+"size": 9945384
 },
 {
 "id": "mustakhraj_abi_awana",
@@ -2600,8 +2600,8 @@
 "mawquf": 248,
 "maqtu": 13
 },
-"sha256": "1085f3c1464d533cf17b4bf620265b34ec7e8b73a89972996fd08e8353a9ecd3",
-"size": 8494730
+"sha256": "d805f8c52e95635c5965168c6ed6850a3447499b7ffd5a0c6bedaa6c4ce766cd",
+"size": 8494732
 },
 {
 "id": "al_musnad_al_mustakhraj_ala_sahih_muslim_abu_nuaym",
@@ -2628,8 +2628,8 @@
 "mawquf": 135,
 "maqtu": 20
 },
-"sha256": "f34d55c4fbd77a0786360e55a242b2cf8f8cb8fff0c94bda68d34d8df94721f3",
-"size": 5792179
+"sha256": "d47345dc684a3bb39d35f5bfdbf4bb26ee329552a3bc80e5506a04e977eb4d53",
+"size": 5792181
 },
 {
 "id": "al_ahadith_al_mukhtara_al_diya_al_maqdisi",
@@ -2656,8 +2656,8 @@
 "mawquf": 523,
 "maqtu": 0
 },
-"sha256": "59d26c7908401d838c2650f65f8c38e3426c570d4a1638d4adb8f3e0680b166d",
-"size": 8631192
+"sha256": "fa91d8b98137bebe5125d387a6b14a7c1cb5509a5dd749d64cf55a22b6f265ba",
+"size": 8631194
 },
 {
 "id": "mukhtasar_al_ahkam_mustakhraj_ala_jami_al_tirmidhi_al_tusi",
@@ -2686,8 +2686,8 @@
 "mawquf": 44,
 "maqtu": 5
 },
-"sha256": "6281b095215f5fab7476fe9a897cb7f69039fbb6b8ecbe5f12e78361a5d77586",
-"size": 1899656
+"sha256": "7de048fd442c00741c1f0e76b3a3562c52d2e0bd9ba4651114b028881b074c0e",
+"size": 1899658
 },
 {
 "id": "al_sunan_al_kubra_al_nasai",
@@ -2714,8 +2714,8 @@
 "mawquf": 714,
 "maqtu": 1
 },
-"sha256": "b3f723d40aef6e218ac7084a442c63fdbc413cc5d37c9b19fcb09d45f89d388d",
-"size": 11868761
+"sha256": "d0bf1b8ed171ad2654579bb156ba868b22044cec87826909b4eb1f0d1af75fee",
+"size": 11868763
 },
 {
 "id": "sunan_said_ibn_mansur",
@@ -2744,8 +2744,8 @@
 "mawquf": 954,
 "maqtu": 1260
 },
-"sha256": "15ee3ef40bfe22fd53a9f3e8eea9af6f1168cc936bb466329535cfd8f5d3d426",
-"size": 1947358
+"sha256": "b3d5c48b48857266bfe2989f84c3469b6456dec9bf5cfa5d138308be55bcd3e1",
+"size": 1947360
 },
 {
 "id": "al_muntaqa_ibn_al_jarud",
@@ -2774,8 +2774,8 @@
 "mawquf": 32,
 "maqtu": 0
 },
-"sha256": "36e7e5db7f35f3b118c3afa20437f0cdef8079baddf563a2480181dd66484e1b",
-"size": 1151222
+"sha256": "1c2807cc888e3bc79308794abc7722e5b3ea9903f8a5d1bc4737e34a03a469f3",
+"size": 1151224
 },
 {
 "id": "sunan_al_daraqutni",
@@ -2802,8 +2802,8 @@
 "mawquf": 841,
 "maqtu": 127
 },
-"sha256": "be11c09772443395d2403130175f254624d20ab677988ccaaa9144d624ad3cec",
-"size": 4685565
+"sha256": "77381df672be11d7ef1601f4f75478cfe7a3aaea6b65d4879225c59d78eadfca",
+"size": 4685567
 },
 {
 "id": "al_sunan_al_saghir_al_bayhaqi",
@@ -2830,8 +2830,8 @@
 "mawquf": 406,
 "maqtu": 45
 },
-"sha256": "1bc2dc0aec16c2d214fa51261494f9917f7da34f5c5d6b14b7439803d69a9d07",
-"size": 2877802
+"sha256": "66bec674e73de2b2595a791726ab098be85e17de89c07ff128bad620e9ed30fb",
+"size": 2877804
 },
 {
 "id": "al_madkhal_ila_al_sunan_al_kubra_al_bayhaqi",
@@ -2860,8 +2860,8 @@
 "mawquf": 173,
 "maqtu": 311
 },
-"sha256": "2b0c910e6739aab41e1ef70ca51b3f9c95ada4bbc12be9fb8a4deb767e7091be",
-"size": 843204
+"sha256": "86f6338a625df12126bc9a030777efc489549ad35f20c4a410330cd44e1525dd",
+"size": 843206
 },
 {
 "id": "marifat_al_sunan_wa_l_athar_al_bayhaqi",
@@ -2891,8 +2891,8 @@
 "mawquf": 1478,
 "maqtu": 739
 },
-"sha256": "9278f355ceecf8ab5ab522f635c6b49587339de61e39291be67d5573753cc2c2",
-"size": 9586317
+"sha256": "f26a56e0a301198bf5288deddce1e8a5d7e5ebe80f75224f41a6789b6ae8bd44",
+"size": 9586319
 },
 {
 "id": "al_muwatta_riwayat_muhammad_ibn_al_hasan_al_shaybani",
@@ -2919,8 +2919,8 @@
 "mawquf": 468,
 "maqtu": 0
 },
-"sha256": "8ba22e27ac1439dfa82e45070c8e95af47f844e96d3f004f8e3131ab16f57215",
-"size": 906356
+"sha256": "8d3daa68bc3f96f57ca9f4b2d30977fa8bd64dc5def3f2d2b77f497828b2005b",
+"size": 906358
 },
 {
 "id": "al_muwatta_riwayat_abi_musab_al_zuhri",
@@ -2947,8 +2947,8 @@
 "mawquf": 609,
 "maqtu": 0
 },
-"sha256": "2873cce9e675ab9c9d419c3d0698aa27c13b98b3d19ca0c37da3c04e995d0e81",
-"size": 1334989
+"sha256": "9e80765fbda518754b8384d7372235a2adb5cba3571041a2e9c38032a08c995d",
+"size": 1334991
 },
 {
 "id": "al_muwatta_abd_allah_ibn_wahb",
@@ -2975,8 +2975,8 @@
 "mawquf": 87,
 "maqtu": 13
 },
-"sha256": "a5669629625430c509a496db5fb9d9302b22cc07c304f5bd3ee65ccb6f57aa75",
-"size": 377922
+"sha256": "6c043734d58bd02bdfaa54607ab7afe85277c475df12c818502d4d8676ca4981",
+"size": 377924
 },
 {
 "id": "al_sunan_al_mathura_al_shafii_riwayat_al_muzani",
@@ -3003,8 +3003,8 @@
 "mawquf": 29,
 "maqtu": 1
 },
-"sha256": "280ac50fd6052a747da2d236624ab0fc9838f6928f216085e26e3fb473502b18",
-"size": 603997
+"sha256": "1c294b709771f813d098e2c2528d9fd4736d8aeff25c429c51f8ada5c2429448",
+"size": 603999
 },
 {
 "id": "musnad_abi_dawud_al_tayalisi",
@@ -3031,8 +3031,8 @@
 "mawquf": 122,
 "maqtu": 2
 },
-"sha256": "39e108c24ae15480683ea72fb15cad535fd575fa4f8768a6e88c5847a40d18c1",
-"size": 2478297
+"sha256": "8452931588ceaa63d5b58e2508a4e1cdbf364f0007f9cb732ed036a23d488df1",
+"size": 2478299
 },
 {
 "id": "musnad_ishaq_ibn_rahawayh",
@@ -3059,8 +3059,8 @@
 "mawquf": 126,
 "maqtu": 31
 },
-"sha256": "63bfa4d20322de1c0f95b1224bb50c4b79b588bc7d67fb3db8ca72f45e77f0e0",
-"size": 2087075
+"sha256": "a72b755a0a267b106199f2f7f3f42d16d4ec15db549bfb1fcaa2784bf2c9caff",
+"size": 2087077
 },
 {
 "id": "musnad_al_humaydi",
@@ -3087,8 +3087,8 @@
 "mawquf": 33,
 "maqtu": 10
 },
-"sha256": "f0eddb8ec33761f6e015420d6f6b546eec2d613e1107e84f05ce6b26d637af07",
-"size": 1221031
+"sha256": "31ca6edbf123f5b9c6edfe732817aa87f29dac6d60c3333c0a7ed3f84c76586b",
+"size": 1221033
 },
 {
 "id": "musnad_ibn_al_jad",
@@ -3115,8 +3115,8 @@
 "mawquf": 526,
 "maqtu": 1453
 },
-"sha256": "762a767d95387457005c3586d59585803f334e0760d5ef82bddedf54274d99c1",
-"size": 1958561
+"sha256": "d1ba48b054cebc5a41f5074537c8441f026c362792e15cd2fdbbc8da93b2f3fc",
+"size": 1958563
 },
 {
 "id": "musnad_al_shafii",
@@ -3143,8 +3143,8 @@
 "mawquf": 495,
 "maqtu": 50
 },
-"sha256": "f4c36f186459bec4fe29629e899437bb869122547bd374d7f228e0cec68f0ef4",
-"size": 1373963
+"sha256": "13b8296859f698f4afa1938b8b97e0ae8416e52f50a1fc08ee6122bcb39ea15c",
+"size": 1373965
 },
 {
 "id": "musnad_ibn_abi_shayba",
@@ -3171,8 +3171,8 @@
 "mawquf": 24,
 "maqtu": 0
 },
-"sha256": "3a4efe045cf73b8569d0c85655e20dee6323852ab8f85209ed984c1adc86477c",
-"size": 962961
+"sha256": "c26c41a60a92a640ef0e8d75540c19b57384ce5d617472bbd2384eacfcdcc86e",
+"size": 962963
 },
 {
 "id": "al_bahr_al_zakhkhar_musnad_al_bazzar",
@@ -3199,8 +3199,8 @@
 "mawquf": 201,
 "maqtu": 5
 },
-"sha256": "22b18209cc7f645a5249703da7a1edee112034dd264876a28ab5b49e0b414a67",
-"size": 4973492
+"sha256": "aeee6dc7ea8c1524c93fd0d58ddda076385f28a6ba43ebe71d2ff51c09744d7a",
+"size": 4973494
 },
 {
 "id": "al_bahr_al_zakhkhar_musnad_al_bazzar_volumes_10_13",
@@ -3227,8 +3227,8 @@
 "mawquf": 127,
 "maqtu": 0
 },
-"sha256": "e77a0b2391e51bed9d12871ba429a926a39fa16acb973af963eca11afd09117e",
-"size": 3048177
+"sha256": "66659292c3df30caac1641e580d03d6609b6b2e9707f1d932a09e674de983637",
+"size": 3048179
 },
 {
 "id": "musnad_abi_yala_al_mawsili",
@@ -3255,8 +3255,8 @@
 "mawquf": 275,
 "maqtu": 18
 },
-"sha256": "798e0b54411f5dbe9ad767dfce2db02ffbf6f95a60b0814b74fadaa6878e4dac",
-"size": 7085495
+"sha256": "8ecbbe6e7e43e7dd8a79e76ef79862f16cc9bf151bda277277d70976fa889784",
+"size": 7085497
 },
 {
 "id": "musnad_al_ruyani",
@@ -3283,8 +3283,8 @@
 "mawquf": 45,
 "maqtu": 1
 },
-"sha256": "d2f0964c59965015b1724bcc81ba1266b1ed2a8ddc9600dffdb46715902e8459",
-"size": 1543062
+"sha256": "2d98443802eea79d24bacc8af40537346dcf26416b01a8fdb937696519c10715",
+"size": 1543064
 },
 {
 "id": "al_musnad_al_haytham_ibn_kulayb_al_shashi",
@@ -3311,8 +3311,8 @@
 "mawquf": 60,
 "maqtu": 13
 },
-"sha256": "58bcbe6ec0a0086ca1a30cc61334677c3ecaf6f29e502e4dbcd9c8e800a7314e",
-"size": 1729307
+"sha256": "dfd1490a65c0aaa08a5663471c2011f80b830b8282ea025e4c30c9a1e00c9ea3",
+"size": 1729309
 },
 {
 "id": "al_matalib_al_aliya_ibn_hajar",
@@ -3339,8 +3339,8 @@
 "mawquf": 1126,
 "maqtu": 246
 },
-"sha256": "4d288c06078cb105ab579ad536158332221844b19ece8baee8fccfdce0a5ff7a",
-"size": 5545779
+"sha256": "f3eabf0479d062a2c5e6820f7e4e974ce07c776bf06e502703ee710c0fd9ef65",
+"size": 5545781
 },
 {
 "id": "ithaf_al_khiyara_al_mahara_al_busiri",
@@ -3367,8 +3367,8 @@
 "mawquf": 1184,
 "maqtu": 24
 },
-"sha256": "0904225267482f29c2d7509ca684a78be7431bcaa69dc2803c3a757917357d25",
-"size": 8932146
+"sha256": "8f0840906a88db3957904262d259e656bce8fc998f8e7d4a61768f2e2720e388",
+"size": 8932148
 },
 {
 "id": "bughyat_al_bahith_an_zawaid_musnad_al_harith_al_haythami",
@@ -3395,8 +3395,8 @@
 "mawquf": 110,
 "maqtu": 25
 },
-"sha256": "9c8df83f256690d0280b3cfb50fa0588215fd79c9eadbcd5175daab99bcd2206",
-"size": 1337711
+"sha256": "dcc19db6e61d640aba7630a7a9c43679aa684611c4bae4fe6588ad461254d3e1",
+"size": 1337713
 },
 {
 "id": "musnad_al_sarraj",
@@ -3423,8 +3423,8 @@
 "mawquf": 59,
 "maqtu": 3
 },
-"sha256": "e9ee19ce0acbc580fe2722395241154f7f5355d65deeab2a759acfa7494a47d2",
-"size": 1346989
+"sha256": "e7c71225f500a5e595e2ac3e24aa44769abab78429164f22696d38f86b208e53",
+"size": 1346991
 },
 {
 "id": "musnad_aisha_ibn_abi_dawud",
@@ -3451,8 +3451,8 @@
 "mawquf": 15,
 "maqtu": 0
 },
-"sha256": "53bbe109a28c9760374c70369eb9e7ac8b6a958467b028e4c4d1a9f9b8a19b76",
-"size": 73267
+"sha256": "85a98b285dabeb7a7466df6d225f137e5f82ab14090c4c3053fcd3bf0bd93899",
+"size": 73269
 },
 {
 "id": "musnad_al_shamiyyin_al_tabarani",
@@ -3479,8 +3479,8 @@
 "mawquf": 160,
 "maqtu": 41
 },
-"sha256": "cdc51420659d3eba20617b767a8223439669eb76a72e5efabcbdcec7082e9de5",
-"size": 3934260
+"sha256": "4bd508d04aa0c54fd0f4b4144294f9ccde3bbcb887e17b4c024b2f8dc279aa5d",
+"size": 3934262
 },
 {
 "id": "musnad_al_muwatta_al_jawhari",
@@ -3507,8 +3507,8 @@
 "mawquf": 36,
 "maqtu": 0
 },
-"sha256": "aa427dd831cec8d813e72d012e109200429a5b998b2eda2b2823b116393d3bb9",
-"size": 942534
+"sha256": "61d2563c9592e29ce3a89cc110a265d3e4501723df6250cc96afd91b326edabc",
+"size": 942536
 },
 {
 "id": "musnad_abi_hanifa_riwayat_al_haskafi",
@@ -3535,8 +3535,8 @@
 "mawquf": 26,
 "maqtu": 0
 },
-"sha256": "f9abc9be8dc5bdeb3209354e743a88339e158f418aedfa8bef33d26e2e59275f",
-"size": 423153
+"sha256": "52f336e1abd833129580e53bfa90d4c70358b5fe9f461ff626c2c49374cd5fe0",
+"size": 423155
 },
 {
 "id": "musnad_al_shihab_al_qudai",
@@ -3563,8 +3563,8 @@
 "mawquf": 6,
 "maqtu": 0
 },
-"sha256": "5e1778ad04fbda17faa421898eea6aec991c48f09da2ac053f91e622baff2f45",
-"size": 1501113
+"sha256": "0c379aba22b8b2a8d480989f8f009a4a781b9c0c6266b47c6d9b5b8d4057e3a7",
+"size": 1501115
 },
 {
 "id": "musnad_abd_allah_ibn_al_mubarak",
@@ -3591,8 +3591,8 @@
 "mawquf": 16,
 "maqtu": 0
 },
-"sha256": "9f05358c1388586b6fdd145477ebe11618deac2c1459a3f2165871a6ec619b8d",
-"size": 275210
+"sha256": "92bd4a2d5cb94a390a8a51eef2b4837fe0025884f667236be8b4d7f04096ab04",
+"size": 275212
 },
 {
 "id": "musnad_abi_hanifa_riwayat_abi_nuaym",
@@ -3619,8 +3619,8 @@
 "mawquf": 37,
 "maqtu": 10
 },
-"sha256": "545912a3b3c3039b515aa46d33681d636bf261a4220515234b2bece85400bc60",
-"size": 586313
+"sha256": "d23cb8c1c87fd9bd5da34b5492e5f5a7f2584684d05c74922a3eda09bd95966a",
+"size": 586315
 },
 {
 "id": "musnad_sad_ibn_abi_waqqas_al_dawraqi",
@@ -3647,8 +3647,8 @@
 "mawquf": 8,
 "maqtu": 3
 },
-"sha256": "92b2fd1b55cae167e714a8a494975c9064544fe9de35135ef66ff94eb7b6682b",
-"size": 134865
+"sha256": "69f75db218823b773efe836dd994dd0890f19ad9a9544b45b32d3d4effc711c9",
+"size": 134867
 },
 {
 "id": "musnad_abd_ibn_humayd",
@@ -3675,8 +3675,8 @@
 "mawquf": 25,
 "maqtu": 0
 },
-"sha256": "87c7ca0675aed35052d3485b5a35821470dc9ce36b626180a9d76475d5571f6a",
-"size": 1604347
+"sha256": "aa592fc00566a74575e44d419faf2f86e189018b8dd3c6694e51f235f3beb82d",
+"size": 1604349
 },
 {
 "id": "musnad_abd_allah_ibn_umar_abu_umayya_al_tarsusi",
@@ -3703,8 +3703,8 @@
 "mawquf": 2,
 "maqtu": 0
 },
-"sha256": "ce979304cd47d6754bce7e8b3e6573a5af5fc771d85bb168d1d68faaa4e5a70c",
-"size": 72463
+"sha256": "1cf803ac4bdb02fcab6dfbf34032717fc60676dbb7583383c92765482e1a506d",
+"size": 72465
 },
 {
 "id": "musnad_abi_bakr_al_siddiq_al_marwazi",
@@ -3731,8 +3731,8 @@
 "mawquf": 13,
 "maqtu": 1
 },
-"sha256": "ea9b3a5c14d35ecb903313c022dc884e484383c6fecc3d8c0e0d6be720aa7444",
-"size": 201308
+"sha256": "08c21f9a66d0f15b86ae2cdc05b191f6c9eb637f36ff2c8cc933e3c895db92fe",
+"size": 201310
 },
 {
 "id": "musnad_al_shafii_tartib_sanjar",
@@ -3759,8 +3759,8 @@
 "mawquf": 32,
 "maqtu": 0
 },
-"sha256": "5259ebcf34040634b0f813cc0b09abe2500ee6d1868f98b4f7450fdfdd2fc4c8",
-"size": 1061906
+"sha256": "105ca27b23e344443f62f1cc34dd7f4b2f7e8de6917db35f816cd981c90168ee",
+"size": 1061908
 },
 {
 "id": "al_maqsad_al_ali_fi_zawaid_abi_yala_al_haythami",
@@ -3787,8 +3787,8 @@
 "mawquf": 138,
 "maqtu": 0
 },
-"sha256": "7d1fb5c60f50a8f50b55912362ecffa9bd37f78d8d6178b7ebfc541c9ae2dda2",
-"size": 2104910
+"sha256": "4c88fcaed63b22d2a9b4c3977691fa5a2ddeb67d3185f9ea2633181076010047",
+"size": 2104912
 },
 {
 "id": "kashf_al_astar_an_zawaid_al_bazzar_al_haythami",
@@ -3815,8 +3815,8 @@
 "mawquf": 216,
 "maqtu": 7
 },
-"sha256": "bfe061df6a8c87b42a82f4a6d268b996f23a0676e6a9488cdf221e422a8e9979",
-"size": 4281728
+"sha256": "0d6fec8755c6f68e4748aaa7f8f3acc8a4a313c3366e9ae8f086dcb06a921d1e",
+"size": 4281730
 },
 {
 "id": "musnad_uqba_ibn_amir_ibn_qutlubugha",
@@ -3843,8 +3843,8 @@
 "mawquf": 15,
 "maqtu": 0
 },
-"sha256": "a7e4c4b8494ca520013c43bda8dd423d45cbbabc9af8b4c7d62e258f37e9c16e",
-"size": 251161
+"sha256": "1ba700bb857f6e39aeacd2cf1d20f351c65c277589708ddf22bcf327df213d0d",
+"size": 251163
 },
 {
 "id": "al_jami_mamar_ibn_rashid",
@@ -3873,8 +3873,8 @@
 "mawquf": 439,
 "maqtu": 291
 },
-"sha256": "0c56f81227dc27dbaa03426929e741246e227ab486373173570fe0e185a8af50",
-"size": 1281107
+"sha256": "341ba2a188a0ae6edd6bb6460b9f7e70682aeb7fc06cda1164289afeaa66a1e1",
+"size": 1281109
 },
 {
 "id": "al_jami_fi_al_hadith_ibn_wahb",
@@ -3903,8 +3903,8 @@
 "mawquf": 172,
 "maqtu": 146
 },
-"sha256": "6e1b9a13b4d1c4a3afbfc9ba701d3b16d637c02e022123278a98780bebe8b25d",
-"size": 519946
+"sha256": "0c586da2e1a10956abe3f66da3a6a2a107e943ba755c6f608b66f29b6d7bb691",
+"size": 519948
 },
 {
 "id": "al_mujam_al_saghir_al_tabarani",
@@ -3931,8 +3931,8 @@
 "mawquf": 24,
 "maqtu": 6
 },
-"sha256": "e4425a9803407eb658e5b8ccaf231405e13694e898f3eb827d12d7e3a8481522",
-"size": 1614092
+"sha256": "160c62404c5e971de4c790a6ad93c7f35dac305b461b5d93d26e28cc526a529c",
+"size": 1614094
 },
 {
 "id": "al_mujam_al_awsat_al_tabarani",
@@ -3959,8 +3959,8 @@
 "mawquf": 329,
 "maqtu": 28
 },
-"sha256": "85886c899305db3c1811dc4b83d80eb41552b26ebaa012d47de7daff33346ad7",
-"size": 10952796
+"sha256": "03f2b20b190cb08b8495162b860e2316e98b4ae7a56b597ce06944a0cacb57b5",
+"size": 10952798
 },
 {
 "id": "mashyakhat_ibn_tahman",
@@ -3987,8 +3987,8 @@
 "mawquf": 8,
 "maqtu": 0
 },
-"sha256": "af53255965418dfbd690391ff0d28431f435348cf1c857c64d724a73b89e6786",
-"size": 156865
+"sha256": "f53d164015688a6360720408e17a44e239dbd71270dc8051d97cac0b2de5ed0e",
+"size": 156867
 },
 {
 "id": "mujam_abi_yala",
@@ -4015,8 +4015,8 @@
 "mawquf": 11,
 "maqtu": 6
 },
-"sha256": "06b5601508b3c6370940ad21c956670456617a65a6c6bef1b38eaca62455be5d",
-"size": 317246
+"sha256": "f85dc3facc929d15ccd121bd36096e4e43dbb0d88417260e50efd79ab5397b6a",
+"size": 317248
 },
 {
 "id": "mujam_ibn_al_arabi",
@@ -4043,8 +4043,8 @@
 "mawquf": 277,
 "maqtu": 363
 },
-"sha256": "3edb9ba9123c810447913580f613d15e027ac9e8356c101ec05e61ef63c4bf08",
-"size": 2015798
+"sha256": "b32f4613dfbb1ac6a6c268d327b732c6f34cb6a7ede3b8137b49aaa22b04b6cc",
+"size": 2015800
 },
 {
 "id": "mujam_al_sahaba_ibn_qani",
@@ -4073,8 +4073,8 @@
 "mawquf": 81,
 "maqtu": 1
 },
-"sha256": "ff937f7e045355a425a7ddf84b70b599c8dea316996b3fce1f283734b836b11f",
-"size": 1865333
+"sha256": "9e1e83a791bc9836a0bc0c63b54900e6e7c9a7096377cc773bf6e7b55bdf4766",
+"size": 1865335
 },
 {
 "id": "mujam_asami_shuyukh_abi_bakr_al_ismaili",
@@ -4101,8 +4101,8 @@
 "mawquf": 29,
 "maqtu": 3
 },
-"sha256": "f9272da82acc90b533317c779e8db33e12c8caa7df7bf0d66fc095289319f264",
-"size": 447212
+"sha256": "e503327fb7368a5f8e448eec49ed2f18ee4ff20969654cea7b784d16ceb7dfff",
+"size": 447214
 },
 {
 "id": "mujam_ibn_al_muqri",
@@ -4129,8 +4129,8 @@
 "mawquf": 157,
 "maqtu": 424
 },
-"sha256": "dbb97840db10991dbd664a498519244d9c173bf421de582436addb7b61428bcc",
-"size": 1173331
+"sha256": "4431fc4d28e491a07c5d5f7af10407273de7ca1517cc0d6914750dfb9dd49cda",
+"size": 1173333
 },
 {
 "id": "mujam_al_shuyukh_ibn_jumay_al_saydawi",
@@ -4157,8 +4157,8 @@
 "mawquf": 19,
 "maqtu": 40
 },
-"sha256": "f1973bd8f8d39d145cc5222e018b46f9496e49126ed00b7a286b606a685cf7ed",
-"size": 352852
+"sha256": "b2cdf136ea9f0dd8e738b38d47c075ec7a9df6d9de3e12a9cb126660e9ca418f",
+"size": 352854
 },
 {
 "id": "al_umda_min_al_fawaid_mashyakhat_shuhda",
@@ -4185,8 +4185,8 @@
 "mawquf": 6,
 "maqtu": 13
 },
-"sha256": "9889d2efd4d972910a7eab1e18b5891431beb53632e4b88d671a8c854b81530a",
-"size": 169302
+"sha256": "5a967ff3b7d47f3d28e1794267765294f3aac99d8f831cc2c919a2fd5148640f",
+"size": 169304
 },
 {
 "id": "mashyakhat_muhammad_al_razi_ibn_al_hattab_al_silafi",
@@ -4213,8 +4213,8 @@
 "mawquf": 7,
 "maqtu": 26
 },
-"sha256": "02b3a3e3e720d52ec17c15cc3729b03902577e16ad0820355c1070610ab6f71f",
-"size": 147939
+"sha256": "1f2439856601ae321f3c7422f0ac25d3906f0131827c127d86db23f0cd7d003c",
+"size": 147941
 },
 {
 "id": "mujam_al_safar_al_silafi",
@@ -4241,8 +4241,8 @@
 "mawquf": 10,
 "maqtu": 13
 },
-"sha256": "f000d1ebe622da17a500445befbf67efdacb6946415c058bc05207ccb6072452",
-"size": 359834
+"sha256": "0282a7ab6bb4efdf21af4a125b011fe6b8c0bb9cb1b1ec404c9342a010e645ba",
+"size": 359836
 },
 {
 "id": "al_mujam_al_mukhtass_bi_l_muhaddithin_al_dhahabi",
@@ -4269,8 +4269,8 @@
 "mawquf": 9,
 "maqtu": 12
 },
-"sha256": "b1178ae15498cc4d7c29023a4359bf581e4f90aeccf2397b11a78381060bb12f",
-"size": 202027
+"sha256": "c2067c9be156866f484dec7bae29e9bb9326568604fa235f86db1dfc9057b0a9",
+"size": 202029
 },
 {
 "id": "al_muntakhab_min_mujam_shuyukh_ibn_al_samani",
@@ -4297,8 +4297,8 @@
 "mawquf": 9,
 "maqtu": 1
 },
-"sha256": "5db828794be8a03f29441d0bc41b8a43c3692c459d2c203df0a3b5261796c48e",
-"size": 240991
+"sha256": "d3204e3b72d5121bd263d66186785d70726393e3c21ba709ea95fe4a7f6a2812",
+"size": 240993
 },
 {
 "id": "mujam_ashab_al_qadi_abi_ali_al_sadafi_ibn_al_abbar",
@@ -4325,8 +4325,8 @@
 "mawquf": 13,
 "maqtu": 0
 },
-"sha256": "517c14c03aff6a5761bff5bae8f791095cdd063ae4994a45b7909fc0f700dde9",
-"size": 438872
+"sha256": "ec64f3f5bc1723278d7fd5a57129001e21f3155625aaf4eb036bcc2c9a2e18ae",
+"size": 438874
 },
 {
 "id": "mashyakhat_ibn_jamaa",
@@ -4353,8 +4353,8 @@
 "mawquf": 14,
 "maqtu": 1
 },
-"sha256": "e51438d8d7858e1ef892884a1e57ef1d79fa7820e562a1af094197b20dc90967",
-"size": 849425
+"sha256": "e5bc2ea0d09bb4e7bf9419960edf9a5a22b4de521a3c78a2e12f3fad29cbb677",
+"size": 849427
 },
 {
 "id": "mashyakhat_ibn_al_bukhari",
@@ -4381,8 +4381,8 @@
 "mawquf": 45,
 "maqtu": 0
 },
-"sha256": "a896065bdd227178d85317cd6349558263bccb51f0a0dedb4d7e694f46b24625",
-"size": 2029856
+"sha256": "7e99a702f9f0e5f33e2b1ebe059884eb510e41cd3a9e401ffd273f04f8cd5ca9",
+"size": 2029858
 },
 {
 "id": "mujam_al_shuyukh_al_kabir_al_dhahabi",
@@ -4409,8 +4409,8 @@
 "mawquf": 84,
 "maqtu": 67
 },
-"sha256": "c77fa6f90159517db0e72982b560fa2162399c05cd4cf66dd8a9d7122923cd8f",
-"size": 1260905
+"sha256": "b050dbde4bd6853ef2fcd86c8f58bcae0cdd20cd35165bfaac8d90e609b573a1",
+"size": 1260907
 },
 {
 "id": "mujam_al_shuyukh_taj_al_din_al_subki",
@@ -4437,8 +4437,8 @@
 "mawquf": 35,
 "maqtu": 0
 },
-"sha256": "877799cab710036c72bcc036f8859d3e9bdbece0fca6bbd29b03734a6d9d88b4",
-"size": 1230390
+"sha256": "01e21bcf94f2245d6afdc13ba21f2c3129be8b63f1403d0c7bd0609e47fcc916",
+"size": 1230392
 },
 {
 "id": "hadith_ismail_ibn_jafar",
@@ -4465,8 +4465,8 @@
 "mawquf": 68,
 "maqtu": 15
 },
-"sha256": "941a2978e21e8cd325edfb5c0bd25a3703bbd9b5022889527800218e92c6faf9",
-"size": 382785
+"sha256": "827125b9ed0eba149c5e29942099b3d8a7e15b1730f7dd0118b48a7ba17be377",
+"size": 382787
 },
 {
 "id": "juz_abi_al_jahm",
@@ -4493,8 +4493,8 @@
 "mawquf": 45,
 "maqtu": 3
 },
-"sha256": "f22d2251ce374262eaeefb219106bf8f8eb18dfb34243a4d4ccd3e91fcab05ab",
-"size": 89125
+"sha256": "2974caad7f4cfb1575fa5bf5a1ad09794d4a7497a4058e4867a1fb219e3a825e",
+"size": 89127
 },
 {
 "id": "hadith_yahya_ibn_main_riwayat_al_marwazi",
@@ -4523,8 +4523,8 @@
 "mawquf": 50,
 "maqtu": 109
 },
-"sha256": "a9e44701cec6dcc943bc1029c07df4b84a1bd51e2c060ab029d4c43ddd58c642",
-"size": 113411
+"sha256": "8ccdf558c2d5d0d44e751b8d61cec18b1341e7b771cf08f1dd2ab7e48ec3c9bc",
+"size": 113413
 },
 {
 "id": "juz_luwayn_al_missisi",
@@ -4551,8 +4551,8 @@
 "mawquf": 31,
 "maqtu": 2
 },
-"sha256": "0b1ade9a65c012ebf9eff4a4192728ef0507680b2b1df6f84c6a2cf057bfac5a",
-"size": 117146
+"sha256": "e05d7b1011af264fc98bcfb4baa8c247a74b54825d423b06658b56a5bc113ce9",
+"size": 117148
 },
 {
 "id": "hadith_hisham_ibn_ammar",
@@ -4579,8 +4579,8 @@
 "mawquf": 33,
 "maqtu": 37
 },
-"sha256": "a762e42a5d6613e111cb6f7b48bb3317d049b179ecf410ef775f7418608ef2fd",
-"size": 144344
+"sha256": "f7902bafc973550c3c88b7bd8f153fcf0752e60e42fb8632ff80e56b0f4c4709",
+"size": 144346
 },
 {
 "id": "juz_hanbal_ibn_ishaq",
@@ -4607,8 +4607,8 @@
 "mawquf": 13,
 "maqtu": 14
 },
-"sha256": "586679f30a508a7ca3950afc7bc9299a99412f6e4d25f9daeb2bc8c06d7223b6",
-"size": 77699
+"sha256": "ea8912541229d8d893be589f1cfe9efa6286f6e05886fea4c41a49ea65d3b232",
+"size": 77701
 },
 {
 "id": "al_awail_ibn_abi_asim",
@@ -4637,8 +4637,8 @@
 "mawquf": 42,
 "maqtu": 2
 },
-"sha256": "98150ee4ab7d3994cf86340cce4658967a6e690c718de94e14f8c2575f8803be",
-"size": 138744
+"sha256": "0414b1a813e1e9f13e4c10676a814034ab135b4a5333df9e93f05225e872ca90",
+"size": 138746
 },
 {
 "id": "al_mafarid_an_rasul_allah_abu_yala",
@@ -4665,8 +4665,8 @@
 "mawquf": 4,
 "maqtu": 1
 },
-"sha256": "72b8687cbfca1716a3d98a88d5d19df3ba4a329faecceb7ce9d508cad094d5e8",
-"size": 143546
+"sha256": "5ce26a20378a2dded562adbdd0335f8b564af5e457e41d30c43077d22cb25843",
+"size": 143548
 },
 {
 "id": "fawaid_ibn_al_bakhtari_juz_11",
@@ -4693,8 +4693,8 @@
 "mawquf": 50,
 "maqtu": 5
 },
-"sha256": "0d6d6c99c4f7cc0688159c6afbe6466ce35190b6f76283a522a9e0c681d6fedd",
-"size": 152124
+"sha256": "01e4e0e43a806585c7440c389eb51113cf817f319380bcb5942b02996425717e",
+"size": 152126
 },
 {
 "id": "hadith_ibn_al_bakhtari_juz_4",
@@ -4721,8 +4721,8 @@
 "mawquf": 42,
 "maqtu": 1
 },
-"sha256": "bd489a51f7a833f52e0217b593c00e34b8e9651bc411274c7503f10f40aed8c5",
-"size": 212668
+"sha256": "4a64e0a68505bb3577074ae80f809088a5d6dcb1215f49d0043b4830b42fd802",
+"size": 212670
 },
 {
 "id": "six_majalis_of_the_amali_of_ibn_al_bakhtari",
@@ -4749,8 +4749,8 @@
 "mawquf": 12,
 "maqtu": 5
 },
-"sha256": "db9a575ceff2285ffb6d60ddc5d53315464e68b8767854fb58a0cd75c8e5e128",
-"size": 122163
+"sha256": "5c9d8f9c085ebec8b6864613b7e0d687268a47b3ed3e976c6b04e0ed0be79b68",
+"size": 122165
 },
 {
 "id": "fawaid_abi_muhammad_al_fakihi",
@@ -4777,8 +4777,8 @@
 "mawquf": 16,
 "maqtu": 8
 },
-"sha256": "aad5d24b7ac65ba317f0843484fe7f27178e1d1fc7c8b8e267d4e051dfea465b",
-"size": 241274
+"sha256": "c664c6b660a543406a545232fc47bdd3f1a00f8edb17c573b27770a3e84f9826",
+"size": 241276
 },
 {
 "id": "al_ghaylaniyyat_abu_bakr_al_shafii",
@@ -4805,8 +4805,8 @@
 "mawquf": 135,
 "maqtu": 55
 },
-"sha256": "a88da308e4caf580dff9bda324d5d76498cf20dbf563bfa1b162d7741ceeddd9",
-"size": 1111150
+"sha256": "e1245f60ce43172b7ceeef55f8f892c484fea95b35a05c948a3343ab7ddb1d15",
+"size": 1111152
 },
 {
 "id": "turuq_hadith_man_kadhaba_alayya_al_tabarani",
@@ -4833,8 +4833,8 @@
 "mawquf": 2,
 "maqtu": 0
 },
-"sha256": "acfe1e373c610f64ab2c45484eb83629bf6abb3bbce6a73a837c40d80a0b9cab",
-"size": 156014
+"sha256": "3757d636ca6a3a5f9ad3a9db44b2577f33675ea0a1117cbb04491c1cf8b799ac",
+"size": 156016
 },
 {
 "id": "juz_al_alf_dinar_al_qatii",
@@ -4861,8 +4861,8 @@
 "mawquf": 26,
 "maqtu": 5
 },
-"sha256": "9686be55d2391b17fe8bc8edcb1f86a0ffb62c0b42ae604cd96bedcab1ea995d",
-"size": 277318
+"sha256": "b9ce17f2a2964d4f433929d9d1ef2f6783327c5bdf58c8cd17d01c3d8fbc3bd7",
+"size": 277320
 },
 {
 "id": "juz_ma_rawahu_abu_al_zubayr_an_ghayr_jabir_abu_al_shaykh",
@@ -4889,8 +4889,8 @@
 "mawquf": 6,
 "maqtu": 1
 },
-"sha256": "9d78d6ed1d086d7a8567e11e406070f17b547546a0255b5d768ae905cd4c9eb5",
-"size": 130181
+"sha256": "4a3af53f089ed1fb9dbd9834faae771f220c73914a1f70ee668b2ef7ce84cc8b",
+"size": 130183
 },
 {
 "id": "fawaid_ibn_hayyan_abu_al_shaykh",
@@ -4917,8 +4917,8 @@
 "mawquf": 4,
 "maqtu": 0
 },
-"sha256": "7e491fc521b54132e910032546a7db3f00da6fdea5430e135ab6d8c4184856c8",
-"size": 116683
+"sha256": "da92854a9519efd3f94d910e98dd4de7ceb1ef2da033348f6ed391662dd6a2e4",
+"size": 116685
 },
 {
 "id": "gharaib_malik_ibn_anas_ibn_al_muzaffar",
@@ -4947,8 +4947,8 @@
 "mawquf": 21,
 "maqtu": 10
 },
-"sha256": "6d8981378fd7e32ef52962d1ed16099a7cf4dfc28015db70446d8f15a2695b11",
-"size": 160582
+"sha256": "9c6ed51170e6641b99a198f27b96659e46f25fcad6d12ca6333da98120f7129d",
+"size": 160584
 },
 {
 "id": "hadith_abi_al_fadl_al_zuhri",
@@ -4975,8 +4975,8 @@
 "mawquf": 74,
 "maqtu": 63
 },
-"sha256": "96e77c946b3caeb8355bc01d41510eade0cf048a3a5b0ab773716a5019d23e24",
-"size": 689947
+"sha256": "99cbe4622adbbeb9179b05cdd8d7317390bf9a6f4165ac8f4610cc4d743ac767",
+"size": 689949
 },
 {
 "id": "al_fawaid_al_muntaqat_an_al_shuyukh_al_awali_al_harbi",
@@ -5003,8 +5003,8 @@
 "mawquf": 15,
 "maqtu": 5
 },
-"sha256": "1cac13bb9f6300f41540648fd2f454bb17ccb62f2ddbf073aa40a5a1451c02c5",
-"size": 121007
+"sha256": "3b7e6c28a153044e339109619f7b18123270a9c95668a0e15ae6473398c625ec",
+"size": 121009
 },
 {
 "id": "juz_abi_al_tahir_al_dhuhli",
@@ -5031,8 +5031,8 @@
 "mawquf": 23,
 "maqtu": 2
 },
-"sha256": "e545127bc6db94419bbbb261200672027381f2c4955ee40efc4d81b0c3c11ce8",
-"size": 146695
+"sha256": "5a80933998ba0af5287462f2d4c6050f60e9c585b15f7a8d1ac1694f99069563",
+"size": 146697
 },
 {
 "id": "juz_ibn_marduyah_min_hadith_al_tabarani",
@@ -5059,8 +5059,8 @@
 "mawquf": 1,
 "maqtu": 0
 },
-"sha256": "632592599ecae4c9665663d31bfcce55036135ee6dbb80cd64f1aee0ab7b33b8",
-"size": 153047
+"sha256": "49c7352b23998dd9f3ccc821705b2c512c4a95de539b900c1cfc12a045734fb3",
+"size": 153049
 },
 {
 "id": "al_arbaun_fi_shuyukh_al_sufiyya_al_malini",
@@ -5089,8 +5089,8 @@
 "mawquf": 1,
 "maqtu": 96
 },
-"sha256": "13ad15f50d20ba47ffe72fc87abbdc2cfe9a83c91a47f2fcfe49b2272be2953f",
-"size": 142958
+"sha256": "389b836469161489d1d8c68346981ebb1a3f9974e70ea20f2e408d88a6898e4f",
+"size": 142960
 },
 {
 "id": "fawaid_tammam_al_razi",
@@ -5117,8 +5117,8 @@
 "mawquf": 27,
 "maqtu": 20
 },
-"sha256": "236a488694f82be92bde3c54336dcfc473d33b44e2a0e3d7010b1d511d49e025",
-"size": 1881508
+"sha256": "f775b5141ee62cc601cf83a81d5a600e5f34c66fbed0b59a4f2188e543d1dab4",
+"size": 1881510
 },
 {
 "id": "fawaid_al_iraqiyyin_al_naqqash",
@@ -5145,8 +5145,8 @@
 "mawquf": 1,
 "maqtu": 6
 },
-"sha256": "71fd1c3e3bf328132d20264f15983c8dd1502adc7152096e2d67813a5a948951",
-"size": 109640
+"sha256": "422c948755034f56d7220b4281661615eb2ab85ba8855131a57a6b8e76f37e9b",
+"size": 109642
 },
 {
 "id": "al_arbaun_al_sughra_al_bayhaqi",
@@ -5173,8 +5173,8 @@
 "mawquf": 5,
 "maqtu": 1
 },
-"sha256": "07de3942941a3048495260a724a312b80d9b1b03a310dbd0052c0f187a457d23",
-"size": 173898
+"sha256": "ccab3b2fb4bb35f84b258ef5871df7d494560b875fb086a34d3b537d154c82af",
+"size": 173900
 },
 {
 "id": "al_mihrawaniyyat",
@@ -5201,8 +5201,8 @@
 "mawquf": 11,
 "maqtu": 10
 },
-"sha256": "d7b7f9ce8e3619efefd0066b73be663b7c66ff56c0476e123c4263e04237f756",
-"size": 364896
+"sha256": "724d368826eb5d9791df73b9c935180dfe5a878d38fd1fa84a667582ec2cad87",
+"size": 364898
 },
 {
 "id": "al_arbaun_al_murattaba_ala_tabaqat_al_arbain_ibn_al_mufaddal",
@@ -5229,8 +5229,8 @@
 "mawquf": 3,
 "maqtu": 124
 },
-"sha256": "9fa0bce7e2ce69182fbe8a9aa87e2b11fc3fc316670ca4c104ea3284dfeb63cc",
-"size": 325645
+"sha256": "2843679dbe6cd213688465ed4021c6b625e5f3dc3f9247117992d978f3596a53",
+"size": 325647
 },
 {
 "id": "juz_min_hadith_abi_bakr_ibn_al_muqri",
@@ -5257,8 +5257,8 @@
 "mawquf": 7,
 "maqtu": 0
 },
-"sha256": "193f912fff19f76fd47ec8def563caad512ea5c98c9ac7168349db2f5c8a4c73",
-"size": 129808
+"sha256": "7178d4fa29f036ef6fd1515dc4eded08b30b51b33f595aa822c45f0f08a01a7b",
+"size": 129810
 },
 {
 "id": "awali_malik_riwayat_ibn_al_hajib",
@@ -5287,8 +5287,8 @@
 "mawquf": 5,
 "maqtu": 0
 },
-"sha256": "350e8938bc784f83ecbb4d2533d060eccabdf6ec02cf1523fcd22a67f5630770",
-"size": 98639
+"sha256": "6d2d71c8689b614958277cdb5c17869ee3aeedb840b0b18041a4e22c8c6f52cd",
+"size": 98641
 },
 {
 "id": "awali_malik_abu_ahmad_al_hakim",
@@ -5317,8 +5317,8 @@
 "mawquf": 17,
 "maqtu": 3
 },
-"sha256": "7687ed92eac6e3ad054d677bd05d3370f194b2d3cea0428eb25ec48a30ccfef0",
-"size": 251775
+"sha256": "a0e3f76085f849c57be9b340b59a0f5016271feaa62cf4606a8a52ffe6c4b95e",
+"size": 251777
 },
 {
 "id": "al_awail_abu_aruba_al_harrani",
@@ -5347,8 +5347,8 @@
 "mawquf": 65,
 "maqtu": 0
 },
-"sha256": "95a240b5bd8fc40b3d41b36ef97116576d12530e15c678111ec4312dd0cd4173",
-"size": 118036
+"sha256": "4914dea8e1b72fac9fc70b73a448ede4a01efcc20367fc3453609deb55f2382b",
+"size": 118038
 },
 {
 "id": "juz_min_nuskhat_ibrahim_ibn_sad",
@@ -5375,8 +5375,8 @@
 "mawquf": 48,
 "maqtu": 3
 },
-"sha256": "418e35044edc2e22f0cda1f076c9bb7d4d00b29a48e92a5d1e7eb706151f677b",
-"size": 97090
+"sha256": "6e8a6c8c9a4df4907e0a01a2fb6b0002f15ffa74008a1cfd28b27dd34bcb59cc",
+"size": 97092
 },
 {
 "id": "fawaid_ibn_bishran_juz_1_2",
@@ -5403,8 +5403,8 @@
 "mawquf": 13,
 "maqtu": 0
 },
-"sha256": "2c08cb740b5f69b3ae909fb408ce984a3078b24095961f9edb36120fb6456558",
-"size": 191808
+"sha256": "f6dbb415b4da37f30a3e17acb610e60ccb39b65f8ae0c151358ef57dc43bca40",
+"size": 191810
 },
 {
 "id": "al_athar_al_marwiyya_fi_al_atima_al_sariyya_ibn_bashkuwal",
@@ -5433,8 +5433,8 @@
 "mawquf": 17,
 "maqtu": 0
 },
-"sha256": "62ed956708b1b93a944fba1bca22a06b3b461fdd71d83a66e6f601b794dc572e",
-"size": 152636
+"sha256": "e4c9ed56301a9d2973538ee23510bf2b68810da708bf706f84ed51ec830a8ca4",
+"size": 152638
 },
 {
 "id": "al_arbaun_min_al_musawat_ibn_asakir",
@@ -5463,8 +5463,8 @@
 "mawquf": 4,
 "maqtu": 0
 },
-"sha256": "7fb1796406188da7f0fd86640400360c276dbca916505f6745d420cc88f77f6c",
-"size": 305959
+"sha256": "1dd89fdfd81d5643419d60ba5b48e3a9df9e2a4c9946a22abee989f5d5777766",
+"size": 305961
 },
 {
 "id": "al_tuyuriyyat",
@@ -5491,8 +5491,8 @@
 "mawquf": 15,
 "maqtu": 0
 },
-"sha256": "0d9de1307dc6c040c53cb6a2eb62f7a7dc9704d26b185c38fad8e379f2d7a589",
-"size": 647025
+"sha256": "58020ccc6c365fd55fbe29f3a4a50e080d9f26078063f713081243bf60dcede2",
+"size": 647027
 },
 {
 "id": "juz_abi_al_abbas_ibn_ism",
@@ -5519,8 +5519,8 @@
 "mawquf": 2,
 "maqtu": 1
 },
-"sha256": "a32255bf252d477c8fb3e9b828647ba296e1c3fdfad03544faac587bdc24f948",
-"size": 109718
+"sha256": "cf0bcc1f0336c16b58f77cb9605811a49c543dc23b81524ff44252004a8d4965",
+"size": 109720
 },
 {
 "id": "juz_al_hasan_ibn_rashiq",
@@ -5547,8 +5547,8 @@
 "mawquf": 0,
 "maqtu": 8
 },
-"sha256": "723ca0677b2d7c0a52d73c571292877c39f96f85ebaed965864256d868de666e",
-"size": 113384
+"sha256": "2231f33e693cc6596831e1746b412149472e0d0058d8b3c5c8b2bee2f4d4003f",
+"size": 113386
 },
 {
 "id": "fawaid_ibn_akhi_mimi_al_daqqaq",
@@ -5575,8 +5575,8 @@
 "mawquf": 60,
 "maqtu": 0
 },
-"sha256": "7305be763158407212aef39727b3a04edd36d85b0d188132e338a56674894787",
-"size": 654086
+"sha256": "1af37f49a3c73012e8b2066b1cdf923aad5e3e2ea9c431aeb8febc1bf1336fc6",
+"size": 654088
 },
 {
 "id": "ahadith_affan_ibn_muslim",
@@ -5603,8 +5603,8 @@
 "mawquf": 45,
 "maqtu": 1
 },
-"sha256": "6096ac066ec185e66bbe61b6e11dd9315227d70a2c28d244a2fda40054c4e5a3",
-"size": 268304
+"sha256": "a7a40b860105751b780c21821e5c24f4c2b4d732323a7b5abe21343452820ec6",
+"size": 268306
 },
 {
 "id": "juz_sadan_ibn_nasr",
@@ -5631,8 +5631,8 @@
 "mawquf": 52,
 "maqtu": 1
 },
-"sha256": "224636bb0e06b1f91e2ccec8863f5123406067c8b9df2bcc8f531d6bb6859cd0",
-"size": 76550
+"sha256": "f8294c6ffa7a2372ebdf87bcb577286984a3c72509bb03b157d664ebd50e17e9",
+"size": 76552
 },
 {
 "id": "musnad_abi_hurayra_juz_2_ibrahim_ibn_harb",
@@ -5659,8 +5659,8 @@
 "mawquf": 0,
 "maqtu": 0
 },
-"sha256": "89756833492076eceac802dc2cb70114697223d23ae62f5fececed18cdefc88e",
-"size": 74065
+"sha256": "862dc00d2ba459c475ab4abed831589d3c0889a589d5297c00f6eee2d0b39df2",
+"size": 74067
 },
 {
 "id": "al_ahadith_al_mia_ibn_tulun",
@@ -5687,8 +5687,8 @@
 "mawquf": 0,
 "maqtu": 0
 },
-"sha256": "40b1849120d6f4b10176007ca38c904f711530056de811c1e92619944a279b4d",
-"size": 172305
+"sha256": "1b51104497df575419f73759dc847375f7311316fbc99e4a5b51f8634c57ce92",
+"size": 172307
 },
 {
 "id": "bughyat_al_multamis_al_alai",
@@ -5717,8 +5717,8 @@
 "mawquf": 2,
 "maqtu": 0
 },
-"sha256": "9053755c2f45a6b4837fd3830de64c714b83777a80aeb2fc3b083805aee955ba",
-"size": 311133
+"sha256": "3a47885dadad1e75f80d30e7706f2e0fdf6271793c80b8fdc142957524596bea",
+"size": 311135
 },
 {
 "id": "nazm_al_laali_bi_l_mia_al_awali_ibn_hajar",
@@ -5747,8 +5747,8 @@
 "mawquf": 4,
 "maqtu": 0
 },
-"sha256": "e124e83ef0226b5d3d30618abd4eb2c5c3f6887c92533377a10eee0ecf50299f",
-"size": 398809
+"sha256": "6fa1032045b5de31a24a6af8215c9cfd4359fa15604ed1ddf840311d5c40272a",
+"size": 398811
 },
 {
 "id": "al_amali_fi_athar_al_sahaba_abd_al_razzaq",
@@ -5778,8 +5778,8 @@
 "mawquf": 61,
 "maqtu": 76
 },
-"sha256": "8fb126aa31f2bbf92b1e0fb7ee899f4102641d388eb6f8bf76bc1ccc7288a3ae",
-"size": 151654
+"sha256": "6600293436b54cf768ff23d6a8418c75b4c05d54a018f996570cc41ae616a3c2",
+"size": 151656
 },
 {
 "id": "amali_abi_ishaq_al_hashimi",
@@ -5806,8 +5806,8 @@
 "mawquf": 8,
 "maqtu": 4
 },
-"sha256": "4ae623b8ab5c471de924382eb56f4469f21436572e2c7155bfad1d2c89c80dbb",
-"size": 76682
+"sha256": "7f6243f85d9f80d3e60d77f362eefbecc6a670b7fc9262fb316151455d49f377",
+"size": 76684
 },
 {
 "id": "amali_al_mahamili_riwayat_ibn_yahya_al_bayyi",
@@ -5834,8 +5834,8 @@
 "mawquf": 75,
 "maqtu": 20
 },
-"sha256": "be17711ad17205bec05d9d7f57292fcb07103a33c6e5d407f20200a56a448f09",
-"size": 526674
+"sha256": "8931b2dcd90cde3b550af443e12a533d128552b242628aa19f4a7c673a1e4286",
+"size": 526676
 },
 {
 "id": "amali_ibn_samun_al_waiz",
@@ -5862,8 +5862,8 @@
 "mawquf": 36,
 "maqtu": 52
 },
-"sha256": "488e3e6664f0294cf0fe77a28f11ddb38c5b6e539625d864cb01918e66ac1160",
-"size": 371850
+"sha256": "9f5af74997a4ce5778a90ed4299fb66e8ebe9c1b6f5df7a2933fd76848ab813f",
+"size": 371852
 },
 {
 "id": "amali_ibn_bishran",
@@ -5890,8 +5890,8 @@
 "mawquf": 51,
 "maqtu": 48
 },
-"sha256": "54cd23a190a47c3e9ae6afe3a395f77f22b07952330b0d2618433b609c1cb0df",
-"size": 1234590
+"sha256": "741e7dad11df8f4b9b7190ecfdbf50d59daa29db5f85ece1da170f6108dae4b2",
+"size": 1234592
 },
 {
 "id": "amali_ibn_bishran_other_majalis",
@@ -5918,8 +5918,8 @@
 "mawquf": 49,
 "maqtu": 9
 },
-"sha256": "7d58c50e9135602dfb7eec8a65df6b82799e673f25f45d34e7f8ca76fd46fc7e",
-"size": 1320050
+"sha256": "7a871a167cd2c0c5d843f911541b51ae7b6765ddc2a938c76cadc20254f6a617",
+"size": 1320052
 },
 {
 "id": "majalis_min_amali_ibn_manda",
@@ -5946,8 +5946,8 @@
 "mawquf": 25,
 "maqtu": 0
 },
-"sha256": "0c0da9996c2c6fa25f1e0325d9df578bc21e8697ad263c25677d1dfc589fc6a9",
-"size": 294686
+"sha256": "c77314ac7d5b3a6f41eb1f437e6e9ac92c0ff83858c5ffb47e63c2107afdc790",
+"size": 294688
 },
 {
 "id": "al_kafi_al_kulayni",
@@ -5967,8 +5967,8 @@
 "source_name": "isnady-data: al-Kafi — al-Kulayni",
 "source_key": "isnady-kafi",
 "description": "Compiled by al-Kulayni (d. 329). Arabic and English, with the grades of al-Majlisi (Mir'at al-'Uqul) and al-Behbudi (Sahih al-Kafi); 8 volumes, numbered volume:hadith.",
-"sha256": "76b656fe489b9c80e8f5d1f524c284f91edae26f306b5d0f4494601b835391ec",
-"size": 1412056,
+"sha256": "a5cace428fd183d8f379e2d037ceefa28c888cad14fea34d6f06554c99e85620",
+"size": 27015269,
 "genre": "jami",
 "tags": [
 "kutub-arbaa"
@@ -5991,8 +5991,8 @@
 "source_name": "isnady-data: Man La Yahduruhu al-Faqih — al-Saduq",
 "source_key": "isnady-faqih",
 "description": "Compiled by al-Saduq (d. 381), who left out the chains but for the narrator he took the hadith from (his roads to them are at the end, in his Mashyakha). Arabic, as the OpenITI corpus has it; 4 volumes, the hadith numbered as the edition numbers them; al-Saduq's own words between them kept with them.",
-"sha256": "b296685b87754a368e225016eb9fbff23f1bae2e56eaf05b60d8983083ecd614",
-"size": 205397,
+"sha256": "e3e698c4d2132ebc1af5c390430abd720744dc1112a65b28cd1e79b0b1ebfda9",
+"size": 3407523,
 "genre": "ahkam",
 "tags": [
 "kutub-arbaa"
@@ -6015,8 +6015,8 @@
 "source_name": "isnady-data: Tahdhib al-Ahkam — al-Tusi",
 "source_key": "isnady-tahdhib",
 "description": "Compiled by al-Tusi (d. 460): al-Mufid's al-Muqni'a with the hadith for each of its rulings. Arabic, as the OpenITI corpus has it; 10 volumes, numbered volume:hadith as the edition numbers them; al-Mufid's and al-Tusi's own words kept in their places. al-Tusi's Mashyakha, his roads to the men he begins the hadith with, is beside it (mashyakha.json, from the printed edition).",
-"sha256": "53cf3b1c88a444c7746530615baf39052b90667ff4ff801b549875d1c57e1f88",
-"size": 530321,
+"sha256": "74b01cf7d169e23ad174c2c52018be4a1ccd86eedad6a9751fb260b562dc8eb5",
+"size": 8729447,
 "genre": "ahkam",
 "tags": [
 "kutub-arbaa"
@@ -6039,8 +6039,8 @@
 "source_name": "isnady-data: al-Istibsar — al-Tusi",
 "source_key": "isnady-istibsar",
 "description": "Compiled by al-Tusi (d. 460): the hadith that seem to differ, each chapter with the way al-Tusi reconciles them. Arabic, as the OpenITI corpus has it; 4 volumes, numbered volume:hadith in the order of the edition; al-Tusi's own words kept in their places. al-Tusi's Mashyakha, his roads to the men he begins the hadith with, is beside it (mashyakha.json, from the printed edition).",
-"sha256": "db5da30928bb06cdb0e6c45bccc04d2e30d90fa00ebe00b8aadec4d6f968a31a",
-"size": 210317,
+"sha256": "02812c18954a03223c2d6a8b578ba8ce3c22326850df0e0cfc9ad8cda290f315",
+"size": 3462172,
 "genre": "ahkam",
 "tags": [
 "kutub-arbaa"
@@ -6063,8 +6063,8 @@
 "source_name": "isnady-data: Ikhtiyar Ma'rifat al-Rijal (its reports) — al-Kashshi",
 "source_key": "isnady-kashshi",
 "description": "The reports of al-Kashshi's book of men (al-Tusi's selection), each with its chain, under the man it is about: what the Imams and the companions said of the narrators. Arabic, as the OpenITI corpus has it; numbered as the edition numbers them.",
-"sha256": "4d4087128b2aed44f2fc26327c295445e2857aee330679a590faef5be5330f99",
-"size": 38281,
+"sha256": "3d5dfbb8c59e02a0d8ca4481abd3cbd54184aaec9092af2946da799942d74d21",
+"size": 1112633,
 "genre": "thematic",
 "tags": [
 "rijal"
@@ -6088,8 +6088,8 @@
 "source_name": "isnady-data: ʿUyun Akhbar al-Rida — al-Saduq",
 "source_key": "isnady-uyun",
 "description": "Compiled by al-Saduq (d. 381). Arabic and English; 2 volumes, numbered volume:hadith.",
-"sha256": "6498c0c15e7dce09b56aec547ec6284058dffc8943836436491ec4b8394317f1",
-"size": 37475,
+"sha256": "bf63d6406fa5afc302e4b8af2cbdddee6520dc51c88eada8aa357356ea6be26b",
+"size": 3961845,
 "genre": "thematic",
 "tags": [
 "akhbar"
@@ -6113,8 +6113,8 @@
 "source_name": "isnady-data: al-Amali — al-Saduq",
 "source_key": "isnady-amali-saduq",
 "description": "Compiled by al-Saduq (d. 381). Arabic and English.",
-"sha256": "b13561ec71db5b4d2b0c24f4abfacf98bfcf4f84a3c0babcb2cee4671ae1c07f",
-"size": 33826,
+"sha256": "c117b6cc913e2c773c72d0101c5e9bbf31d8d90790300860e3018c0cd8428bac",
+"size": 3040908,
 "genre": "amali",
 "tags": []
 },
@@ -6136,8 +6136,8 @@
 "source_name": "isnady-data: al-Khisal — al-Saduq",
 "source_key": "isnady-khisal",
 "description": "Compiled by al-Saduq (d. 381). Arabic and English.",
-"sha256": "808f9e92fd42755f05c91f86c8cd487477ca66ec01890bd334ef59e84a809d4f",
-"size": 41031,
+"sha256": "6c310303878adf2e2305130fe38b34133c2c62f87aac08761ea446ff213bc5e7",
+"size": 2941488,
 "genre": "thematic",
 "tags": []
 },
@@ -6159,8 +6159,8 @@
 "source_name": "isnady-data: al-Tawhid — al-Saduq",
 "source_key": "isnady-tawhid",
 "description": "Compiled by al-Saduq (d. 381). Arabic and English.",
-"sha256": "0380712e4c548c8fa4074b5d4f45f3de84c3fd00e4084d9e88ac1885a178c003",
-"size": 17924,
+"sha256": "d3a8850e7edddf1d7b122f2cbbfd76fc37403eb1e5551f8c89b8258639555977",
+"size": 1877785,
 "genre": "thematic",
 "tags": [
 "aqida"
@@ -6184,8 +6184,8 @@
 "source_name": "isnady-data: Ma'ani al-Akhbar — al-Saduq",
 "source_key": "isnady-maani",
 "description": "Compiled by al-Saduq (d. 381). Arabic and English.",
-"sha256": "2100a6029fec00c3d8347192d7fa3cac0712897a223f0fab127b7d11c9d41a67",
-"size": 25908,
+"sha256": "31f47b8a69d8078c071dc361c1f472380fa7e1b26c6ec0c88842c1a2bf7d164d",
+"size": 1712748,
 "genre": "thematic",
 "tags": []
 },
@@ -6207,8 +6207,8 @@
 "source_name": "isnady-data: Thawab al-A'mal wa 'Iqab al-A'mal — al-Saduq",
 "source_key": "isnady-thawab",
 "description": "Compiled by al-Saduq (d. 381). Arabic and English.",
-"sha256": "d66d8f63c7e4d6f4690de827513598066f6fc3dd3a4041e05a695f78410f4d08",
-"size": 34691,
+"sha256": "ec53878e96aa3828d67e7839ebf9c3b2e9385928b71aed99f89abf6711e0a357",
+"size": 1697070,
 "genre": "thematic",
 "tags": [
 "targhib"
@@ -6232,8 +6232,8 @@
 "source_name": "isnady-data: Sifat al-Shi'a — al-Saduq",
 "source_key": "isnady-sifat-shia",
 "description": "Compiled by al-Saduq (d. 381). Arabic and English.",
-"sha256": "e92a401fb0243f4507c3e852420d31aa88aa7e7bd94603bb7913e1ddb826173e",
-"size": 2372,
+"sha256": "02551ebd517c763d0fc575064067eb5e1528f8fd00c70a782ed4d64c3e949241",
+"size": 171287,
 "genre": "thematic",
 "tags": [
 "fadail"
@@ -6257,8 +6257,8 @@
 "source_name": "isnady-data: Fada'il al-Shi'a — al-Saduq",
 "source_key": "isnady-fadail-shia",
 "description": "Compiled by al-Saduq (d. 381). Arabic and English.",
-"sha256": "51bfb938d7ec8f6ed559b7752d6e027621c64536ca04eda834e266c2af535d8a",
-"size": 1623,
+"sha256": "956e01f9beefee074c95b8e019feebdb99ed69189d8cfe372dfe1c13795d7314",
+"size": 116529,
 "genre": "thematic",
 "tags": [
 "fadail"
@@ -6282,8 +6282,8 @@
 "source_name": "isnady-data: al-Amali — al-Mufid",
 "source_key": "isnady-amali-mufid",
 "description": "Compiled by al-Mufid (d. 413). Arabic and English.",
-"sha256": "98154474e1a40d156bcf8e84e0d05d0b6a071204e777c3717697be8c20a394f2",
-"size": 12405,
+"sha256": "7f7a63d04b6de52c1f5b60bb383ae19b46503ec7eaa6567d7caebcaece3cdfc6",
+"size": 1063683,
 "genre": "amali",
 "tags": []
 },
@@ -6305,8 +6305,8 @@
 "source_name": "isnady-data: Kamil al-Ziyarat — Ibn Qulawayh",
 "source_key": "isnady-kamil-ziyarat",
 "description": "Compiled by Ibn Qulawayh al-Qummi (d. 368). Arabic and English.",
-"sha256": "7ea639248a645e5a03f22728b1dabe31f7c787dff7626fba7e105de596611d1d",
-"size": 23391,
+"sha256": "64c8840f5eaef2384b2bc10b9fa52321f48ffee6239fb9b1cc2ffde13c87b1a0",
+"size": 2008697,
 "genre": "thematic",
 "tags": [
 "ziyara"
@@ -6330,8 +6330,8 @@
 "source_name": "isnady-data: Kitab al-Ghayba — al-Nu'mani",
 "source_key": "isnady-ghayba-numani",
 "description": "Compiled by al-Nu'mani (d. c. 360). Arabic and English.",
-"sha256": "f920cca5338ed9203cd58728ce084b9f4b8b8fa295080f264880061086b0fc9f",
-"size": 14653,
+"sha256": "49400a06948d1dfdb29059cc8b2c17105852f7750cf96dec99d935b0c25bcd07",
+"size": 1017580,
 "genre": "thematic",
 "tags": [
 "aqida"
@@ -6355,8 +6355,8 @@
 "source_name": "isnady-data: Kitab al-Ghayba — al-Tusi",
 "source_key": "isnady-ghayba-tusi",
 "description": "Compiled by al-Tusi (d. 460). Arabic and English.",
-"sha256": "59ac3cfa412bbde028b09df5828705077a9ba306befe6890ea6fe18da470b02a",
-"size": 24124,
+"sha256": "9b10b30c7d333940265c234e71105533c7207f9e59289646be016646873251a9",
+"size": 1403973,
 "genre": "thematic",
 "tags": [
 "aqida"
@@ -6380,8 +6380,8 @@
 "source_name": "isnady-data: Kitab al-Mu'min — al-Ahwazi",
 "source_key": "isnady-mumin",
 "description": "Compiled by al-Husayn b. Sa'id al-Ahwazi. Arabic and English.",
-"sha256": "0c3a8273b47efb6eb056f7f019802e17263512d6d3152293937c99ed2bcdd64f",
-"size": 6354,
+"sha256": "d2ea407d03cbe0b4d56b6fc69ac4a2f143813cccf5838e405ed2059792ef0bd4",
+"size": 182362,
 "genre": "thematic",
 "tags": [
 "adab"
@@ -6405,8 +6405,8 @@
 "source_name": "isnady-data: Kitab al-Zuhd — al-Ahwazi",
 "source_key": "isnady-zuhd",
 "description": "Compiled by al-Husayn b. Sa'id al-Ahwazi. Arabic and English.",
-"sha256": "042015c70c855e41c52b7a8ec4c521d6c185bda7829bf5a25542093f8bff9e46",
-"size": 9108,
+"sha256": "f24da8cffa111b7906982201993820c7458cf148d83bfd60aa9ad467459926f9",
+"size": 374853,
 "genre": "thematic",
 "tags": [
 "zuhd"
@@ -6430,8 +6430,8 @@
 "source_name": "isnady-data: Mu'jam al-Ahadith al-Mu'tabara — al-Muhsini",
 "source_key": "isnady-mujam-mutabara",
 "description": "Compiled by Asif al-Muhsini. Arabic and English.",
-"sha256": "b648a61fa3f5be71d0fe0f9d2cec408b7ae260b5f9ca9dbf93fdfa3d19662420",
-"size": 57321,
+"sha256": "0a884f077eadc661f5b8921f840e2f4f43302dcea6377c23d5fb621393200f34",
+"size": 854062,
 "genre": "selection",
 "tags": []
 },
@@ -6445,8 +6445,8 @@
 "location": "rijal/sunni/taqrib_al_tahdhib_ibn_hajar_al_asqalani.md",
 "license": null,
 "description": "8,824 narrators of the six books with Ibn Hajar's verdict, rank, tabaqa, death year and book marks; identifies the narrators in every chain.",
-"sha256": "178d493bd150032bc64a81ed4397d7e4a828209ee690deed283c1e63cada4637",
-"size": 1899042
+"sha256": "6649f397249e5f58aae8fd7a596b3a84e116ec2b7f5cba27f26527757dc4c29b",
+"size": 1919553
 },
 {
 "id": "rijal_al_najashi_ahmad_ibn_ali_al_najashi",
@@ -6458,8 +6458,8 @@
 "location": "rijal/shia/rijal_al_najashi_ahmad_ibn_ali_al_najashi.md",
 "license": null,
 "description": "1,269 authors and narrators with al-Najashi's words, read on the Shia scale (thiqa, praised, muwaththaq, weak; creed: Imami, Waqifi, Fathi, Zaydi …); readable in Books.",
-"sha256": "a34bc95dbf6afef2b860bfd99e6a47fd16e3d16d2879ab145d30bf0abb5941e6",
-"size": 849026
+"sha256": "5cda14b3ba9c83a579f9119fe0567a04ca6228342fc43de156953c758468a409",
+"size": 858431
 },
 {
 "id": "al_fihrist_muhammad_ibn_al_hasan_al_tusi",
@@ -6471,8 +6471,8 @@
 "location": "rijal/shia/al_fihrist_muhammad_ibn_al_hasan_al_tusi.md",
 "license": null,
 "description": "910 authors with al-Tusi's words and his roads to their books, read on the Shia scale; a name of the Shia chains not in al-Najashi is looked up here first; readable in Books.",
-"sha256": "1c4975a18ca0bae40d4c062edad05eef5a8c2c243951dcc2a9bf785415db88df",
-"size": 391359
+"sha256": "9ebdb98fd553dd84a462914b182a61b1ba1059be074ddca8ef9fc7bf07dd539a",
+"size": 395874
 },
 {
 "id": "rijal_al_tusi_muhammad_ibn_al_hasan_al_tusi",
@@ -6484,8 +6484,8 @@
 "location": "rijal/shia/rijal_al_tusi_muhammad_ibn_al_hasan_al_tusi.md",
 "license": null,
 "description": "6,429 companions of the Prophet and of each Imam, and those who did not narrate from them, with al-Tusi's words read on the Shia scale; a name of the Shia chains not in al-Najashi or the Fihrist is looked up here; readable in Books.",
-"sha256": "955b2b7114a5e2d96f11d23b0638c4ab2c9ec3a57ab13119d97cf7c2e128f678",
-"size": 584931
+"sha256": "d604773bfa9646a1858cffbc53fbf14d05d130e19bc494bfca62c54f185d4ad9",
+"size": 598213
 },
 {
 "id": "ikhtiyar_marifat_al_rijal_al_kashshi",
@@ -6497,8 +6497,8 @@
 "location": "rijal/shia/ikhtiyar_marifat_al_rijal_al_kashshi.md",
 "license": null,
 "description": "al-Tusi's selection from al-Kashshi's book of men: 431 sections, 498 men with the reports about them (al-Kashshi gives reports, not a grade); a name of the Shia chains with its father that al-Najashi and al-Tusi do not have is looked up here last; readable in Books.",
-"sha256": "788e8c530c1c48f76c6df0b6b0cca4ecec5ad27a1c64aa5fa9a0069ae94f3787",
-"size": 1103227
+"sha256": "13d44d18e720d93ec864347a9170d0d994898034711fe8a0ab78c3c629a5e4d2",
+"size": 1114605
 }
 ],
 "quran": {
@@ -7504,8 +7504,8 @@
 "format": "openiti-work",
 "location": "https://raw.githubusercontent.com/OpenITI/0225AH/master/data/0213IbnHisham/0213IbnHisham.SiraNabawiyya/0213IbnHisham.SiraNabawiyya.Shamela0023833-ara1.completed"
 },
-"size": 2654027,
-"sha256": "8e0d274c7bf5433d0c160aceca7e446f545be02a054035239b2dd349b5c399cd"
+"size": 2680232,
+"sha256": "2324caa9af62d10be2d9efc9199dd96e06af2a41ed6d80f8b61b8b90cd3a7dc6"
 },
 {
 "id": "siyar_alam_al_nubala_al_dhahabi",
@@ -7532,8 +7532,8 @@
 "location": "https://raw.githubusercontent.com/OpenITI/0750AH/master/data/0748Dhahabi/0748Dhahabi.SiyarAclamNubala/0748Dhahabi.SiyarAclamNubala.Shamela0010906-ara1.mARkdown"
 },
 "entries": "siyar",
-"size": 21905214,
-"sha256": "7ae7f691ffe236f5b888f5dfdf18becd9e5ea17ab6b5851528db5efd333886c0"
+"size": 22142440,
+"sha256": "1085a52bcea0caec49562720bb311d60cfbc99b7ce608867e8fbb6774d4b5765"
 },
 {
 "id": "tadhkirat_al_huffaz_al_dhahabi",
@@ -7560,8 +7560,8 @@
 "location": "https://raw.githubusercontent.com/OpenITI/0750AH/master/data/0748Dhahabi/0748Dhahabi.TadhkiratHuffaz/0748Dhahabi.TadhkiratHuffaz.JK000532-ara1.mARkdown"
 },
 "entries": "tadhkira",
-"size": 3033818,
-"sha256": "b7d5740bf357700439fbe4ce8509e0893240839a1a62cc8ae39d320a9cd81d69"
+"size": 3057920,
+"sha256": "e3a8cf0a76081d9ee94231697c8cf4e41e5e117570c434619957c7fb854d1ee4"
 },
 {
 "id": "al_isaba_fi_tamyiz_al_sahaba_ibn_hajar",
@@ -7588,8 +7588,8 @@
 "location": "https://raw.githubusercontent.com/OpenITI/0875AH/master/data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.IsabaFiTamyiz/0852IbnHajarCasqalani.IsabaFiTamyiz.JK000533-ara1.mARkdown"
 },
 "entries": "isaba",
-"size": 9762988,
-"sha256": "bc9db8134c8278973967c91c00324531833f643fc0fb2c8ebe318c9ed4469eea"
+"size": 9845679,
+"sha256": "c698d69b083053a4d6dde64b60932582cf3b12d3e9e42bc839042ce2848c7ab1"
 },
 {
 "id": "usd_al_ghaba_ibn_al_athir",
@@ -7616,8 +7616,8 @@
 "location": "https://raw.githubusercontent.com/OpenITI/0650AH/master/data/0630IbnAthirCizzDin/0630IbnAthirCizzDin.UsdGhaba/0630IbnAthirCizzDin.UsdGhaba.Shamela0023700-ara1.completed"
 },
 "entries": "usd",
-"size": 8844733,
-"sha256": "58cef6825f4b8aedd893b332ec9711b5af2c6ea74f1768f3146ddae65d56378b"
+"size": 8945506,
+"sha256": "f637774a66347b51252c97f11068aeb98248fd8fac115e73454787f071a9f503"
 }
 ],
 "works": [
