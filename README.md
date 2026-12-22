@@ -577,7 +577,7 @@ the same for years. The ways it could be done:
 
 | the way | what would happen |
 |---|---|
-| one running number over all books (1, 2, 3 … 241,222) | a book added in between shifts every number after it; every saved reference and link breaks |
+| one running number over all books (1, 2, 3 … 396,399) | a book added in between shifts every number after it; every saved reference and link breaks |
 | a new numbering of our own | it cuts the tie with the literature: no scholar cites *isnady 52311*, and no reader finds it in a printed book |
 | the book's name and number, as text | the name is spelled differently in every language (Buhârî, al-Bukhari, البخاري): one hadith, many names, no single form for an address, a search or the data |
 | the database's own row number | it can change with every publication of the data and differs between devices |
