@@ -24,7 +24,7 @@ pub fn stats_progress() -> String {
 
 /// The choice of books (fill_book_combo with "All Sunni books", "All Shia books", "All books"), and the books with
 /// two graders or more (Graders).
-#[tauri::command]
+#[tauri::command(async)]
 pub fn stats_scope(state: tauri::State<Data>) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -102,7 +102,7 @@ pub async fn stats_graders(key: String, recompute: bool) -> Result<Value, String
 
 /// The names the page shows in the interface language: the graders' short and full names, the books' titles (the
 /// results keep them in English) and the narrators' names as read (`_short`, `_full`, `_bk`, `_name`).
-#[tauri::command]
+#[tauri::command(async)]
 pub fn stats_names(
     state: tauri::State<Data>,
     graders: Vec<String>,
@@ -188,7 +188,7 @@ pub fn stats_write(path: String, text: String, what: String) -> Result<String, S
 }
 
 /// Two books side by side (0.8.9; statistics_page._compare): core::compare, or null when either is not imported.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn stats_compare(state: tauri::State<Data>, a: String, b: String) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -200,7 +200,7 @@ pub fn stats_compare(state: tauri::State<Data>, a: String, b: String) -> Result<
 }
 
 /// The isnad tree of a hadith written to an SVG file (0.8.9; isnad_page._save_tree).
-#[tauri::command]
+#[tauri::command(async)]
 pub fn isnad_tree_save(
     state: tauri::State<Data>,
     hadith_id: i64,

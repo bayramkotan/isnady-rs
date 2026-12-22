@@ -170,7 +170,7 @@ fn look_settings() -> Value {
 // ------------------------------------------------------------------ Edit → Preferences (gui/preferences.py)
 
 /// Preferences: every setting in effect, what the tabs list, the books and the languages of the texts.
-#[tauri::command]
+#[tauri::command(async)]
 fn prefs_state(state: tauri::State<Data>) -> Result<Value, String> {
     let k = config::known();
     let values: serde_json::Map<String, Value> = config::all_values()
@@ -233,7 +233,7 @@ fn prefs_reset(prefix: String) -> Result<Value, String> {
 }
 
 /// Preferences → Reset: back to zero (core.reset): the settings, the books, or everything.
-#[tauri::command]
+#[tauri::command(async)]
 fn reset_data(state: tauri::State<Data>, kind: String) -> Result<Value, String> {
     if kind == "settings" {
         let n = config::reset_settings()?;
@@ -461,7 +461,7 @@ fn home_folder() -> String {
 }
 
 /// The languages of the imported texts, Arabic first, then the order chosen (search.list_languages).
-#[tauri::command]
+#[tauri::command(async)]
 fn content_languages(state: tauri::State<Data>) -> Result<Vec<String>, String> {
     with_db(&state, |conn| {
         let mut stmt = conn
@@ -705,7 +705,7 @@ pub(crate) fn book_groups(all: &[books::Book], lang: &str) -> Vec<Value> {
 /// What the Search page needs before a search (gui/search_page.py _fill_filters, _show_start): the books grouped
 /// Sunni, Shia and other (core.books.grouped), the languages of the texts and those the data repository has more
 /// of, the recent searches, how many hadith there are, whether any narrators are imported.
-#[tauri::command]
+#[tauri::command(async)]
 fn search_start(state: tauri::State<Data>) -> Result<Value, String> {
     let lang = i18n::ui_language();
     let names: HashMap<String, String> = serde_json::from_str::<Value>(i18n::window_json())
@@ -733,7 +733,7 @@ fn search_start(state: tauri::State<Data>) -> Result<Value, String> {
 
 /// How many hadith of each grade, the Sunni books and the Shia books apart (GR-HEAD, 0.8.11): the Search page's
 /// start shows them (grades.counts).
-#[tauri::command]
+#[tauri::command(async)]
 fn grade_counts(state: tauri::State<Data>) -> Result<Value, String> {
     with_db(&state, |conn| {
         isnady_core::grades::counts(conn)
@@ -764,7 +764,7 @@ fn remember_search(text: String, kind: String) {
 
 /// Search → Narrators or Scholars (S3, search_page._search_people): the narrators of both traditions, or one, the
 /// closest first (narrators.find), or the scholars (scholars.search); with how many there are and how long it took.
-#[tauri::command]
+#[tauri::command(async)]
 fn find_people(
     state: tauri::State<Data>,
     kind: String,
@@ -794,7 +794,7 @@ fn find_people(
 }
 
 /// The next narrators found, after those read (NR-B1, search_page._read_more_people).
-#[tauri::command]
+#[tauri::command(async)]
 fn more_people(
     state: tauri::State<Data>,
     text: String,
@@ -942,7 +942,7 @@ fn strip_json(ch: &isnad::Chain, people: &HashMap<i64, Person>, codes: &[String]
 /// A search of the hadith with every filter of the page (gui/search_page.py _query), each hadith as its card
 /// shows it (make_card): the texts in the content languages and any text the search matched, the others folded;
 /// its chains with their narrators; its grades; the other narrations; the verses it names; its ☆.
-#[tauri::command]
+#[tauri::command(async)]
 #[allow(clippy::too_many_arguments)]
 fn find(
     state: tauri::State<Data>,
@@ -1418,7 +1418,7 @@ fn catch_up_status() -> Value {
 
 /// The overview of the page: per book, the chains read, split, reaching the Prophet (or a Ma'sum), narrators per chain,
 /// identified, and why the rest were kept whole (isnad_page._show_overview, _stats_card).
-#[tauri::command]
+#[tauri::command(async)]
 fn chains_overview(state: tauri::State<Data>) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -1444,7 +1444,7 @@ fn chains_overview(state: tauri::State<Data>) -> Result<Value, String> {
 }
 
 /// The numbers of a book (HadithNavigator.set_book): first, last and how many; None for a book without hadith.
-#[tauri::command]
+#[tauri::command(async)]
 fn book_numbers(state: tauri::State<Data>, book: String) -> Result<Value, String> {
     with_db(&state, |conn| {
         Ok(match isnad::number_range(conn, &book).map_err(err)? {
@@ -1455,7 +1455,7 @@ fn book_numbers(state: tauri::State<Data>, book: String) -> Result<Value, String
 }
 
 /// The book's numbers that begin with what is typed (the number field's completer).
-#[tauri::command]
+#[tauri::command(async)]
 fn numbers_starting(
     state: tauri::State<Data>,
     book: String,
@@ -1467,7 +1467,7 @@ fn numbers_starting(
 }
 
 /// Where a number stands among the book's hadith: [place, count], or None.
-#[tauri::command]
+#[tauri::command(async)]
 fn number_place(
     state: tauri::State<Data>,
     book: String,
@@ -1477,7 +1477,7 @@ fn number_place(
 }
 
 /// The number before or after one in the book's order.
-#[tauri::command]
+#[tauri::command(async)]
 fn step_number(
     state: tauri::State<Data>,
     book: String,
@@ -1491,7 +1491,7 @@ fn step_number(
 
 /// A number typed on the page (isnad_page._go): the hadith, or why there is none — the nearest number, how the
 /// book writes its numbers, the range.
-#[tauri::command]
+#[tauri::command(async)]
 fn hadith_by_number(
     state: tauri::State<Data>,
     book: String,
@@ -1611,7 +1611,7 @@ fn pair_count(conn: &db::Connection, student: Option<i64>, teacher: Option<i64>)
 
 /// One hadith's page (isnad_page.show_hadith): the book and number, the road, each chain with its nodes, the Arabic
 /// text, and the chain in words in the languages the texts are shown in.
-#[tauri::command]
+#[tauri::command(async)]
 fn chain_page(state: tauri::State<Data>, id: i64) -> Result<Value, String> {
     let lang = i18n::ui_language();
     let code = if lang == "tr" { "tr" } else { "en" };
@@ -1725,7 +1725,7 @@ fn chain_page(state: tauri::State<Data>, id: i64) -> Result<Value, String> {
 }
 
 /// "From the contents…" (chapter_picker.ChapterPicker): a book's chapters as a tree, the one holding a hadith.
-#[tauri::command]
+#[tauri::command(async)]
 fn contents_tree(
     state: tauri::State<Data>,
     book: String,
@@ -1757,7 +1757,7 @@ fn contents_tree(
 
 /// One chapter of the picker: where it stands, and its hadith with the start of their text and how far each chain
 /// was read.
-#[tauri::command]
+#[tauri::command(async)]
 fn contents_chapter(state: tauri::State<Data>, chapter: i64) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -1795,7 +1795,7 @@ fn contents_chapter(state: tauri::State<Data>, chapter: i64) -> Result<Value, St
 
 /// The shelf (BooksPage.refresh): every book with its kind, size, compiler and where it was left; the Qur'an's row;
 /// the book read last.
-#[tauri::command]
+#[tauri::command(async)]
 fn books_shelf(state: tauri::State<Data>) -> Result<Value, String> {
     let lang = i18n::ui_language();
     // the tree of every hadith collection built, or built again when its hadith or chapters changed
@@ -1848,7 +1848,7 @@ fn books_shelf(state: tauri::State<Data>) -> Result<Value, String> {
 /// A book opened (BooksPage.open_work): its chapters in reading order, its contents as a tree, the languages of its
 /// texts (the book's own choice, else the content languages), and the chapter to open — where it was left (with the
 /// hadith), else the one read last, else the first.
-#[tauri::command]
+#[tauri::command(async)]
 fn book_open(state: tauri::State<Data>, key: String) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -1940,7 +1940,7 @@ fn book_open(state: tauri::State<Data>, key: String) -> Result<Value, String> {
 
 /// A chapter opened (BooksPage.open_chapter): where it stands, its ☆, the hadith number to show, and its items —
 /// those with every word looked for in their texts (Find in this chapter). The place is remembered.
-#[tauri::command]
+#[tauri::command(async)]
 fn book_chapter(
     state: tauri::State<Data>,
     key: String,
@@ -2053,7 +2053,7 @@ fn book_chapter(
 }
 
 /// The cards of some hadith of a chapter, in the languages chosen for the book.
-#[tauri::command]
+#[tauri::command(async)]
 fn book_cards(
     state: tauri::State<Data>,
     cites: tauri::State<Cites>,
@@ -2086,7 +2086,7 @@ fn book_languages(key: String, languages: Vec<String>) {
 }
 
 /// Where the reader has come to: the hadith at the top of the reading pane.
-#[tauri::command]
+#[tauri::command(async)]
 fn book_remember(
     state: tauri::State<Data>,
     key: String,
@@ -2102,7 +2102,7 @@ fn book_remember(
 
 /// The book and chapter of a hadith (BooksPage.show_hadith), of a narrator's entry (show_person), of a chapter
 /// (show_chapter).
-#[tauri::command]
+#[tauri::command(async)]
 fn book_place_of(
     state: tauri::State<Data>,
     hadith: Option<i64>,
@@ -2134,7 +2134,7 @@ fn book_place_of(
 }
 
 /// A chapter's ☆ (bookmarks.chapter_ref): its reference, title and subtitle.
-#[tauri::command]
+#[tauri::command(async)]
 fn book_chapter_ref(state: tauri::State<Data>, chapter: i64) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -2146,7 +2146,7 @@ fn book_chapter_ref(state: tauri::State<Data>, chapter: i64) -> Result<Value, St
 }
 
 /// 🔖 Markers (BooksPage._fill_marks_menu): the reader's markers and where each book was left, in words.
-#[tauri::command]
+#[tauri::command(async)]
 fn marks_list(state: tauri::State<Data>) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -2173,7 +2173,7 @@ fn marks_list(state: tauri::State<Data>) -> Result<Value, String> {
 }
 
 /// What a marker put here would be called (the place in words).
-#[tauri::command]
+#[tauri::command(async)]
 fn mark_suggest(
     state: tauri::State<Data>,
     key: String,
@@ -2191,7 +2191,7 @@ fn mark_suggest(
     })
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn mark_add(
     state: tauri::State<Data>,
     name: String,
@@ -2235,7 +2235,7 @@ fn place_forget(book: Option<String>) -> usize {
 }
 
 /// A marker (by its id) or the place a book was left (by the book), as a book, a chapter and a hadith.
-#[tauri::command]
+#[tauri::command(async)]
 fn mark_resolve(
     state: tauri::State<Data>,
     id: Option<String>,
@@ -2337,7 +2337,7 @@ fn filters_of(tabaqa: Option<i64>, rank: Option<i64>, book: Option<String>) -> n
 
 /// Narrators: the overview at the top of the list (narrators_page.refresh): per tradition shown, how many narrators
 /// from which works, how many names of its chains are identified.
-#[tauri::command]
+#[tauri::command(async)]
 fn narrators_overview(state: tauri::State<Data>, tradition: String) -> Result<Value, String> {
     with_db(&state, |conn| {
         let roads: Vec<&str> = if tradition.is_empty() {
@@ -2361,7 +2361,7 @@ fn narrators_overview(state: tauri::State<Data>, tradition: String) -> Result<Va
 /// Narrators: the list (narrators_page._populate / _near_end): the narrators of a tradition (or both) with the
 /// filters, most often in the chains first, or the words typed with the famous ones named any way people write them
 /// first; offset > 0: the next ones (NR-B1).
-#[tauri::command]
+#[tauri::command(async)]
 #[allow(clippy::too_many_arguments)]
 fn narrators_list(
     state: tauri::State<Data>,
@@ -2417,7 +2417,7 @@ fn narrators_list(
 }
 
 /// Narrators: the famous ones of the tradition shown, group by group (narrators_page._show_famous, FS1).
-#[tauri::command]
+#[tauri::command(async)]
 fn narrators_famous(state: tauri::State<Data>, tradition: String) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -2473,7 +2473,7 @@ fn narrator_ref(conn: &db::Connection, id: i64, lang: &str) -> Option<Value> {
 }
 
 /// Narrators: the names of one narrator, for the list's right-click menu.
-#[tauri::command]
+#[tauri::command(async)]
 fn narrator_names(state: tauri::State<Data>, id: i64) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -2493,7 +2493,7 @@ fn verdict_json(v: &people::FullVerdict, lang: &str) -> Value {
 
 /// Narrators: everything the right side shows of one narrator (narrators_page.show_person): his name laid out, his
 /// life, what the critics say, Ibn Hajar's marks, teachers and students, the hadith.
-#[tauri::command]
+#[tauri::command(async)]
 fn narrator_page(state: tauri::State<Data>, id: i64) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -2597,7 +2597,7 @@ async fn source_fetch(work: String) -> Result<usize, String> {
 // ------------------------------------------------------------------ Hadith Scholars (gui/scholars_page.py)
 
 /// Hadith Scholars: the scholars with something in this database, each with his roles, as the list shows him.
-#[tauri::command]
+#[tauri::command(async)]
 fn scholars_list(state: tauri::State<Data>) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -2639,7 +2639,7 @@ fn scholar_books(conn: &db::Connection, s: &tables::Scholar, lang: &str) -> Vec<
 }
 
 /// Hadith Scholars: the right-click menu of a scholar in the list — his books, his entry as a narrator.
-#[tauri::command]
+#[tauri::command(async)]
 fn scholar_menu(state: tauri::State<Data>, id: String) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -2682,7 +2682,7 @@ fn counted_json(
 
 /// Hadith Scholars: everything the right side shows of one scholar (scholars_page.show_scholar): his name laid out,
 /// his roles and books, his life, and what the data measures of his work.
-#[tauri::command]
+#[tauri::command(async)]
 fn scholar_page(state: tauri::State<Data>, id: String) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -2750,7 +2750,7 @@ fn hafiz_json(r: &huffaz::Hafiz, lang: &str) -> Value {
 
 /// Hadith Scholars, Huffaz: the list — the huffaz whose name holds what is typed, in one generation or all — and
 /// each generation's counts for its heading.
-#[tauri::command]
+#[tauri::command(async)]
 fn huffaz_list(
     state: tauri::State<Data>,
     text: String,
@@ -2767,7 +2767,7 @@ fn huffaz_list(
 }
 
 /// Hadith Scholars, Huffaz: the book at a glance (scholars_page.show_huffaz_overview).
-#[tauri::command]
+#[tauri::command(async)]
 fn huffaz_overview(state: tauri::State<Data>) -> Result<Value, String> {
     with_db(&state, |conn| {
         let rows = huffaz::people(Some(conn));
@@ -2783,7 +2783,7 @@ fn huffaz_overview(state: tauri::State<Data>) -> Result<Value, String> {
 
 /// Hadith Scholars, Huffaz: one hafiz (scholars_page.show_hafiz): his entry in the index, the Taqrib's entry of the
 /// same man and al-Dhahabi's entry to read.
-#[tauri::command]
+#[tauri::command(async)]
 fn hafiz_page(state: tauri::State<Data>, n: i64) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -2850,7 +2850,7 @@ fn companions_groups(road: String) -> Value {
 
 /// Companions: one group (companions_page.show_group): its title and lead, its members with what the books imported
 /// here hold of them, the hadith that name it.
-#[tauri::command]
+#[tauri::command(async)]
 fn companion_group(state: tauri::State<Data>, id: String) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -2870,7 +2870,7 @@ fn companion_group(state: tauri::State<Data>, id: String) -> Result<Value, Strin
 }
 
 /// The cards of some hadith as Search shows them (ResultCard): the Companions page's hadith that name a group.
-#[tauri::command]
+#[tauri::command(async)]
 fn hadith_cards(
     state: tauri::State<Data>,
     cites: tauri::State<Cites>,
@@ -2912,7 +2912,7 @@ fn sira_events() -> Value {
 
 /// Sira: one event (sira_page.show_event) — its date, place, age, text, where reports differ, the verses, Ibn Hisham's
 /// chapter (when imported) and how many hadith of the Sunni books say its phrase.
-#[tauri::command]
+#[tauri::command(async)]
 fn sira_event(state: tauri::State<Data>, id: String) -> Result<Value, String> {
     let lang = i18n::ui_language();
     let Some(e) = sira::find(&id) else {
@@ -2985,7 +2985,7 @@ fn first_narrator(conn: &db::Connection) -> Option<i64> {
 }
 
 /// Genealogies: one tree (genealogy_page.show_view) — a written one, or a narrator's family or line of learning.
-#[tauri::command]
+#[tauri::command(async)]
 fn genealogy_view(
     state: tauri::State<Data>,
     key: String,
@@ -3032,7 +3032,7 @@ fn genealogy_view(
 
 /// Genealogies: what the side panel shows of a box beyond the tree itself — his life (written for isnady), the hadith
 /// that name a prophet, his entry as a narrator, the stars.
-#[tauri::command]
+#[tauri::command(async)]
 fn genealogy_node(
     state: tauri::State<Data>,
     key: String,
@@ -3108,7 +3108,7 @@ fn genealogy_node(
 }
 
 /// Genealogies: where a narrator's written life stands in a written tree — (tree, box) — for "his place in the tree".
-#[tauri::command]
+#[tauri::command(async)]
 fn genealogy_place_of(state: tauri::State<Data>, person: i64) -> Result<Value, String> {
     with_db(&state, |conn| {
         Ok(lives::of_person(conn, person)
@@ -3147,7 +3147,7 @@ async fn seyyid_update() -> Result<usize, String> {
 }
 
 /// Genealogies: the narrators found for the words typed (the family and learning views).
-#[tauri::command]
+#[tauri::command(async)]
 fn genealogy_find_narrators(state: tauri::State<Data>, text: String) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -3159,7 +3159,7 @@ fn genealogy_find_narrators(state: tauri::State<Data>, text: String) -> Result<V
 // ------------------------------------------------------------------ Bookmarks (gui/bookmarks_page.py)
 
 /// Bookmarks: the folders as a tree and the items of the folder chosen (bookmarks_page.refresh, _fill).
-#[tauri::command]
+#[tauri::command(async)]
 fn bookmarks_page(state: tauri::State<Data>, folder: String) -> Result<Value, String> {
     let lang = i18n::ui_language();
     let store = bookmarks::Store::load();
@@ -3300,7 +3300,7 @@ fn missing_books(state: tauri::State<Data>) -> Value {
 }
 
 /// Bookmarks: where a bookmark leads — (kind, target) to open, or null when it is not in the database now.
-#[tauri::command]
+#[tauri::command(async)]
 fn bookmark_target(state: tauri::State<Data>, id: String) -> Result<Value, String> {
     let store = bookmarks::Store::load();
     let Some(item) = store.item(&id).cloned() else {
@@ -3498,7 +3498,7 @@ fn quran_state() -> Value {
 
 /// The Qur'an: one sura (QuranView.show_sura) — its title and facts, the translations to tick, the languages with no
 /// translation yet, its verses with the texts chosen and the hadith that name each (the two roads apart).
-#[tauri::command]
+#[tauri::command(async)]
 fn quran_sura(state: tauri::State<Data>, n: u32) -> Result<Value, String> {
     let lang = i18n::ui_language();
     if !quran::available() {
@@ -3691,7 +3691,7 @@ async fn sahifa_count() -> bool {
 }
 
 /// Written sources: the sources of a road, with how many hadith each has (none while the count runs).
-#[tauri::command]
+#[tauri::command(async)]
 fn sahifa_list(state: tauri::State<Data>, road: String) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -3710,7 +3710,7 @@ fn sahifa_list(state: tauri::State<Data>, road: String) -> Result<Value, String>
 
 /// Written sources: one source (sahifa_page.show_source) — what it is, where it lives, its hadith; Hammam's with the
 /// parallels of each.
-#[tauri::command]
+#[tauri::command(async)]
 fn sahifa_source(state: tauri::State<Data>, id: String) -> Result<Value, String> {
     let lang = i18n::ui_language();
     with_db(&state, |conn| {
@@ -3763,7 +3763,7 @@ fn sahifa_source(state: tauri::State<Data>, id: String) -> Result<Value, String>
 }
 
 /// A number of the book chosen at random, of a hadith whose chain was read.
-#[tauri::command]
+#[tauri::command(async)]
 fn random_number(state: tauri::State<Data>, book: String) -> Result<Option<String>, String> {
     with_db(&state, |conn| Ok(isnad::random_number(conn, &book)))
 }

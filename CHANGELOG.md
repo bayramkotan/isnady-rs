@@ -3,6 +3,16 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.44] — 2026-12-22
+
+- **A window that does not freeze while the library answers (2026-12-22: "çok kasıyor, hem Python hem Rust" — while
+  scrolling, on opening a page and while searching, since the 448 books).** Tauri runs a command that is not marked
+  async on the window's own thread: every search, every book, chapter, narrator, chain and statistics page held the
+  window — no scrolling, no typing, no drawing — until the database had answered (a search of the whole library
+  takes a second or more). The 56 commands that read the database (`with_db`) now run beside the window
+  (`#[tauri::command(async)]`); the window keeps scrolling and typing while they work. Released together with isnady
+  0.8.44.
+
 ## [0.8.43] — 2026-12-22
 
 - **Isa's mother, the Prophet's daughters (2026-12-21: "seçerelerde İsa a.s.'ın babası Meryem diye görünüyor").**
