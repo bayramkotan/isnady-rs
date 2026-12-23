@@ -1003,6 +1003,7 @@ button.pd-cancel .x { color: #B3261E; margin-inline-end: 4px; }
 .bp-works { min-height: 250px; max-height: 340px; flex: none; overflow-y: auto; overflow-x: hidden; }
 .bw-head { color: var(--muted); font-size: 8.5pt; font-weight: 600; letter-spacing: .3px; padding: 10px 10px 2px; white-space: nowrap; }
 .bw-head.gold, .bw .gold { color: var(--gold); }
+.bw .lang2 { color: var(--lapis); font-weight: 700; }   /* the two letters of a translation under a book (0.8.48) */
 .bw { padding: 7px 10px; border-bottom: 1px solid var(--border); cursor: default; display: flex; flex-direction: column; gap: 1px; line-height: normal; }
 .bw:hover, .bw.on { background: var(--lapis-soft); }
 .bw .caption { white-space: nowrap; overflow: hidden; }

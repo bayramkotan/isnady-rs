@@ -3,6 +3,13 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.48] — 2026-12-23
+
+- **The Books page as the phone has it, as isnady 0.8.48.** The hadith collections alone on their shelf, Sahih
+  al-Bukhari first; the Qur'an on a shelf of its own; the written sources, the rijal, the sira and the tabaqat on
+  "Rijal & Sira"; under every book its translations, the reader's language first ("Translations: TR EN BN …").
+  `books::languages_of`, the `langs` of `books_shelf`; ui/books.js. Released together with isnady 0.8.48.
+
 ## [0.8.47] — 2026-12-23
 
 - **Numbers written as the interface language writes them, as isnady 0.8.47.** The window's counts carry the

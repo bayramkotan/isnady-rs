@@ -166,7 +166,21 @@ pub fn read_keys(conn: &Connection) -> rusqlite::Result<Option<std::collections:
         .find(|l| l.0 == code)
         .map(|l| l.2.clone())
         .unwrap_or_else(|| "English".into());
-    let langs: Vec<(String, String)> = crate::cache::kept(conn, "book-languages-1", || {
+    Ok(Some(
+        languages_of(conn)?
+            .into_iter()
+            .filter(|(_, have)| have.contains(&name))
+            .map(|(k, _)| k)
+            .collect(),
+    ))
+}
+
+/// {book key: the languages of its translations} (not Arabic, the language of every book): under each book on the
+/// Books page (0.8.48) and for the order of the books (`books.languages_of`).
+pub fn languages_of(
+    conn: &Connection,
+) -> rusqlite::Result<std::collections::HashMap<String, Vec<String>>> {
+    let pairs: Vec<(String, String)> = crate::cache::kept(conn, "book-languages-1", || {
         let mut st = conn.prepare(
             "SELECT DISTINCT c.key, e.language FROM editions e JOIN collections c ON c.id = e.collection_id \
              WHERE e.language IS NOT NULL AND e.language <> 'Arabic'",
@@ -174,13 +188,11 @@ pub fn read_keys(conn: &Connection) -> rusqlite::Result<Option<std::collections:
         let rows = st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?;
         rows.collect()
     })?;
-    Ok(Some(
-        langs
-            .into_iter()
-            .filter(|(_, l)| *l == name)
-            .map(|(k, _)| k)
-            .collect(),
-    ))
+    let mut out: std::collections::HashMap<String, Vec<String>> = std::collections::HashMap::new();
+    for (key, lang) in pairs {
+        out.entry(key).or_default().push(lang);
+    }
+    Ok(out)
 }
 
 /// The group a book is listed in: its road for a hadith collection (sunni, shia, zaydi, ibadi, other), its shelf for

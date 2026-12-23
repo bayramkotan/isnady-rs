@@ -1823,6 +1823,8 @@ fn books_shelf(state: tauri::State<Data>) -> Result<Value, String> {
     }
     with_db(&state, |conn| {
         let list = works::list_works(conn, &lang).map_err(err)?;
+        // the translations of each book, under its name (books_page.py, 0.8.48)
+        let langs = isnady_core::books::languages_of(conn).map_err(err)?;
         let labels = &works::library().kind_labels;
         let out: Vec<Value> = list
             .iter()
@@ -1844,6 +1846,7 @@ fn books_shelf(state: tauri::State<Data>) -> Result<Value, String> {
                     "shelf": w.shelf, "genre": w.genre, "road": road,
                     "genre_label": if w.genre.is_empty() { String::new() } else { works::genre_label(&w.genre, &lang) },
                     "tags": w.tags.iter().map(|t| works::tag_label(t, &lang)).collect::<Vec<_>>(),
+                    "langs": langs.get(&w.key),
                 })
             })
             .collect();
