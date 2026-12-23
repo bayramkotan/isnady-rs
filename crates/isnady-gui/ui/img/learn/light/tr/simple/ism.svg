@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<rect x="4.0" y="88.0" width="108.0" height="40.0" rx="10" fill="#EFEBE1" stroke="#DCD6C8" stroke-width="1.5"/>
+<text x="58.0" y="113.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#5E6B66" text-anchor="middle">Ebû Muhammed</text>
+<text x="58.0" y="148.0" font-family="Public Sans" font-size="12" font-weight="400" fill="#5E6B66" text-anchor="middle">künye</text>
+<rect x="116.0" y="88.0" width="82.0" height="40.0" rx="10" fill="#B7862A"/>
+<text x="157.0" y="113.0" font-family="Public Sans" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Süleyman</text>
+<text x="157.0" y="148.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#B7862A" text-anchor="middle">isim</text>
+<rect x="202.0" y="88.0" width="78.0" height="40.0" rx="10" fill="#EFEBE1" stroke="#DCD6C8" stroke-width="1.5"/>
+<text x="241.0" y="113.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#5E6B66" text-anchor="middle">b. Mihrân</text>
+<text x="241.0" y="148.0" font-family="Public Sans" font-size="12" font-weight="400" fill="#5E6B66" text-anchor="middle">neseb</text>
+<rect x="284.0" y="88.0" width="122.0" height="40.0" rx="10" fill="#EFEBE1" stroke="#DCD6C8" stroke-width="1.5"/>
+<text x="345.0" y="113.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#5E6B66" text-anchor="middle">mevlâ Benî Kâhil</text>
+<text x="345.0" y="148.0" font-family="Public Sans" font-size="12" font-weight="400" fill="#5E6B66" text-anchor="middle">velâ</text>
+<rect x="410.0" y="88.0" width="66.0" height="40.0" rx="10" fill="#EFEBE1" stroke="#DCD6C8" stroke-width="1.5"/>
+<text x="443.0" y="113.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#5E6B66" text-anchor="middle">el-Kûfî</text>
+<text x="443.0" y="148.0" font-family="Public Sans" font-size="12" font-weight="400" fill="#5E6B66" text-anchor="middle">nisbe</text>
+<rect x="480.0" y="88.0" width="76.0" height="40.0" rx="10" fill="#EFEBE1" stroke="#DCD6C8" stroke-width="1.5"/>
+<text x="518.0" y="113.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#5E6B66" text-anchor="middle">el-A'meş</text>
+<text x="518.0" y="148.0" font-family="Public Sans" font-size="12" font-weight="400" fill="#5E6B66" text-anchor="middle">lakap</text>
+<text x="280.0" y="60.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#17231F" text-anchor="middle">Bir âlimin tam adı, parça parça: el-A'meş</text>
+</svg>

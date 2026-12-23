@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<path d="M70 150 C 170 40, 330 190, 480 70" stroke="#B7862A" stroke-width="3" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
+<circle cx="70.0" cy="150.0" r="8" fill="#1D4777"/>
+<text x="70.0" y="178.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#17231F" text-anchor="middle">Medina</text>
+<circle cx="480.0" cy="70.0" r="8" fill="#2E7D4F"/>
+<text x="480.0" y="50.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#17231F" text-anchor="middle">Damascus</text>
+<circle cx="260.0" cy="103.0" r="5.46" fill="#17231F"/>
+<path d="M249.9 120.1 Q249.9 111.0 260.0 111.0 Q270.1 111.0 270.1 120.1 Z" fill="#17231F"/>
+<text x="300.0" y="140.0" font-family="Public Sans" font-size="12.5" font-weight="600" fill="#5E6B66" text-anchor="start">a month's journey</text>
+<text x="280.0" y="196.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#5E6B66" text-anchor="middle">To hear one hadith from the right man</text>
+</svg>

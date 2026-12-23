@@ -3,6 +3,14 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.50] — 2026-12-23
+
+- **Learn → Basitçe (In simple words), as isnady 0.8.50.** Above "In short" on each of the 81 terms, the term in
+  everyday words with its picture (isnady's tools/learn_simple.py, ui/img/learn/<theme>/<lang>/simple/), and a Basitçe
+  paragraph under the lead of each article; `learn_term` and `learn_article` carry `simple`. Turkish, English and
+  Arabic; the other languages show the English for now. The headings in Turkish and Azerbaijani with the dotted
+  capital (BASİTÇE). Released together with isnady 0.8.50.
+
 ## [0.8.49] — 2026-12-23
 
 - **The isnad tree without the wait, as isnady 0.8.49.** Each link's "met in n chains" searched the 3.8 million

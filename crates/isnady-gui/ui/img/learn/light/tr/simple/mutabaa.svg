@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<rect x="222.0" y="17.0" width="116.0" height="34.0" rx="10" fill="#B7862A"/>
+<text x="280.0" y="39.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Peygamber ﷺ</text>
+<path d="M280.0 51.0 C280.0 64.5 280.0 64.5 280.0 78.0" stroke="#B7862A" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.8"/>
+<circle cx="280.0" cy="85.0" r="5.46" fill="#1D4777"/>
+<path d="M269.9 102.1 Q269.9 93.0 280.0 93.0 Q290.1 93.0 290.1 102.1 Z" fill="#1D4777"/>
+<text x="280.0" y="121.0" font-family="Public Sans" font-size="11.5" font-weight="600" fill="#17231F" text-anchor="middle">aynı hoca</text>
+<path d="M280.0 128.0 C280.0 139.0 180.0 139.0 180.0 150.0" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.8"/>
+<circle cx="180.0" cy="157.0" r="5.04" fill="#2E7D4F"/>
+<path d="M170.6 173.4 Q170.6 165.0 180.0 165.0 Q189.4 165.0 189.4 173.4 Z" fill="#2E7D4F"/>
+<text x="156.0" y="170.0" font-family="Public Sans" font-size="12" font-weight="600" fill="#17231F" text-anchor="end">A kişisi</text>
+<path d="M280.0 128.0 C280.0 139.0 380.0 139.0 380.0 150.0" stroke="#0D5C50" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.8"/>
+<circle cx="380.0" cy="157.0" r="5.04" fill="#0D5C50"/>
+<path d="M370.6 173.4 Q370.6 165.0 380.0 165.0 Q389.4 165.0 389.4 173.4 Z" fill="#0D5C50"/>
+<text x="404.0" y="170.0" font-family="Public Sans" font-size="12" font-weight="600" fill="#17231F" text-anchor="start">B kişisi</text>
+<text x="280.0" y="196.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#5E6B66" text-anchor="middle">Aynı hocadan iki kişi aynı sözü aktarıyor</text>
+</svg>

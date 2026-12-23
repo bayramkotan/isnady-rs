@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<circle cx="500.0" cy="47.0" r="4.2" fill="#E6EEEA"/>
+<path d="M492.2 62.2 Q492.2 55.0 500.0 55.0 Q507.8 55.0 507.8 62.2 Z" fill="#E6EEEA"/>
+<rect x="410.0" y="42.0" width="64.0" height="22.0" rx="6" fill="#6FC08F"/>
+<path d="M410.0 53.0 L270.0 92.0" stroke="#34433E" stroke-width="2" stroke-linecap="round" fill="none"/>
+<circle cx="500.0" cy="87.0" r="4.2" fill="#E6EEEA"/>
+<path d="M492.2 102.2 Q492.2 95.0 500.0 95.0 Q507.8 95.0 507.8 102.2 Z" fill="#E6EEEA"/>
+<rect x="410.0" y="82.0" width="64.0" height="22.0" rx="6" fill="#7FAEE0"/>
+<path d="M410.0 93.0 L270.0 92.0" stroke="#34433E" stroke-width="2" stroke-linecap="round" fill="none"/>
+<circle cx="500.0" cy="127.0" r="4.2" fill="#E6EEEA"/>
+<path d="M492.2 142.2 Q492.2 135.0 500.0 135.0 Q507.8 135.0 507.8 142.2 Z" fill="#E6EEEA"/>
+<rect x="410.0" y="122.0" width="64.0" height="22.0" rx="6" fill="#6FC08F"/>
+<path d="M410.0 133.0 L270.0 92.0" stroke="#34433E" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="154.0" y="70.0" width="110.0" height="44.0" rx="12" fill="#E6EEEA"/>
+<text x="209.0" y="97.0" font-family="Noto Naskh Arabic" font-size="15.120000000000001" font-weight="700" fill="#16201D" text-anchor="middle">الحساب</text>
+<path d="M150.0 92.0 L114.0 92.0" stroke="#D6B25E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M114.0 92.0 L121.2 88.5 L121.2 95.5 Z" fill="#D6B25E"/>
+<rect x="22.0" y="74.0" width="86.0" height="36.0" rx="10" fill="#6FC08F"/>
+<text x="65.0" y="97.0" font-family="Noto Naskh Arabic" font-size="14.040000000000001" font-weight="700" fill="#0E1715" text-anchor="middle">الأرجح</text>
+<text x="280.0" y="196.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">يجمع الأحكام ويتعلّم ميل كل ناقد</text>
+</svg>

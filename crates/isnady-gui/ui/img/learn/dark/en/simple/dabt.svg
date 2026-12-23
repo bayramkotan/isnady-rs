@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<rect x="60.0" y="56.0" width="190.0" height="90.0" rx="14" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="155.0" y="96.0" font-family="Public Sans" font-size="17" font-weight="700" fill="#9AA8A2" text-anchor="middle">Honesty</text>
+<text x="155.0" y="120.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">does not lie</text>
+<rect x="310.0" y="56.0" width="190.0" height="90.0" rx="14" fill="#7FAEE0"/>
+<text x="405.0" y="96.0" font-family="Public Sans" font-size="17" font-weight="700" fill="#0E1715" text-anchor="middle">Memory</text>
+<text x="405.0" y="120.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#0E1715" text-anchor="middle">keeps what he heard exactly</text>
+<text x="280.0" y="108.0" font-family="Public Sans" font-size="26" font-weight="700" fill="#9AA8A2" text-anchor="middle">+</text>
+<text x="280.0" y="196.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">Both are needed to be reliable</text>
+</svg>

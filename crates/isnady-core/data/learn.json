@@ -283,6 +283,11 @@
 "az": "Sənədi kəsintisiz, raviləri ədalətli və zəbti tam, şaz və illətdən uzaq hədis.",
 "uz": "Sanadi uzluksiz, roviylari adolatli va zabti toʻliq, shoz va illatdan xoli hadis."
 },
+"simple": {
+"en": "A sound hadith. Everyone who passed these words on was honest, had a strong memory, and heard them with his own ears from the one before him. There is no gap in the chain, it does not go against more reliable people, and no hidden flaw has been found. This is the highest mark a hadith can get.",
+"tr": "Sağlam hadis. Bu sözü aktaran herkes dürüst, hafızası güçlü ve her biri bir öncekinden kendi kulağıyla duymuş. Zincirde kopukluk yok, daha güvenilir kişilere ters düşmüyor, gizli bir kusur da bulunmamış. Hadisler için verilen en yüksek not budur.",
+"ar": "حديث سليم. كلُّ من نقل هذا القول صادقٌ قويُّ الحفظ، وسمعه بأذنه ممن قبله. لا انقطاع في السند، ولا يخالف من هو أوثق منه، ولم توجد فيه علّةٌ خفيّة. وهذه أعلى درجةٍ يُعطاها الحديث."
+},
 "long": {
 "en": "The highest grade. Five conditions together: every narrator heard from the one before him (ittisal), each is upright ('adl), each preserved what he narrated precisely (tamm al-dabt), the report does not contradict stronger narrators (no shudhudh), and it carries no hidden defect that only the experts detect ('illa). A hadith can be sahih in itself (li-dhatihi) or raised to sahih by other routes (li-ghayrihi).",
 "tr": "En yüksek derece. Beş şart birlikte bulunur: senetteki her ravi bir öncekinden işitmiştir (ittisal), her ravi adildir, rivayetini tam olarak korumuştur (tam zabt), rivayet daha güçlü ravilere aykırı değildir (şâz değil) ve ancak uzmanların fark ettiği gizli bir kusur taşımaz (illet). Bizzat sahih (li-zâtihî) olabileceği gibi başka yollarla sahih derecesine yükselebilir (li-gayrihî).",
@@ -346,6 +351,11 @@
 "az": "Səhih kimi, lakin bir ravisinin zəbti tam dərəcədə olmayan hədis.",
 "uz": "Sahih kabi, ammo bir roviysining zabti biroz kamroq boʻlgan hadis."
 },
+"simple": {
+"en": "A good hadith. It is like a sahih one; the only difference is that one of the people who passed it on had a slightly weaker memory. His honesty is not in doubt, he could just make small mistakes now and then. It is still trusted and used as proof.",
+"tr": "İyi hadis. Sahih gibidir; tek fark, aktaranlardan birinin hafızasının biraz daha zayıf olmasıdır. Dürüstlüğünde şüphe yok, sadece arada küçük hatalar yapabiliyor. Yine de güvenilir sayılır ve delil olarak kullanılır.",
+"ar": "حديث جيّد. هو كالصحيح، إلا أن أحد رواته أخفُّ حفظًا قليلًا. لا شكّ في صدقه، وإنما قد يخطئ أحيانًا خطأً يسيرًا. ومع ذلك يُقبل ويُحتجّ به."
+},
 "long": {
 "en": "A hadith with the conditions of sahih except that one of its narrators is of lighter precision (khafif al-dabt) — typically a narrator called saduq. It is accepted and acted upon. A weak hadith with several supporting routes may rise to hasan li-ghayrihi. Al-Tirmidhi made the term well known.",
 "tr": "Sahihin şartlarını taşıyan, ancak ravilerinden birinin zabtı biraz hafif (hafîfü'z-zabt) olan hadis; çoğunlukla \"sadûk\" denen ravi böyledir. Makbuldür, onunla amel edilir. Birden fazla destekleyici yolu olan zayıf bir hadis hasen li-gayrihî olabilir. Terimi yaygınlaştıran Tirmizî'dir.",
@@ -406,6 +416,11 @@
 "fa": "حدیثی که یک یا چند شرط حدیث حسن را ندارد.",
 "az": "Həsən hədisin şərtlərindən birini və ya bir neçəsini daşımayan hədis.",
 "uz": "Hasan hadis shartlaridan biri yoki bir nechtasi boʻlmagan hadis."
+},
+"simple": {
+"en": "A weak hadith. One or more of the conditions for being sound is missing: either there is a gap in the chain, or one of the people who passed it on is not reliable enough. Weak does not mean made up, but we cannot be sure these words came from the Prophet ﷺ.",
+"tr": "Zayıf hadis. Sağlam olmak için gereken şartlardan biri ya da birkaçı eksik: ya zincirde kopukluk var ya da aktaranlardan biri yeterince güvenilir değil. Zayıf demek uydurma demek değildir; ama bu sözün Peygamber'den ﷺ geldiğinden emin olamayız.",
+"ar": "حديث ضعيف. فقد شرطًا أو أكثر من شروط القبول: إما انقطاعٌ في السند، وإما راوٍ ليس بالثقة الكافية. والضعيف ليس مكذوبًا، لكنّا لا نستطيع الجزم بأن هذا القول من كلام النبي ﷺ."
 },
 "long": {
 "en": "Weakness comes either from a break in the chain (mursal, munqati', mu'dal, mu'allaq, a concealed break through tadlis) or from a narrator who is criticised (weak memory, unknown, accused). Its degrees vary widely; scholars differ on using mildly weak hadith for virtuous deeds under conditions, but not for law or belief.",
@@ -469,6 +484,11 @@
 "az": "Peyğəmbərə yalan olaraq isnad edilmiş, uydurma rəvayət.",
 "uz": "Paygʻambarga yolgʻon nisbat berilgan, toʻqima rivoyat."
 },
+"simple": {
+"en": "Made-up words. The Prophet ﷺ never said this; someone falsely put it in his mouth. It may look like a hadith, but it is not one. Scholars picked these out one by one and gathered them in separate books, so that no one would be fooled.",
+"tr": "Uydurma söz. Peygamber ﷺ böyle bir şey söylememiş, biri yalan yere ona mal etmiş. Hadis gibi görünse de aslında hadis değildir. Âlimler bunları tek tek ayıklamış, ayrı kitaplarda toplamıştır ki kimse aldanmasın.",
+"ar": "قول مكذوب. لم يقله النبي ﷺ، وإنما نسبه إليه أحدٌ كذبًا. قد يشبه الحديث لكنه ليس بحديث. وقد ميّزه العلماء واحدًا واحدًا، وجمعوه في كتبٍ خاصة لئلا يغترّ به أحد."
+},
 "long": {
 "en": "The worst of weak reports: not a hadith at all, but a lie. Narrating it is forbidden except to show that it is fabricated. It is known by a liar in its chain, the fabricator's own admission, or a text that contradicts what is certain. isnady groups it as 'fabricated'.",
 "tr": "Zayıf rivayetlerin en kötüsü; aslında hadis değil, bir yalandır. Uydurma olduğunu açıklamak dışında rivayet edilmesi haramdır. Senette yalancı bir ravinin bulunması, uyduranın itirafı ya da kesin bilgilere aykırı bir metin onu ele verir. isnady'de \"fabricated\" grubundadır.",
@@ -529,6 +549,11 @@
 "fa": "روایت راوی پذیرفتنی که با راویان معتبرتر از خود مخالف است.",
 "az": "Məqbul bir ravinin özündən daha etibarlı ravilərə zidd rəvayəti.",
 "uz": "Maqbul roviyning oʻzidan ishonchliroq roviylarga zid rivoyati."
+},
+"simple": {
+"en": "An odd report. A reliable person passed on the same words differently from people more reliable than him. Five people say one thing, one says it another way: that one different report is called shadhdh and is not accepted.",
+"tr": "Aykırı rivayet. Kendisi güvenilir biri, aynı sözü kendisinden daha güvenilir kişilerden farklı aktarmış. Beş kişi bir şey söylüyor, biri başka türlü söylüyor: o tek farklı olana şâz denir ve kabul edilmez.",
+"ar": "رواية مخالِفة. راوٍ ثقة روى القول نفسه على خلاف ما رواه من هو أوثق منه. خمسةٌ يقولون شيئًا وواحدٌ يقوله على غير وجهه: فتلك الرواية المخالِفة شاذّة لا تُقبل."
 },
 "long": {
 "en": "Shudhudh is a defect even when the narrator is trustworthy: when he contradicts someone stronger or several others, his version is shadhdh and theirs mahfuz (preserved). When a weak narrator contradicts trustworthy ones, his version is munkar and theirs ma'ruf.",
@@ -591,6 +616,11 @@
 "az": "Zəif bir ravinin etibarlı ravilərə zidd rəvayəti.",
 "uz": "Zaif roviyning ishonchli roviylarga zid rivoyati."
 },
+"simple": {
+"en": "A weak person's odd report. It is like shadhdh, but the one who says it differently is himself weak. When reliable people say one thing and a weak person passes it on another way, his version is munkar and is rejected.",
+"tr": "Zayıf birinin aykırı rivayeti. Şâz gibidir ama farkı söyleyen kişinin kendisi zaten zayıftır. Güvenilir kişiler bir şey söylerken zayıf biri başka türlü aktarıyorsa, onun bu sözü münkerdir ve reddedilir.",
+"ar": "رواية مخالِفة من ضعيف. هي كالشاذ، غير أن المخالِف نفسه ضعيف. فإذا روى الثقات شيئًا ورواه ضعيفٌ على غير وجهه، فروايته منكرة مردودة."
+},
 "long": {
 "en": "The weak counterpart of shadhdh. Some early critics used munkar more broadly for any report a narrator alone transmits when he is not strong enough to be relied on alone.",
 "tr": "Şâzın zayıf ravideki karşılığı. Bazı erken dönem münekkitler münkeri daha geniş anlamda, tek başına güvenilecek kadar güçlü olmayan bir ravinin teferrüd ettiği her rivayet için kullanmıştır.",
@@ -650,6 +680,11 @@
 "fa": "حدیثی که سالم به نظر می‌رسد ولی علتی پنهان دارد که کارشناسان آن را می‌یابند.",
 "az": "Zahirən sağlam, lakin mütəxəssislərin tapdığı gizli qüsuru (illət) olan hədis.",
 "uz": "Tashqaridan sogʻlom, ammo mutaxassislar topadigan yashirin nuqsoni (illat) bor hadis."
+},
+"simple": {
+"en": "A hadith with a hidden flaw. From the outside everything looks fine; but when experts put all the routes of the same hadith side by side, they find a hidden mistake. For example, two people in the chain never actually met. Only very skilled scholars can spot such a flaw.",
+"tr": "Gizli kusurlu hadis. Dışarıdan bakınca her şey yerinde görünür; ama uzmanlar, aynı hadisin bütün yollarını yan yana koyunca gizli bir hata bulur. Mesela zincirdeki iki kişi aslında hiç karşılaşmamıştır. Bu kusuru ancak çok usta âlimler fark edebilir.",
+"ar": "حديث فيه علّة خفيّة. ظاهره سليم، فإذا جمع النقّاد طرقَ الحديث نفسه ونظروا فيها معًا ظهر لهم خطأٌ خفي، كأن يكون راويان في السند لم يلتقيا قط. ولا يكتشف هذه العلّة إلا الحذّاق من العلماء."
 },
 "long": {
 "en": "'Ilal is the most delicate part of hadith criticism: a chain that seems connected may hide a break, a mursal report may have been joined to a Companion, two reports may have been merged. It is found by gathering all the routes and comparing them. Ibn al-Madini, Ahmad, al-Bukhari and al-Daraqutni excelled in it.",
@@ -712,6 +747,11 @@
 "az": "Hər təbəqədə yalan üzərində birləşmələri mümkün olmayan sayda adamın rəvayət etdiyi xəbər.",
 "uz": "Har bir tabaqada yolgʻon ustida kelishishlari imkonsiz boʻlgan son-sanoqsiz kishi rivoyat qilgan xabar."
 },
+"simple": {
+"en": "Widely known, certain news. In every generation so many people passed it on that it is unthinkable they all agreed on a lie. Just as we know for sure that Istanbul exists, even if we have never been there.",
+"tr": "Herkesin bildiği, kesin haber. Her nesilde o kadar çok kişi aktarmış ki hepsinin anlaşıp yalan söylemesi düşünülemez. Tıpkı bugün İstanbul'un var olduğunu, hiç gitmemiş olsak da kesin bilmemiz gibi.",
+"ar": "خبر مشهور مقطوع به. رواه في كل جيلٍ عددٌ كبير يستحيل أن يتّفقوا جميعًا على الكذب. كما نعلم يقينًا أن إسطنبول موجودة وإن لم نزرها قط."
+},
 "long": {
 "en": "Mutawatir knowledge is certain. It may be mutawatir in wording (lafzi) or in meaning (ma'nawi) — many different reports sharing one meaning. In isnady's statistical terms: independent routes so many that their shared error goes to zero.",
 "tr": "Mütevâtir haber kesin bilgi ifade eder. Lafzen ya da mânen (farklı rivayetlerin ortak bir anlamı) mütevâtir olabilir. isnady'nin istatistik diliyle: o kadar çok bağımsız yol ki ortak hata sıfıra iner.",
@@ -771,6 +811,11 @@
 "fa": "هر خبری که به حد تواتر نرسد.",
 "az": "Təvatür dərəcəsinə çatmayan hər xəbər.",
 "uz": "Tavotur darajasiga yetmagan har bir xabar."
+},
+"simple": {
+"en": "News that came through a few. Every hadith that does not come from as many people as a mutawatir one is called ahad. Most hadith are like this. Coming from a few people does not make it wrong; if those who passed it on are reliable, it is accepted.",
+"tr": "Tek tük gelen haber. Mütevâtir kadar çok kişiden gelmeyen her hadise âhâd denir. Hadislerin büyük çoğunluğu böyledir. Az kişiden gelmesi yanlış olduğu anlamına gelmez; aktaranlar güvenilirse kabul edilir.",
+"ar": "خبر جاء من قِلّة. كلُّ حديثٍ لم يروه من الكثرة ما يبلغ التواتر يسمّى آحادًا، وأكثر الأحاديث كذلك. ومجيئه من قِلّة لا يعني أنه خطأ؛ فإن كان رواته ثقاتٍ قُبل."
 },
 "long": {
 "en": "Divided by the number of its routes into mashhur, 'aziz and gharib. Most hadith are ahad; their acceptance depends on the reliability of their chains.",
@@ -834,6 +879,11 @@
 "az": "Hər təbəqədə ən azı üç yolla gələn, təvatürə çatmayan xəbər.",
 "uz": "Har bir tabaqada kamida uch yoʻl bilan kelgan, tavoturga yetmagan xabar."
 },
+"simple": {
+"en": "A well-spread hadith. In every generation at least three different people passed it on, but not so many that it counts as mutawatir.",
+"tr": "Yaygın hadis. Her nesilde en az üç ayrı kişi aktarmış, ama mütevâtir sayılacak kadar çok değil.",
+"ar": "حديث منتشر. رواه في كل جيلٍ ثلاثةٌ مختلفون على الأقل، ولم يبلغ من الكثرة ما يكون به متواترًا."
+},
 "long": {
 "en": "Technically defined by its number of routes. In everyday use 'mashhur' also means simply 'well known', which includes reports with no sound basis.",
 "tr": "Terim olarak yol sayısıyla tanımlanır. Gündelik kullanımda \"meşhur\" yalnızca \"bilinen\" anlamına da gelir ve sağlam bir aslı olmayan rivayetleri de kapsar.",
@@ -895,6 +945,11 @@
 "az": "Hər təbəqədə ən azı iki yolla gələn xəbər.",
 "uz": "Har bir tabaqada kamida ikki yoʻl bilan kelgan xabar."
 },
+"simple": {
+"en": "A rare hadith. In every generation at least two different people passed it on. Nowhere does it come down to one person.",
+"tr": "Az bulunur hadis. Her nesilde en az iki ayrı kişi aktarmış. Hiçbir yerde tek kişiye düşmüyor.",
+"ar": "حديث قليل الطرق. رواه في كل جيلٍ اثنان مختلفان على الأقل، ولا ينزل في موضعٍ إلى راوٍ واحد."
+},
 "long": {
 "en": "Not fewer than two narrators at any stage of the chain.",
 "tr": "Senedin hiçbir tabakasında ikiden az ravi bulunmaz.",
@@ -954,6 +1009,11 @@
 "fa": "خبری که در یکی از طبقات سندش تنها یک راوی آن را نقل کرده است.",
 "az": "Sənədinin bir təbəqəsində tək bir ravinin rəvayət etdiyi xəbər.",
 "uz": "Sanadining biror tabaqasida yagona roviy rivoyat qilgan xabar."
+},
+"simple": {
+"en": "A hadith from a single person. At some point in the chain only one person passes the words on. That does not make the hadith wrong. \"Deeds are only by intentions\", for example, is gharib at its start, yet it is entirely sahih.",
+"tr": "Tek kişiden gelen hadis. Zincirin bir yerinde sözü aktaran yalnız bir kişi var. Bu, hadisin yanlış olduğunu göstermez. Mesela \"Ameller niyetlere göredir\" hadisi başında garîbdir, ama son derece sahihtir.",
+"ar": "حديث جاء من راوٍ واحد. في موضعٍ من السند لا يرويه إلا شخصٌ واحد. وهذا لا يعني أن الحديث خطأ؛ فحديث «إنما الأعمال بالنيات» غريبٌ في أوله، وهو صحيحٌ غاية الصحة."
 },
 "long": {
 "en": "Also called fard. Being gharib is not in itself a weakness: the first hadith of al-Bukhari, 'Actions are only by intentions', is gharib in its early stages and sahih.",
@@ -1015,6 +1075,11 @@
 "az": "Peyğəmbərə aid edilən söz, əməl və ya təqrir.",
 "uz": "Paygʻambarga nisbat berilgan soʻz, fiʼl yoki taqrir."
 },
+"simple": {
+"en": "The Prophet's ﷺ own words. If words, a deed or an approval go back to the Prophet ﷺ himself, it is called marfu'. \"Marfu'\" means raised: the words go all the way up, to the Prophet ﷺ.",
+"tr": "Peygamber'in ﷺ sözü. Söz, iş ya da onay doğrudan Peygamber'e ﷺ dayanıyorsa merfû denir. \"Merfû\" yukarı kaldırılmış demektir: söz en yukarıya, Peygamber'e ﷺ kadar çıkar.",
+"ar": "كلام النبي ﷺ. إذا كان القول أو الفعل أو الإقرار منسوبًا إلى النبي ﷺ نفسه سُمّي مرفوعًا. والمرفوع: ما رُفع إلى الأعلى، إلى النبي ﷺ."
+},
 "long": {
 "en": "Defined by whom the words are attributed to, not by the soundness of the chain: a marfu' report may be sahih or weak.",
 "tr": "Sözün kime nispet edildiğine göre tanımlanır, senedin sağlamlığına göre değil: merfû bir rivayet sahih de zayıf da olabilir.",
@@ -1074,6 +1139,11 @@
 "fa": "روایتی که به یک صحابی نسبت داده می‌شود: گفتار یا کردار خود او.",
 "az": "Bir səhabəyə aid edilən söz və ya əməl.",
 "uz": "Sahobiyga nisbat berilgan soʻz yoki fiʼl."
+},
+"simple": {
+"en": "A Companion's words. The words belong not to the Prophet ﷺ but to one of his Companions, for example something 'Umar said. The chain stops at the Companion and goes no higher.",
+"tr": "Bir sahâbînin sözü. Söz Peygamber'e ﷺ değil, onun arkadaşlarından birine ait. Mesela Hz. Ömer'in bir sözü. Zincir sahâbîde durur, ondan yukarı çıkmaz.",
+"ar": "قول صحابي. القول ليس للنبي ﷺ، بل لأحد أصحابه، كقولٍ لعمر رضي الله عنه. يقف السند عند الصحابي ولا يرتفع فوقه."
 },
 "long": {
 "en": "Some mawquf reports take the ruling of marfu' — when a Companion says something that could not be known by opinion.",
@@ -1135,6 +1205,11 @@
 "fa": "روایتی که به یک تابعی یا پس از او نسبت داده می‌شود.",
 "az": "Bir tabeiyə və ya sonrakılara aid edilən söz və ya əməl.",
 "uz": "Tobeʼinga yoki keyingilarga nisbat berilgan soʻz yoki fiʼl."
+},
+"simple": {
+"en": "The words of someone from the generation after the Companions. They belong to a scholar who met the Companions (a Successor) or to someone later. The chain is cut lower down, so it is called maqtu', \"cut off\".",
+"tr": "Sahâbîlerden sonraki nesilden birinin sözü. Söz, sahâbîleri görmüş bir âlime (tâbiî) ya da daha sonrakine aittir. Zincir daha aşağıda kesilir; bu yüzden \"maktû\", yani kesilmiş, denir.",
+"ar": "قول أحدٍ ممن جاء بعد الصحابة. القول لعالمٍ لقي الصحابة (تابعي) أو لمن بعده. ينقطع السند في موضعٍ أدنى، ولذلك سُمّي مقطوعًا."
 },
 "long": {
 "en": "Not to be confused with munqati' (a broken chain): maqtu' is about whose words they are.",
@@ -1198,6 +1273,11 @@
 "az": "Sənədi zahirən müttəsil olan mərfu hədis. Həmçinin: səhabələrə görə düzülmüş əsər.",
 "uz": "Sanadi tashqaridan muttasil boʻlgan marfuʼ hadis. Shuningdek: sahobalar boʻyicha tartiblangan asar."
 },
+"simple": {
+"en": "It has two meanings. For a hadith: one whose chain looks unbroken from start to end and reaches the Prophet ﷺ. For a book: a work that arranges hadith not by topic but by the Companion who passed them on. In Ahmad b. Hanbal's Musnad, for example, Abu Hurayra's hadith stand together.",
+"tr": "İki anlamı var. Hadis için: zinciri baştan sona kesintisiz görünen ve Peygamber'e ﷺ ulaşan hadis. Kitap için: hadisleri konuya göre değil, aktaran sahâbîye göre dizen eser. Mesela Ahmed b. Hanbel'in Müsned'inde Ebû Hüreyre'nin hadisleri bir arada durur.",
+"ar": "له معنيان. في الحديث: ما ظاهر سنده الاتصال من أوله إلى آخره ويبلغ النبي ﷺ. وفي الكتب: كتابٌ يرتّب الأحاديث لا على الموضوعات بل على الصحابي الراوي؛ ففي مسند أحمد بن حنبل مثلًا تجتمع أحاديث أبي هريرة في موضعٍ واحد."
+},
 "long": {
 "en": "As a book, a musnad gathers each Companion's hadith together — the Musnad of Ahmad b. Hanbal is the best known.",
 "tr": "Eser olarak müsned, her sahâbînin hadislerini bir arada toplar; en bilineni Ahmed b. Hanbel'in Müsned'idir.",
@@ -1257,6 +1337,11 @@
 "fa": "سندی که در آن هر راوی از راوی پیش از خود شنیده است.",
 "az": "Hər ravinin özündən əvvəlkindən eşitdiyi kəsintisiz sənəd.",
 "uz": "Har bir roviy oʻzidan oldingisidan eshitgan uzluksiz sanad."
+},
+"simple": {
+"en": "An unbroken chain. Everyone in the chain heard the words with his own ears from the one before him. There is no gap between the links.",
+"tr": "Kesintisiz zincir. Zincirdeki herkes sözü bir öncekinden kendi kulağıyla duymuş. Halkalar arasında hiç boşluk yok.",
+"ar": "سند متّصل. كلُّ من في السند سمع القول بأذنه ممن قبله، ولا فجوة بين الحلقات."
 },
 "long": {
 "en": "Ittisal is the first condition of sahih. isnady shows a chain's continuity link by link on the Isnad Chains page.",
@@ -1319,6 +1404,11 @@
 "az": "Bir tabeinin səhabəni zikr etmədən «Peyğəmbər belə dedi» deməsi.",
 "uz": "Tobeʼinning sahobiyni zikr qilmay «Paygʻambar shunday dedi» deyishi."
 },
+"simple": {
+"en": "A hadith with its Companion left out. A scholar who met the Companions says \"The Prophet ﷺ said\" without naming the Companion in between. Since he did not see the Prophet ﷺ himself, someone is missing in between, and we do not know who.",
+"tr": "Sahâbîsi atlanmış hadis. Sahâbîleri görmüş bir âlim, aradaki sahâbîyi söylemeden \"Peygamber ﷺ şöyle dedi\" diyor. Peygamber'i ﷺ kendisi görmediği için arada biri eksik ve kim olduğu bilinmiyor.",
+"ar": "حديث أُسقط منه الصحابي. عالمٌ لقي الصحابة يقول «قال النبي ﷺ» دون أن يذكر الصحابي الذي بينهما. ولأنه لم يرَ النبيَّ ﷺ بنفسه فبينهما أحدٌ ساقط لا نعرفه."
+},
 "long": {
 "en": "The missing link may be a Companion or a Successor who is weak. Its use is disputed: Abu Hanifa and Malik accepted mursal reports of strong Successors; al-Shafi'i accepted them with support; most hadith critics treat them as weak.",
 "tr": "Düşen halka bir sahâbî olabileceği gibi zayıf bir tâbiî de olabilir. Delil oluşu tartışmalıdır: Ebû Hanîfe ve Mâlik güçlü tâbiînin mürsellerini kabul etmiş, Şâfiî destekle kabul etmiş, hadisçilerin çoğu zayıf saymıştır.",
@@ -1379,6 +1469,11 @@
 "fa": "سندی که در جایی جز انتهایش گسسته است.",
 "az": "Sənədin son halqasından başqa bir yerində qırılma olan hədis.",
 "uz": "Sanadning oxirgi halqasidan boshqa joyida uzilish boʻlgan hadis."
+},
+"simple": {
+"en": "A broken chain. Somewhere in the middle of the chain a link is missing: between two people, the name of the one who carried the words from one to the other has dropped.",
+"tr": "Kopuk zincir. Zincirin ortasında bir yerde bir halka eksik: iki kişi arasında, sözü birinden ötekine taşıyan birinin adı düşmüş.",
+"ar": "سند منقطع. في موضعٍ من وسط السند سقطت حلقة: بين شخصين سقط اسمُ من حمل القول من أحدهما إلى الآخر."
 },
 "long": {
 "en": "One narrator (or more, not in a row) is missing. The break is found by dates: the narrator could not have met the one he names.",
@@ -1442,6 +1537,11 @@
 "az": "Sənədində ardıcıl iki və ya daha çox ravi düşmüş hədis.",
 "uz": "Sanadida ketma-ket ikki yoki undan ortiq roviy tushib qolgan hadis."
 },
+"simple": {
+"en": "A chain with two links broken. Two or more people in a row are missing. The bigger the gap, the less the hadith can be trusted.",
+"tr": "İki halkası birden kopuk zincir. Zincirde art arda iki ya da daha fazla kişi eksik. Boşluk büyüdükçe hadise güven azalır.",
+"ar": "سند سقطت منه حلقتان. سقط منه اثنان فأكثر على التوالي. وكلما اتّسعت الفجوة قلّت الثقة بالحديث."
+},
 "long": {
 "en": "Weaker than munqati', since more is unknown.",
 "tr": "Daha fazlası bilinmediği için munkatı'dan daha zayıftır.",
@@ -1501,6 +1601,11 @@
 "fa": "سندی که یک یا چند راوی از سوی مؤلف از آن حذف شده است.",
 "az": "Sənədin müsənnif tərəfindəki başından bir və ya daha çox ravisi atılmış hədis.",
 "uz": "Sanadning musannif tomonidagi boshidan bir yoki bir necha roviy tashlab ketilgan hadis."
+},
+"simple": {
+"en": "A chain with its start cut off. The author of the book leaves out one or more names at his own end and starts higher up. Al-Bukhari often does this to keep it short; he gives the names in full elsewhere.",
+"tr": "Başı atılmış zincir. Kitabın yazarı kendi tarafındaki bir ya da birkaç ismi söylemeden doğrudan daha yukarıdan başlıyor. Buhârî bunu kısaltmak için sık yapar; adları başka yerde tam olarak verir.",
+"ar": "سند حُذف أوله. يحذف مؤلّف الكتاب اسمًا أو أكثر من جهته ويبدأ من أعلى. ويفعل ذلك البخاري كثيرًا للاختصار، ويذكر الأسماء تامّةً في موضعٍ آخر."
 },
 "long": {
 "en": "Al-Bukhari's mu'allaq reports are a known case: those he gives in a firm form ('he said') are taken as sound to the point he quotes from.",
@@ -1562,6 +1667,11 @@
 "az": "Ravisinin birbaşa eşitmədiyi şəxsdən «ən» kimi ehtimallı ifadə ilə rəvayət edərək qırılmanı gizlətdiyi hədis.",
 "uz": "Roviysi bevosita eshitmagan kishidan «an» kabi ehtimolli soʻz bilan rivoyat qilib, uzilishni yashirgan hadis."
 },
+"simple": {
+"en": "A hadith with its gap hidden. The narrator passes on words with \"from…\" from someone he did not hear them from himself; he does not say \"I heard\", but he does not say \"I did not hear\" either. It is not a lie, but someone may be missing in between. So scholars wait until a report is found where he says \"I heard\".",
+"tr": "Kopukluğu gizlenmiş hadis. Aktaran kişi sözü bizzat duymadığı birinden \"…den\" diye aktarıyor; \"duydum\" demiyor ama \"duymadım\" da demiyor. Yalan sayılmaz, ama arada biri eksik olabilir. Bu yüzden \"duydum\" dediği bir rivayet bulunana kadar beklenir.",
+"ar": "حديث أُخفي انقطاعه. يروي الراوي بلفظ «عن» عمّن لم يسمع منه بنفسه؛ لا يقول «سمعت» ولا يقول «لم أسمع». ليس كذبًا، لكن قد يكون بينهما أحد؛ ولذلك يُتوقّف فيه حتى توجد روايةٌ يصرّح فيها بالسماع."
+},
 "long": {
 "en": "Tadlis is not lying: the narrator uses a word that allows hearing without claiming it. A mudallis's 'an is suspended until he states that he heard (haddathana, sami'tu).",
 "tr": "Tedlis yalan değildir: ravi işitmeye ihtimali olan, ama işittiğini iddia etmeyen bir kelime kullanır. Müdellis bir ravinin \"an\"lı rivayeti, işittiğini açıkça söyleyene (haddesenâ, semi'tu) kadar askıda kalır.",
@@ -1622,6 +1732,11 @@
 "fa": "زنجیرهٔ راویانی که حدیث از راه آن به مؤلف رسیده است.",
 "az": "Bir hədisin müsənnifə çatdığı ravi zənciri.",
 "uz": "Hadis musannifga yetib kelgan roviylar zanjiri."
+},
+"simple": {
+"en": "The list of names showing who heard the words from whom. Like: \"Ahmed heard it from Mehmed, Mehmed from Ali, and Ali from the Prophet ﷺ.\" It shows through whose hands the hadith reached us.",
+"tr": "Sözü kimin kimden duyduğunu gösteren isim sırası. \"Ahmet, Mehmet'ten duydu; Mehmet, Ali'den; Ali de Peygamber'den ﷺ\" gibi. Hadisin bize hangi ellerden geçerek geldiğini gösterir.",
+"ar": "سلسلة الأسماء التي تبيّن من سمع القول ممن. مثل: «سمعه أحمد من محمد، ومحمد من علي، وعلي من النبي ﷺ». تبيّن بأيدي من وصل إلينا الحديث."
 },
 "long": {
 "en": "'The isnad is part of the religion; were it not for the isnad, anyone would say whatever he wished' (Ibn al-Mubarak). Every hadith is judged by its isnad and its text together. isnady is built around it.",
@@ -1685,6 +1800,11 @@
 "az": "Zəncirin özü; çox vaxt isnad ilə eyni mənada işlədilir.",
 "uz": "Zanjirning oʻzi; koʻpincha isnod bilan bir maʼnoda ishlatiladi."
 },
+"simple": {
+"en": "The same as isnad: the line of people who passed the hadith on. Sanad means \"support\": the hadith rests on these people.",
+"tr": "İsnadla aynı şey: hadisi aktaran kişilerin sırası. Sened \"dayanak\" demektir; hadis bu kişilere dayanır.",
+"ar": "هو الإسناد نفسه: سلسلة رواة الحديث. والسند: ما يُعتمد عليه؛ فالحديث يستند إلى هؤلاء."
+},
 "long": {
 "en": "Strictly, isnad is the act of tracing the chain and sanad the chain traced; in practice the two words are used alike.",
 "tr": "Dar anlamda isnad zinciri kurma işi, sened ise kurulan zincirdir; uygulamada iki kelime aynı anlamda kullanılır.",
@@ -1745,6 +1865,11 @@
 "az": "Hədisin mətni; sənədin sonunda gələn sözlər.",
 "uz": "Hadisning matni; sanad oxirida keladigan soʻzlar."
 },
+"simple": {
+"en": "The hadith itself, the words that were said. It is the part that comes after the list of names ends. The sentence \"Deeds are only by intentions\", for example, is the matn.",
+"tr": "Hadisin kendisi, yani söylenen söz. İsim sırası bittikten sonra gelen kısımdır. Mesela \"Ameller niyetlere göredir\" cümlesi metindir.",
+"ar": "الحديث نفسه، أي القول الذي قيل. هو ما يأتي بعد انتهاء سلسلة الأسماء. فجملة «إنما الأعمال بالنيات» مثلًا هي المتن."
+},
 "long": {
 "en": "Criticism of the matn asks whether the words contradict the Qur'an, sound hadith, or established fact. isnady compares matns across books to find the other narrations of a hadith (takhrij).",
 "tr": "Metin tenkidi, sözlerin Kur'an'a, sahih hadislere ya da kesin bilgilere aykırı olup olmadığını sorar. isnady, bir hadisin diğer rivayetlerini (tahrîc) bulmak için kitaplar arasında metinleri karşılaştırır.",
@@ -1804,6 +1929,11 @@
 "fa": "یکی از راه‌های حدیث – یکی از سندهایش.",
 "az": "Hədisin yollarından biri; sənədlərindən biri.",
 "uz": "Hadis yoʻllaridan biri; sanadlaridan biri."
+},
+"simple": {
+"en": "A route. The same hadith may have reached us through different lines of names; each separate line is called a route. A hadith can have one route or dozens.",
+"tr": "Yol. Aynı hadis bize farklı isim sıralarıyla gelmiş olabilir; her ayrı sıraya bir yol denir. Bir hadisin bir yolu da olabilir, onlarca yolu da.",
+"ar": "طريق. قد يصل إلينا الحديث نفسه بسلاسل أسماءٍ مختلفة؛ فكل سلسلةٍ منها طريق. وقد يكون للحديث طريقٌ واحد، وقد تكون له عشرات الطرق."
 },
 "long": {
 "en": "A hadith with many routes is stronger; the routes are gathered in takhrij and compared in i'tibar.",
@@ -1866,6 +1996,11 @@
 "az": "Başqa bir ravinin eyni hədisi eyni müəllimdən (və ya daha yuxarıdan) rəvayət etməsi; dəstəkləyici yol.",
 "uz": "Boshqa roviyning ayni hadisni ayni ustozdan (yoki yuqoriroqdan) rivoyat qilishi; qoʻllovchi yoʻl."
 },
+"simple": {
+"en": "Support. Someone else also passed on, from the same teacher, the words one person passed on. So the words do not rest on one person's memory: two people confirm each other.",
+"tr": "Destek. Bir kişinin aktardığı sözü, aynı hocadan başka biri de aktarmış. Böylece söz tek kişinin hafızasına kalmaz, iki kişi birbirini doğrular.",
+"ar": "تقوية. القول الذي رواه شخصٌ رواه غيره أيضًا عن الشيخ نفسه. فلا يبقى القول معلّقًا بحفظ واحد، بل يصدّق أحدهما الآخر."
+},
 "long": {
 "en": "A full mutaba'a meets the narrator at his own teacher; a partial one higher in the chain. It strengthens a narrator who might otherwise be alone.",
 "tr": "Tam mütâbaat raviyle aynı hocada buluşur; eksik (kâsır) mütâbaat zincirin daha yukarısında. Aksi hâlde tek kalacak bir raviyi güçlendirir.",
@@ -1927,6 +2062,11 @@
 "az": "Eyni mənada başqa bir səhabədən gələn rəvayət; şahid hədis.",
 "uz": "Ayni maʼnodagi boshqa sahobiydan kelgan rivoyat; guvoh hadis."
 },
+"simple": {
+"en": "A witness hadith. The same meaning also came from another Companion. This second report, coming by a different route, bears witness that the first is right.",
+"tr": "Tanık hadis. Aynı anlam başka bir sahâbîden de gelmiş. Farklı bir yoldan gelen bu ikinci rivayet, ilkinin doğru olduğuna tanıklık eder.",
+"ar": "حديث شاهد. جاء المعنى نفسه من صحابيٍّ آخر. وهذه الرواية الثانية الآتية من طريقٍ آخر تشهد بصحة الأولى."
+},
 "long": {
 "en": "Where mutaba'a supports a narrator, a shahid supports the meaning through another Companion. Together they are the 'followers and witnesses' (mutaba'at wa shawahid).",
 "tr": "Mütâbaat bir raviyi desteklerken şâhid, anlamı başka bir sahâbî yoluyla destekler. İkisi birlikte \"mütâbaât ve şevâhid\"dir.",
@@ -1986,6 +2126,11 @@
 "fa": "جستجوی طریق‌های حدیث برای دیدن اینکه راوی همراهی دارد یا تنهاست.",
 "az": "Ravinin tək qaldığını və ya dəstəklənib-dəstəklənmədiyini görmək üçün hədisin yollarını araşdırma.",
 "uz": "Roviy yolgʻiz qolganmi yoki qoʻllanganmi, bilish uchun hadis yoʻllarini oʻrganish."
+},
+"simple": {
+"en": "A search. Going through all the routes of a hadith to see whether the words one person passed on stayed with him alone, or whether others said the same. In the end, either support is found or it turns out the words came from one person.",
+"tr": "Araştırma. Bir kişinin aktardığı söz tek mi kalmış, yoksa başkaları da aynı şeyi söylemiş mi diye hadisin bütün yollarını taramak. Sonunda ya destek bulunur ya da sözün tek kişiden geldiği anlaşılır.",
+"ar": "بحث. تتبّع طرق الحديث كلها لمعرفة هل انفرد الراوي بما رواه، أم رواه غيره كذلك. فإما أن يوجد له ما يقوّيه، وإما أن يتبيّن أنه جاء من واحد."
 },
 "long": {
 "en": "Not a kind of hadith but a method: it leads to mutaba'at and shawahid, or shows that a narrator is alone (tafarrud).",
@@ -2047,6 +2192,11 @@
 "fa": "یافتن اینکه حدیث در کجای دیگر و با چه سندهایی نقل شده و ارزیابی آن‌ها.",
 "az": "Hədisin başqa hansı mənbələrdə, hansı sənədlərlə rəvayət edildiyini tapma və dəyərləndirmə.",
 "uz": "Hadis yana qaysi manbalarda, qaysi sanadlar bilan rivoyat qilinganini topish va baholash."
+},
+"simple": {
+"en": "Tracing a hadith. Finding in which other books, and with which lines of names, a hadith appears, and looking at them all together. isnady's \"Other narrations\" section does this for you.",
+"tr": "Hadisin izini sürmek. Bir hadisin başka hangi kitaplarda, hangi isim sıralarıyla geçtiğini bulup hepsine birlikte bakmak. isnady'nin \"Başka rivayetler\" bölümü bunu sizin için yapar.",
+"ar": "تتبّع الحديث. معرفة في أي الكتب الأخرى ورد الحديث، وبأي سلاسل الأسماء، والنظر فيها جميعًا. وقسم «روايات أخرى» في isnady يفعل ذلك لك."
 },
 "long": {
 "en": "isnady's 'Also narrated in' line is takhrij by the computer: the same text found across and within the imported books, compared by the words they share.",
@@ -2110,6 +2260,11 @@
 "az": "Hədisin yollarının üzərində birləşdiyi ravi.",
 "uz": "Hadis yoʻllari birlashadigan roviy."
 },
+"simple": {
+"en": "The common link. If the different routes of a hadith all meet at the same person, that person is the madar. The hadith often spread from him onwards, so his reliability matters a great deal.",
+"tr": "Ortak halka. Bir hadisin farklı yolları hep aynı kişide birleşiyorsa o kişiye medâr denir. Hadis çoğu zaman ondan sonra yayılmıştır; bu yüzden onun güvenilirliği çok önemlidir.",
+"ar": "المدار. إذا التقت طرق الحديث المختلفة كلها عند شخصٍ واحد فهو مداره. وكثيرًا ما انتشر الحديث من عنده؛ ولذلك كانت ثقته بالغة الأهمية."
+},
 "long": {
 "en": "When many chains meet at one narrator, the hadith depends on him: if he is weak, the many routes after him do not save it.",
 "tr": "Birçok senet tek bir ravide birleştiğinde hadis ona dayanır: o zayıfsa, ondan sonraki çok sayıdaki yol hadisi kurtarmaz.",
@@ -2170,6 +2325,11 @@
 "az": "Ali sənəddə Peyğəmbərə qədər az, nazil sənəddə çox halqa var.",
 "uz": "Oliy sanadda Paygʻambargacha halqalar kam, nozil sanadda koʻp."
 },
+"simple": {
+"en": "Short route, long route. If there are few people up to the Prophet ﷺ, the chain is 'ali (high); if many, it is nazil (low). Fewer links mean less chance of a mistake; scholars travelled from city to city for a short route.",
+"tr": "Kısa yol, uzun yol. Peygamber'e ﷺ kadar az kişi varsa senet âlî (yüksek), çok kişi varsa nâzil (alçak) olur. Az halka daha az hata ihtimali demektir; âlimler kısa yol için şehir şehir gezmiştir.",
+"ar": "طريق قصير وطريق طويل. إذا قلّ الرجال إلى النبي ﷺ فالسند عالٍ، وإذا كثروا فهو نازل. وقلّة الحلقات تعني قلّة احتمال الخطأ؛ ولذلك رحل العلماء من بلدٍ إلى بلد طلبًا للإسناد العالي."
+},
 "long": {
 "en": "Fewer links mean fewer chances of error, so scholars travelled to hear hadith with a higher chain. Al-Bukhari's three-link chains (thulathiyyat) are famous.",
 "tr": "Daha az halka daha az hata ihtimali demektir; bu yüzden âlimler âlî senetle hadis işitmek için yolculuk ettiler. Buhârî'nin üç halkalı senetleri (sülâsiyyât) meşhurdur.",
@@ -2229,6 +2389,11 @@
 "fa": "شنیدن حدیث از خود استاد – قوی‌ترین راه دریافت.",
 "az": "Hədisi müəllimin özündən eşitmə; rəvayət almağın ən güclü yolu.",
 "uz": "Hadisni ustozning oʻzidan eshitish; rivoyat olishning eng kuchli yoʻli."
+},
+"simple": {
+"en": "Listening to the teacher. The student hears the hadith from the teacher's own mouth. It is the soundest way to learn a hadith.",
+"tr": "Hocadan dinlemek. Talebe hadisi hocanın kendi ağzından duyar. Hadis öğrenmenin en sağlam yoludur.",
+"ar": "السماع من الشيخ. يسمع الطالب الحديث من فم شيخه. وهو أقوى طرق التحمّل."
 },
 "long": {
 "en": "Expressed with haddathana, sami'tu, akhbarana. The first of the eight ways of receiving (turuq al-tahammul).",
@@ -2291,6 +2456,11 @@
 "az": "Tələbənin müəllimə oxuması, müəllimin dinləyib təsdiq etməsi.",
 "uz": "Shogirdning ustozga oʻqib berishi, ustozning tinglab tasdiqlashi."
 },
+"simple": {
+"en": "Reading to the teacher. The student reads the hadith to his teacher; the teacher listens, corrects any mistake, and approves it if it is right.",
+"tr": "Hocaya okumak. Talebe hadisi hocasına okur; hoca dinler, yanlış varsa düzeltir, doğruysa onaylar.",
+"ar": "القراءة على الشيخ. يقرأ الطالب الحديث على شيخه، فيستمع الشيخ ويصحّح الخطأ إن وُجد، ويُقرّه إن كان صوابًا."
+},
 "long": {
 "en": "Many held it equal to sama'. Expressed with akhbarana or 'qara'tu 'ala'.",
 "tr": "Pek çok âlim onu semâ'a denk saymıştır. Ahberanâ ya da \"karae'tü alâ\" ile ifade edilir.",
@@ -2350,6 +2520,11 @@
 "fa": "اجازهٔ استاد برای نقل آنچه خود نقل کرده است، از او.",
 "az": "Müəllimin rəvayət etdiklərini özündən rəvayət etməyə icazə verməsi.",
 "uz": "Ustozning oʻzi rivoyat qilganlarini undan rivoyat qilishga ruxsat berishi."
+},
+"simple": {
+"en": "Permission. The teacher tells his student, \"You may pass on what you learned from me.\" It is usually given as a written certificate.",
+"tr": "İzin. Hoca talebesine \"Benden öğrendiklerimi aktarabilirsin\" diye izin verir. Çoğu zaman yazılı bir izin belgesiyle olur.",
+"ar": "الإذن. يقول الشيخ لطالبه: «لك أن تروي عنّي ما أخذته منّي». ويكون غالبًا بإجازةٍ مكتوبة."
 },
 "long": {
 "en": "An ijaza can be for named books or for all one's narrations, written or spoken. Later it became the certificate a student received — and ijaza chains still link teachers to the compilers today.",
@@ -2412,6 +2587,11 @@
 "az": "Müəllimin kitabını tələbəyə verməsi, adətən rəvayət icazəsi ilə birlikdə.",
 "uz": "Ustozning kitobini shogirdga topshirishi, odatda rivoyat ruxsati bilan."
 },
+"simple": {
+"en": "Handing over the book. The teacher gives his own hadith book to the student and usually says, \"Pass this on from me.\"",
+"tr": "Kitabı elden vermek. Hoca kendi hadis kitabını talebeye verir ve genelde \"Bunu benden aktar\" der.",
+"ar": "مناولة الكتاب. يعطي الشيخ كتاب حديثه لطالبه، ويقول له غالبًا: «اروه عنّي»."
+},
 "long": {
 "en": "With ijaza it is a strong way of receiving; without permission it is disputed.",
 "tr": "İcazetle birlikte güçlü bir yoldur; izin olmadan tartışmalıdır.",
@@ -2472,6 +2652,11 @@
 "az": "Müəllimin tələbəyə hədis yazması; öz əli ilə və ya yazdıraraq.",
 "uz": "Ustozning shogirdga hadis yozib berishi; oʻz qoʻli bilan yoki yozdirib."
 },
+"simple": {
+"en": "Teaching by letter. The teacher writes the hadith out for his student, or has them written, and sends them.",
+"tr": "Mektupla öğretmek. Hoca hadisleri talebesine yazar ya da yazdırır ve gönderir.",
+"ar": "التعليم بالكتابة. يكتب الشيخ الأحاديث لطالبه أو يأمر بكتابتها ويرسلها إليه."
+},
 "long": {
 "en": "",
 "tr": ""
@@ -2518,6 +2703,11 @@
 "fa": "یافتن حدیث در دست‌خط کسی بی‌آنکه آن را شنیده یا اجازه گرفته باشد.",
 "az": "Birinin əl yazısında eşitmədən və icazə almadan hədis tapma.",
 "uz": "Birovning qoʻlyozmasida eshitmasdan va ruxsat olmasdan hadis topish."
+},
+"simple": {
+"en": "Finding it in writing. Someone finds a hadith in a scholar's handwriting, but he never heard it from him and never got his permission. It is the weakest way of learning.",
+"tr": "Yazıda bulmak. Biri, bir âlimin el yazısında hadis bulur; ama onu ondan ne dinlemiş ne de izin almıştır. En zayıf öğrenme yoludur.",
+"ar": "الوجود في الكتابة. يجد شخصٌ حديثًا بخطّ عالمٍ دون أن يسمعه منه أو يأخذ منه إذنًا. وهي أضعف طرق التحمّل."
 },
 "long": {
 "en": "The weakest way: one may report it as 'I found in the writing of …' but not as heard.",
@@ -2578,6 +2768,11 @@
 "fa": "«برای ما بازگفت» – راوی بیان می‌کند که از استاد شنیده است.",
 "az": "«Bizə danışdı» — ravinin müəllimdən eşitdiyini bildirən ifadə.",
 "uz": "«Bizga soʻzlab berdi» – roviy ustozdan eshitganini bildiruvchi ifoda."
+},
+"simple": {
+"en": "\"He told us.\" If this word appears in a chain, the narrator heard his teacher himself.",
+"tr": "\"Bize anlattı.\" Zincirde bu kelime geçiyorsa, aktaran kişi hocasını bizzat dinlemiş demektir.",
+"ar": "«حدّثنا». إذا وردت هذه الكلمة في السند فالراوي سمع من شيخه بنفسه."
 },
 "long": {
 "en": "A sigha of explicit hearing. isnady shows each link's sigha on the Isnad Chains page.",
@@ -2640,6 +2835,11 @@
 "az": "«Bizə xəbər verdi» — adətən müəllimə oxumada, bəzilərinə görə həddəsəna kimi işlədilir.",
 "uz": "«Bizga xabar berdi» – koʻpchilik ustozga oʻqishda, baʼzilar haddasano kabi ishlatgan."
 },
+"simple": {
+"en": "\"He informed us.\" It is mostly what a student says when he read to the teacher and the teacher approved. Some scholars use it with the same meaning as \"he told us\".",
+"tr": "\"Bize haber verdi.\" Çoğu zaman talebenin hocaya okuyup onay aldığında kullandığı ifadedir. Bazı âlimler \"bize anlattı\" ile aynı anlamda kullanır.",
+"ar": "«أخبرنا». يقولها الطالب غالبًا إذا قرأ على شيخه فأقرّه. ويستعملها بعض العلماء بمعنى «حدّثنا»."
+},
 "long": {
 "en": "",
 "tr": ""
@@ -2686,6 +2886,11 @@
 "fa": "«از» – حلقه‌ای که نمی‌گوید راوی روایت را چگونه دریافت کرده است.",
 "az": "«…dən» — ravinin rəvayəti necə aldığını demədən bağlantı.",
 "uz": "«…dan» – roviy rivoyatni qanday olganini aytmaydigan bogʻlanish."
+},
+"simple": {
+"en": "\"From…\". The chain says \"so-and-so, from so-and-so\" but not how he heard it. If the narrator is reliable and met that person, there is no problem; if he has a habit of hiding gaps, care is taken.",
+"tr": "\"…den.\" Zincirde \"filan, filandan\" denir ama nasıl duyduğu söylenmez. Aktaran güvenilir ve o kişiyle karşılaşmışsa sorun yoktur; sözü gizleme huyu olan biriyse dikkat edilir.",
+"ar": "«عن». يقال في السند «فلان عن فلان» دون بيان كيف سمعه. فإن كان الراوي ثقةً لقي من روى عنه فلا إشكال، وإن كان معروفًا بإخفاء الانقطاع احتيط في روايته."
 },
 "long": {
 "en": "From a narrator who met his teacher and is not a mudallis, 'an is taken as hearing; from a mudallis it is suspended.",
@@ -2747,6 +2952,11 @@
 "az": "Hədis axtarmaq üçün səfər.",
 "uz": "Hadis izlab safar qilish."
 },
+"simple": {
+"en": "Travelling for hadith. Scholars walked for months and thousands of kilometres to hear a single hadith from the right person. Jabir b. 'Abd Allah travelled for a month to reach Damascus for one hadith.",
+"tr": "Hadis için yolculuk. Âlimler tek bir hadisi doğru kişiden duymak için aylarca, binlerce kilometre yol yürüdü. Câbir b. Abdullah tek bir hadis için bir ay yol gidip Şam'a varmıştır.",
+"ar": "الرحلة في طلب الحديث. مشى العلماء شهورًا وآلاف الكيلومترات ليسمعوا حديثًا واحدًا من صاحبه. وقد رحل جابر بن عبد الله شهرًا إلى الشام من أجل حديثٍ واحد."
+},
 "long": {
 "en": "Jabir b. 'Abd Allah travelled a month to hear one hadith. Rihla brought higher chains and more routes, and is why a narrator's teachers came from many cities.",
 "tr": "Câbir b. Abdullah tek bir hadis için bir ay yol gitti. Rıhle âlî senetler ve daha çok yol kazandırdı; bir ravinin hocalarının pek çok şehirden olması bu yüzdendir.",
@@ -2806,6 +3016,11 @@
 "fa": "دانش ارزیابی راویان – نقد آنان (جرح) و تأییدشان (تعدیل).",
 "az": "Raviləri dəyərləndirmə elmi: tənqid (cərh) və etibarlılıqlarını müəyyənləşdirmə (tə'dil).",
 "uz": "Roviylarni baholash ilmi: tanqid (jarh) va ishonchliligini tasdiqlash (taʼdil)."
+},
+"simple": {
+"en": "Weighing the narrators. Scholars look at whether each person was honest and had a strong memory. Naming a flaw is called jarh, declaring him reliable is ta'dil. In this way notebooks were kept on thousands of people.",
+"tr": "Aktaranları tartmak. Her kişinin dürüst mü, hafızası güçlü mü olduğuna bakılır. Kusuru söylenirse cerh, güvenilir olduğu söylenirse ta'dil denir. Böylece binlerce kişi hakkında not defteri tutulmuştur.",
+"ar": "وزن الرواة. يُنظر في كل راوٍ: هل هو صادق؟ هل حفظه قوي؟ فذِكر العيب جرح، والحكم بالثقة تعديل. وبذلك دُوّنت أحوال آلاف الرجال."
 },
 "long": {
 "en": "Critics judged two things: 'adala (uprightness) and dabt (precision of memory or writing). Their verdicts are fixed words; Ibn Hajar arranged them in twelve ranks in the Taqrib, which isnady reads.",
@@ -2869,6 +3084,11 @@
 "az": "Ədalət: ağıllı, həddi-büluğa çatmış, böyük günahlardan və mürüvvəti pozan şeylərdən uzaq müsəlman olmaq.",
 "uz": "Adolat: aqli raso, balogʻatga yetgan, katta gunohlardan va muruvvatni buzadigan narsalardan xoli musulmon boʻlish."
 },
+"simple": {
+"en": "Honesty. Being a sane, adult Muslim who keeps away from major sins and guards his dignity. Someone who lies cannot be trusted, however clever he is.",
+"tr": "Dürüstlük. Akıllı, ergin, büyük günahlardan uzak ve saygınlığını koruyan bir Müslüman olmak. Yalan söyleyen biri ne kadar zeki olursa olsun güvenilmez.",
+"ar": "الصدق والاستقامة. أن يكون مسلمًا عاقلًا بالغًا، مجتنبًا للكبائر، محافظًا على مروءته. ومن يكذب لا يوثق به مهما كان ذكيًّا."
+},
 "long": {
 "en": "",
 "tr": ""
@@ -2915,6 +3135,11 @@
 "fa": "ضبط: نگه‌داشتن آنچه نقل می‌کند، در حافظه (ضبط صدر) یا در نوشته (ضبط کتاب).",
 "az": "Zəbt: rəvayət etdiyini hafizədə (zəbtus-sədr) və ya yazıda (zəbtul-kitab) qorumaq.",
 "uz": "Zabt: rivoyat qilganini xotirada (zabt as-sadr) yoki yozuvda (zabt al-kitob) saqlash."
+},
+"simple": {
+"en": "A sound memory. Keeping exactly in mind what one heard, or keeping carefully what one wrote down. The words passed on by an honest but forgetful person can also get mixed up, so both are required.",
+"tr": "Sağlam hafıza. Duyduğunu aynen akılda tutmak ya da yazdığını özenle saklamak. Dürüst ama unutkan birinin aktardığı söz de karışabilir; bu yüzden ikisi birden aranır.",
+"ar": "الحفظ المتقن. أن يحفظ ما سمعه كما سمعه، أو يصون ما كتبه بعناية. فالصادق كثير النسيان قد يختلط عليه ما يرويه؛ ولذلك يُشترط الأمران معًا."
 },
 "long": {
 "en": "Full dabt with 'adala makes a narrator thiqa; lighter dabt makes him saduq (hasan); weak dabt makes him da'if.",
@@ -2976,6 +3201,11 @@
 "fa": "یکی از دوازده درجهٔ راویان نزد ابن حجر، از صحابه تا متهم به دروغ.",
 "az": "İbn Həcərin səhabələrdən yalançılıqla ittiham olunana qədər on iki ravi dərəcəsindən biri.",
 "uz": "Ibn Hajarning sahobalardan yolgʻonda ayblanganlargacha boʻlgan oʻn ikki roviy darajasidan biri."
+},
+"simple": {
+"en": "A step of trust. Ibn Hajar placed narrators on twelve steps, from the most reliable down to liars: the Companions at the top, liars at the bottom. isnady gives each person one of these steps.",
+"tr": "Güven basamağı. İbn Hacer aktaranları en güvenilirden yalancıya kadar on iki basamağa ayırmıştır: en üstte sahâbîler, en altta yalancılar. isnady her kişiye bu basamaklardan birini verir.",
+"ar": "درجة الثقة. جعل ابن حجر الرواة اثنتي عشرة مرتبة، من أوثقهم إلى الكذّابين: الصحابة في أعلاها والكذّابون في أدناها. ويُعطي isnady كلَّ راوٍ واحدةً من هذه المراتب."
 },
 "long": {
 "en": "1 Companions; 2 emphatic praise (thiqa thiqa, thiqa hafiz); 3 thiqa; 4 saduq, la ba'sa bihi; 5 saduq with a fault; 6 maqbul; 7 mastur; 8 da'if; 9 majhul; 10 matruk; 11 accused of lying; 12 kadhdhab. isnady colours each rank and uses it as the starting point of a narrator's reliability.",
@@ -3041,6 +3271,11 @@
 "az": "Etibarlı: ədalətli və zəbti tam ravi; səhih hədisin ravisi.",
 "uz": "Ishonchli: adolatli va zabti toʻliq roviy; sahih hadis roviysi."
 },
+"simple": {
+"en": "Reliable. A person who is both honest and has a strong memory. The narrators of sahih hadith are like this.",
+"tr": "Güvenilir. Hem dürüst hem hafızası güçlü kişi. Sahih hadislerin aktaranları böyledir.",
+"ar": "ثقة. من جمع الصدق وقوّة الحفظ. ورواة الحديث الصحيح كذلك."
+},
 "long": {
 "en": "Ibn Hajar's third rank; doubled or strengthened words (thiqa thiqa, thiqa thabt, thiqa hafiz) make the second.",
 "tr": "İbn Hacer'in üçüncü mertebesi; tekrarlanan ya da güçlendirilen ifadeler (sika sika, sika sebt, sika hâfız) ikinci mertebeyi oluşturur.",
@@ -3102,6 +3337,11 @@
 "az": "Möhkəm və etibarlı; vurğu üçün siqəyə əlavə olunur.",
 "uz": "Mustahkam va ishonchli; taʼkid uchun siqaga qoʻshiladi."
 },
+"simple": {
+"en": "Rock-solid. Said to praise a reliable person even more: \"thiqa thabt\", reliable and solid.",
+"tr": "Sapasağlam. Güvenilir kişiyi daha da övmek için söylenir: \"sika sebt\", yani hem güvenilir hem sağlam.",
+"ar": "ثبت. يقال زيادةً في مدح الثقة: «ثقة ثبت»، أي ثقةٌ متين."
+},
 "long": {
 "en": "",
 "tr": ""
@@ -3148,6 +3388,11 @@
 "fa": "استاد حدیثی که احادیث بسیاری را با سندها و راویانشان از بر داشت.",
 "az": "Çox sayda hədisi sənədləri və raviləri ilə əzbər bilən hədis ustadı.",
 "uz": "Juda koʻp hadisni sanadlari va roviylari bilan yod bilgan hadis ustozi."
+},
+"simple": {
+"en": "A master of hadith. A scholar who knows a great many hadith by heart, with their names and lines. Some knew hundreds of thousands of reports by heart.",
+"tr": "Hadis ustası. Çok sayıda hadisi isimleri ve sıralarıyla ezbere bilen âlim. Bazıları yüz binlerce rivayeti ezbere bilirdi.",
+"ar": "حافظ. عالمٌ يحفظ عددًا كبيرًا من الأحاديث بأسانيدها ورجالها. وكان بعضهم يحفظ مئات الآلاف من الروايات."
 },
 "long": {
 "en": "As praise of a narrator it raises him; as a title it marks the great scholars of hadith (al-hafiz Ibn Hajar).",
@@ -3208,6 +3453,11 @@
 "fa": "راستگو: عادل ولی با ضبطی سبک‌تر – حدیثش حسن است.",
 "az": "Doğru sözlü: ədalətli, amma zəbti yüngül; hədisi həsəndir.",
 "uz": "Rostgoʻy: adolatli, ammo zabti yengil; hadisi hasan."
+},
+"simple": {
+"en": "Truthful. Honest but with a slightly weaker memory; he may make a mistake now and then. The hadith he passes on counts as good (hasan).",
+"tr": "Doğru sözlü. Dürüst ama hafızası biraz zayıf; arada hata yapabilir. Aktardığı hadis iyi (hasen) sayılır.",
+"ar": "صدوق. صادقٌ لكن حفظه أخفّ قليلًا، فقد يخطئ أحيانًا. وحديثه حسن."
 },
 "long": {
 "en": "Ibn Hajar's fourth rank (with la ba'sa bihi); saduq with a fault — 'he makes mistakes', 'he has illusions' — is the fifth.",
@@ -3270,6 +3520,11 @@
 "az": "Başqa bir ravi tərəfindən dəstəkləndikdə qəbul edilən; əks halda ləyyin.",
 "uz": "Boshqa roviy qoʻllaganda qabul qilinadi; aks holda layyin."
 },
+"simple": {
+"en": "Accepted if supported. A person who passed on few hadith and about whom nothing bad is known. If someone else confirms him, his words are accepted; if he stays alone, they count as weak.",
+"tr": "Desteklenirse kabul. Az hadis aktarmış, hakkında kötü bir şey bilinmeyen kişi. Başka biri onu doğrularsa sözü kabul edilir, tek kalırsa zayıf sayılır.",
+"ar": "مقبول إذا توبع. من روى أحاديث قليلة ولم يثبت فيه ما يُترك حديثه من أجله. فإن تابعه غيره قُبل حديثه، وإن انفرد فهو ليّن."
+},
 "long": {
 "en": "Ibn Hajar's sixth rank, for a narrator with few hadith and nothing proven against him.",
 "tr": "İbn Hacer'in altıncı mertebesi; az hadisi olan ve aleyhine bir şey sabit olmayan ravi için.",
@@ -3329,6 +3584,11 @@
 "fa": "ناشناخته: راوی‌ای که شخص یا اعتبارش شناخته نیست.",
 "az": "Bilinməyən: şəxsi və ya etibarlılığı bilinməyən ravi.",
 "uz": "Nomaʼlum: shaxsi yoki ishonchliligi nomaʼlum roviy."
+},
+"simple": {
+"en": "An unknown person. Who he was, or whether he was reliable, is not known. Since we cannot trust someone we do not know, the words he passes on need support.",
+"tr": "Tanınmayan kişi. Kim olduğu ya da güvenilir olup olmadığı bilinmiyor. Bilinmeyen birine güvenemeyeceğimiz için onun aktardığı söz desteğe muhtaçtır.",
+"ar": "راوٍ مجهول. لا تُعرف عينه أو لا يُعرف حاله. ولأنّا لا نثق بمن لا نعرفه، يحتاج ما يرويه إلى ما يقوّيه."
 },
 "long": {
 "en": "Majhul al-'ayn — only one narrates from him; majhul al-hal (mastur) — two or more narrate from him but no one confirmed him.",
@@ -3390,6 +3650,11 @@
 "az": "Şəxsi bilinən, etibarlılığı təsdiqlənməmiş ravi; İbn Həcərin yeddinci mərtəbəsi.",
 "uz": "Shaxsi maʼlum, ishonchliligi tasdiqlanmagan roviy; Ibn Hajarning yettinchi martabasi."
 },
+"simple": {
+"en": "A person whose identity is known but whose reliability is not. His name and identity are clear, but no one has said whether he was honest and sound.",
+"tr": "Kim olduğu bilinen ama güvenilirliği bilinmeyen kişi. Adı ve kimliği belli, ama dürüst ve sağlam mı olduğuna dair kimse bir şey söylememiş.",
+"ar": "معروف العين مجهول الحال. اسمه وشخصه معروفان، لكن لم يقل أحدٌ فيه إنه صادقٌ ضابط أو غير ذلك."
+},
 "long": {
 "en": "",
 "tr": ""
@@ -3436,6 +3701,11 @@
 "fa": "راوی‌ای که به سبب ضبط ضعیف نقد شده است – حدیثش نیازمند پشتیبان است.",
 "az": "Zəbti zəif deyə tənqid olunmuş ravi; hədisi dəstəyə möhtacdır.",
 "uz": "Zabti zaif deb tanqid qilingan roviy; hadisi qoʻllovga muhtoj."
+},
+"simple": {
+"en": "A weak narrator. A person criticised for a weak memory. The words he passes on are not enough by themselves; they need support.",
+"tr": "Zayıf aktaran. Hafızası zayıf diye eleştirilmiş kişi. Aktardığı söz tek başına yetmez, desteklenmesi gerekir.",
+"ar": "راوٍ ضعيف. انتُقد لضعف حفظه. وما يرويه لا يكفي وحده، بل يحتاج إلى ما يقوّيه."
 },
 "long": {
 "en": "Ibn Hajar's eighth rank. A weak narrator's hadith can be strengthened by other routes; a matruk's cannot.",
@@ -3498,6 +3768,11 @@
 "az": "Tərk edilmiş: çox xəta və ya şübhə üzündən hədisi buraxılan ravi.",
 "uz": "Tark etilgan: qoʻpol xatolar yoki shubha tufayli hadisi chetga qoʻyilgan roviy."
 },
+"simple": {
+"en": "An abandoned person. Because he made many mistakes or was suspected of lying, what he passed on was set aside. Even with support, his words do not become stronger.",
+"tr": "Bırakılmış kişi. Çok hata yaptığı ya da yalandan şüphelenildiği için aktardıkları kenara konmuştur. Desteklense bile sözü güçlenmez.",
+"ar": "متروك. تُرك ما رواه لكثرة خطئه أو لاتّهامه بالكذب. ولا يتقوّى حديثه ولو توبع."
+},
 "long": {
 "en": "Ibn Hajar's tenth rank. His hadith do not support others.",
 "tr": "İbn Hacer'in onuncu mertebesi. Hadisi başkasına destek olmaz.",
@@ -3558,6 +3833,11 @@
 "fa": "دروغگو – پایین‌ترین مرتبه؛ حدیثش ساختگی است.",
 "az": "Yalançı — ən aşağı mərtəbə; hədisi uydurmadır.",
 "uz": "Yolgʻonchi – eng quyi martaba; hadisi toʻqima."
+},
+"simple": {
+"en": "A liar. The lowest step. A person known to have made up hadith. What he passes on counts as made up.",
+"tr": "Yalancı. En alt basamak. Hadis uydurduğu bilinen kişi. Onun aktardığı söz uydurma sayılır.",
+"ar": "كذّاب. أدنى المراتب: من عُرف بوضع الحديث. وما يرويه يُعدّ موضوعًا."
 },
 "long": {
 "en": "Ibn Hajar's twelfth rank (with wadda', a fabricator); the eleventh is 'accused of lying' (muttaham bi-l-kadhib).",
@@ -3620,6 +3900,11 @@
 "az": "Tədlislə — rəvayətindəki qırılmaları gizlətməklə — tanınan ravi.",
 "uz": "Tadlis bilan – rivoyatidagi uzilishlarni yashirish bilan – tanilgan roviy."
 },
+"simple": {
+"en": "A person with a habit of hiding gaps. Sometimes he passes on, with \"from…\", words from someone he did not hear them from himself. So scholars are careful with the words where he says \"from…\".",
+"tr": "Kopukluğu gizleme huyu olan kişi. Bazen bizzat duymadığı birinden \"…den\" diyerek aktarır. Bu yüzden onun \"…den\" dediği sözlerde dikkatli olunur.",
+"ar": "مدلّس. من عادته إخفاء الانقطاع، فقد يروي بلفظ «عن» عمّن لم يسمع منه. ولذلك يُحتاط فيما قال فيه «عن»."
+},
 "long": {
 "en": "Even trustworthy narrators practised tadlis (Sufyan al-Thawri, al-A'mash). Ibn Hajar classed them in five degrees in Tabaqat al-Mudallisin.",
 "tr": "Güvenilir raviler bile tedlis yapmıştır (Süfyân es-Sevrî, el-A'meş). İbn Hacer onları Tabakâtü'l-müdellisîn'de beş derecede sınıflandırdı.",
@@ -3679,6 +3964,11 @@
 "fa": "راوی‌ای که حافظه‌اش در پایان عمر آشفته شد.",
 "az": "Ömrünün sonunda hafizəsi qarışan ravi.",
 "uz": "Umrining oxirida xotirasi chalkashgan roviy."
+},
+"simple": {
+"en": "A person whose memory failed later. When young he passed things on soundly; when he grew old his memory weakened. What those who heard him before passed on is accepted; what those who heard him after passed on is doubtful.",
+"tr": "Hafızası sonradan karışan kişi. Gençken sağlam aktarırdı, yaşlanınca hafızası bozuldu. Ondan önce dinleyenlerin aktardığı kabul edilir, sonra dinleyenlerinki şüphelidir.",
+"ar": "من اختلط حفظه آخر عمره. كان في شبابه يروي متقنًا، فلما كبر ساء حفظه. فمن سمع منه قبل الاختلاط قُبلت روايته، ومن سمع بعده ففيها نظر."
 },
 "long": {
 "en": "What students heard from him before the confusion is accepted; after it, rejected — so it matters who heard from him when.",
@@ -3740,6 +4030,11 @@
 "az": "Tənqidə tələsən, sərt tənqidçi; qəbula tələsən, güzəştli tənqidçi. Aralarında mötədil olan.",
 "uz": "Tanqidga shoshiladigan qattiq tanqidchi; qabulga shoshiladigan yumshoq tanqidchi. Ular orasida moʻtadil."
 },
+"simple": {
+"en": "Strict, lenient and balanced critics. Some scholars are very exacting when they weigh people (strict), some accept easily (lenient), and some are in between. When reading a verdict, one also looks at who gave it.",
+"tr": "Sert, yumuşak ve dengeli eleştirmenler. Bazı âlimler kişileri tartarken çok titizdir (sert), bazıları kolay kabul eder (yumuşak), bazıları ortadadır. Bir notu okurken onu kimin verdiğine de bakılır.",
+"ar": "نقّاد متشدّدون ومتساهلون ومعتدلون. من العلماء من يشتدّ في وزن الرجال (متشدّد)، ومنهم من يسهل عليه القبول (متساهل)، ومنهم من هو بينهما. فعند قراءة الحكم يُنظر أيضًا في قائله."
+},
 "long": {
 "en": "Al-Dhahabi described the critics this way: Yahya b. Ma'in and Abu Hatim strict, al-Tirmidhi and al-Hakim lenient, Ahmad and al-Bukhari moderate. isnady measures it for the graders of a book: how often each grades below or above the true grade the others imply.",
 "tr": "Zehebî münekkitleri böyle nitelemiştir: Yahyâ b. Maîn ve Ebû Hâtim sert, Tirmizî ve Hâkim müsamahakâr, Ahmed ve Buhârî mutedil. isnady bunu bir kitabın derecelendiricileri için ölçer: her birinin, diğerlerinin işaret ettiği gerçek dereceden ne sıklıkla aşağı ya da yukarı derece verdiği.",
@@ -3799,6 +4094,11 @@
 "fa": "کسی که پیامبر را در حال ایمان دیده و مسلمان از دنیا رفته است.",
 "az": "Peyğəmbərlə mömin olaraq görüşmüş və müsəlman olaraq ölmüş şəxs.",
 "uz": "Paygʻambar bilan moʻmin holda uchrashgan va musulmon holda vafot etgan kishi."
+},
+"simple": {
+"en": "A Companion of the Prophet ﷺ. A person who saw the Prophet ﷺ as a Muslim and died a Muslim. They were the first to pass the hadith on.",
+"tr": "Peygamber'in ﷺ arkadaşı. Peygamber'i ﷺ Müslüman olarak görmüş ve Müslüman olarak ölmüş kişi. Hadisleri ilk aktaranlar onlardır.",
+"ar": "صحابيّ النبي ﷺ. من لقي النبيَّ ﷺ مؤمنًا به ومات على الإسلام. وهم أول من روى الحديث."
 },
 "long": {
 "en": "The Companions are all upright ('udul) in the view of Sunni scholars, so their reliability is not examined: Ibn Hajar's first rank and first tabaqa.",
@@ -3860,6 +4160,11 @@
 "az": "Bir səhabə ilə mömin olaraq görüşmüş və müsəlman olaraq ölmüş şəxs.",
 "uz": "Sahobiy bilan moʻmin holda uchrashgan va musulmon holda vafot etgan kishi."
 },
+"simple": {
+"en": "Those who saw the Companions. A Muslim who did not see the Prophet ﷺ but met one of his Companions and learned from him. The second generation.",
+"tr": "Sahâbîleri görenler. Peygamber'i ﷺ görmemiş ama onun arkadaşlarından birini görüp ondan öğrenmiş Müslüman. İkinci nesildir.",
+"ar": "من لقي الصحابة. مسلمٌ لم يرَ النبيَّ ﷺ، لكنه لقي أحد أصحابه وأخذ عنه. وهو الجيل الثاني."
+},
 "long": {
 "en": "",
 "tr": ""
@@ -3908,6 +4213,11 @@
 "az": "Tabeinlərdən sonrakı nəsil; bir tabei ilə görüşənlər.",
 "uz": "Tobeʼinlardan keyingi avlod; tobeʼin bilan uchrashganlar."
 },
+"simple": {
+"en": "The third generation. Those who met the Successors and learned from them.",
+"tr": "Üçüncü nesil. Tâbiîleri görüp onlardan öğrenenler.",
+"ar": "الجيل الثالث. من لقي التابعين وأخذ عنهم."
+},
 "long": {
 "en": "",
 "tr": ""
@@ -3954,6 +4264,11 @@
 "fa": "نسلی از راویان با سن و استادان کم‌وبیش یکسان.",
 "az": "Yaşları və müəllimləri yaxın olan ravi nəsli.",
 "uz": "Yoshi va ustozlari yaqin boʻlgan roviylar avlodi."
+},
+"simple": {
+"en": "A generation, a class. People close in age and with teachers in common count as one tabaqa. Like the graduates of a school from the same years.",
+"tr": "Nesil, sınıf. Yaşları ve hocaları birbirine yakın kişiler aynı tabakadan sayılır. Bir okulun aynı dönem mezunları gibi.",
+"ar": "الجيل والطبقة. من تقاربوا في السنّ واشتركوا في الشيوخ يُعدّون طبقةً واحدة، كخرّيجي مدرسةٍ في أعوامٍ متقاربة."
 },
 "long": {
 "en": "Ibn Hajar uses twelve: 1 the Companions; 2–5 the Successors (senior to junior); 6–9 their followers; 10–12 the compilers' teachers and the generations after. A narrator's tabaqa helps tell apart two of the same name.",
@@ -4016,6 +4331,11 @@
 "az": "Şəxsin öz adı: Məhəmməd, Süleyman, Aişə.",
 "uz": "Shaxsning oʻz ismi: Muhammad, Sulaymon, Oisha."
 },
+"simple": {
+"en": "A person's own name: Muhammad, Sulayman, 'A'isha.",
+"tr": "Kişinin kendi adı: Muhammed, Süleyman, Âişe gibi.",
+"ar": "اسم الشخص نفسه: محمد، سليمان، عائشة."
+},
 "long": {
 "en": "",
 "tr": ""
@@ -4064,6 +4384,11 @@
 "fa": "تبار: ب. (بن، پسرِ) … ب. … – پدر، پدربزرگ و بالاتر.",
 "az": "Soy: b. (ibn, oğlu) … b. … — ata, baba və o yana.",
 "uz": "Nasl: b. (ibn, oʻgʻli) … b. … – ota, bobo va undan yuqori."
+},
+"simple": {
+"en": "The line of descent. Father and grandfathers are counted with \"b.\" (bin, son of): Sulayman b. Mihran, Sulayman the son of Mihran.",
+"tr": "Soy zinciri. \"b.\" (bin, yani oğlu) ile baba ve dedeler sayılır: Süleyman b. Mihrân, yani Mihrân'ın oğlu Süleyman.",
+"ar": "سلسلة النسب. يُذكر الأب والأجداد بـ«بن»: سليمان بن مهران، أي سليمان ابن مهران."
 },
 "long": {
 "en": "Some are known by an ancestor's name: Ibn 'Umar, Ibn Jurayj, Ibn Hajar.",
@@ -4125,6 +4450,11 @@
 "az": "Əbu … / Ümmü … — «…-nın atası», «…-nın anası».",
 "uz": "Abu … / Ummu … – «…ning otasi», «…ning onasi»."
 },
+"simple": {
+"en": "Being called \"father of…\" or \"mother of…\": Abu Hurayra, Umm Salama. It is used out of respect; sometimes a person is better known by his kunya than by his name.",
+"tr": "\"…'nın babası\" ya da \"…'nın annesi\" diye anılmak: Ebû Hüreyre, Ümmü Seleme. Saygı için kullanılır, bazen kişi adından çok künyesiyle tanınır.",
+"ar": "أن يُدعى «أبا فلان» أو «أمّ فلان»: أبو هريرة، أم سلمة. وتُستعمل للتوقير، وقد يُعرف الرجل بكنيته أكثر من اسمه."
+},
 "long": {
 "en": "Often after a child's name, but not always: Abu Hurayra ('father of the kitten') is known only by his kunya.",
 "tr": "Çoğu zaman bir çocuğun adıyla, ama her zaman değil: Ebû Hüreyre (\"kedicik babası\") yalnızca künyesiyle bilinir.",
@@ -4184,6 +4514,11 @@
 "fa": "لقب یا عنوان: اعمش («کم‌سو»)، اعرج («لنگ»).",
 "az": "Ləqəb və ya ünvan: əl-Ə'məş («gözü sulanan»), əl-Ə'rəc («topal»).",
 "uz": "Laqab yoki unvon: al-Aʼmash («koʻzi yoshlanuvchi»), al-Aʼraj («choʻloq»)."
+},
+"simple": {
+"en": "A nickname. A name that calls a person by some feature: al-A'mash (the one with watery eyes), al-A'raj (the lame). Some scholars are better known by their nickname than by their real name.",
+"tr": "Lakap. Kişiyi bir özelliğiyle anan ad: el-A'meş (gözü sulanan), el-A'rac (topal). Bazı âlimler gerçek adından çok lakabıyla bilinir.",
+"ar": "لقب. اسمٌ يُعرف به الشخص لصفةٍ فيه: الأعمش، الأعرج. وبعض العلماء يُعرف بلقبه أكثر من اسمه."
 },
 "long": {
 "en": "A narrator may be known by his laqab (al-A'mash is Sulayman b. Mihran). isnady marks with ★ the part of a name a person is known by.",
@@ -4246,6 +4581,11 @@
 "az": "-i ilə bitən və şəxsin haralı olduğunu, qəbiləsini və ya peşəsini bildirən ad: əl-Kufi, əl-Qureyşi, əl-Bəzzaz.",
 "uz": "-iy bilan tugaydigan va shaxsning qayerlik ekanini, qabilasini yoki kasbini bildiradigan ism: al-Kufiy, al-Qurashiy, al-Bazzoz."
 },
+"simple": {
+"en": "A name that says where someone was from or what he did; it usually ends in \"-i\": al-Kufi (from Kufa), al-Bukhari (from Bukhara).",
+"tr": "Nereli olduğunu ya da ne iş yaptığını söyleyen ad; genelde \"-î\" ile biter: el-Kûfî (Kûfeli), el-Buhârî (Buharalı).",
+"ar": "اسمٌ يبيّن البلد الذي ينتسب إليه الشخص أو حرفته، وينتهي غالبًا بياء النسبة: الكوفي (من الكوفة)، البخاري (من بخارى)."
+},
 "long": {
 "en": "Many are known by a nisba: al-Bukhari (from Bukhara), al-Zuhri (from the clan of Zuhra), al-Thawri.",
 "tr": "Pek çoğu nisbesiyle bilinir: el-Buhârî (Buharalı), ez-Zührî (Zühre oğullarından), es-Sevrî.",
@@ -4306,6 +4646,11 @@
 "az": "Bir ərəb qəbiləsinə bağlı azad edilmiş qul və ya yeni müsəlman olma: «… məvlası», «məvlahum».",
 "uz": "Arab qabilasiga bogʻlangan ozod qilingan qul yoki yangi musulmon boʻlish: «… mavlosi», «mavlohum»."
 },
+"simple": {
+"en": "Belonging to a tribe. A freed slave or a later convert is attached to an Arab tribe and is called \"their mawla\". Many of the greatest scholars were like this: Nafi', 'Ikrima, al-Hasan al-Basri.",
+"tr": "Bir kabileye bağlılık. Azat edilmiş bir köle ya da sonradan Müslüman olmuş biri bir Arap kabilesine bağlanır, \"onların mevlâsı\" diye anılır. En büyük âlimlerin birçoğu böyleydi: Nâfi', İkrime, Hasan-ı Basrî.",
+"ar": "الانتماء إلى قبيلة. يُلحق العتيق أو من أسلم لاحقًا بقبيلةٍ عربية فيقال «مولاهم». وكان كثيرٌ من كبار العلماء كذلك: نافع، وعكرمة، والحسن البصري."
+},
 "long": {
 "en": "Many of the greatest narrators were mawali — Nafi', 'Ikrima, al-Hasan al-Basri.",
 "tr": "En büyük ravilerin pek çoğu mevâlîdendi: Nâfi', İkrime, Hasan-ı Basrî.",
@@ -4364,6 +4709,11 @@
 "fa": "در کاربرد امامیه: حدیثی که راویانش مورد اعتمادند و یک یا چند تن از آنان امامی نیستند.",
 "az": "İmami işlədilişdə: raviləri etibarlı, bir və ya bir neçəsi imami olmayan hədis.",
 "uz": "Imomiya qoʻllanishida: roviylari ishonchli, bir yoki bir nechtasi imomiy boʻlmagan hadis."
+},
+"simple": {
+"en": "A grade of the Shia scholars. All the narrators are reliable, but one or more of them is not of the Imami school.",
+"tr": "Şiî âlimlerin bir derecesi. Aktaranların hepsi güvenilir ama içlerinden biri ya da birkaçı İmâmî mezhebinden değil.",
+"ar": "درجةٌ عند علماء الشيعة الإمامية: رواته كلهم ثقات، لكن واحدًا منهم أو أكثر ليس إماميًّا."
 },
 "long": {
 "en": "One of the four Imami grades (sahih, hasan, muwaththaq, da'if) used since Ibn Tawus and al-'Allama al-Hilli. isnady's Narrators page reads Shia narrators on this scale.",
@@ -4425,6 +4775,11 @@
 "az": "İmami ricalda: tərif olunmuş (cəlil, vəch, ayn), amma siqə deyilməmiş ravi; hədisi həsəndir.",
 "uz": "Imomiya rijolida: maqtalgan (jalil, vajh, ayn), ammo siqa deyilmagan roviy; hadisi hasan."
 },
+"simple": {
+"en": "A praised person. Someone of whom the Shia rijal books speak well but whom they do not plainly call \"reliable\". The hadith he passes on counts as good (hasan).",
+"tr": "Övülmüş kişi. Şiî rical kitaplarında hakkında güzel sözler söylenmiş ama açıkça \"güvenilir\" denmemiş kişi. Aktardığı hadis iyi (hasen) sayılır.",
+"ar": "راوٍ ممدوح. أثنت عليه كتب رجال الشيعة ولم تصرّح بأنه «ثقة». وحديثه حسن."
+},
 "long": {
 "en": "",
 "tr": ""
@@ -4471,6 +4826,11 @@
 "fa": "از شیعهٔ دوازده‌امامی؛ در رجال، راوی این مذهب. دیگران: واقفی، فطحی، زیدی، عامی (سنی).",
 "az": "On iki imam şiəsi; ricalda bu məzhəbdən olan ravi. Digərləri: vaqifi, fəthi, zeydi, ammi (sünni).",
 "uz": "Oʻn ikki imom shiasi; rijolda shu mazhabdagi roviy. Boshqalar: voqifiy, fathiy, zaydiy, ommiy (sunniy)."
+},
+"simple": {
+"en": "The Shia who follow the twelve imams. Shia rijal books also note which school a person belonged to. isnady never ascribes to anyone a school that the book does not state.",
+"tr": "On iki imama bağlı Şiîler. Şiî rical kitaplarında bir kişinin hangi mezhepten olduğu da yazılır. isnady, kitapta yazmayan bir mezhebi kimseye yakıştırmaz.",
+"ar": "الشيعة الاثنا عشرية. تذكر كتب رجال الشيعة مذهب الراوي أيضًا. ولا ينسب isnady إلى أحدٍ مذهبًا لم يذكره الكتاب."
 },
 "long": {
 "en": "The Imami critics judge a narrator on two axes: reliability and creed. isnady never assumes a creed the critic does not state.",
@@ -4532,6 +4892,11 @@
 "az": "Altı Kitab: Buxari və Müslimin Səhihləri; Əbu Davud, Tirmizi, Nəsai və İbn Macənin Sünənləri.",
 "uz": "Olti kitob: Buxoriy va Muslimning Sahihlari; Abu Dovud, Termiziy, Nasoiy va Ibn Mojaning Sunanlari."
 },
+"simple": {
+"en": "The six main hadith books: al-Bukhari, Muslim, Abu Dawud, al-Tirmidhi, al-Nasa'i and Ibn Majah. In the Sunni world they are the most read and most consulted books.",
+"tr": "Altı temel hadis kitabı: Buhârî, Müslim, Ebû Dâvûd, Tirmizî, Nesâî ve İbn Mâce. Sünnî dünyada en çok okunan ve başvurulan kitaplardır.",
+"ar": "الكتب الستة الأصول في الحديث: البخاري، ومسلم، وأبو داود، والترمذي، والنسائي، وابن ماجه. وهي أكثر كتب الحديث قراءةً ورجوعًا إليها عند أهل السنة."
+},
 "long": {
 "en": "Some put Malik's Muwatta' or al-Darimi's Sunan in place of Ibn Maja. Ibn Hajar's Taqrib marks with a rumuz which of them each narrator appears in.",
 "tr": "Bazıları İbn Mâce'nin yerine Mâlik'in Muvatta'ını ya da Dârimî'nin Sünen'ini koyar. İbn Hacer'in Takrîb'i, her ravinin bunlardan hangisinde geçtiğini rumuzlarla işaretler.",
@@ -4592,6 +4957,11 @@
 "az": "İki Səhih: Buxarinin və Müslimin — Qur'andan sonra ən səhih kitablar.",
 "uz": "Ikki Sahih: Buxoriy va Muslimniki – Qurʼondan keyingi eng sahih kitoblar."
 },
+"simple": {
+"en": "The two Sahihs: the books of al-Bukhari and Muslim. Their authors tried to take only sound hadith; they are counted the most reliable books after the Qur'an.",
+"tr": "İki Sahîh: Buhârî'nin ve Müslim'in kitapları. Yazarları yalnız sağlam hadisleri almaya çalışmıştır; Kur'an'dan sonra en güvenilir kitaplar sayılır.",
+"ar": "الصحيحان: كتابا البخاري ومسلم. اجتهد مؤلّفاهما ألّا يُدخلا إلا الصحيح، وهما أصحّ الكتب بعد القرآن."
+},
 "long": {
 "en": "",
 "tr": ""
@@ -4638,6 +5008,11 @@
 "fa": "کتاب حدیثی که بر پایهٔ ابواب فقهی (طهارت، نماز، …) مرتب شده و بیشترش روایت‌های مرفوع است.",
 "az": "Fiqh bablarına (təharət, namaz…) görə düzülmüş, əsasən mərfu hədislərdən ibarət əsər.",
 "uz": "Fiqh boblari (tahorat, namoz…) boʻyicha tartiblangan, asosan marfuʼ hadislardan iborat asar."
+},
+"simple": {
+"en": "A hadith book arranged by topic: purity, prayer, fasting, trade… Easy to search when you want to know what to do on a matter.",
+"tr": "Konularına göre dizilmiş hadis kitabı: temizlik, namaz, oruç, alışveriş… Bir konuda ne yapılacağını aramak için kolaydır.",
+"ar": "كتاب حديث مرتّب على الأبواب: الطهارة، الصلاة، الصيام، البيوع… ويسهل البحث فيه لمعرفة ما يُفعل في مسألة."
 },
 "long": {
 "en": "",
@@ -4686,6 +5061,11 @@
 "az": "Malik b. Ənəsin hədisləri, səhabə sözlərini və Mədinə əməlini fiqh bablarına görə topladığı əsər.",
 "uz": "Molik ibn Anasning hadislar, sahobalar soʻzlari va Madina amalini fiqh boblari boʻyicha jamlagan asari."
 },
+"simple": {
+"en": "Imam Malik's book. It brings together, by topic, hadith, the words of the Companions and the practice of the people of Medina. It is among the oldest well-ordered hadith books we have.",
+"tr": "İmam Mâlik'in kitabı. Hadisleri, sahâbîlerin sözlerini ve Medine halkının uygulamasını konulara göre bir araya getirir. Elimizdeki en eski düzenli hadis kitaplarındandır.",
+"ar": "كتاب الإمام مالك. جمع فيه على الأبواب الأحاديثَ وأقوال الصحابة وعمل أهل المدينة. وهو من أقدم كتب الحديث المرتّبة التي بين أيدينا."
+},
 "long": {
 "en": "",
 "tr": ""
@@ -4731,6 +5111,11 @@
 "fa": "کتاب فشردهٔ ابن حجر دربارهٔ راویان کتب ستّه: هر یک با نام، مرتبه، طبقه و سال وفات.",
 "az": "İbn Həcərin Kütubi-Sittə ravilərinə dair yığcam əsəri: hər biri adı, mərtəbəsi, təbəqəsi və vəfatı ilə.",
 "uz": "Ibn Hajarning Kutubi sitta roviylari haqidagi ixcham asari: har biri ismi, martabasi, tabaqasi va vafoti bilan."
+},
+"simple": {
+"en": "A dictionary of people. Ibn Hajar wrote down, one by one, more than 8,800 people named in the six books: their name, step of trust, generation and when they died. isnady matches the names in the chains with this book.",
+"tr": "Kişiler sözlüğü. İbn Hacer, altı kitapta adı geçen 8.800'den fazla kişiyi tek tek yazmış: adı, güven basamağı, hangi nesilden olduğu, ne zaman öldüğü. isnady senetlerdeki isimleri bu kitapla eşleştirir.",
+"ar": "معجم الرجال. دوّن فيه ابن حجر أكثر من ٨٨٠٠ راوٍ من رجال الكتب الستة واحدًا واحدًا: اسمه، ومرتبته، وطبقته، ووفاته. ويطابق isnady الأسماء في الأسانيد بهذا الكتاب."
 },
 "long": {
 "en": "An abridgement of his Tahdhib al-Tahdhib, itself from al-Mizzi's Tahdhib al-Kamal. isnady reads all 8,824 entries and matches the names in the chains to them.",
@@ -4793,6 +5178,11 @@
 "az": "İki dərəcələndiricinin təsadüfün verəcəyindən artıq uyğunluğu: 1 həmişə eyni, 0 təsadüfdən yaxşı deyil.",
 "uz": "Ikki baholovchining tasodif beradiganidan ortiq kelishuvi: 1 – har doim bir xil, 0 – tasodifdan yaxshi emas."
 },
+"simple": {
+"en": "A number showing how much two people agree. If two scholars graded the same hadith, this number says how much more often they gave the same grade than chance would: 1 always the same, 0 no better than chance.",
+"tr": "İki kişinin ne kadar anlaştığını gösteren sayı. İki âlim aynı hadislere not verdiyse, bu sayı onların şans eseri olandan ne kadar fazla aynı notu verdiğini söyler: 1 her zaman aynı, 0 şanstan farksız.",
+"ar": "عددٌ يبيّن مقدار اتفاق اثنين. إذا حكم عالمان على الأحاديث نفسها، يبيّن هذا العدد كم يزيد اتفاقهما في الحكم على ما تأتي به المصادفة: ١ اتفاقٌ دائم، و٠ لا يزيد على المصادفة."
+},
 "long": {
 "en": "Above 0.8 very strong, 0.6–0.8 strong, 0.4–0.6 moderate. The ordinal (weighted) kappa counts a near miss (hasan for sahih) as less of a disagreement than a far one (fabricated for sahih).",
 "tr": "0,8 üstü çok güçlü, 0,6–0,8 güçlü, 0,4–0,6 orta. Sıralı (ağırlıklı) kappa, yakın bir farkı (sahihe hasen) uzak bir farktan (sahihe mevzû) daha küçük bir anlaşmazlık sayar.",
@@ -4853,6 +5243,11 @@
 "az": "Bütün dərəcələndiricilərin birlikdə, təsadüfdən artıq uyğunluğu; dərəcələrin sırasına görə.",
 "uz": "Barcha baholovchilarning birgalikdagi, tasodifdan ortiq kelishuvi; darajalar tartibiga koʻra."
 },
+"simple": {
+"en": "A number showing how much many people agree together. It is like kappa, but looks at more than two people at once. Above 0.8 means strong agreement.",
+"tr": "Birçok kişinin birlikte ne kadar anlaştığını gösteren sayı. Kappa gibidir, ama ikiden fazla kişiye birden bakar. 0,8'in üstü güçlü uyum demektir.",
+"ar": "عددٌ يبيّن مقدار اتفاق جماعة. هو كالكابا لكنه ينظر في أكثر من اثنين معًا. وما فوق ٠٫٨ اتفاقٌ قوي."
+},
 "long": {
 "en": "Above 0.8 strong; 0.667–0.8 enough for tentative conclusions; below, weak.",
 "tr": "0,8 üstü güçlü; 0,667–0,8 geçici sonuçlar için yeterli; altı zayıf.",
@@ -4911,6 +5306,11 @@
 "fa": "بازه‌ای که مقدار واقعی، بر پایهٔ داده‌ها، با اطمینان ۹۵٪ در آن است.",
 "az": "Verilənlərə görə həqiqi dəyərin 95% etibarla olduğu aralıq.",
 "uz": "Maʼlumotlarga koʻra haqiqiy qiymat 95% ishonch bilan joylashgan oraliq."
+},
+"simple": {
+"en": "How sure a number is. \"74%, range 65–82%\" means the true value most likely lies between those two numbers. A narrow range is a well-known number; a wide one was found from little data.",
+"tr": "Sayının ne kadar kesin olduğu. \"%74, aralığı %65–%82\" demek, gerçek değerin büyük ihtimalle bu iki sayı arasında olduğunu söyler. Dar aralık iyi bilinen, geniş aralık az veriyle bulunan bir sayıdır.",
+"ar": "مقدار دقّة العدد. قولنا «٧٤٪، ومجاله ٦٥–٨٢٪» معناه أن القيمة الحقيقية على الأرجح بين هذين العددين. فالمجال الضيّق عددٌ معروفٌ جيدًا، والواسع وُجد من بياناتٍ قليلة."
 },
 "long": {
 "en": "isnady shows an interval with every measure: a narrow one means the number is well determined, a wide one that the data are few.",
@@ -4971,6 +5371,11 @@
 "fa": "مدلی که از روی درجه‌ها، درجهٔ واقعی هر حدیث و گرایش‌های هر درجه‌دهنده را با هم برآورد می‌کند.",
 "az": "Dərəcələrdən hər hədisin həqiqi dərəcəsini və hər dərəcələndiricinin meyillərini birlikdə qiymətləndirən model.",
 "uz": "Baholardan har bir hadisning haqiqiy darajasini va har bir baholovchining moyilliklarini birgalikda baholaydigan model."
+},
+"simple": {
+"en": "The calculation that combines the grades. Looking at the grades different scholars gave, it estimates together both each hadith's most likely grade and whether each scholar is strict or lenient.",
+"tr": "Notları birleştiren hesap. Farklı âlimlerin verdiği notlara bakıp hem her hadisin en olası notunu hem de her âlimin sert mi yumuşak mı olduğunu birlikte tahmin eder.",
+"ar": "الحساب الذي يجمع الأحكام. ينظر في الأحكام التي أعطاها العلماء المختلفون، فيقدّر معًا أرجح درجةٍ لكل حديث، وهل كلُّ ناقدٍ متشدّد أو متساهل."
 },
 "long": {
 "en": "Each grader has a confusion matrix: how often he gives each grade to a hadith of each true grade. The model gives every hadith a probability for each grade — its certainty — and measures strictness by order only.",
@@ -5451,6 +5856,11 @@
 "en": "The Qur'an commands obedience to the Prophet ﷺ and makes him its explainer; how the prayer, the zakat, the fast and the pilgrimage are done is learnt only from his Sunnah. The generations that handed down the Qur'an are the very ones that handed down the Sunnah. Every step below is given with its verse and its hadith.",
 "ar": "يأمر القرآن بطاعة الرسول ﷺ ويجعله مبيّنًا له، ولا تُعرف كيفية الصلاة والزكاة والصيام والحج إلا من سنته. والأجيال التي نقلت القرآن هي نفسها التي نقلت السنة. وكل خطوة أدناه مذكورة بآيتها وحديثها."
 },
+"simple": {
+"tr": "Kur'an bize namaz kılmamızı söyler ama kaç rekât, nasıl kılınacağını anlatmaz. Bunu Peygamber ﷺ kılarak gösterdi ve arkadaşları da sonraki nesillere aktardı. Kur'an \"Peygamber'e uyun\" der. Yani onun sözleri ve örnekliği olmadan Kur'an'ı tam anlamak ve yaşamak mümkün değildir. Kur'an'ı bize ulaştıranlar da hadisleri ulaştıranlar da aynı insanlardır.",
+"en": "The Qur'an tells us to pray, but it does not say how many rak'as or how to pray them. The Prophet ﷺ showed this by praying, and his Companions passed it on to the generations after them. The Qur'an says \"Obey the Messenger\". So without his words and his example, the Qur'an cannot be fully understood and lived. The people who brought us the Qur'an are the same people who brought us the hadith.",
+"ar": "يأمرنا القرآن بالصلاة، لكنه لا يبيّن عدد ركعاتها ولا كيف تُصلّى. بيّن ذلك النبي ﷺ بصلاته، ونقله أصحابه إلى من بعدهم. ويقول القرآن «أطيعوا الرسول»؛ فبغير أقواله وقدوته لا يمكن فهم القرآن والعمل به على التمام. والذين نقلوا إلينا القرآن هم أنفسهم الذين نقلوا إلينا الحديث."
+},
 "sections": [
 {
 "heading": {
@@ -5611,6 +6021,11 @@
 "en": "Like the Qur'an, the hadith were kept in two ways: by memory and hearing, and by writing. Each way checked the other: a written copy was read out before the teacher, memory was set against the written copy. The diagram below shows the keeping of the Qur'an and of the hadith side by side, period by period.",
 "ar": "حُفظ الحديث كالقرآن بطريقين: بالحفظ والسماع، وبالكتابة. وكان كل طريق رقيبًا على الآخر: تُقرأ النسخة المكتوبة على الشيخ، ويُقابَل المحفوظ بالمكتوب. ويعرض الرسم أدناه حفظ القرآن والحديث جنبًا إلى جنب عبر العصور."
 },
+"simple": {
+"tr": "Hadisler iki yolla korundu: ezberleyerek ve yazarak. Hocanın kitabı dinlenerek okundu, ezber de yazılı nüshayla karşılaştırıldı. Biri hata yapsa öteki yakaladı. Tıpkı bir sözü hem not alıp hem akılda tutmak gibi.",
+"en": "The hadith were kept in two ways: by memory and by writing. A teacher's book was read out while people listened, and memory was checked against the written copy. If one made a mistake, the other caught it. Just like keeping a saying both in your notes and in your head.",
+"ar": "حُفظت الأحاديث بطريقين: بالحفظ وبالكتابة. كان كتاب الشيخ يُقرأ ويُسمع، ويُقابَل الحفظ بالنسخة المكتوبة؛ فإن أخطأ أحدهما كشفه الآخر. كما تحفظ قولًا في دفترك وفي ذاكرتك معًا."
+},
 "sections": [
 {
 "heading": {
@@ -5691,6 +6106,11 @@
 "tr": "Hadis âlimleri her rivayeti dört soruyla tartar: kaç kişi naklediyor, senet kesintisiz mi, râviler güvenilir mi, söz kime ulaşıyor. Aşağıdaki şemalar bu soruların cevaplarını ve cevaplara göre konan adları gösterir.",
 "en": "The scholars of hadith weigh every narration by four questions: how many carry it, is the chain unbroken, are the narrators reliable, whose word does it reach. The diagrams below show the answers and the names given by them.",
 "ar": "يزن المحدثون كل رواية بأربعة أسئلة: كم رواها، وهل اتصل سندها، وهل رواتها ثقات، وإلى من تنتهي. وتعرض الرسوم أدناه أجوبة هذه الأسئلة والأسماء المترتبة عليها."
+},
+"simple": {
+"tr": "Âlimler her hadise dört soru sorar: Kaç kişi aktarıyor? Zincir kopuk mu? Aktaranlar güvenilir mi? Söz kime ait? Bu sorulara verilen cevaplar hadise adını verir: sahih, zayıf, garîb, mürsel… Aşağıdaki resimler her cevabı gösteriyor.",
+"en": "Scholars ask four questions of every hadith: How many people pass it on? Is the chain broken? Are those who passed it on reliable? Whose words are they? The answers give the hadith its name: sahih, weak, gharib, mursal… The pictures below show each answer.",
+"ar": "يسأل العلماء كل حديثٍ أربعة أسئلة: كم يرويه؟ هل السند متصل؟ هل رواته ثقات؟ لمن القول؟ والأجوبة تعطي الحديث اسمه: صحيح، ضعيف، غريب، مرسل… والصور أدناه تبيّن كل جواب."
 },
 "sections": [
 {
@@ -5787,6 +6207,11 @@
 "tr": "isnady her kitabı ne olduğuna göre yerleştirir: tek bir rafa (hadis, tefsir, fıkıh, zühd …), rafın içinde tek bir türe (sahîh, sünen, müsned …) ve istediği kadar etikete (Kütüb-i Sitte, kudsî, garîb …). Her rivayetin de kime ait olduğu yazılır: Peygamber'in ﷺ sözü hangi kitapta durursa dursun hadistir.",
 "en": "isnady places every book by what it is: on one shelf (hadith, tafsir, fiqh, zuhd …), under one genre on it (sahih, sunan, musnad …) and with any number of tags (the Six Books, qudsi, gharib …). For every report it also says whose word it is: a word of the Prophet ﷺ is a hadith in whatever book it stands.",
 "ar": "يضع isnady كل كتاب بحسب ما هو: على رفّ واحد (الحديث، التفسير، الفقه، الزهد …)، وتحت صنف واحد فيه (الصحيح، السنن، المسند …)، ومعه ما شاء من الوسوم (الكتب الستة، القدسي، الغريب …). ويُذكر لكل رواية قائلها: فقول النبي ﷺ حديث في أي كتاب ورد."
+},
+"simple": {
+"tr": "isnady her kitabı bir kütüphane gibi yerleştirir. Önce rafına (hadis, tefsir, fıkıh…), sonra türüne (sahîh, sünen, müsned…), en son da etiketlerine (Kütüb-i Sitte, kudsî…). Aradığınız kitabı böylece kolayca bulursunuz.",
+"en": "isnady places every book as a library would. First on its shelf (hadith, tafsir, fiqh…), then by its kind (sahih, sunan, musnad…), last by its tags (the Six Books, qudsi…). That way you easily find the book you are looking for.",
+"ar": "يرتّب isnady كل كتابٍ كما تُرتّب المكتبة: أولًا على رفّه (حديث، تفسير، فقه…)، ثم على نوعه (صحيح، سنن، مسند…)، وأخيرًا على وسومه (الكتب الستة، القدسي…). فتجد الكتاب الذي تطلبه بسهولة."
 },
 "sections": [
 {
@@ -5920,6 +6345,11 @@
 "en": "Every number isnady gives about a chain is computed, and every step can be checked. This article draws the steps one by one on hadith of the imported books: how a name in a chain becomes a narrator, how often two narrators meet, how a narrator's rank becomes a reliability, how the roads of a hadith are weighed, and how they are counted as gharib, 'aziz or mashhur. It is a model of the chains, written out and shown — not a verdict on the hadith; the scholars' grades stay where they are.",
 "tr": "isnady'nin bir senet hakkında verdiği her sayı hesaplanır ve her adımı denetlenebilir. Bu yazı o adımları, yüklü kitaplardaki hadisler üzerinde tek tek çizer: senetteki bir isim nasıl bir râviye bağlanır, iki râvi kaç senette buluşur, râvinin mertebesi nasıl bir güvenilirliğe döner, bir hadisin yolları nasıl tartılır ve garîb, azîz, meşhûr diye nasıl sayılır. Bu, senetlerin açıkça yazılmış ve gösterilmiş bir modelidir; hadis hakkında hüküm değildir. Âlimlerin hükümleri yerinde durur.",
 "ar": "كل رقم يعطيه isnady عن سند فهو محسوب، وكل خطوة منه يمكن التحقق منها. يرسم هذا المقال الخطوات واحدة واحدة على أحاديث من الكتب المستوردة: كيف يصير الاسم في السند راويًا معيّنًا، وكم مرة يلتقي الراويان، وكيف تصير مرتبة الراوي نسبةَ ثقة، وكيف تُوزن طرق الحديث، وكيف تُعدّ فيقال غريب أو عزيز أو مشهور. هو نموذج للأسانيد مكتوب ومعروض، لا حكم على الحديث؛ وأحكام العلماء باقية في مكانها."
+},
+"simple": {
+"tr": "isnady bir hadisin ne kadar sağlam olduğunu hesaplarken önce zincirdeki her ismin kim olduğunu bulur. Sonra her kişinin güvenilirliğine bakar, sonra zincirin en zayıf yerini arar. En son da hadisin başka yolları varsa hepsini birlikte tartar. Sonucu dört kelimeyle söyler: Güçlü, İyi, Zayıf, Çok zayıf.",
+"en": "When isnady works out how sound a hadith is, it first finds who each name in the chain is. Then it looks at each person's reliability, then at the weakest point of the chain. Last, if the hadith has other routes, it weighs them all together. It gives the result in four words: Strong, Good, Weak, Very weak.",
+"ar": "حين يقدّر isnady مقدار سلامة حديث، يعرف أولًا من هو كل اسمٍ في السند، ثم ينظر في ثقة كل راوٍ، ثم في أضعف موضعٍ في السند، وأخيرًا إن كان للحديث طرقٌ أخرى يزنها جميعًا معًا. ويعطي النتيجة بأربع كلمات: قوي، جيد، ضعيف، ضعيف جدًّا."
 },
 "sections": [
 {
@@ -6253,6 +6683,11 @@
 "en": "The hadith were memorised and written down in the Prophet's ﷺ own lifetime, and reached us by an unbroken line that runs from the Companions' written leaves to the Successors' collections and on to the great works arranged by subject. Every step below is given with its source.",
 "ar": "حُفظ الحديث وكُتب في حياة رسول الله ﷺ، ووصل إلينا بسلسلة متصلة من صحف الصحابة إلى مجاميع التابعين ثم إلى المصنفات الكبرى المرتبة على الأبواب. وكل خطوة أدناه مذكورة بمصدرها."
 },
+"simple": {
+"tr": "Hadisler Peygamber ﷺ hayattayken yazılmaya başladı. Sahâbîlerin küçük defterleri sonraki nesilde toplandı, sonra konulara göre büyük kitaplar hâline geldi. Buhârî ve Müslim bu zincirin üçüncü asırdaki halkasıdır; hiçbir yerde kopukluk yoktur.",
+"en": "The hadith began to be written down while the Prophet ﷺ was alive. The Companions' small notebooks were gathered in the next generation, then became large books arranged by topic. Al-Bukhari and Muslim are a link of this chain in the third century; nowhere is it broken.",
+"ar": "بدأت كتابة الحديث في حياة النبي ﷺ. جُمعت صحف الصحابة الصغيرة في الجيل الذي بعدهم، ثم صارت كتبًا كبيرة مرتّبة على الأبواب. والبخاري ومسلم حلقةٌ من هذه السلسلة في القرن الثالث، ولا انقطاع فيها."
+},
 "sections": [
 {
 "heading": {
@@ -6416,6 +6851,11 @@
 "en": "The muhaddiths used memory and the book together: a narrator's report is accepted for the soundness of his memory or of the book he kept. The words of the chains themselves often tell of a written text between two narrators; the numbers below count those words in the books of this database.",
 "ar": "جمع المحدثون بين الحفظ والكتاب: يُقبل الراوي لضبط صدره أو لضبط كتابه. وكثيرًا ما تدل صيغ الأداء نفسها على كتاب مكتوب بين الراويين، والأرقام أدناه تعدّ هذه الصيغ في كتب هذه القاعدة."
 },
+"simple": {
+"tr": "Âlimler hem ezbere hem kitaba güvendi. Bir kişinin aktardığı söz, ya hafızası ya da sakladığı kitabı sağlamsa kabul edildi. Senetlerdeki \"yazdı\", \"kitabında buldum\" gibi sözler de arada yazılı bir metin olduğunu gösterir.",
+"en": "Scholars trusted both memory and books. A person's report was accepted if either his memory or the book he kept was sound. Words in the chains such as \"he wrote\" or \"I found in his book\" also show there was a written text in between.",
+"ar": "وثق العلماء بالحفظ وبالكتاب معًا. فتُقبل رواية الراوي إذا كان حفظه متقنًا أو كان كتابه مصونًا. وألفاظٌ في الأسانيد مثل «كتب إليّ» و«وجدت في كتابه» تدلّ على نصٍّ مكتوبٍ بينهما."
+},
 "sections": [
 {
 "heading": {
@@ -6499,6 +6939,11 @@
 "tr": "Hadis ilmi, rivayeti kaynağına kadar senedle izleyen, her râviyi tek tek tartan ve zayıfı sahihten ayıran, başka hiçbir tarih geleneğinde eşi olmayan bir doğrulama sistemidir. Mütevâtir hadisler kesin bilgi verir; sahih hadislerin güvenilirliği bu sistemle sabittir; Sahîhayn'ı ümmet kabul etmiştir. Zayıf ve mevzû rivayetlerin tespit edilip ayrılmış olması da sistemin işlediğinin delilidir.",
 "en": "The science of hadith is a system of verification without equal in any other historical tradition: it follows each report to its source by its chain, weighs every narrator one by one, and sets the weak apart from the sound. The mutawatir hadith give certain knowledge; the reliability of the sahih hadith is established by this system; the community accepted the two Sahihs. That the weak and the fabricated reports were found and set aside is itself the proof that the system works.",
 "ar": "علم الحديث منهج تحقّق لا نظير له في تراث تاريخي آخر: يتتبع الخبر بإسناده إلى مصدره، ويزن الرواة واحدًا واحدًا، ويميز الضعيف من الصحيح. والمتواتر يفيد العلم القطعي، وصحة الصحيح ثابتة بهذا المنهج، وقد تلقت الأمة الصحيحين بالقبول. وكشفُ الضعيف والموضوع وتمييزهما دليلٌ على أن المنهج يعمل."
+},
+"simple": {
+"tr": "Hadis ilmi bir sözün doğru olup olmadığını anlamak için kurulmuş bir sistemdir. Söz geldiği yoldan geriye doğru takip edilir, aktaran her kişi tek tek tartılır, zayıf olan sağlamdan ayrılır. Başka hiçbir tarih geleneğinde böyle bir sistem yoktur.",
+"en": "The science of hadith is a system built to find out whether a saying is true. The words are followed back along the route they came, each person who passed them on is weighed one by one, and the weak is separated from the sound. No other tradition of history has such a system.",
+"ar": "علم الحديث نظامٌ وُضع لمعرفة صحة القول. يُتتبّع القول في الطريق الذي جاء منه، ويوزن كل من نقله واحدًا واحدًا، ويُميَّز الضعيف من الصحيح. وليس في أي تراثٍ تاريخيٍّ آخر نظامٌ مثله."
 },
 "sections": [
 {
@@ -6649,6 +7094,11 @@
 "tr": "Bu sayfadaki her rakam bu bilgisayardaki veritabanından, içe aktarılan kitaplardan sayılır; kitap eklendikçe büyür. Sünnî ve Şiî yollar ayrı sayılır, birbirine eklenmez.",
 "en": "Every number on this page is counted from the database on this computer, from the books imported; it grows as books are added. The Sunni and the Shia roads are counted apart and never added together.",
 "ar": "كل رقم في هذه الصفحة معدود من قاعدة البيانات على هذا الحاسوب، من الكتب المستوردة، ويزيد بإضافة الكتب. ويُعدّ طريق أهل السنة وطريق الشيعة كلٌّ على حدة ولا يُجمعان."
+},
+"simple": {
+"tr": "Bu sayfadaki sayılar bilgisayarınızdaki kitaplardan sayılır: kaç hadis, kaç kişi, kaç kitap. Kitap ekledikçe sayılar büyür. Sünnî ve Şiî kitaplar ayrı ayrı sayılır.",
+"en": "The numbers on this page are counted from the books on your computer: how many hadith, how many people, how many books. As you add books, the numbers grow. Sunni and Shia books are counted separately.",
+"ar": "الأعداد في هذه الصفحة تُحصى من الكتب التي على جهازك: كم حديثًا، وكم راويًا، وكم كتابًا. وكلما أضفت كتبًا زادت الأعداد. وتُحصى كتب السنة وكتب الشيعة كلٌّ على حدة."
 },
 "sections": [
 {

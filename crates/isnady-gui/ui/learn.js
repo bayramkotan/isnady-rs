@@ -196,8 +196,19 @@ function openTerm(id) {
   return place(["term", id], () => openTermAt(id));
 }
 
+// Basitçe (0.8.50): the term or the article in plain words, for a reader who knows nothing of the sciences of hadith,
+// with its picture (isnady's tools/learn_simple.py) above
+function lnSimple(text, fig, colour, bright, dir, arabic, ar) {
+  if (!text) return "";
+  return `<div class="ln-simple" style="border-color:${lnSoft(colour, 0.45)}">${lnHeading(t("In simple words"), bright)}` +
+    (fig ? `<div class="lf-frame ln-simple-fig" data-fig="${esc(fig)}"></div>` : "") +
+    `<div class="ln-simple-text"${dir} style="${arabic ? `font-family:${esc(ar.family)}` : ""}">${esc(text)}</div></div>`;
+}
+
 function lnHeading(text, colour) {
-  return `<div class="ln-heading" style="color:${colour}">${esc(text.toUpperCase())}</div>`;
+  // i → İ in Turkish and Azerbaijani: BASİTÇE, not BASITÇE
+  const up = ["tr", "az"].includes(LN.lang) ? text.toLocaleUpperCase("tr") : text.toUpperCase();
+  return `<div class="ln-heading" style="color:${colour}">${esc(up)}</div>`;
 }
 
 async function showTerm(id) {
@@ -217,6 +228,7 @@ async function showTerm(id) {
   if (d.ar && !arabic) h += `<div class="ln-ar" dir="rtl" style="color:${esc(ar.color)};${arFont(1.45, true)}">${esc(d.ar)}</div>`;
   h += `<button class="star${d.marked ? " on" : ""}" id="ln-star">${d.marked ? "★" : "☆"}</button></div>`;
   h += `<div class="caption">${d.others.map(([n, v]) => `${esc(n)}: <b>${esc(v)}</b>`).join(" &nbsp;·&nbsp; ")}</div>`;
+  h += lnSimple(d.simple, `simple/${d.id}`, colour, bright, dir, arabic, ar);
   h += `<div class="ln-short" style="background:${lnSoft(colour)};border-left-color:${colour}">${lnHeading(t("In short"), bright)}
     <div class="ln-short-text"${dir} style="${arabic ? `font-family:${esc(ar.family)}` : ""}">${esc(d.short)}</div></div>`;
   if (d.long) {
@@ -244,6 +256,7 @@ async function showTerm(id) {
   view.scrollTop = 0;
   wireStar($("ln-star"), "term", d.id, d.name_en, d.ar);
   markTerm();
+  lnFigures(view, d.lang);
 }
 
 // ------------------------------------------------------------------ an article of History and method (LRN-H1)
@@ -262,6 +275,7 @@ async function showArticle(id) {
   let h = `<div class="ncard ln-card"><div class="ln-band" style="background:${colour}">  ${sign}  ${esc(a.labels.history)}</div><div class="ln-inner">`;
   h += `<div class="ln-name ln-article-title"${dir} style="color:${bright};${arFont(1.25, true)}">${esc(a.title)}</div>`;
   h += `<div class="ln-short" style="background:${lnSoft(colour)};border-left-color:${colour}"><div class="ln-short-text"${dir} style="${arabic ? `font-family:${esc(ar.family)}` : ""}">${esc(a.lead)}</div></div>`;
+  h += lnSimple(a.simple, "", colour, bright, dir, arabic, ar);
   const blocks = [];
   for (const sec of a.sections) {
     h += `<div class="ln-gap"></div>${lnHeading(sec.heading, bright)}`;

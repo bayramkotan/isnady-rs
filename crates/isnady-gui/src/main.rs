@@ -3415,6 +3415,7 @@ fn learn_term(lang: Option<String>, id: String) -> Value {
     json!({"id": id, "lang": lang, "cat": cat, "category": learn::category(&cat, &lang), "name": learn::name(t, &lang),
            "name_en": learn::name(t, "en"), "ar": learn::field(t, "ar"), "others": others,
            "short": learn::text(t, "short", &lang), "long": learn::text(t, "long", &lang),
+           "simple": learn::text(t, "simple", &lang),
            "source": learn::field(t, "source"), "related": related, "same": same,
            "marked": bookmarks::is_marked("term", &id)})
 }
@@ -3446,6 +3447,7 @@ fn learn_article(lang: Option<String>, id: String) -> Value {
         }
     }
     json!({"id": id, "lang": lang, "title": learn::say_text(&a["title"], &lang), "lead": learn::say_text(&a["lead"], &lang),
+           "simple": learn::say_text(&a["simple"], &lang),
            "sections": sections, "diagrams": diagrams, "sources": (!a["sources"].is_null()).then(|| learn::say_text(&a["sources"], &lang)),
            "labels": {"history": learn::label("category", &lang), "sources": learn::label("sources", &lang),
                       "more": learn::label("more", &lang), "counting": learn::label("counting", &lang),

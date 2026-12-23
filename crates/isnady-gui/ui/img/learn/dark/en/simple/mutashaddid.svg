@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<rect x="60.0" y="90.0" width="440.0" height="12.0" rx="6" fill="#1F2B27"/>
+<circle cx="80.0" cy="96.0" r="13" fill="#E07A7A"/>
+<text x="80.0" y="134.0" font-family="Public Sans" font-size="13.5" font-weight="700" fill="#E6EEEA" text-anchor="middle">strict</text>
+<circle cx="280.0" cy="96.0" r="13" fill="#6FC08F"/>
+<text x="280.0" y="134.0" font-family="Public Sans" font-size="13.5" font-weight="700" fill="#E6EEEA" text-anchor="middle">balanced</text>
+<circle cx="480.0" cy="96.0" r="13" fill="#7FAEE0"/>
+<text x="480.0" y="134.0" font-family="Public Sans" font-size="13.5" font-weight="700" fill="#E6EEEA" text-anchor="middle">lenient</text>
+<text x="80.0" y="156.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">Yahya b. Ma'in</text>
+<text x="280.0" y="156.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">Ahmad, al-Bukhari</text>
+<text x="480.0" y="156.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">al-Tirmidhi, al-Hakim</text>
+<text x="280.0" y="54.0" font-family="Public Sans" font-size="15" font-weight="700" fill="#E6EEEA" text-anchor="middle">Who gave the verdict?</text>
+</svg>
