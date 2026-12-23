@@ -33,7 +33,7 @@ function scBar(label, value, max, color, suffix, attrs) {
   const lab = hasArabic(label)
     ? `<span class="sb-label ar">${arabicSpan(label, 0.62)}</span>`
     : `<span class="sb-label">${esc(label)}</span>`;
-  return `<div class="sbar"${attrs || ""}>${lab}<span class="sb-track"><span class="sb-fill" style="width:${(share * 100).toFixed(3)}%;background:${color}"></span></span><span class="sb-num">${esc(value.toLocaleString("en-US") + (suffix || ""))}</span></div>`;
+  return `<div class="sbar"${attrs || ""}>${lab}<span class="sb-track"><span class="sb-fill" style="width:${(share * 100).toFixed(3)}%;background:${color}"></span></span><span class="sb-num">${esc(value.toLocaleString(numLocale()) + (suffix || ""))}</span></div>`;
 }
 
 function scCard(title, body) {
@@ -311,8 +311,8 @@ async function showScholar(sid) {
     if (imami) c += `<div class="caption">${esc(t(SC_MEASURE.imami))}</div>`;
     const ar = scriptOf("arabic");
     const words = g.wordings.map(([w, n]) => (hasArabic(w)
-      ? `<span style="font-family:${esc(ar.family)}">${esc(w)}</span> (${n.toLocaleString("en-US")})`
-      : `${esc(w)} (${n.toLocaleString("en-US")})`)).join(", ");
+      ? `<span style="font-family:${esc(ar.family)}">${esc(w)}</span> (${n.toLocaleString(numLocale())})`
+      : `${esc(w)} (${n.toLocaleString(numLocale())})`)).join(", ");
     c += `<div class="caption">${imami
       ? t("Grouped in the Imami categories for comparison; the wording is kept. His most frequent wordings: {words}", { words })
       : t("Grouped for comparison; the wording is kept. His most frequent wordings: {words}", { words })}</div>`;

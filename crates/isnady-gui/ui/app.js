@@ -10,15 +10,24 @@ let APP = { catalog: {}, books: [], ui_language: "en" };
 
 // ------------------------------------------------------------------ the interface language
 
+// How a number is written in the interface language (0.8.47, as the Python isnady's i18n.num and the phone): 395.923
+// in Turkish, 395,923 in English; the languages not here keep the English marks and Latin digits.
+const NUM_LOCALES = { tr: "tr-TR", de: "de-DE", id: "id-ID", es: "es-ES", pt: "pt-PT", az: "az-AZ", fr: "fr-FR", ru: "ru-RU", uz: "uz-UZ" };
+function numLocale() { return NUM_LOCALES[APP.ui_language] || "en-US"; }
+function num(v, digits) {
+  return digits == null ? Number(v).toLocaleString(numLocale())
+    : Number(v).toLocaleString(numLocale(), { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: false });
+}
+
 // {n}, {n:,} (thousands), {x:.1f}, {s:+.2f} — the format specs the Python texts use
 function fill(text, values) {
   return text.replace(/\{(\w+)(?::([+]?)(,|,?\.(\d)f))?\}/g, (whole, key, sign, spec, digits) => {
     if (!(key in values)) return whole;
     const v = values[key];
     if (typeof v !== "number" || !spec) return String(v);
-    if (spec === ",") return v.toLocaleString("en-US");
-    if (spec.startsWith(",")) return v.toLocaleString("en-US", { minimumFractionDigits: Number(digits), maximumFractionDigits: Number(digits) });
-    const s = v.toFixed(Number(digits));
+    if (spec === ",") return v.toLocaleString(numLocale());
+    if (spec.startsWith(",")) return v.toLocaleString(numLocale(), { minimumFractionDigits: Number(digits), maximumFractionDigits: Number(digits) });
+    const s = num(v, Number(digits));
     return sign && v >= 0 ? "+" + s : s;
   });
 }

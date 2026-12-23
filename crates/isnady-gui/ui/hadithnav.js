@@ -106,13 +106,13 @@ function hadithNavigator(host, goText, activated) {
     const at = nav.number() ? await invoke("number_place", { book: nav.book, number: nav.number() }) : null;
     if (rng !== nav.range) return;
     if (!at) {
-      place.textContent = t("{n} hadith · numbers {first} – {last}", { n: rng.count.toLocaleString("en-US"), first: rng.first, last: rng.last });
+      place.textContent = t("{n} hadith · numbers {first} – {last}", { n: rng.count.toLocaleString(numLocale()), first: rng.first, last: rng.last });
       q(".hn-prev").disabled = false;
       q(".hn-next").disabled = false;
       return;
     }
     const [n, count] = at;
-    place.textContent = t("hadith {place} of {count} in this book", { place: n.toLocaleString("en-US"), count: count.toLocaleString("en-US") });
+    place.textContent = t("hadith {place} of {count} in this book", { place: n.toLocaleString(numLocale()), count: count.toLocaleString(numLocale()) });
     q(".hn-first").disabled = n <= 1;
     q(".hn-prev").disabled = n <= 1;
     q(".hn-next").disabled = n >= count;
@@ -140,7 +140,7 @@ function hadithNavigator(host, goText, activated) {
     const why = t("The numbers are the book's own, as its edition gives them, not a count: some numbers are missing, some are split (402.2) and some books begin at 0, so the last number and the number of hadith differ.");
     q(".hn-last").dataset.tip = t("The last number of this book") + "\n" + why;
     field.dataset.tip = t("This book's numbers run from {first} to {last} ({n} hadith). The arrow keys and the mouse wheel go to the next or the previous one; typing shows the numbers that begin so.",
-      { first: rng.first, last: rng.last, n: rng.count.toLocaleString("en-US") }) + "\n" + why;
+      { first: rng.first, last: rng.last, n: rng.count.toLocaleString(numLocale()) }) + "\n" + why;
     q(".hn-place").dataset.tip = why;
     await showPlace();
   };

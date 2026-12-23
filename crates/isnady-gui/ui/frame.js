@@ -220,7 +220,7 @@ async function toggleGuesses() {
 // Tools → Narrator Identification (0.8.0, narrator_rules_dialog.NarratorRulesDialog): every way isnady identifies a
 // narrator, what it reads, how many links it decided, its parameters; saved, the narrators are identified again
 function ruleNumber(v) {
-  return Number.isInteger(v) ? v.toLocaleString("en-US") : String(v);
+  return Number.isInteger(v) ? v.toLocaleString(numLocale()) : String(v);
 }
 
 async function narratorRules() {

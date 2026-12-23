@@ -57,7 +57,7 @@ function xfClock(seconds) {
 
 // "12,345 / 99,567 · 1 min 20 s gone · about 3 min left" (jobs.describe)
 function xfDescribe(st) {
-  let text = `${st.done.toLocaleString("en-US")} / ${st.total.toLocaleString("en-US")} · ` + t("{t} gone", { t: xfClock(st.gone) });
+  let text = `${st.done.toLocaleString(numLocale())} / ${st.total.toLocaleString(numLocale())} · ` + t("{t} gone", { t: xfClock(st.gone) });
   if (st.done > 0 && st.done < st.total && st.gone > 3) text += " · " + t("about {t} left", { t: xfClock(st.gone * (st.total - st.done) / st.done) });
   return text;
 }

@@ -22,6 +22,60 @@ const CANON_SUNNI: [&str; 9] = [
     "bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik", "ahmad", "darimi",
 ];
 const CANON_SHIA: [&str; 4] = ["kafi", "faqih", "tahdhib", "istibsar"];
+/// The well-known collections after the canon, before the rest by name (0.8.47, `books.KNOWN`): the books readers learn
+/// from, then the great sahih, sunan, musannaf, mu'jam and musnad collections.
+const KNOWN_SUNNI: [&str; 38] = [
+    "riyad",
+    "bulugh",
+    "mishkat",
+    "nawawi",
+    "qudsi",
+    "adab",
+    "shamail",
+    "dehlawi",
+    "nasai-kubra",
+    "ibn-hibban",
+    "ibn-khuzayma",
+    "mustadrak",
+    "sunan-kubra",
+    "daraqutni",
+    "musannaf-ibn-abi-shayba",
+    "musannaf-abd-al-razzaq",
+    "tabarani-kabir",
+    "tabarani-awsat",
+    "tabarani-saghir",
+    "abu-yala",
+    "bazzar",
+    "abu-awana",
+    "tayalisi",
+    "humaydi",
+    "said-ibn-mansur",
+    "ibn-rahawayh",
+    "abd-ibn-humayd",
+    "musnad-shafii",
+    "mukhtara",
+    "bayhaqi-marifa",
+    "bayhaqi-saghir",
+    "ibn-al-jarud",
+    "ibn-al-jad",
+    "jami-mamar",
+    "musnad-shihab",
+    "matalib-aliya",
+    "ithaf-khiyara",
+    "kashf-al-astar",
+];
+const KNOWN_SHIA: [&str; 10] = [
+    "amali-saduq",
+    "khisal",
+    "tawhid",
+    "uyun",
+    "maani",
+    "thawab",
+    "amali-mufid",
+    "kamil-ziyarat",
+    "ghayba-numani",
+    "ghayba-tusi",
+];
 
 #[derive(Debug, Clone)]
 pub struct Book {
@@ -52,8 +106,13 @@ pub fn sort_name(name: &str) -> String {
     lead.replace(&n, "").to_string()
 }
 
-/// The hadith collections first, road by road; then the works beyond them, shelf by shelf (2026-12-21).
-fn sort_key(b: &Book) -> (usize, usize, usize, String, String) {
+/// The hadith collections first, road by road; then the works beyond them, shelf by shelf (2026-12-21). In a road
+/// (0.8.47, `books._key`): the canon, the well-known collections, the rest by name — and when `read` is given (the
+/// books with a translation in the interface language), the books the reader can read before those he cannot.
+fn sort_key(
+    b: &Book,
+    read: Option<&std::collections::HashSet<String>>,
+) -> (usize, usize, usize, usize, String, String) {
     use crate::sources::catalog::KIND_ORDER;
     let shelf = KIND_ORDER
         .iter()
@@ -63,14 +122,65 @@ fn sort_key(b: &Book) -> (usize, usize, usize, String, String) {
         .iter()
         .position(|t| *t == b.road)
         .unwrap_or(TRADITIONS.len());
-    let canon: &[&str] = match (b.kind.as_str(), b.tradition.as_str()) {
-        ("hadith", "sunni") => &CANON_SUNNI,
-        ("hadith", "shia") => &CANON_SHIA,
-        _ => &[],
+    let (canon, known): (&[&str], &[&str]) = match (b.kind.as_str(), b.tradition.as_str()) {
+        ("hadith", "sunni") => (&CANON_SUNNI, &KNOWN_SUNNI),
+        ("hadith", "shia") => (&CANON_SHIA, &KNOWN_SHIA),
+        _ => (&[], &[]),
     };
-    let base = b.key.split('-').next().unwrap_or("");
-    let rank = canon.iter().position(|k| *k == base).unwrap_or(canon.len());
-    (shelf, order, rank, sort_name(&b.name), b.key.clone())
+    // a second edition ("bukhari-lk") beside its book; a book of its own ("nasai-kubra") is not al-Nasa'i's Sunan
+    let base = if !canon.contains(&b.key.as_str()) && second_edition(&b.key) {
+        b.key.split('-').next().unwrap_or("")
+    } else {
+        b.key.as_str()
+    };
+    let rank = match canon.iter().position(|k| *k == base) {
+        Some(i) => i,
+        None => {
+            canon.len()
+                + known
+                    .iter()
+                    .position(|k| *k == b.key)
+                    .unwrap_or(known.len())
+        }
+    };
+    let unread = usize::from(read.is_some_and(|r| !r.contains(&b.key)));
+    (
+        shelf,
+        order,
+        unread,
+        rank,
+        sort_name(&b.name),
+        b.key.clone(),
+    )
+}
+
+/// The books with a translation in the interface language (view.ui_language), for the order of the books
+/// (`books.read_keys`); None for Arabic (every book is read in it).
+pub fn read_keys(conn: &Connection) -> rusqlite::Result<Option<std::collections::HashSet<String>>> {
+    let code = crate::i18n::ui_language();
+    if code == "ar" {
+        return Ok(None);
+    }
+    let name = crate::i18n::languages()
+        .iter()
+        .find(|l| l.0 == code)
+        .map(|l| l.2.clone())
+        .unwrap_or_else(|| "English".into());
+    let langs: Vec<(String, String)> = crate::cache::kept(conn, "book-languages-1", || {
+        let mut st = conn.prepare(
+            "SELECT DISTINCT c.key, e.language FROM editions e JOIN collections c ON c.id = e.collection_id \
+             WHERE e.language IS NOT NULL AND e.language <> 'Arabic'",
+        )?;
+        let rows = st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?;
+        rows.collect()
+    })?;
+    Ok(Some(
+        langs
+            .into_iter()
+            .filter(|(_, l)| *l == name)
+            .map(|(k, _)| k)
+            .collect(),
+    ))
 }
 
 /// The group a book is listed in: its road for a hadith collection (sunni, shia, zaydi, ibadi, other), its shelf for
@@ -164,6 +274,8 @@ pub fn all_books(conn: &Connection, include_inactive: bool) -> rusqlite::Result<
     for b in rows.iter_mut() {
         b.active = !is_off(&b.key, &off, &on); // switched on and off by the reader, not by the database
     }
+    let read = read_keys(conn)?;
+    rows.sort_by_cached_key(|b| sort_key(b, read.as_ref()));
     if !include_inactive {
         rows.retain(|b| b.active);
     }
@@ -183,7 +295,7 @@ fn counted_books(conn: &Connection) -> rusqlite::Result<Vec<Book>> {
          GROUP BY c.id",
         crate::library::ORIGINAL_TEXT
     ))?;
-    let mut rows: Vec<Book> = stmt
+    let rows: Vec<Book> = stmt
         .query_map([], |r| {
             let key: String = r.get(0)?;
             let tradition: Option<String> = r.get(2)?;
@@ -207,7 +319,6 @@ fn counted_books(conn: &Connection) -> rusqlite::Result<Vec<Book>> {
             })
         })?
         .collect::<Result<_, _>>()?;
-    rows.sort_by_key(sort_key);
     Ok(rows)
 }
 

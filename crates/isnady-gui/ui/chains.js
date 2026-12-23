@@ -14,7 +14,7 @@ function fixed1(x) {
   return x.toFixed(1);
 }
 
-const thousands = (n) => Number(n).toLocaleString("en-US");
+const thousands = (n) => Number(n).toLocaleString(numLocale());
 
 function chainsBuild() {
   if (CH.built) return;
@@ -482,7 +482,7 @@ function drawChain(chain, info, P) {
       o.tell = (up ? "↓ " : "↑ ") + tell;
       // how often the two meet in the chains of the books (hadith_panes.draw_chain; isnady-mobile)
       const pair = s.link === undefined ? 0 : up ? links[s.link].pair : (s.link ? links[s.link - 1].pair : 0);
-      if (pair) o.tell += "  ·  " + t("Met in {n} chains", { n: Number(pair).toLocaleString("en-US") });
+      if (pair) o.tell += "  ·  " + t("Met in {n} chains", { n: Number(pair).toLocaleString(numLocale()) });
     }
     html += chainNode(o);
   }

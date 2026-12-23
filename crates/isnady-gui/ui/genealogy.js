@@ -355,7 +355,7 @@ async function showTreeNode(id) {
       for (const [road, heading, count] of [["sunni", "Sunni books", f.count_sunni], ["shia", "Shia books", f.count_shia]]) {
         const items = f[road];
         if (!items.length) continue;
-        h += `<div class="lead"><b>${esc(t(heading))}</b> · ${count.toLocaleString("en-US")}</div><div class="gt-links">`;
+        h += `<div class="lead"><b>${esc(t(heading))}</b> · ${count.toLocaleString(numLocale())}</div><div class="gt-links">`;
         h += items.map((i) => `<button class="linkbtn" data-hadith="${i.hadith}">${esc(i.label)}</button>`).join("");
         if (count > items.length) h += `<div class="caption">${esc(t("… and {n:,} more", { n: count - items.length }))}</div>`;
         h += "</div>";

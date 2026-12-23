@@ -3,6 +3,16 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.47] — 2026-12-23
+
+- **Numbers written as the interface language writes them, as isnady 0.8.47.** The window's counts carry the
+  thousands and decimal marks of the interface language (395.923 in Turkish, 395,923 in English): `num()` and the
+  `{n:,}` of the translated texts (ui/app.js), every `toLocaleString` of the window.
+- **The books in the order a reader looks for them, as isnady 0.8.47.** In each road the canon, the well-known
+  collections, then the rest by name, and the books with a translation in the interface language before those
+  without (`books::KNOWN_SUNNI`, `KNOWN_SHIA`, `read_keys`). al-Nasa'i's al-Sunan al-Kubra is no longer ranked with
+  his Sunan (only a second edition stands beside its book). Released together with isnady 0.8.47.
+
 ## [0.8.46] — 2026-12-23
 
 - **One way of counting the books, as isnady 0.8.46 (NUM1).** The Books page's hadith shelf counts its 166 hadith

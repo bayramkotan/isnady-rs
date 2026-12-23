@@ -550,7 +550,7 @@ function relationsCard(d) {
   }
   html += `</div>`;
   if (d.compilers.length) {
-    html += `<div class="lead">${t("<b>Compilers who narrate from him directly:</b> {parts}", { parts: d.compilers.map((c) => `${esc(c.book)} (${c.count.toLocaleString("en-US")})`).join(" · ") })}</div>`;
+    html += `<div class="lead">${t("<b>Compilers who narrate from him directly:</b> {parts}", { parts: d.compilers.map((c) => `${esc(c.book)} (${c.count.toLocaleString(numLocale())})`).join(" · ") })}</div>`;
   }
   return nCard(t("Teachers and students in the imported chains"), html);
 }

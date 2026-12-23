@@ -42,7 +42,7 @@ async function openLog() {
     confirmDialog(t("isnady log"), t("Remove what was logged before {day}?", { day }), async () => {
       const n = await invoke("log_change", { action: "before", day });
       await lvFiles();
-      $("lv-info").textContent = t("{n} line(s) before {day} removed.", { n: Number(n).toLocaleString("en"), day });
+      $("lv-info").textContent = t("{n} line(s) before {day} removed.", { n: Number(n).toLocaleString(numLocale()), day });
     });
   };
   $("lv-clear").onclick = () => confirmDialog(t("isnady log"), t("Empty the log and remove the crash reports?"), async () => {
@@ -77,7 +77,7 @@ async function lvLoad(force) {
     requestAnimationFrame(end);
   }
   const lines = d.body ? d.body.split("\n").length : 0;
-  $("lv-info").textContent = t("{lines} lines · {path}", { lines: lines.toLocaleString("en"), path: $("lv-file").value });
+  $("lv-info").textContent = t("{lines} lines · {path}", { lines: lines.toLocaleString(numLocale()), path: $("lv-file").value });
 }
 
 function lvZoom(step) {

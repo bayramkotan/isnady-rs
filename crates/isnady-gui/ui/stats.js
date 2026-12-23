@@ -45,9 +45,9 @@ const ST_ALPHA = 0.05;
 // ------------------------------------------------------------------ small things
 
 function stPct(x) { return (100 * x).toFixed(1) + "%"; }
-function stTh(n) { return Number(n || 0).toLocaleString("en-US"); }
+function stTh(n) { return Number(n || 0).toLocaleString(numLocale()); }
 function stSigned(x, d) { const s = x.toFixed(d); return x >= 0 && !s.startsWith("-") ? "+" + s : s; }
-function stFmt(n) { return Math.abs(n) >= 1 || n === 0 ? Math.round(n).toLocaleString("en-US") : n.toFixed(2); }
+function stFmt(n) { return Math.abs(n) >= 1 || n === 0 ? Math.round(n).toLocaleString(numLocale()) : n.toFixed(2); }
 // format(x, ".Ng") as Python writes it
 function stG(x, p) {
   if (x === 0) return "0";

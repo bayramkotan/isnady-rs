@@ -121,7 +121,7 @@ async function showSource(id) {
     <div><button class="quiet" data-act="${d.as_book ? "book" : "sources"}">📚 ${esc(t(d.as_book ? "Read it as a book in Books" : "Import it as a book (Data sources)"))}</button></div></div>`;
   let c = `<div class="sh-ctitle">${esc(t("In the books imported here: {n:,} hadith", { n: d.ids.length }))}</div>`;
   if (d.books.length) {
-    c += `<div class="lead">${d.books.map(([name, n]) => `<b>${esc(name)}</b> ${n.toLocaleString("en")}`).join(" · ")}</div>`;
+    c += `<div class="lead">${d.books.map(([name, n]) => `<b>${esc(name)}</b> ${n.toLocaleString(numLocale())}`).join(" · ")}</div>`;
   } else if (id === "hammam") {
     c += `<div class="caption">${esc(t("Not found: import Musnad Ahmad ibn Hanbal (File → Data Sources) — the sahifa is read from it."))}</div>`;
   } else {
@@ -129,7 +129,7 @@ async function showSource(id) {
   }
   if (id === "hammam" && d.ids.length) {
     const h = d.hammam;
-    c += `<div class="caption">${esc(t("{with_} of the {n} have a parallel in the other books through Hammam's chain — {count:,} hadith:", { with_: h.with, n: d.ids.length, count: h.count }))} ${h.books.map(([name, n]) => `${esc(name)} ${n.toLocaleString("en")}`).join(" · ")}</div>`;
+    c += `<div class="caption">${esc(t("{with_} of the {n} have a parallel in the other books through Hammam's chain — {count:,} hadith:", { with_: h.with, n: d.ids.length, count: h.count }))} ${h.books.map(([name, n]) => `${esc(name)} ${n.toLocaleString(numLocale())}`).join(" · ")}</div>`;
   }
   html += `<div class="ncard sh-card">${c}</div>`;
   const view = $("sh-view");

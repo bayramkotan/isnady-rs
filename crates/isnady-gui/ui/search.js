@@ -283,7 +283,7 @@ function openBookPicker() {
   // a road's collections open, a shelf of works folded under its heading (2026-12-21)
   const tree = SEARCH.groups.map((g) => `<div class="pgroup${g.road ? "" : " folded"}">
       <div class="phead"><span class="pfold" role="button" aria-label="${esc(t("Show"))}"></span>${checkRow(`${g.label}  ·  ${g.books.length}`, false, "", true)}</div>
-      <div class="pkids">${g.books.map((b) => checkRow(`${b.name}  (${b.count.toLocaleString("en-US")})`, chosen.has(b.key), `data-key="${esc(b.key)}"`)).join("")}</div></div>`).join("");
+      <div class="pkids">${g.books.map((b) => checkRow(`${b.name}  (${b.count.toLocaleString(numLocale())})`, chosen.has(b.key), `data-key="${esc(b.key)}"`)).join("")}</div></div>`).join("");
   const works = SEARCH.groups.filter((g) => !g.road).flatMap((g) => g.books.map((b) => b.key));
   const quick = [[t("All"), everything], ...SEARCH.groups.filter((g) => g.road).map((g) => [t(ROAD_NAMES[g.tradition] || g.tradition), g.books.map((b) => b.key)]),
     ...(works.length ? [[t("Other works"), works]] : []), [t("None"), []]];
@@ -937,7 +937,7 @@ function verdictHtml(v) {
 function libraryCardHtml() {
   const L = LIB_COUNTS || {};
   if (!L.hadith) return "";
-  const fig = (n, label) => (n ? `<div class="lc-fig"><b>${Number(n).toLocaleString("en-US")}</b><span>${esc(label)}</span></div>` : "");
+  const fig = (n, label) => (n ? `<div class="lc-fig"><b>${Number(n).toLocaleString(numLocale())}</b><span>${esc(label)}</span></div>` : "");
   const w = L.works || {};
   const works = w.books || 0, reports = w.reports || 0;
   let small = "";
@@ -965,7 +965,7 @@ function gradeCountsHtml(c) {
     const head = r.total < whole ? t("{n:,} of the library's {all:,} hadith", { n: r.total, all: whole }) : t("{n:,} hadith", { n: r.total });
     return `<div class="gc-road"><div class="gc-head"><b>${esc(title)}</b><span>${esc(head)}</span></div>
       <div class="gc-bar">${rows.map(([x, l, col, k]) => `<i class="${x === "differ" ? "hatch" : ""}" style="flex:${k};${col ? `background:${col}` : ""}" data-tip="${esc(l)}"></i>`).join("")}</div>
-      <div class="gc-rows">${rows.map(([x, l, col, k]) => `<div><i class="${x === "differ" ? "hatch" : ""}" style="${col ? `background:${col}` : ""}"></i><span class="grow">${esc(l)}</span><b>${k.toLocaleString()}</b><small>${pct(k)}</small></div>`).join("")}</div></div>`;
+      <div class="gc-rows">${rows.map(([x, l, col, k]) => `<div><i class="${x === "differ" ? "hatch" : ""}" style="${col ? `background:${col}` : ""}"></i><span class="grow">${esc(l)}</span><b>${k.toLocaleString(numLocale())}</b><small>${pct(k)}</small></div>`).join("")}</div></div>`;
   };
   const body = road("sunni", t("Sunni books"), GV_SUNNI) + road("shia", t("Shia books (Imami scale)"), GV_SHIA);
   return body ? `<div class="gcount"><div class="gc-title">${esc(t("Grades of the hadith"))}</div>${body}

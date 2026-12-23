@@ -377,7 +377,7 @@ function pfBooks() {
   for (const g of st.books) {
     books += `<div class="pf-ghead"><span class="np-ftitle">${esc(t("{group} collections", { group: t(g.label) }))}</span><span class="grow"></span>
       <button class="quiet" data-group="${g.tradition}" data-on="1">${esc(t("All on"))}</button><button class="quiet" data-group="${g.tradition}" data-on="0">${esc(t("All off"))}</button></div>
-      <div class="pf-flow">${g.books.map((b) => checkRow(`${b.name} (${b.count.toLocaleString("en")})`, b.active, `data-book="${esc(b.key)}"`)).join("")}</div>`;
+      <div class="pf-flow">${g.books.map((b) => checkRow(`${b.name} (${b.count.toLocaleString(numLocale())})`, b.active, `data-book="${esc(b.key)}"`)).join("")}</div>`;
   }
   const picked = st.content ? st.content.split(",") : [];
   const langs = st.languages.map((l, i) => {
