@@ -908,6 +908,19 @@ input.numfield:focus { border-color: var(--lapis); outline: none; }
   display: flex; flex-direction: column; gap: 8px; line-height: normal;
 }
 .c-stats[data-key] { cursor: pointer; }
+/* the overview of every book's chains: one table of a road (PERF4) */
+.c-ov-bar { gap: 6px; }
+.c-ov-bar input[type=search] { width: 320px; margin-inline-start: 12px; border-radius: 10px; }
+.c-ov-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px; overflow: auto; max-height: calc(100vh - 330px); }
+table.c-ov { width: 100%; border-collapse: collapse; }
+table.c-ov th { position: sticky; top: 0; background: var(--surface); color: var(--muted); font-weight: 600; text-align: start; padding: 9px 12px; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; line-height: 1.25; }
+table.c-ov th.num, table.c-ov td.num { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.c-ov th.sorted { color: var(--lapis); }
+table.c-ov td { padding: 8px 12px; color: var(--ink); }
+table.c-ov tbody tr { cursor: pointer; }
+table.c-ov tbody tr:nth-child(even) { background: var(--window); }
+table.c-ov tbody tr:hover { background: var(--lapis-soft); }
+table.c-ov td.c-ov-name { font-family: var(--heading); font-weight: 700; font-size: 13pt; }
 .c-stats-top { display: flex; align-items: center; gap: 8px; }
 .c-card-title { font-family: var(--heading); font-size: 16pt; font-weight: 700; color: var(--ink); }
 .c-cells { display: flex; gap: 28px; }

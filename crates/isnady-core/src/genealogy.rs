@@ -764,37 +764,28 @@ pub fn prophet_phrases(node_id: &str) -> Vec<String> {
     out
 }
 
-fn really_him(conn: &Connection, hadith_id: i64, phrases: &[String], name: &str) -> bool {
+/// A phrase beginning with his name counts only where no "أبي الحسن", "بن" … stands just before it.
+fn names_him(norm: &str, phrases: &[String], name: &str) -> bool {
     static NOT_HIM: OnceLock<Regex> = OnceLock::new();
     let not_him = NOT_HIM.get_or_init(|| Regex::new(&data().not_him).expect("not_him"));
-    if phrases.is_empty() {
-        return false;
+    if !phrases.iter().any(|p| norm.contains(p.as_str())) {
+        return false; // the cheap test first: a text without any phrase cannot name him
     }
-    let Ok(mut st) = conn.prepare(
-        "SELECT n.norm FROM text_norm n JOIN texts t ON t.id = n.text_id WHERE t.hadith_id = ?",
-    ) else {
-        return false;
-    };
-    let Ok(rows) = st.query_map([hadith_id], |r| r.get::<_, String>(0)) else {
-        return false;
-    };
-    for norm in rows.flatten() {
-        let chars: Vec<char> = norm.chars().collect();
-        for p in phrases {
-            let pc: Vec<char> = p.chars().collect();
-            let mut start = 0;
-            while start + pc.len() <= chars.len() {
-                let Some(at) =
-                    (start..=chars.len() - pc.len()).find(|i| chars[*i..*i + pc.len()] == pc[..])
-                else {
-                    break;
-                };
-                let before: String = chars[at.saturating_sub(12)..at].iter().collect();
-                if !p.starts_with(name) || !not_him.is_match(&before) {
-                    return true;
-                }
-                start = at + 1;
+    let chars: Vec<char> = norm.chars().collect();
+    for p in phrases {
+        let pc: Vec<char> = p.chars().collect();
+        let mut start = 0;
+        while start + pc.len() <= chars.len() {
+            let Some(at) =
+                (start..=chars.len() - pc.len()).find(|i| chars[*i..*i + pc.len()] == pc[..])
+            else {
+                break;
+            };
+            let before: String = chars[at.saturating_sub(12)..at].iter().collect();
+            if !p.starts_with(name) || !not_him.is_match(&before) {
+                return true;
             }
+            start = at + 1;
         }
     }
     false
@@ -806,6 +797,84 @@ pub struct Named {
     pub hadith_id: i64,
     pub book: String,
     pub number: String,
+}
+
+type Found = Vec<(i64, String, String, f64, &'static str)>;
+
+/// (hadith id, book key, number, number_sort, road) of every hadith whose texts name this prophet, in no order.
+fn prophet_found(conn: &Connection, node_id: &str, phrases: &[String]) -> rusqlite::Result<Found> {
+    let has_fts = conn
+        .query_row(
+            "SELECT 1 FROM sqlite_master WHERE name = 'texts_fts'",
+            [],
+            |_| Ok(()),
+        )
+        .is_ok();
+    let (_, name_raw, _) = words_of(node_id).expect("words");
+    let name = normalize(name_raw)
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ");
+    let honoured: HashSet<String> = data()
+        .honoured
+        .iter()
+        .map(|h| {
+            normalize(&format!("{name_raw} {h}"))
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" ")
+        })
+        .collect();
+    let only_own = data().road_b_only_own.iter().any(|k| k == node_id);
+    let road_b: Vec<String> = if only_own {
+        phrases
+            .iter()
+            .filter(|p| !honoured.contains(*p))
+            .cloned()
+            .collect()
+    } else {
+        phrases.to_vec()
+    };
+    let sql = if has_fts {
+        "SELECT t.hadith_id, c.key, h.number, h.number_sort, COALESCE(c.tradition, 'sunni'), n.norm \
+         FROM texts_fts f JOIN text_norm n ON n.text_id = f.rowid JOIN texts t ON t.id = f.rowid \
+         JOIN hadiths h ON h.id = t.hadith_id JOIN collections c ON c.id = h.collection_id \
+         WHERE texts_fts MATCH ?1"
+    } else {
+        // an SQLite without FTS5: the normalized texts, read one by one
+        "SELECT h.id, c.key, h.number, h.number_sort, COALESCE(c.tradition, 'sunni'), n.norm \
+         FROM text_norm n JOIN texts t ON t.id = n.text_id JOIN hadiths h ON h.id = t.hadith_id \
+         JOIN collections c ON c.id = h.collection_id WHERE ?1 IS NOT NULL"
+    };
+    let matched: Vec<String> = phrases
+        .iter()
+        .map(|p| format!("\"{}\"", p.replace('"', "")))
+        .collect();
+    let mut st = conn.prepare(sql)?;
+    let mut q = st.query([matched.join(" OR ")])?;
+    let mut seen: HashSet<i64> = HashSet::new();
+    let mut out: Found = vec![];
+    while let Some(r) = q.next()? {
+        let hid: i64 = r.get(0)?;
+        if seen.contains(&hid) {
+            continue;
+        }
+        let trad: String = r.get(4)?;
+        let norm: String = r.get(5)?;
+        let own = if trad == "shia" { &road_b } else { phrases };
+        if !names_him(&norm, own, &name) {
+            continue;
+        }
+        seen.insert(hid);
+        out.push((
+            hid,
+            r.get(1)?,
+            r.get::<_, Option<String>>(2)?.unwrap_or_default(),
+            r.get::<_, Option<f64>>(3)?.unwrap_or(0.0),
+            if trad == "shia" { "shia" } else { "sunni" },
+        ));
+    }
+    Ok(out)
 }
 
 /// The hadith whose texts name a prophet (`genealogy.prophet_hadith`): the two roads apart (SH1), in the books'
@@ -829,99 +898,12 @@ pub fn prophet_hadith(
     if phrases.is_empty() {
         return Ok(out);
     }
-    let has_fts = conn
-        .query_row(
-            "SELECT 1 FROM sqlite_master WHERE name = 'texts_fts'",
-            [],
-            |_| Ok(()),
-        )
-        .is_ok();
-    type Row = (i64, String, String, f64, String);
-    let mut rows: Vec<Row> = vec![];
-    if has_fts {
-        let matched: Vec<String> = phrases
-            .iter()
-            .map(|p| format!("\"{}\"", p.replace('"', "")))
-            .collect();
-        let mut st = conn.prepare(
-            "SELECT DISTINCT h.id, c.key, h.number, h.number_sort, COALESCE(c.tradition, 'sunni') \
-             FROM texts_fts f JOIN texts t ON t.id = f.rowid JOIN hadiths h ON h.id = t.hadith_id \
-             JOIN collections c ON c.id = h.collection_id WHERE texts_fts MATCH ?",
-        )?;
-        for r in st.query_map([matched.join(" OR ")], |r| {
-            Ok((
-                r.get(0)?,
-                r.get(1)?,
-                r.get::<_, Option<String>>(2)?.unwrap_or_default(),
-                r.get::<_, Option<f64>>(3)?.unwrap_or(0.0),
-                r.get(4)?,
-            ))
-        })? {
-            rows.push(r?);
-        }
-    } else {
-        let mut st = conn.prepare(
-            "SELECT h.id, c.key, h.number, h.number_sort, COALESCE(c.tradition, 'sunni'), n.norm \
-             FROM text_norm n JOIN texts t ON t.id = n.text_id JOIN hadiths h ON h.id = t.hadith_id \
-             JOIN collections c ON c.id = h.collection_id",
-        )?;
-        let mut q = st.query([])?;
-        while let Some(r) = q.next()? {
-            let norm: String = r.get(5)?;
-            if phrases.iter().any(|p| norm.contains(p.as_str())) {
-                rows.push((
-                    r.get(0)?,
-                    r.get(1)?,
-                    r.get::<_, Option<String>>(2)?.unwrap_or_default(),
-                    r.get::<_, Option<f64>>(3)?.unwrap_or(0.0),
-                    r.get(4)?,
-                ));
-            }
-        }
-    }
-    let (_, name_raw, _) = words_of(node_id).expect("words");
-    let name = normalize(name_raw)
-        .split_whitespace()
-        .collect::<Vec<_>>()
-        .join(" ");
-    let honoured: HashSet<String> = data()
-        .honoured
-        .iter()
-        .map(|h| {
-            normalize(&format!("{name_raw} {h}"))
-                .split_whitespace()
-                .collect::<Vec<_>>()
-                .join(" ")
-        })
-        .collect();
-    let only_own = data().road_b_only_own.iter().any(|k| k == node_id);
-    let mut found: HashMap<i64, (String, String, f64, &'static str)> = HashMap::new();
-    for (hid, key, number, sort, trad) in rows {
-        if found.contains_key(&hid) {
-            continue;
-        }
-        let own: Vec<String> = if trad == "shia" && only_own {
-            phrases
-                .iter()
-                .filter(|p| !honoured.contains(*p))
-                .cloned()
-                .collect()
-        } else {
-            phrases.clone()
-        };
-        if !really_him(conn, hid, &own, &name) {
-            continue;
-        }
-        found.insert(
-            hid,
-            (
-                key,
-                number,
-                sort,
-                if trad == "shia" { "shia" } else { "sunni" },
-            ),
-        );
-    }
+    // every hadith that names him, counted once while the database is unchanged (crate::cache): the texts the index
+    // finds come with their folded words in the same read and are looked at here — not one more read per hadith
+    // (1,950 for Adam on 448 books) (PERF4)
+    let found = crate::cache::kept(conn, &format!("prophet-hadith-{node_id}"), || {
+        prophet_found(conn, node_id, &phrases)
+    })?;
     let order: HashMap<String, usize> = books::all_books(conn, true)?
         .into_iter()
         .enumerate()
@@ -930,15 +912,15 @@ pub fn prophet_hadith(
     let off: std::collections::HashSet<String> = books::inactive_keys(conn)?.into_iter().collect();
     let mut items: Vec<(&str, usize, f64, i64, String, String)> = found
         .into_iter()
-        .filter(|(_, v)| !off.contains(&v.0))
-        .map(|(hid, v)| {
+        .filter(|(_, key, _, _, _)| !off.contains(key))
+        .map(|(hid, key, number, sort, road)| {
             (
-                v.3,
-                order.get(&v.0).copied().unwrap_or(999),
-                v.2,
+                road,
+                order.get(&key).copied().unwrap_or(999),
+                sort,
                 hid,
-                v.0,
-                v.1,
+                key,
+                number,
             )
         })
         .collect();

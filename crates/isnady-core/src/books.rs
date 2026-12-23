@@ -157,6 +157,20 @@ pub fn set_active(keys: &[String], active: bool) -> Result<(), String> {
 
 /// Every collection that has texts, in reading order; the inactive ones too when asked.
 pub fn all_books(conn: &Connection, include_inactive: bool) -> rusqlite::Result<Vec<Book>> {
+    // counted once while the database is unchanged (crate::cache, PERF4): every hadith of 448 books was counted
+    // again at each call — half a second, and the book order, the search, the lists ask it many times
+    let (off, on) = (disabled(), enabled());
+    let mut rows = crate::cache::kept(conn, "books-3", || counted_books(conn))?;
+    for b in rows.iter_mut() {
+        b.active = !is_off(&b.key, &off, &on); // switched on and off by the reader, not by the database
+    }
+    if !include_inactive {
+        rows.retain(|b| b.active);
+    }
+    Ok(rows)
+}
+
+fn counted_books(conn: &Connection) -> rusqlite::Result<Vec<Book>> {
     let (off, on) = (disabled(), enabled());
     // the hadith of the book's own text, as the library counts them (library.rs, 0.8.25)
     // each book's shelf, genre, tags and road (collection_groups, 2026-12-21): a book without a row is a hadith book
@@ -194,17 +208,22 @@ pub fn all_books(conn: &Connection, include_inactive: bool) -> rusqlite::Result<
         })?
         .collect::<Result<_, _>>()?;
     rows.sort_by_key(sort_key);
-    if !include_inactive {
-        rows.retain(|b| b.active);
-    }
     Ok(rows)
 }
 
-/// An SQL expression that sorts by the reading order of the books.
+/// An SQL expression that sorts by the reading order of the books: the place of each in a small table of this
+/// connection (temp, in memory), not a CASE of every book tried branch by branch for every row — with 448 books a
+/// search or a narrator's hadith sorted three to four times slower (`books.order_sql`, PERF4).
 pub fn order_sql(conn: &Connection, column: &str) -> rusqlite::Result<String> {
     let keys: Vec<String> = all_books(conn, true)?.into_iter().map(|b| b.key).collect();
     if keys.is_empty() {
         return Ok(column.to_string());
+    }
+    if order_table(conn, &keys) {
+        return Ok(format!(
+            "COALESCE((SELECT o.ord FROM temp.isnady_book_order o WHERE o.key = {column}), {})",
+            keys.len()
+        ));
     }
     let whens: Vec<String> = keys
         .iter()
@@ -217,6 +236,62 @@ pub fn order_sql(conn: &Connection, column: &str) -> rusqlite::Result<String> {
         whens.join(" "),
         keys.len()
     ))
+}
+
+/// temp.isnady_book_order holding these keys in this order on this connection; false when it cannot be written now
+/// (the connection is inside a transaction of its own).
+fn order_table(conn: &Connection, keys: &[String]) -> bool {
+    use std::collections::HashMap;
+    use std::sync::Mutex;
+    static FILLED: Mutex<Option<HashMap<usize, u64>>> = Mutex::new(None);
+    let id = unsafe { conn.handle() } as usize;
+    let sum = {
+        use std::hash::{Hash, Hasher};
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        keys.hash(&mut h);
+        h.finish()
+    };
+    let have: Option<i64> = conn
+        .query_row("SELECT COUNT(*) FROM temp.isnady_book_order", [], |r| {
+            r.get(0)
+        })
+        .ok();
+    let known = FILLED
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().and_then(|m| m.get(&id).copied()));
+    if known == Some(sum) && have == Some(keys.len() as i64) {
+        return true;
+    }
+    if !conn.is_autocommit() {
+        return false;
+    }
+    let fill = || -> rusqlite::Result<()> {
+        conn.execute_batch(
+            "CREATE TEMP TABLE IF NOT EXISTS isnady_book_order (key TEXT PRIMARY KEY, ord INTEGER NOT NULL) \
+             WITHOUT ROWID; BEGIN; DELETE FROM temp.isnady_book_order;",
+        )?;
+        {
+            let mut st =
+                conn.prepare("INSERT INTO temp.isnady_book_order (key, ord) VALUES (?1, ?2)")?;
+            for (i, k) in keys.iter().enumerate() {
+                st.execute(rusqlite::params![k, i as i64])?;
+            }
+        }
+        conn.execute_batch("COMMIT;")
+    };
+    if fill().is_err() {
+        let _ = conn.execute_batch("ROLLBACK;");
+        return false;
+    }
+    if let Ok(mut g) = FILLED.lock() {
+        let map = g.get_or_insert_with(HashMap::new);
+        if map.len() > 64 {
+            map.clear();
+        }
+        map.insert(id, sum);
+    }
+    true
 }
 
 /// The keys to search when "all books" is asked for: None when every book is active.

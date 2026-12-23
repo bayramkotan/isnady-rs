@@ -2,7 +2,7 @@
 // Isnad Chains (gui/isnad_page.py, gui/chain_widgets.py ChainNode, gui/chapter_picker.py): one hadith's chain drawn
 // as a timeline, the Arabic text with the chain and the text (matn) told apart, and per-book statistics.
 
-const CH = { built: false, filled: false, book: null, current: null, tradition: "sunni", nav: null, groups: [] };
+const CH = { built: false, filled: false, book: null, current: null, tradition: "sunni", nav: null, groups: [], road: "sunni", sort: null };
 
 // Python's f"{x:.1f}": halves of the exact value to the even digit
 function fixed1(x) {
@@ -182,32 +182,91 @@ async function showOverview() {
   let html = `<div class="c-hero">${esc(t("Chains of transmission"))}</div><div class="sp6"></div>
     <div class="lead c-lead">${esc(t("Every chain below was read from the Arabic text: who narrated to whom, with which words, and whom it reaches. Each book is read along the road of its own tradition: a Sunni book's chain ends at the Prophet ﷺ and its narrators are identified in Ibn Hajar's Taqrib; a Shia book's chain is read the Shia way, ends at a Ma'sum and its narrators are identified in al-Najashi. Names are shown exactly as written. Where the wording could not be read with confidence, the chain is kept whole and not split, so nothing is guessed. Choose a book and a number, or open a chain from a search result."))}</div>
     <div class="sp18"></div>`;
-  for (const b of d.books) html += statsCard(b) + '<div class="sp12"></div>';
+  // every book's chains of one road in one sortable table, the two roads apart (SH1) — as the Python window (PERF4,
+  // 2026-12-23: a card per book, 448 of them, was slow to draw and to lay out again)
+  const roads = ["sunni", "shia"].filter((r) => d.books.some((b) => (b.tradition || "sunni") === r));
+  if (!roads.includes(CH.road)) CH.road = roads[0] || "sunni";
+  html += `<div class="bar c-ov-bar">`;
+  if (roads.length > 1) {
+    for (const [r, label] of [["sunni", "Sunni books"], ["shia", "Shia books"]]) {
+      const n = d.books.filter((b) => (b.tradition || "sunni") === r).length;
+      html += `<button class="seg${CH.road === r ? " on" : ""}" data-road="${r}">${esc(t(label))} · ${thousands(n)}</button>`;
+    }
+  }
+  html += `<input type="search" id="c-find" placeholder="${esc(t("Find a book"))}"></div>
+    <div class="c-ov-wrap">${statsTable(d.books.filter((b) => (b.tradition || "sunni") === CH.road), CH.road === "shia")}</div>`;
   body.innerHTML = html;
   body.scrollTop = 0;
-  requestAnimationFrame(() => squareBoxes(body, ".tag-gold"));
-  for (const c of body.querySelectorAll(".c-stats[data-key]")) {
-    c.addEventListener("click", (e) => { if (e.button === 0) openFirst(c.dataset.key); });
+  for (const btn of body.querySelectorAll(".c-ov-bar button[data-road]")) {
+    btn.onclick = () => { CH.road = btn.dataset.road; CH.sort = null; showOverview(); };
   }
+  const table = body.querySelector("table.c-ov");
+  $("c-find").oninput = () => {
+    const want = fold($("c-find").value.trim());
+    for (const tr of table.tBodies[0].rows) tr.hidden = !!want && !fold(tr.dataset.name).includes(want);
+  };
+  for (const th of table.tHead.rows[0].cells) th.onclick = () => sortTable(table, th.cellIndex);
+  table.tBodies[0].addEventListener("click", (e) => {
+    const tr = e.target.closest("tr[data-key]");
+    if (tr && e.button === 0) openFirst(tr.dataset.key);
+  });
 }
 
-function statsCard(b) {
-  const shia = b.tradition === "shia";
-  const split = b.chains ? 100 * b.split / b.chains : 0;
-  const marfu = b.split ? 100 * b.marfu / b.split : 0;
-  const avg = b.split ? b.links / b.split : 0;
-  const cells = [[thousands(b.chains), t("chains read")], [fixed1(split) + "%", t("split into narrators")],
-    [fixed1(marfu) + "%", shia ? t("of those reach a Ma'sum") : t("of those reach the Prophet")],
-    [fixed1(avg), t("narrators per chain")]];
-  if (b.known) cells.push([fixed1(100 * (b.known[1] || 0) / b.known[0]) + "%", shia ? t("identified in al-Najashi") : t("identified in the Taqrib")]);
-  let html = `<div class="c-card c-stats"${b.key ? ` data-key="${esc(b.key)}" data-tip="${esc(t("Click to read the chains of this book, from its first hadith"))}"` : ""}>
-    <div class="c-stats-top"><span class="c-card-title">${esc(b.name)}</span>${shia ? `<span class="tag-gold">${esc(t("Shia"))}</span>` : ""}</div>
-    <div class="c-cells">${cells.map(([v, c]) => `<div class="c-cell"><div class="c-value">${esc(v)}</div><div class="caption">${esc(c)}</div></div>`).join("")}</div>`;
-  if (b.problems.length) {
-    const lines = b.problems.map(([p, n]) => `${thousands(n)} &nbsp;${esc(t(p))}`).join("<br>");
-    html += `<div class="caption">${t("<span style='font-weight:600'>Kept whole, not split:</span><br>{lines}", { lines })}</div>`;
+// a name folded for finding: no marks, no case, the hamzas and alifs as one (core.normalize's spirit)
+function fold(text) {
+  return String(text || "").normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, "")
+    .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLocaleLowerCase();
+}
+
+function head(text) {
+  // on two lines, broken at the space nearest the middle: the column as narrow as its numbers allow
+  const words = text.split(" ");
+  if (words.length < 2) return esc(text);
+  let cut = 1, best = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const d = Math.abs(words.slice(0, i).join(" ").length - text.length / 2);
+    if (d < best) { best = d; cut = i; }
   }
-  return html + "</div>";
+  return esc(words.slice(0, cut).join(" ")) + "<br>" + esc(words.slice(cut).join(" "));
+}
+
+function capital(text) {
+  if (!text) return text;
+  const first = (APP.ui_language === "tr" || APP.ui_language === "az") && text[0] === "i" ? "İ" : text[0].toLocaleUpperCase();
+  return first + text.slice(1);
+}
+
+function statsTable(books, shia) {
+  const tip = esc(t("Click to read the chains of this book, from its first hadith"));
+  const heads = [t("Book"), capital(t("chains read")), capital(t("split into narrators")),
+    capital(shia ? t("of those reach a Ma'sum") : t("of those reach the Prophet")), capital(t("narrators per chain")),
+    capital(shia ? t("identified in al-Najashi") : t("identified in the Taqrib")), capital(t("kept whole"))];
+  let html = `<table class="c-ov"><thead><tr>${heads.map((h, i) => `<th${i ? ' class="num"' : ""}>${i ? head(h) : esc(h)}</th>`).join("")}</tr></thead><tbody>`;
+  books.forEach((b, row) => {
+    const split = b.chains ? 100 * b.split / b.chains : 0;
+    const marfu = b.split ? 100 * b.marfu / b.split : 0;
+    const avg = b.split ? b.links / b.split : 0;
+    const ident = b.known ? 100 * (b.known[1] || 0) / b.known[0] : null;
+    const kept = b.problems.reduce((n, [, k]) => n + k, 0);
+    const why = b.problems.map(([p, n]) => `${thousands(n)}  ${t(p)}`).join("\n");
+    const cells = [[thousands(b.chains), b.chains], [fixed1(split) + "%", split], [fixed1(marfu) + "%", marfu],
+      [fixed1(avg), avg], [ident === null ? "—" : fixed1(ident) + "%", ident === null ? -1 : ident],
+      [kept ? thousands(kept) : "—", kept]];
+    html += `<tr data-key="${esc(b.key)}" data-name="${esc(b.name)}" data-tip="${esc(b.name)}&#10;${tip}">
+      <td class="c-ov-name" data-sort="${row}">${esc(b.name)}</td>${cells.map(([v, n], i) =>
+        `<td class="num" data-sort="${n}"${i === 5 && why ? ` data-tip="${esc(why)}"` : ""}>${esc(v)}</td>`).join("")}</tr>`;
+  });
+  return html + "</tbody></table>";
+}
+
+// a click on a heading sorts by that column; a second click turns the order round
+function sortTable(table, col) {
+  const asc = !(CH.sort && CH.sort[0] === col && CH.sort[1]);
+  CH.sort = [col, asc];
+  const rows = [...table.tBodies[0].rows];
+  rows.sort((a, b) => (Number(a.cells[col].dataset.sort) - Number(b.cells[col].dataset.sort)) * (asc ? 1 : -1));
+  table.tBodies[0].append(...rows);
+  for (const th of table.tHead.rows[0].cells) th.classList.toggle("sorted", th.cellIndex === col);
 }
 
 // ------------------------------------------------------------------ one hadith

@@ -11,9 +11,38 @@ type Kept = HashMap<String, (String, Box<dyn Any + Send>)>;
 
 static KEPT: Mutex<Option<Kept>> = Mutex::new(None);
 
-/// The database's stamp (`cache._full_stamp`, the parts isnady-rs reads).
+/// The last stamp read on each connection, with what told then that nothing was written since: SQLite's
+/// `data_version` (another connection wrote) and the connection's own `total_changes` (this one wrote).
+type Stamps = HashMap<usize, (i64, u64, String)>;
+
+static STAMPS: Mutex<Option<Stamps>> = Mutex::new(None);
+
+/// The database's stamp (`cache._full_stamp`, the parts isnady-rs reads): read again only when something was written
+/// (`cache.stamp`, PERF4 — it counted 3.8 million links of 448 books at every value kept, 0.1 s each time).
 pub fn stamp(conn: &Connection) -> rusqlite::Result<String> {
     let version: i64 = conn.query_row("PRAGMA data_version", [], |r| r.get(0))?;
+    let changes = conn.total_changes();
+    // the connection's own handle: the same for as long as it is open
+    let id = unsafe { conn.handle() } as usize;
+    if let Ok(guard) = STAMPS.lock() {
+        if let Some((v, c, s)) = guard.as_ref().and_then(|m| m.get(&id)) {
+            if *v == version && *c == changes {
+                return Ok(s.clone());
+            }
+        }
+    }
+    let value = full_stamp(conn)?;
+    if let Ok(mut guard) = STAMPS.lock() {
+        let map = guard.get_or_insert_with(HashMap::new);
+        if map.len() > 64 {
+            map.clear(); // connections come and go (each background count has its own)
+        }
+        map.insert(id, (version, changes, value.clone()));
+    }
+    Ok(value)
+}
+
+fn full_stamp(conn: &Connection) -> rusqlite::Result<String> {
     let row: [Option<i64>; 8] = conn.query_row(
         "SELECT (SELECT COUNT(*) FROM collections), (SELECT MAX(id) FROM hadiths), (SELECT MAX(id) FROM isnads),
                 (SELECT COUNT(*) FROM isnads), (SELECT MAX(id) FROM grades), (SELECT COUNT(*) FROM grades),
@@ -32,7 +61,9 @@ pub fn stamp(conn: &Connection) -> rusqlite::Result<String> {
             ])
         },
     )?;
-    Ok(format!("{:?}|{version}|{row:?}", conn.path()))
+    // what the database holds, not which connection read it: a value counted on one connection (a count in the
+    // background) is the window's too
+    Ok(format!("{:?}|{row:?}", conn.path()))
 }
 
 /// The value kept under a name for this database, or counted now and kept (`cache.kept`).
@@ -74,6 +105,9 @@ pub fn is_kept(conn: &Connection, name: &str) -> bool {
 /// Forget every value kept (`cache.clear`, in memory).
 pub fn clear() {
     if let Ok(mut g) = KEPT.lock() {
+        *g = None;
+    }
+    if let Ok(mut g) = STAMPS.lock() {
         *g = None;
     }
 }

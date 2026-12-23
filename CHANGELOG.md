@@ -3,6 +3,23 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.45] — 2026-12-23
+
+- **A window that no longer waits behind one connection (PERF4, 2026-12-23: "sürekli takılıyor … yeni kitaplar
+  mahvetti").** Every command of the window read the database through one connection behind one lock: a slow read —
+  a narrator of 37,000 hadith, a first count — made every other command wait, the page being scrolled and the one
+  being opened included. The window keeps a few connections now, and each command takes one of its own.
+- **What grew with the books, made small again (as isnady 0.8.45).** The list of the books was counted again —
+  every hadith of 448 books, half a second — each time anything asked for it (the books' order, the search, the
+  lists): it is kept while the database is unchanged. The database's stamp, which tells whether a kept value is still
+  right, counted 3.8 million links each time a value was read (0.1 s): it is read again only when something was
+  written, and a value counted on one connection is the window's on every other. The books' reading order is a small
+  table of the connection, not a CASE of 448 branches tried for every row (a narrator's hadith 0.78 s → 0.15 s). A
+  prophet's hadith in Genealogies are read at once with their texts, not one more query per hadith (1.9 s → 0.36 s,
+  then kept). A narrator's teachers, students and hadith are kept. The overview of Chains is one table, the Sunni and
+  the Shia books apart, sortable by any column, with a field to find a book, as in the Python window. Released
+  together with isnady 0.8.45.
+
 ## [0.8.44] — 2026-12-22
 
 - **A window that does not freeze while the library answers (2026-12-22: "çok kasıyor, hem Python hem Rust" — while

@@ -1170,13 +1170,8 @@ fn kept<T: Clone + Send + 'static>(
     conn: &Connection,
     count: impl FnOnce() -> rusqlite::Result<T>,
 ) -> rusqlite::Result<T> {
-    let version: i64 = conn.query_row("PRAGMA data_version", [], |r| r.get(0))?;
-    let stamp: (Option<i64>, Option<i64>, Option<i64>) = conn.query_row(
-        "SELECT (SELECT MAX(id) FROM isnads), (SELECT COUNT(*) FROM isnads), (SELECT SUM(person_id) FROM isnad_links)",
-        [],
-        |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
-    )?;
-    let key = format!("{:?}|{version}|{stamp:?}", conn.path());
+    // the database's stamp, read again only when something was written (crate::cache::stamp, PERF4)
+    let key = crate::cache::stamp(conn)?;
     if let Ok(last) = store.lock() {
         if let Some((k, v)) = last.as_ref() {
             if *k == key {

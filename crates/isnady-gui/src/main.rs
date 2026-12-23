@@ -18,17 +18,37 @@ use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::sync::Mutex;
 
-struct Data(Mutex<Option<db::Connection>>);
+/// The window's connections to the database, a few kept open for the commands (PERF4): each command takes one of
+/// its own, so a slow read (a narrator of 37,000 hadith, a first count) no longer makes every other command wait for
+/// it — with one connection behind one lock, the whole window waited (2026-12-23: "sürekli takılıyor").
+struct Data(Mutex<Vec<db::Connection>>);
+
+/// The most connections kept open between commands.
+const POOL: usize = 4;
 
 fn with_db<T>(
     state: &tauri::State<Data>,
     f: impl FnOnce(&db::Connection) -> Result<T, String>,
 ) -> Result<T, String> {
-    let mut guard = state.0.lock().map_err(|e| e.to_string())?;
-    if guard.is_none() {
-        *guard = Some(db::connect(None).map_err(|e| e.to_string())?);
+    let taken = state.0.lock().map_err(|e| e.to_string())?.pop();
+    let conn = match taken {
+        Some(c) => c,
+        None => db::connect(None).map_err(|e| e.to_string())?,
+    };
+    let out = f(&conn);
+    if let Ok(mut pool) = state.0.lock() {
+        if pool.len() < POOL {
+            pool.push(conn);
+        }
     }
-    f(guard.as_ref().expect("connection"))
+    out
+}
+
+/// Every kept connection closed (a reset makes the file small; an import puts a new file in place).
+fn let_go(state: &tauri::State<Data>) {
+    if let Ok(mut pool) = state.0.lock() {
+        pool.clear();
+    }
 }
 
 fn err(e: impl std::fmt::Display) -> String {
@@ -243,9 +263,7 @@ fn reset_data(state: tauri::State<Data>, kind: String) -> Result<Value, String> 
     // the books (core.reset): the window's own connection is let go first, so VACUUM can make the file small; then in
     // a thread of its own, a bar filling as each source goes (2026-12-18: "Tercihler (Not Responding)" — "silerken
     // bir progress bar çıksa harika olur"); reset_status says how far it is and, at the end, what it did
-    if let Ok(mut guard) = state.0.lock() {
-        *guard = None;
-    }
+    let_go(&state);
     {
         let mut r = RESET.lock().map_err(err)?;
         if r.running {
@@ -3184,17 +3202,16 @@ fn bookmarks_page(state: tauri::State<Data>, folder: String) -> Result<Value, St
         "__unfiled__" => store.unfiled(),
         f => store.in_folder(Some(f)),
     };
-    let conn = with_db(&state, |_| Ok(())).ok();
-    let guard = state.0.lock().map_err(err)?;
-    let db = if conn.is_some() { guard.as_ref() } else { None };
-    let rows: Vec<Value> = items
-        .iter()
-        .map(|i| {
-            json!({"id": i.id, "kind": i.kind, "ref": i.reference, "title": i.title, "subtitle": i.subtitle, "note": i.note,
-                   "detail": bookmarks::detail(db, i, &lang),
-                   "folders": i.folders.iter().filter(|f| store.folder(f).is_some()).map(|f| json!({"id": f, "path": store.path_of(f)})).collect::<Vec<_>>()})
-        })
-        .collect();
+    let row = |db: Option<&db::Connection>, i: &bookmarks::Item| {
+        json!({"id": i.id, "kind": i.kind, "ref": i.reference, "title": i.title, "subtitle": i.subtitle, "note": i.note,
+               "detail": bookmarks::detail(db, i, &lang),
+               "folders": i.folders.iter().filter(|f| store.folder(f).is_some()).map(|f| json!({"id": f, "path": store.path_of(f)})).collect::<Vec<_>>()})
+    };
+    // one of the window's connections when the database can be opened; the bookmarks without their details otherwise
+    let rows: Vec<Value> = with_db(&state, |c| {
+        Ok(items.iter().map(|i| row(Some(c), i)).collect())
+    })
+    .unwrap_or_else(|_: String| items.iter().map(|i| row(None, i)).collect());
     Ok(json!({"folder": folder, "heading": match folder.as_str() {
                   "__all__" | "__unfiled__" => Value::Null, f => json!(store.path_of(f)) },
               "total": store.items.len(), "unfiled": store.unfiled().len(), "tree": tree(&store, None),
@@ -3782,7 +3799,7 @@ fn main() {
     });
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .manage(Data(Mutex::new(None)))
+        .manage(Data(Mutex::new(Vec::new())))
         .manage(Cites(Mutex::new(None)))
         .invoke_handler(tauri::generate_handler![
             start,

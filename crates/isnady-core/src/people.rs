@@ -767,12 +767,14 @@ pub fn describe(conn: &Connection, person_id: i64) -> Option<Described> {
     })
 }
 
+#[derive(Clone)]
 pub struct Related {
     pub id: i64,
     pub name: String,
     pub count: i64,
 }
 
+#[derive(Clone)]
 pub struct Relations {
     pub teachers: Vec<Related>,
     pub students: Vec<Related>,
@@ -780,8 +782,15 @@ pub struct Relations {
     pub compilers: Vec<(String, String, i64)>,
 }
 
-/// Teachers and students as the imported chains show them (`narrators.relations`).
+/// Teachers and students as the imported chains show them (`narrators.relations`); kept per narrator while the
+/// database is unchanged (crate::cache, PERF4): a narrator opened again is drawn at once.
 pub fn relations(conn: &Connection, person_id: i64, limit: i64) -> rusqlite::Result<Relations> {
+    crate::cache::kept(conn, &format!("relations-{person_id}-{limit}"), || {
+        counted_relations(conn, person_id, limit)
+    })
+}
+
+fn counted_relations(conn: &Connection, person_id: i64, limit: i64) -> rusqlite::Result<Relations> {
     let side = |offset: i64| -> rusqlite::Result<Vec<Related>> {
         let mut st = conn.prepare(
             "SELECT o.person_id, p.name_ar, COUNT(*) AS n FROM isnad_links l
@@ -818,6 +827,7 @@ pub fn relations(conn: &Connection, person_id: i64, limit: i64) -> rusqlite::Res
     })
 }
 
+#[derive(Clone)]
 pub struct HadithRef {
     pub hadith_id: i64,
     pub key: String,
@@ -825,8 +835,32 @@ pub struct HadithRef {
     pub number: String,
 }
 
-/// The hadith whose chains include this narrator: (rows, total) (`narrators.hadiths_of`).
+/// The hadith whose chains include this narrator: (rows, total) (`narrators.hadiths_of`); kept per narrator, language
+/// and order of the books while the database is unchanged (crate::cache, PERF4).
 pub fn hadiths_of(
+    conn: &Connection,
+    person_id: i64,
+    limit: i64,
+    lang: &str,
+) -> rusqlite::Result<(Vec<HadithRef>, i64)> {
+    let order: Vec<String> = books::all_books(conn, true)?
+        .into_iter()
+        .map(|b| b.key)
+        .collect();
+    let sum = {
+        use std::hash::{Hash, Hasher};
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        order.hash(&mut h);
+        h.finish()
+    };
+    crate::cache::kept(
+        conn,
+        &format!("hadiths-of-{person_id}-{limit}-{lang}-{sum}"),
+        || counted_hadiths_of(conn, person_id, limit, lang),
+    )
+}
+
+fn counted_hadiths_of(
     conn: &Connection,
     person_id: i64,
     limit: i64,
