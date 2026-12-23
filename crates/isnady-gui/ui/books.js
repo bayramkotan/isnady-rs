@@ -14,9 +14,17 @@ const HADITH_SHELF = ["hadith", "sahifa", "rijal", ...LIBRARY];
 const BK_ROADS = ["sunni", "shia", "zaydi", "ibadi", "other"];
 const SHELF_SIGNS = { hadith: "📚", sira: "🕌", tabaqat: "👥", rijal: "⚖", usul: "🔎", aqida: "✦", fiqh: "⚖", tafsir: "📗",
   "ulum-al-quran": "📘", tarikh: "🏛", zuhd: "🌿", adab: "✒" };
+// a collection counted among the works (on the sira shelf: Dala'il al-Nubuwwa, the Shama'il) is on the works' own Sira
+// shelf, so the works' shelves add up to the library's 282 and the hadith shelf to its 166 (books_page.py NUM1)
 function shelfOf(w) {
   const shelf = w.shelf || w.kind;
+  if (w.kind === "hadith" && shelf !== "hadith") return shelf;
   return HADITH_SHELF.includes(shelf) ? "hadith" : shelf;
+}
+// one of the library's 448 (166 hadith collections + 282 works); the written sources, the rijal and the tabaqat stand
+// beside them, each under its own heading with its own count
+function counted(w) {
+  return w.kind === "hadith";
 }
 function roadOf(w) {
   const road = w.road || w.tradition || "sunni";
@@ -160,7 +168,7 @@ function shelfWorks() {
 // the heading a book is under: the sira and tabaqat; each road's books and written sources; a shelf of works, genre by
 // genre (books_page.py group)
 function shelfGroup(w) {
-  if (LIBRARY.includes(w.kind) || w.shelf === "sira") return "library";
+  if (LIBRARY.includes(w.kind)) return "library";
   if (shelfOf(w) === "hadith") return w.kind === "sahifa" ? `${roadOf(w)}-sahifa` : roadOf(w);
   return `w:${shelfOf(w)}:${w.genre || ""}`;
 }
@@ -177,9 +185,10 @@ function groupRank(g) {
 // the shelves there are, each with how many books it holds: the hadith collections first, then the works beyond them
 function drawShelfChoice() {
   const counts = {};
-  for (const w of BK.works) counts[shelfOf(w)] = (counts[shelfOf(w)] || 0) + 1;
-  if (BK.kind != null && !counts[BK.kind]) BK.kind = counts.hadith ? "hadith" : null;
-  const kinds = ["hadith", ...BK.shelfOrder.filter((k) => !HADITH_SHELF.includes(k) && k !== "quran")].filter((k) => counts[k]);
+  // each shelf counted as the library counts: the hadith shelf by its collections, a works' shelf by its works
+  for (const w of BK.works) counts[shelfOf(w)] = (counts[shelfOf(w)] || 0) + (counted(w) ? 1 : 0);
+  if (BK.kind != null && !(BK.kind in counts)) BK.kind = "hadith" in counts ? "hadith" : null;
+  const kinds = ["hadith", "sira", ...BK.shelfOrder.filter((k) => !HADITH_SHELF.includes(k) && k !== "quran")].filter((k) => k in counts);
   for (const k of Object.keys(counts).sort()) if (!kinds.includes(k)) kinds.push(k);
   $("b-shelfbar").hidden = kinds.length < 2;
   const total = Object.values(counts).reduce((a, b) => a + b, 0);

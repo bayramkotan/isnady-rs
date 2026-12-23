@@ -3,6 +3,13 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.46] — 2026-12-23
+
+- **One way of counting the books, as isnady 0.8.46 (NUM1).** The Books page's hadith shelf counts its 166 hadith
+  collections, as the home page (it said 192, with the seven books of sira and shama'il that are among the 282 works,
+  the written sources, the rijal and the tabaqat); the seven are on the works' own Sira shelf, so the works' shelves
+  add up to 282 and all the shelves to 448. Released together with isnady 0.8.46.
+
 ## [0.8.45] — 2026-12-23
 
 - **A window that no longer waits behind one connection (PERF4, 2026-12-23: "sürekli takılıyor … yeni kitaplar
