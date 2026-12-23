@@ -1618,13 +1618,7 @@ fn pair_count(conn: &db::Connection, student: Option<i64>, teacher: Option<i64>)
     let (Some(a), Some(b)) = (student, teacher) else {
         return 0;
     };
-    conn.query_row(
-        "SELECT COUNT(*) FROM isnad_links l JOIN isnad_links o ON o.isnad_id = l.isnad_id \
-         AND o.position = l.position + 1 WHERE l.person_id = ? AND o.person_id = ?",
-        [a, b],
-        |r| r.get(0),
-    )
-    .unwrap_or(0)
+    isnad::pair_count(conn, a, b)
 }
 
 /// One hadith's page (isnad_page.show_hadith): the book and number, the road, each chain with its nodes, the Arabic
@@ -3798,6 +3792,14 @@ fn main() {
             isnady_core::sources::packs::takhrij(&conn, &|_| {}, false);
             // the isnady IDs (0.8.41) of books installed before them, once per date of isnady-data
             isnady_core::sources::packs::ids(&conn, &|_| {}, false);
+        }
+    });
+    // how often each two narrators meet in the chains, counted once beside the window: the isnad trees then read
+    // them from memory (PERF5)
+    std::thread::spawn(|| {
+        std::thread::sleep(std::time::Duration::from_secs(3));
+        if let Ok(conn) = db::connect(None) {
+            let _ = isnad::pair_counts(&conn);
         }
     });
     tauri::Builder::default()

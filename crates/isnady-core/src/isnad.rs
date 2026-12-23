@@ -1296,6 +1296,42 @@ pub fn identified_by_book(conn: &Connection) -> rusqlite::Result<Vec<(String, i6
     rows.collect()
 }
 
+/// Every pair of narrators next to each other in a chain, (student, teacher) → how many chains (`isnad.pair_counts`):
+/// one ordered read of the links, kept while the database is unchanged (PERF5, 2026-12-23: a tree asked the whole
+/// table once per link and took 12 s on a cold disk).
+pub fn pair_counts(
+    conn: &Connection,
+) -> rusqlite::Result<std::sync::Arc<HashMap<(i64, i64), i64>>> {
+    crate::cache::kept(conn, "chain-pairs-1", || {
+        let mut st = conn.prepare(
+            "SELECT s, t, COUNT(*) FROM (
+                 SELECT person_id AS s, LEAD(person_id) OVER w AS t, LEAD(position) OVER w - position AS d
+                 FROM isnad_links WINDOW w AS (PARTITION BY isnad_id ORDER BY position))
+             WHERE s IS NOT NULL AND t IS NOT NULL AND d = 1 GROUP BY s, t",
+        )?;
+        let rows = st.query_map([], |r| Ok(((r.get(0)?, r.get(1)?), r.get(2)?)))?;
+        let map: HashMap<(i64, i64), i64> = rows.collect::<rusqlite::Result<_>>()?;
+        Ok(std::sync::Arc::new(map))
+    })
+}
+
+/// How many chains have `student` taking straight from `teacher` (`isnad.pair_count`): from the pairs kept, or from
+/// these two narrators' links alone while the pairs are not counted yet.
+pub fn pair_count(conn: &Connection, student: i64, teacher: i64) -> i64 {
+    if crate::cache::is_kept(conn, "chain-pairs-1") {
+        if let Ok(map) = pair_counts(conn) {
+            return map.get(&(student, teacher)).copied().unwrap_or(0);
+        }
+    }
+    conn.query_row(
+        "SELECT COUNT(*) FROM isnad_links l JOIN isnad_links o ON o.isnad_id = l.isnad_id \
+         AND o.position = l.position + 1 WHERE l.person_id = ? AND o.person_id = ?",
+        [student, teacher],
+        |r| r.get(0),
+    )
+    .unwrap_or(0)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

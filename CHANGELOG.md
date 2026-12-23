@@ -3,6 +3,13 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.49] — 2026-12-23
+
+- **The isnad tree without the wait, as isnady 0.8.49.** Each link's "met in n chains" searched the 3.8 million
+  links once per link (12 s on a cold disk); every pair of narrators is now counted once in one ordered read
+  (`isnad::pair_counts`, kept while the database is unchanged), started beside the window a few seconds after it
+  opens; until then a link counts its own two narrators as before. Released together with isnady 0.8.49.
+
 ## [0.8.48] — 2026-12-23
 
 - **The Books page as the phone has it, as isnady 0.8.48.** The hadith collections alone on their shelf, Sahih
