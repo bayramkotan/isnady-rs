@@ -3,6 +3,14 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.51] — 2026-12-24
+
+- **Learn → Basitçe in every language, as isnady 0.8.51.** learn.json taken again from isnady's: the plain words of
+  the 81 terms and the 9 articles in German, French, Spanish, Portuguese, Russian, Indonesian, Malay, Urdu, Bengali,
+  Persian, Azerbaijani Turkish and Uzbek besides Turkish, English and Arabic; the pictures still in those three, the
+  English ones for the rest. Learn's headings without spaced letters in Arabic, Urdu, Persian and Bengali (app.css).
+  Released together with isnady 0.8.51.
+
 ## [0.8.50] — 2026-12-23
 
 - **Learn → Basitçe (In simple words), as isnady 0.8.50.** Above "In short" on each of the 81 terms, the term in
