@@ -102,6 +102,15 @@ pub fn verdict(conn: &Connection, person_id: i64) -> (Option<String>, Option<i64
     .unwrap_or((None, None, None))
 }
 
+/// `prior`, kept while the database is unchanged (0.8.53, `cache::kept`): it reads every link of a book (30–70 ms for
+/// Bukhari), and a hadith's roads run through a dozen books — the Roads pane spent nearly all its time here.
+pub fn prior_kept(conn: &Connection, collection: &str) -> (f64, f64, f64, i64) {
+    crate::cache::kept(conn, &format!("strength-prior:{collection}"), || {
+        Ok(prior(conn, collection))
+    })
+    .unwrap_or_else(|_| prior(conn, collection))
+}
+
 /// (r, lo, hi, links) of a book's identified, ranked narrators (every link, the Companions left out).
 pub fn prior(conn: &Connection, collection: &str) -> (f64, f64, f64, i64) {
     let rows: Vec<(Option<String>, Option<i64>, i64)> = conn
@@ -319,7 +328,7 @@ pub fn analyse(conn: &Connection, hadith_id: i64, lang: &str) -> Strength {
             .unwrap_or_default();
         let book = *priors
             .entry(key.clone())
-            .or_insert_with(|| prior(conn, &key));
+            .or_insert_with(|| prior_kept(conn, &key));
         let (scheme, rank, phrase) = match (n.kind.as_str(), n.person) {
             ("narrator", Some(p)) => verdict(conn, p),
             _ => (None, None, None),

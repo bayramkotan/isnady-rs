@@ -387,7 +387,10 @@ fn apply(conn: &Connection, pack: &Path, build: &str) -> Result<(), String> {
             )
             .map_err(|e| e.to_string())?;
         }
-        conn.execute_batch("COMMIT").map_err(|e| e.to_string())
+        conn.execute_batch("COMMIT").map_err(|e| e.to_string())?;
+        // the pack's normalised texts into the search index as they are (0.8.53): no normalising them again here
+        let _ = crate::search::adopt_norm(conn, meta.get("normalizer").map(String::as_str));
+        Ok(())
     })();
     if result.is_err() {
         rollback(conn);

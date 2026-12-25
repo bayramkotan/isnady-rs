@@ -1009,6 +1009,60 @@ pub fn ensure_index(conn: &Connection, say: &dyn Fn(&str)) -> rusqlite::Result<u
     Ok(added)
 }
 
+/// The normalised texts a pack brought (its table `_norm`, the pack attached as `p`; 0.8.53 · mobile 0.4.36): taken into
+/// the search index as they are, so the texts are not normalised again here — the waiting for "Preparing the search…"
+/// after a download ends. Only a pack of this normaliser; the words of those texts added to the word list. How many.
+pub fn adopt_norm(conn: &Connection, normalizer: Option<&str>) -> rusqlite::Result<usize> {
+    use crate::sources::store::create_index_tables;
+    use rusqlite::OptionalExtension;
+    if normalizer != Some(NORMALIZER_VERSION.to_string().as_str())
+        || !exists(
+            conn,
+            "SELECT 1 FROM p.sqlite_master WHERE type = 'table' AND name = '_norm'",
+        )?
+    {
+        return Ok(0);
+    }
+    create_index_tables(conn)?;
+    let have: Option<String> = conn
+        .query_row(
+            "SELECT value FROM core_meta WHERE key = 'normalizer_version'",
+            [],
+            |r| r.get(0),
+        )
+        .optional()?;
+    match have {
+        Some(v) if v != NORMALIZER_VERSION.to_string() => return Ok(0), // the index is rebuilt anyway
+        Some(_) => {}
+        None => {
+            conn.execute(
+                "INSERT INTO core_meta (key, value) VALUES ('normalizer_version', ?)",
+                [NORMALIZER_VERSION.to_string()],
+            )?;
+        }
+    }
+    let ids: Vec<i64> = {
+        let mut st = conn.prepare(
+            "SELECT text_id FROM p._norm WHERE text_id IN (SELECT id FROM main.texts) \
+             AND text_id NOT IN (SELECT text_id FROM main.text_norm) ORDER BY text_id",
+        )?;
+        let v = st.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?;
+        v
+    };
+    if ids.is_empty() {
+        return Ok(0);
+    }
+    let tx = conn.unchecked_transaction()?;
+    tx.execute(
+        "INSERT OR IGNORE INTO main.text_norm (text_id, norm) SELECT text_id, norm FROM p._norm \
+         WHERE text_id IN (SELECT id FROM main.texts)",
+        [],
+    )?;
+    tx.commit()?;
+    add_words(conn, Some(&ids))?;
+    Ok(ids.len())
+}
+
 /// Throw the search index away and build it again from the texts (`search.rebuild_index`).
 pub fn rebuild_index(conn: &Connection, say: &dyn Fn(&str)) -> rusqlite::Result<usize> {
     drop_index(conn)?;
@@ -1249,5 +1303,71 @@ mod tests {
     #[test]
     fn near() {
         assert!(near_pattern("ab").contains("a.b"));
+    }
+
+    // 0.8.53: a pack's normalised texts go into the search index as they are, words counted, nothing left to index
+    #[test]
+    fn adopt_norm_takes_a_packs_texts() {
+        let dir = std::env::temp_dir().join(format!("isnady-adopt-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let conn = crate::sources::store::connect_rw(Some(&dir.join("isnady.db"))).unwrap();
+        conn.execute_batch(
+            "INSERT INTO sources (id, key, name, format, location, origin, imported_at, license, tier) \
+               VALUES (1, 's1', 'S', 'json', 'x', 'builtin', '2026', 'MIT', 'A');
+             INSERT INTO collections (id, key, name) VALUES (1, 'bk', 'Book');
+             INSERT INTO editions (id, source_id, collection_id, key, language, imported_at, location) \
+               VALUES (1, 1, 1, 'ar', 'Arabic', '2026', 'x');
+             INSERT INTO hadiths (id, collection_id, number, number_sort) VALUES (1, 1, '1', 1), (2, 1, '2', 2);
+             INSERT INTO texts (id, hadith_id, edition_id, text) VALUES \
+               (1, 1, 1, 'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ'), (2, 2, 1, 'وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى');",
+        )
+        .unwrap();
+        let pack = dir.join("pack.db");
+        {
+            let p = Connection::open(&pack).unwrap();
+            p.execute_batch(
+                "CREATE TABLE _norm (text_id INTEGER PRIMARY KEY, norm TEXT NOT NULL);",
+            )
+            .unwrap();
+            for (id, text) in conn
+                .prepare("SELECT id, text FROM texts ORDER BY id")
+                .unwrap()
+                .query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))
+                .unwrap()
+                .flatten()
+            {
+                p.execute(
+                    "INSERT INTO _norm (text_id, norm) VALUES (?, ?)",
+                    rusqlite::params![id, normalize(&text)],
+                )
+                .unwrap();
+            }
+        }
+        conn.execute("ATTACH DATABASE ?1 AS p", [pack.to_string_lossy()])
+            .unwrap();
+        assert_eq!(adopt_norm(&conn, Some("0")).unwrap(), 0); // another normaliser: left to the index
+        assert_eq!(
+            adopt_norm(&conn, Some(NORMALIZER_VERSION.to_string().as_str())).unwrap(),
+            2
+        );
+        assert_eq!(
+            adopt_norm(&conn, Some(NORMALIZER_VERSION.to_string().as_str())).unwrap(),
+            0
+        );
+        conn.execute_batch("DETACH DATABASE p").unwrap();
+        let norm: String = conn
+            .query_row("SELECT norm FROM text_norm WHERE text_id = 1", [], |r| {
+                r.get(0)
+            })
+            .unwrap();
+        assert_eq!(norm, normalize("إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ"));
+        let words: i64 = conn
+            .query_row("SELECT COUNT(*) FROM words", [], |r| r.get(0))
+            .unwrap();
+        assert!(words >= 6);
+        assert_eq!(ensure_index(&conn, &|_| {}).unwrap(), 0);
+        drop(conn);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

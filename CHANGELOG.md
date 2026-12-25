@@ -3,6 +3,15 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.53] — 2026-12-24
+
+- **The Roads pane is fast, as isnady 0.8.53:** the books' priors of the weighing kept while the database is unchanged
+  (strength::prior_kept, cache::kept) — a hadith's weighing in milliseconds instead of a few tenths of a second, the
+  figures to the digit.
+- **The search index comes ready with the packs:** sources::packs::apply takes a pack's normalised texts (`_norm`) into
+  the index as they are (search::adopt_norm), so Get updates does not normalise them again. Tested
+  (search::tests::adopt_norm_takes_a_packs_texts).
+
 ## [0.8.52] — 2026-12-24
 
 - **Learn in fifteen languages with interactive plates, as isnady 0.8.52.** learn.json taken again from isnady's: the 9
