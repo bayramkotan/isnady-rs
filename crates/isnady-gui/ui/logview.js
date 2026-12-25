@@ -3,7 +3,7 @@
 // the crash reports), followed live, only errors or a text, larger or smaller, copied, its folder opened, what is
 // older than a day removed.
 
-const LV = { timer: null, size: -1, font: 10 };
+const LOGV = { timer: null, size: -1, font: 10 };
 
 async function openLog() {
   if ($("lv-back")) return;
@@ -23,7 +23,7 @@ async function openLog() {
       <span class="grow"></span><span>${esc(t("Before"))}</span><input type="date" id="lv-day" value="${week}">
       <button class="quiet" id="lv-older">${esc(t("Delete what is older"))}</button><button class="quiet" id="lv-clear">${esc(t("Clear the log"))}</button><button class="quiet" id="lv-close">${esc(t("Close"))}</button></div></div>`;
   document.body.appendChild(back);
-  const close = () => { clearInterval(LV.timer); back.remove(); };
+  const close = () => { clearInterval(LOGV.timer); back.remove(); };
   $("lv-close").onclick = close;
   back.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
   $("lv-file").onchange = () => lvLoad(true);
@@ -49,7 +49,7 @@ async function openLog() {
     await invoke("log_change", { action: "clear", day: null });
     await lvFiles();
   });
-  LV.timer = setInterval(() => { if ($("lv-follow").checked) lvLoad(false); }, 2000);
+  LOGV.timer = setInterval(() => { if ($("lv-follow").checked) lvLoad(false); }, 2000);
   lvZoom(0);
   await lvFiles();
 }
@@ -67,8 +67,8 @@ async function lvLoad(force) {
   const box = $("lv-text");
   if (!box) return;
   const d = await invoke("log_read", { path: $("lv-file").value, level: $("lv-level").value, text: $("lv-find").value.trim() });
-  if (!force && d.size === LV.size) return;
-  LV.size = d.size;
+  if (!force && d.size === LOGV.size) return;
+  LOGV.size = d.size;
   const atEnd = box.scrollTop >= box.scrollHeight - box.clientHeight - 4;
   box.value = d.body;
   if ($("lv-follow").checked || atEnd || force) {
@@ -81,8 +81,8 @@ async function lvLoad(force) {
 }
 
 function lvZoom(step) {
-  LV.font = Math.max(7, Math.min(24, LV.font + step));
-  $("lv-text").style.fontSize = LV.font + "pt";
+  LOGV.font = Math.max(7, Math.min(24, LOGV.font + step));
+  $("lv-text").style.fontSize = LOGV.font + "pt";
 }
 
 // Tools → Clear the Cache (MainWindow._clear_cache)

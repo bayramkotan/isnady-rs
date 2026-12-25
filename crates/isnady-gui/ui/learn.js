@@ -236,7 +236,7 @@ async function showTerm(id) {
     h += `<div class="ln-long"${dir} style="${arabic ? `font-family:${esc(ar.family)}` : ""}">${esc(d.long)}</div>`;
   }
   if (d.source) h += `<div class="caption ln-source">📜 <b>${esc(t("Source"))}</b>: ${esc(d.source)}</div>`;
-  const tp = window.LV && LV.TERM_PLATE[d.id];
+  const tp = window.LV && window.LV.TERM_PLATE && window.LV.TERM_PLATE[d.id];
   if (tp) h += lnPlate(tp, dir);
   h += "</div></div>";
   if (d.related.length) {

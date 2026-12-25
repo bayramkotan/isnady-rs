@@ -76,30 +76,16 @@ jobs:
           - os: windows-latest
             name: windows-x86_64
             bundles: nsis,msi
-          # Apple silicon, built on an Intel Mac for aarch64-apple-darwin (0.8.43: GitHub's Apple silicon runners,
-          # macos-15 and macos-26, were not acquired again and again); optional: should it fail, the release still
-          # comes out with the other systems and this one is added later
-          - os: macos-15-intel
-            name: macos-arm64
-            bundles: app,dmg
-            target: aarch64-apple-darwin
-            optional: true
-          - os: macos-15-intel        # Intel
-            name: macos-x86_64
-            bundles: app,dmg
+          # the Mac is built apart, after the release (macos below)
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
-    continue-on-error: ${{ matrix.optional == true }}
     env:
-      # where cargo writes for this system: target/release, or target/<triple>/release when built for another
-      ISNADY_RS_RELEASE_DIR: ${{ matrix.target && format('target/{0}/release', matrix.target) || 'target/release' }}
+      # where cargo writes (the Mac's job builds for another processor too: target/<triple>/release)
+      ISNADY_RS_RELEASE_DIR: target/release
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
-      - name: The other system's Rust (built for another processor)
-        if: matrix.target
-        run: rustup target add ${{ matrix.target }}
       - name: The window's libraries and the AppImage's tools (Linux)
         if: runner.os == 'Linux'
         run: >
@@ -114,14 +100,12 @@ jobs:
       - name: tauri-cli (the window's bundler)
         run: cargo install tauri-cli --version "^2" --locked
       - name: Test
-        # built for another processor the tests cannot run here; checks.yml ran them on every system
-        if: ${{ !matrix.target }}
         run: cargo test --release --locked
       - name: iy-rs
-        run: cargo build --release --locked -p isnady ${{ matrix.target && format('--target {0}', matrix.target) || '' }}
+        run: cargo build --release --locked -p isnady
       - name: The window, bundled
         working-directory: crates/isnady-gui
-        run: cargo tauri build --ci --bundles ${{ matrix.bundles }} ${{ matrix.target && format('--target {0}', matrix.target) || '' }} -- --locked
+        run: cargo tauri build --ci --bundles ${{ matrix.bundles }} -- --locked
       - name: Gather the files under their release names
         shell: bash
         run: python tools/release_files.py "${{ matrix.name }}" dist
@@ -130,14 +114,8 @@ jobs:
         run: |
           version=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
           exe="$ISNADY_RS_RELEASE_DIR/iy-rs"; [ "${{ runner.os }}" = Windows ] && exe="$ISNADY_RS_RELEASE_DIR/iy-rs.exe"
-          if [ -n "${{ matrix.target }}" ]; then
-            # an Apple silicon program does not run on an Intel Mac: that it is one, and carries the number, is checked
-            file "$exe" | tee arch.txt; grep -q arm64 arch.txt
-            grep -aq "$version" "$exe"
-          else
-            "$exe" -V | tee version.txt
-            grep -q "$version" version.txt
-          fi
+          "$exe" -V | tee version.txt
+          grep -q "$version" version.txt
           ls -l dist
       # one more try (2026-12-15: macOS Intel twice "Failed to CreateArtifact: Unable to make request: ENOTFOUND",
       # GitHub's address not found for a moment, and the release stopped there)
@@ -184,6 +162,101 @@ jobs:
             gh release create "$TAG" release/* --repo "$GITHUB_REPOSITORY" --verify-tag \
               --title "isnady-rs ${TAG#v}" --notes-file artifacts/release-notes/release-notes.md
           fi
+
+  # The Mac, after the release and added to it (0.8.55; Bayram, 2026-12-25: "macos işlemcileri geçtiğimizde (meşgul
+  # olduklarında) lütfen actions altında kırmızı durmasın"). Nothing waits for it: crates.io and the GitHub Release come
+  # out with Windows and Linux. Every step may fail without failing the job (a warning instead), so a busy or broken
+  # Mac never turns the run red. The repository variable SKIP_MACOS=1 leaves it out altogether (gh variable set
+  # SKIP_MACOS --body 1; gh variable delete SKIP_MACOS to build it again). Both on an Intel Mac: GitHub's Apple silicon
+  # runners (macos-15, macos-26) were not acquired again and again in 0.8.43; Apple silicon is built for
+  # aarch64-apple-darwin there.
+  macos:
+    needs: release
+    if: ${{ !cancelled() && vars.SKIP_MACOS != '1' && needs.release.result == 'success' }}
+    name: macos (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macos-arm64
+            target: aarch64-apple-darwin
+          - name: macos-x86_64
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    env:
+      ISNADY_RS_RELEASE_DIR: ${{ matrix.target && format('target/{0}/release', matrix.target) || 'target/release' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+      - id: prep
+        name: Rust for the processor, Python, tauri-cli
+        continue-on-error: true
+        run: |
+          if [ -n "${{ matrix.target }}" ]; then rustup target add ${{ matrix.target }}; fi
+          cargo install tauri-cli --version "^2" --locked
+      - uses: Swatinem/rust-cache@v2
+        continue-on-error: true
+        with:
+          key: release-${{ matrix.name }}
+      - id: test
+        name: Test (on the Intel build; built for another processor the tests cannot run here)
+        if: ${{ steps.prep.outcome == 'success' && !matrix.target }}
+        continue-on-error: true
+        run: cargo test --release --locked
+      - id: build
+        name: iy-rs and the window, bundled
+        if: steps.prep.outcome == 'success'
+        continue-on-error: true
+        run: |
+          T="${{ matrix.target && format('--target {0}', matrix.target) || '' }}"
+          cargo build --release --locked -p isnady $T
+          (cd crates/isnady-gui && cargo tauri build --ci --bundles app,dmg $T -- --locked)
+          python3 tools/release_files.py "${{ matrix.name }}" dist
+          version=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          exe="$ISNADY_RS_RELEASE_DIR/iy-rs"
+          if [ -n "${{ matrix.target }}" ]; then
+            file "$exe" | tee arch.txt; grep -q arm64 arch.txt; grep -aq "$version" "$exe"
+          else
+            "$exe" -V | tee version.txt; grep -q "$version" version.txt
+          fi
+          ls -l dist
+      - id: add
+        name: Add the files to the GitHub Release
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+      - name: Say how it went
+        if: always()
+        run: |
+          if [ "${{ steps.add.outcome }}" = success ]; then
+            echo "${{ matrix.name }} is in the release $TAG."
+          else
+            echo "::warning title=${{ matrix.name }}::${{ matrix.name }} was not built or not added (prep ${{ steps.prep.outcome }}, test ${{ steps.test.outcome }}, build ${{ steps.build.outcome }}, add ${{ steps.add.outcome }}); the release has Windows and Linux. Run this job again later from the run's page."
+          fi
+
+  # the checksums again, with whatever the Mac added
+  macos-sums:
+    needs: macos
+    if: ${{ !cancelled() && needs.macos.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: SHA256SUMS.txt of every file of the release
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir files && cd files
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY"
+          rm -f SHA256SUMS.txt && sha256sum * > ../SHA256SUMS.txt && cat ../SHA256SUMS.txt
+          gh release upload "$TAG" ../SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
 
   # crates.io only from bayramkotan/isnady-rs (2026-12-10): the Kotan Tech mirror builds and makes its own GitHub
   # Release, and publishes nothing

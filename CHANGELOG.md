@@ -3,6 +3,19 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.55] — 2026-12-25
+
+- **Learn: a term or an article picked in the list opens again (Bayram, 2026-12-25: "isnady rs de Lean de soldaki
+  konulardan hicbirini secemiyorum. bundan dolayi sagdaki yer dolmuyor").** The log window (logview.js) kept its state
+  in a global named LV, the name of the interactive plates of 0.8.52 (learnviz.js, window.LV): the later scripts saw
+  the log's LV, LV.TERM_PLATE was undefined and every card stopped before it was drawn, so the right side stayed
+  empty. The log's state is LOGV now, and the card reads the plates from window.LV. Checked in a browser with every
+  term of the list: the card and its plate are drawn, a click on the list opens the term.
+- **Actions: a busy or broken Mac no longer turns a release red (Bayram, 2026-12-25: "macos islemcileri gectigimiz
+  (mesgul olduklarinda) lutfen actions altinda kirmizi durmasin, sonra kafam karisiyor").** The Mac (Apple silicon and Intel), its tests too, is built after the
+  release and added to it: nothing waits for it, and each of its steps may fail with a warning instead of an error.
+  The repository variable SKIP_MACOS=1 leaves the Mac out altogether.
+
 ## [0.8.54] — 2026-12-25
 
 - **Performance, as isnady 0.8.54, the results the same.** Search: the index-only words in one MATCH, the texts not read
