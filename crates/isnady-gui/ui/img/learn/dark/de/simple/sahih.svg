@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<rect x="40.0" y="84.0" width="112.0" height="52.0" rx="12" fill="#6FC08F"/>
+<text x="96.0" y="116.0" font-family="Public Sans" font-size="16" font-weight="700" fill="#0E1715" text-anchor="middle">Sahih</text>
+<rect x="160.0" y="84.0" width="112.0" height="52.0" rx="12" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="216.0" y="116.0" font-family="Public Sans" font-size="14" font-weight="500" fill="#9AA8A2" text-anchor="middle">Hasan</text>
+<rect x="280.0" y="84.0" width="112.0" height="52.0" rx="12" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="336.0" y="116.0" font-family="Public Sans" font-size="14" font-weight="500" fill="#9AA8A2" text-anchor="middle">Schwach</text>
+<rect x="400.0" y="84.0" width="112.0" height="52.0" rx="12" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="456.0" y="116.0" font-family="Public Sans" font-size="14" font-weight="500" fill="#9AA8A2" text-anchor="middle">Erfunden</text>
+<text x="40.0" y="62.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#9AA8A2" text-anchor="start">am zuverlässigsten</text>
+<text x="512.0" y="62.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#9AA8A2" text-anchor="end">erfunden</text>
+<path d="M110.0 58.0 L452.0 58.0" stroke="#34433E" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+<path d="M452.0 58.0 L444.8 61.5 L444.8 54.5 Z" fill="#34433E"/>
+<path d="M87.0 150 L105.0 150 L96.0 140 Z" fill="#6FC08F"/>
+<text x="280.0" y="196.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">Jede Bedingung ist erfüllt</text>
+</svg>

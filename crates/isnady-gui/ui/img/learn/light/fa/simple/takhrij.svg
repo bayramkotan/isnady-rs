@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<g transform="rotate(0 483.0 132.0)">
+<rect x="466.0" y="40.0" width="34.0" height="92.0" rx="3" fill="#2E7D4F"/>
+<rect x="469.0" y="48.0" width="28.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<rect x="469.0" y="120.0" width="28.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<text x="487.0" y="86.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" transform="rotate(-90 483.0 86.0)">بخاری</text>
+</g>
+<path d="M483.0 136.0 L280.0 160.0" stroke="#DCD6C8" stroke-width="1.6" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/>
+<g transform="rotate(0 387.0 132.0)">
+<rect x="370.0" y="40.0" width="34.0" height="92.0" rx="3" fill="#1D4777"/>
+<rect x="373.0" y="48.0" width="28.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<rect x="373.0" y="120.0" width="28.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<text x="391.0" y="86.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" transform="rotate(-90 387.0 86.0)">مسلم</text>
+</g>
+<path d="M387.0 136.0 L280.0 160.0" stroke="#DCD6C8" stroke-width="1.6" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/>
+<g transform="rotate(0 291.0 132.0)">
+<rect x="274.0" y="40.0" width="34.0" height="92.0" rx="3" fill="#0D5C50"/>
+<rect x="277.0" y="48.0" width="28.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<rect x="277.0" y="120.0" width="28.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<text x="295.0" y="86.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" transform="rotate(-90 291.0 86.0)">ترمذی</text>
+</g>
+<path d="M291.0 136.0 L280.0 160.0" stroke="#DCD6C8" stroke-width="1.6" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/>
+<g transform="rotate(0 195.0 132.0)">
+<rect x="178.0" y="40.0" width="34.0" height="92.0" rx="3" fill="#B4552D"/>
+<rect x="181.0" y="48.0" width="28.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<rect x="181.0" y="120.0" width="28.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<text x="199.0" y="86.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" transform="rotate(-90 195.0 86.0)">نسائی</text>
+</g>
+<path d="M195.0 136.0 L280.0 160.0" stroke="#DCD6C8" stroke-width="1.6" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/>
+<g transform="rotate(0 99.0 132.0)">
+<rect x="82.0" y="40.0" width="34.0" height="92.0" rx="3" fill="#B7862A"/>
+<rect x="85.0" y="48.0" width="28.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<rect x="85.0" y="120.0" width="28.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<text x="103.0" y="86.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" transform="rotate(-90 99.0 86.0)">احمد</text>
+</g>
+<path d="M99.0 136.0 L280.0 160.0" stroke="#DCD6C8" stroke-width="1.6" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/>
+<rect x="200.0" y="150.0" width="160.0" height="28.0" rx="10" fill="#17231F"/>
+<text x="280.0" y="169.0" font-family="Noto Naskh Arabic" font-size="14.040000000000001" font-weight="700" fill="#FBFAF6" text-anchor="middle">همان حدیث</text>
+</svg>

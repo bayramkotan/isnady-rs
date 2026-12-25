@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<circle cx="70.0" cy="83.0" r="6.3" fill="#2E7D4F"/>
+<path d="M58.3 101.3 Q58.3 91.0 70.0 91.0 Q81.7 91.0 81.7 101.3 Z" fill="#2E7D4F"/>
+<text x="70.0" y="121.0" font-family="Public Sans" font-size="11.5" font-weight="600" fill="#17231F" text-anchor="middle">Autor</text>
+<circle cx="165.0" cy="83.0" r="6.3" fill="#2E7D4F"/>
+<path d="M153.3 101.3 Q153.3 91.0 165.0 91.0 Q176.7 91.0 176.7 101.3 Z" fill="#2E7D4F"/>
+<text x="165.0" y="121.0" font-family="Public Sans" font-size="11.5" font-weight="600" fill="#17231F" text-anchor="middle">Transmisor</text>
+<path d="M92.0 88.0 L143.0 88.0" stroke="#2E7D4F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<circle cx="260.0" cy="83.0" r="6.3" fill="#2E7D4F"/>
+<path d="M248.3 101.3 Q248.3 91.0 260.0 91.0 Q271.7 91.0 271.7 101.3 Z" fill="#2E7D4F"/>
+<text x="260.0" y="121.0" font-family="Public Sans" font-size="11.5" font-weight="600" fill="#17231F" text-anchor="middle">Transmisor</text>
+<path d="M187.0 88.0 L238.0 88.0" stroke="#2E7D4F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<circle cx="355.0" cy="83.0" r="6.3" fill="#2E7D4F"/>
+<path d="M343.3 101.3 Q343.3 91.0 355.0 91.0 Q366.7 91.0 366.7 101.3 Z" fill="#2E7D4F"/>
+<text x="355.0" y="121.0" font-family="Public Sans" font-size="11.5" font-weight="600" fill="#17231F" text-anchor="middle">Transmisor</text>
+<path d="M282.0 88.0 L333.0 88.0" stroke="#2E7D4F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M377.0 88.0 L432.0 88.0" stroke="#2E7D4F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<rect x="440.0" y="71.0" width="104.0" height="34.0" rx="10" fill="#B7862A"/>
+<text x="492.0" y="93.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">El Profeta ﷺ</text>
+<path d="M207 80 L214 88 L208 92 L216 99" stroke="#A33A3A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="212.0" cy="89.0" r="19" fill="none" stroke="#17231F" stroke-width="2.6"/>
+<path d="M225.0 103.0 L240.0 122.0" stroke="#17231F" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="280.0" y="196.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#5E6B66" text-anchor="middle">Sano por fuera; una grieta oculta de cerca</text>
+</svg>

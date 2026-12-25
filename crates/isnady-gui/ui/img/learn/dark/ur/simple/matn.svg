@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<rect x="286.0" y="58.0" width="250.0" height="70.0" rx="12" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="411.0" y="50.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="700" fill="#9AA8A2" text-anchor="middle">سند: کس نے کس سے سنا</text>
+<text x="411.0" y="88.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="600" fill="#E6EEEA" text-anchor="middle">بخاری ← حمیدی ← سفیان</text>
+<text x="411.0" y="108.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="600" fill="#E6EEEA" text-anchor="middle">← … ← عمر</text>
+<path d="M278.0 93.0 L254.0 93.0" stroke="#D6B25E" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M254.0 93.0 L261.2 89.5 L261.2 96.5 Z" fill="#D6B25E"/>
+<rect x="24.0" y="58.0" width="222.0" height="70.0" rx="12" fill="#D6B25E"/>
+<text x="135.0" y="50.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="700" fill="#D6B25E" text-anchor="middle">متن: کہے گئے الفاظ</text>
+<text x="135.0" y="90.0" font-family="Noto Naskh Arabic" font-size="15.120000000000001" font-weight="700" fill="#0E1715" text-anchor="middle">«اعمال کا دار و مدار</text>
+<text x="135.0" y="110.0" font-family="Noto Naskh Arabic" font-size="15.120000000000001" font-weight="700" fill="#0E1715" text-anchor="middle">نیتوں پر ہے»</text>
+<text x="280.0" y="196.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">پہلے نام، پھر الفاظ</text>
+</svg>

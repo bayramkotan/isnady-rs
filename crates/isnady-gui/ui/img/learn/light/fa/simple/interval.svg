@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<path d="M510.0 100.0 L50.0 100.0" stroke="#DCD6C8" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M510.0 94.0 L510.0 106.0" stroke="#5E6B66" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<text x="510.0" y="126.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="500" fill="#5E6B66" text-anchor="middle">۰٪</text>
+<path d="M395.0 94.0 L395.0 106.0" stroke="#5E6B66" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<text x="395.0" y="126.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="500" fill="#5E6B66" text-anchor="middle">۲۵٪</text>
+<path d="M280.0 94.0 L280.0 106.0" stroke="#5E6B66" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<text x="280.0" y="126.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="500" fill="#5E6B66" text-anchor="middle">۵۰٪</text>
+<path d="M165.0 94.0 L165.0 106.0" stroke="#5E6B66" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<text x="165.0" y="126.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="500" fill="#5E6B66" text-anchor="middle">۷۵٪</text>
+<path d="M50.0 94.0 L50.0 106.0" stroke="#5E6B66" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+<text x="50.0" y="126.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="500" fill="#5E6B66" text-anchor="middle">۱۰۰٪</text>
+<rect x="132.8" y="90.0" width="78.2" height="20.0" rx="10" fill="#1D4777" opacity="0.35"/>
+<circle cx="169.6" cy="100.0" r="8" fill="#1D4777"/>
+<text x="169.6" y="76.0" font-family="Noto Naskh Arabic" font-size="16.200000000000003" font-weight="700" fill="#1D4777" text-anchor="middle">۷۴٪</text>
+<text x="211.0" y="146.0" font-family="Noto Naskh Arabic" font-size="12.96" font-weight="600" fill="#17231F" text-anchor="middle">۶۵٪</text>
+<text x="132.8" y="146.0" font-family="Noto Naskh Arabic" font-size="12.96" font-weight="600" fill="#17231F" text-anchor="middle">۸۲٪</text>
+<text x="280.0" y="196.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="500" fill="#5E6B66" text-anchor="middle">مقدار واقعی به احتمال زیاد در این بازه است</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<circle cx="110.0" cy="95.0" r="6.72" fill="#2E7D4F"/>
+<path d="M97.5 113.9 Q97.5 103.0 110.0 103.0 Q122.5 103.0 122.5 113.9 Z" fill="#2E7D4F"/>
+<text x="110.0" y="134.0" font-family="Public Sans" font-size="11.5" font-weight="600" fill="#17231F" text-anchor="middle">этот передатчик</text>
+<path d="M140.0 96.0 L283.0 60.0" stroke="#DCD6C8" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<g transform="rotate(0 283.0 132.0)">
+<rect x="270.0" y="62.0" width="26.0" height="70.0" rx="3" fill="#1D4777"/>
+<rect x="273.0" y="70.0" width="20.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<rect x="273.0" y="120.0" width="20.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+</g>
+<path d="M140.0 96.0 L319.0 60.0" stroke="#DCD6C8" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<g transform="rotate(0 319.0 132.0)">
+<rect x="306.0" y="62.0" width="26.0" height="70.0" rx="3" fill="#0D5C50"/>
+<rect x="309.0" y="70.0" width="20.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<rect x="309.0" y="120.0" width="20.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+</g>
+<path d="M140.0 96.0 L355.0 60.0" stroke="#DCD6C8" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<g transform="rotate(0 355.0 132.0)">
+<rect x="342.0" y="62.0" width="26.0" height="70.0" rx="3" fill="#B4552D"/>
+<rect x="345.0" y="70.0" width="20.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<rect x="345.0" y="120.0" width="20.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+</g>
+<circle cx="420.0" cy="92.0" r="30" fill="none" stroke="#17231F" stroke-width="3"/>
+<path d="M441.0 114.0 L468.0 144.0" stroke="#17231F" stroke-width="6" stroke-linecap="round" fill="none"/>
+<text x="420.0" y="99.0" font-family="Public Sans" font-size="22" font-weight="700" fill="#17231F" text-anchor="middle">?</text>
+<text x="280.0" y="196.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#5E6B66" text-anchor="middle">Говорил ли то же кто-то ещё?</text>
+</svg>

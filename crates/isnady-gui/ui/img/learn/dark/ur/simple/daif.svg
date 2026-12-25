@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<rect x="408.0" y="84.0" width="112.0" height="52.0" rx="12" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="464.0" y="116.0" font-family="Noto Naskh Arabic" font-size="15.120000000000001" font-weight="500" fill="#9AA8A2" text-anchor="middle">صحیح</text>
+<rect x="288.0" y="84.0" width="112.0" height="52.0" rx="12" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="344.0" y="116.0" font-family="Noto Naskh Arabic" font-size="15.120000000000001" font-weight="500" fill="#9AA8A2" text-anchor="middle">حسن</text>
+<rect x="168.0" y="84.0" width="112.0" height="52.0" rx="12" fill="#E08A64"/>
+<text x="224.0" y="116.0" font-family="Noto Naskh Arabic" font-size="17.28" font-weight="700" fill="#0E1715" text-anchor="middle">ضعیف</text>
+<rect x="48.0" y="84.0" width="112.0" height="52.0" rx="12" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="104.0" y="116.0" font-family="Noto Naskh Arabic" font-size="15.120000000000001" font-weight="500" fill="#9AA8A2" text-anchor="middle">موضوع</text>
+<text x="520.0" y="62.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="500" fill="#9AA8A2" text-anchor="end">سب سے صحیح</text>
+<text x="48.0" y="62.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="500" fill="#9AA8A2" text-anchor="start">موضوع</text>
+<path d="M450.0 58.0 L108.0 58.0" stroke="#34433E" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+<path d="M108.0 58.0 L115.2 54.5 L115.2 61.5 Z" fill="#34433E"/>
+<path d="M215.0 150 L233.0 150 L224.0 140 Z" fill="#E08A64"/>
+<text x="280.0" y="196.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">ایک شرط کم ہے</text>
+</svg>

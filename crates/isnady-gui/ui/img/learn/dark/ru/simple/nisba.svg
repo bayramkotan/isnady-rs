@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<rect x="4.0" y="88.0" width="108.0" height="40.0" rx="10" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="58.0" y="113.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">Абу Мухаммад</text>
+<text x="58.0" y="148.0" font-family="Public Sans" font-size="12" font-weight="400" fill="#9AA8A2" text-anchor="middle">кунья</text>
+<rect x="116.0" y="88.0" width="82.0" height="40.0" rx="10" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="157.0" y="113.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">Сулейман</text>
+<text x="157.0" y="148.0" font-family="Public Sans" font-size="12" font-weight="400" fill="#9AA8A2" text-anchor="middle">исм</text>
+<rect x="202.0" y="88.0" width="78.0" height="40.0" rx="10" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="241.0" y="113.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">ибн Михран</text>
+<text x="241.0" y="148.0" font-family="Public Sans" font-size="12" font-weight="400" fill="#9AA8A2" text-anchor="middle">насаб</text>
+<rect x="284.0" y="88.0" width="122.0" height="40.0" rx="10" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="345.0" y="113.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">мауля бану Кахиль</text>
+<text x="345.0" y="148.0" font-family="Public Sans" font-size="12" font-weight="400" fill="#9AA8A2" text-anchor="middle">валя'</text>
+<rect x="410.0" y="88.0" width="66.0" height="40.0" rx="10" fill="#D6B25E"/>
+<text x="443.0" y="113.0" font-family="Public Sans" font-size="11.5" font-weight="700" fill="#0E1715" text-anchor="middle">аль-Куфи</text>
+<text x="443.0" y="148.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#D6B25E" text-anchor="middle">нисба</text>
+<rect x="480.0" y="88.0" width="76.0" height="40.0" rx="10" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="518.0" y="113.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">аль-А'маш</text>
+<text x="518.0" y="148.0" font-family="Public Sans" font-size="12" font-weight="400" fill="#9AA8A2" text-anchor="middle">лакаб</text>
+<text x="280.0" y="60.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#E6EEEA" text-anchor="middle">Полное имя учёного по частям: аль-А'маш</text>
+</svg>

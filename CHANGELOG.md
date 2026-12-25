@@ -3,6 +3,17 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.52] — 2026-12-24
+
+- **Learn in fifteen languages with interactive plates, as isnady 0.8.52.** learn.json taken again from isnady's: the 9
+  articles, their diagrams, captions, timeline and labels in all fifteen languages of Learn. The figures and the
+  pictures of Basitçe in every one of them (ui/img/learn/<theme>/<lang>), the reader's language or English.
+- The plates (ui/learnviz.js, ui/learnviz.css, the same files as isnady.net's, words in ui/img/learn/viz/<lang>.json):
+  where the chain breaks, how many carry it, the five conditions of sahih, whose words, a road link by link and two
+  roads together, the eight ways of receiving, the timeline — at the sections of the articles they explain and under
+  the 54 terms they show; a term named in a plate opens in Learn. Persian and Urdu articles read from the right.
+  Released together with isnady 0.8.52.
+
 ## [0.8.51] — 2026-12-24
 
 - **Learn → Basitçe in every language, as isnady 0.8.51.** learn.json taken again from isnady's: the plain words of

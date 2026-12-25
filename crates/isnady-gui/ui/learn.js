@@ -236,6 +236,8 @@ async function showTerm(id) {
     h += `<div class="ln-long"${dir} style="${arabic ? `font-family:${esc(ar.family)}` : ""}">${esc(d.long)}</div>`;
   }
   if (d.source) h += `<div class="caption ln-source">📜 <b>${esc(t("Source"))}</b>: ${esc(d.source)}</div>`;
+  const tp = window.LV && LV.TERM_PLATE[d.id];
+  if (tp) h += lnPlate(tp, dir);
   h += "</div></div>";
   if (d.related.length) {
     h += `<div class="ncard ln-more">${lnHeading(t("Related terms"), "var(--muted)")}<div class="ln-flow">`;
@@ -257,6 +259,7 @@ async function showTerm(id) {
   wireStar($("ln-star"), "term", d.id, d.name_en, d.ar);
   markTerm();
   lnFigures(view, d.lang);
+  lnPlates(view, d.lang, d.id);
 }
 
 // ------------------------------------------------------------------ an article of History and method (LRN-H1)
@@ -267,7 +270,7 @@ async function showArticle(id) {
   LN.current = LN_ARTICLE + id;
   const [colour, sign] = lnStyle("history");
   const bright = lnBright(colour);
-  const arabic = a.lang === "ar";
+  const arabic = LN_RTL.includes(a.lang);       // Persian and Urdu read from the right as Arabic does (0.8.52)
   const ar = scriptOf("arabic");
   const scale = Number(getComputedStyle(document.documentElement).getPropertyValue("--scale")) || 1;
   const arFont = (f, bold) => arabic ? `font-family:${esc(ar.family)};font-size:${(ar.size * f * scale).toFixed(1)}pt;${bold ? "font-weight:700;" : ""}` : "";
@@ -277,9 +280,11 @@ async function showArticle(id) {
   h += `<div class="ln-short" style="background:${lnSoft(colour)};border-left-color:${colour}"><div class="ln-short-text"${dir} style="${arabic ? `font-family:${esc(ar.family)}` : ""}">${esc(a.lead)}</div></div>`;
   h += lnSimple(a.simple, "", colour, bright, dir, arabic, ar);
   const blocks = [];
-  for (const sec of a.sections) {
+  const plates = (window.LV && LV.PLATES[id]) || {};
+  a.sections.forEach((sec, k) => {
     h += `<div class="ln-gap"></div>${lnHeading(sec.heading, bright)}`;
     for (const p of sec.text) h += `<div class="ln-long"${dir} style="${arabic ? `font-family:${esc(ar.family)}` : ""}">${esc(p)}</div>`;
+    if (plates[k]) h += lnPlate(plates[k], dir);
     if (sec.block && sec.block.startsWith("figure:")) {
       // a picture (0.8.35): the SVG of isnady's tools/build_learn_figures.py, the same file as the Python isnady's
       h += `<div class="ln-numbers lf-frame" data-fig="${esc(sec.block.slice(7))}" style="border-color:${lnSoft(colour, 0.45)}"></div>`;
@@ -290,7 +295,7 @@ async function showArticle(id) {
       h += `<div class="ln-numbers" data-block="${esc(sec.block)}" style="border-color:${lnSoft(colour, 0.45)}"><div class="caption">⏳ ${esc(a.labels.counting)}</div></div>`;
       blocks.push(sec.block);
     }
-  }
+  });
   if (a.sources) h += `<div class="caption ln-source">📜 <b>${esc(a.labels.sources)}</b>: ${esc(a.sources)}</div>`;
   h += "</div></div>";
   if (a.others.length) {
@@ -303,6 +308,7 @@ async function showArticle(id) {
   view.scrollTop = 0;
   markTerm();
   lnFigures(view, a.lang);
+  lnPlates(view, a.lang, null);
   const shownFor = LN.current, lang = a.lang;
   for (const kind of blocks) {
     const key = `${kind}:${lang}`;
@@ -344,14 +350,31 @@ const DG_LANES = ["#B7862A", "#2F6FBF", "#2E8B61", "#8B4A2B"];
 
 // the figures of an article, drawn in place (inline, so they take the window's fonts): light or dark, the reader's
 // language or English
+const LN_LANGS = ["ar", "tr", "en", "de", "fr", "es", "pt", "ru", "id", "ms", "ur", "bn", "fa", "az", "uz"];
 function lnFigures(view, lang) {
   for (const box of view.querySelectorAll(".lf-frame[data-fig]")) {
     const id = box.dataset.fig, theme = DARK ? "dark" : "light";
-    const code = ["ar", "tr", "en"].includes(lang) ? lang : "en";
+    const code = LN_LANGS.includes(lang) ? lang : "en";       // every language of Learn (0.8.52)
     fetch(`img/learn/${theme}/${code}/${id}.svg`).then((r) => (r.ok ? r.text() : "")).then((svg) => {
       if (svg) box.innerHTML = svg;
     }).catch(() => {});
   }
+}
+
+// the interactive plates (0.8.52): learnviz.js, the same file as isnady.net's, in a .lvhost that carries its colours
+function lnPlate([kind, preset], dir) {
+  return `<div class="lvhost ln-plate${DARK ? " lv-dark" : ""}"${dir}>${LV.html(kind, preset)}</div>`;
+}
+
+function lnPlates(view, lang, term) {
+  if (!window.LV || !view.querySelector(".lvhost")) return;
+  const shownFor = LN.current;
+  LV.onTerm = (id) => openTerm(id);
+  LV.load("img/learn", LN_LANGS.includes(lang) ? lang : "en").then((data) => {
+    if (!data || LN.current !== shownFor) return;
+    LV.here = term;
+    for (const host of view.querySelectorAll(".lvhost")) LV.mount(host, data);
+  });
 }
 
 function diagramHtml(d, colour) {

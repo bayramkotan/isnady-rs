@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<rect x="230.0" y="158.0" width="100.0" height="8.0" rx="3" fill="#DCD6C8"/>
+<g transform="rotate(0 286.0 158.0)">
+<rect x="266.0" y="44.0" width="40.0" height="114.0" rx="3" fill="#2E7D4F"/>
+<rect x="269.0" y="52.0" width="34.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<rect x="269.0" y="146.0" width="34.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<text x="290.0" y="101.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" transform="rotate(-90 286.0 101.0)">موطا</text>
+</g>
+</svg>

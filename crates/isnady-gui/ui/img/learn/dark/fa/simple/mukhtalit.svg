@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<rect x="40.0" y="84.0" width="480.0" height="10.0" rx="5" fill="#1F2B27"/>
+<rect x="220.0" y="84.0" width="300.0" height="10.0" rx="5" fill="#6FC08F"/>
+<rect x="40.0" y="84.0" width="180.0" height="10.0" rx="5" fill="#E07A7A" opacity="0.75"/>
+<path d="M220.0 64.0 L220.0 116.0" stroke="#E6EEEA" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/>
+<text x="220.0" y="56.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="700" fill="#E6EEEA" text-anchor="middle">حافظه آشفته شد</text>
+<text x="370.0" y="128.0" font-family="Noto Naskh Arabic" font-size="14.040000000000001" font-weight="700" fill="#6FC08F" text-anchor="middle">پیش‌تر شنیده: پذیرفته</text>
+<text x="120.0" y="128.0" font-family="Noto Naskh Arabic" font-size="14.040000000000001" font-weight="700" fill="#E07A7A" text-anchor="middle">پس‌تر شنیده: مشکوک</text>
+<text x="520.0" y="74.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="500" fill="#9AA8A2" text-anchor="end">جوانی</text>
+<text x="40.0" y="74.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="500" fill="#9AA8A2" text-anchor="start">پیری</text>
+</svg>

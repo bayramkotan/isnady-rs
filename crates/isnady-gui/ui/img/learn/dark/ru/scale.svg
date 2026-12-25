@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="326" viewBox="0 0 760 326">
+<rect width="760" height="326" rx="14" fill="#16201D"/>
+<text x="28.0" y="40.0" font-family="Public Sans" font-size="19" font-weight="700" fill="#E6EEEA" text-anchor="start">Сильный, хороший, слабый, очень слабый: четыре примера</text>
+<text x="28.0" y="64.0" font-family="Public Sans" font-size="12.5" font-weight="400" fill="#9AA8A2" text-anchor="start">Точка: R · полоса: её диапазон · диапазон 40 пунктов и больше = неопределённо</text>
+<rect x="671.0" y="84.0" width="49.0" height="202.0" rx="0" fill="#6FC08F" fill-opacity="0.08"/>
+<text x="695.5" y="98.0" font-family="Public Sans" font-size="11" font-weight="700" fill="#6FC08F" text-anchor="middle">Сильный</text>
+<rect x="597.5" y="84.0" width="73.5" height="202.0" rx="0" fill="#7FAEE0" fill-opacity="0.08"/>
+<text x="634.2" y="98.0" font-family="Public Sans" font-size="11" font-weight="700" fill="#7FAEE0" text-anchor="middle">Хороший</text>
+<rect x="475.0" y="84.0" width="122.5" height="202.0" rx="0" fill="#E08A64" fill-opacity="0.08"/>
+<text x="536.2" y="98.0" font-family="Public Sans" font-size="11" font-weight="700" fill="#E08A64" text-anchor="middle">Слабый</text>
+<rect x="230.0" y="84.0" width="245.0" height="202.0" rx="0" fill="#E07A7A" fill-opacity="0.08"/>
+<text x="352.5" y="98.0" font-family="Public Sans" font-size="11" font-weight="700" fill="#E07A7A" text-anchor="middle">Очень слабый</text>
+<text x="28.0" y="126.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#E6EEEA" text-anchor="start">Sahih al-Bukhari 2333</text>
+<text x="28.0" y="143.0" font-family="Public Sans" font-size="11.5" font-weight="700" fill="#6FC08F" text-anchor="start">Сильный · 98 % (96–100)</text>
+<rect x="700.4" y="125.0" width="19.6" height="8.0" rx="4" fill="#6FC08F" fill-opacity="0.45"/>
+<circle cx="710.2" cy="129.0" r="8" fill="#6FC08F" stroke="#16201D" stroke-width="2"/>
+<text x="28.0" y="172.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#E6EEEA" text-anchor="start">Jami' al-Tirmidhi 85</text>
+<text x="28.0" y="189.0" font-family="Public Sans" font-size="11.5" font-weight="700" fill="#7FAEE0" text-anchor="start">Хороший · 89 % (81–95)</text>
+<rect x="626.9" y="171.0" width="68.6" height="8.0" rx="4" fill="#7FAEE0" fill-opacity="0.45"/>
+<circle cx="666.1" cy="175.0" r="8" fill="#7FAEE0" stroke="#16201D" stroke-width="2"/>
+<text x="28.0" y="218.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#E6EEEA" text-anchor="start">Jami' al-Tirmidhi 4</text>
+<text x="28.0" y="235.0" font-family="Public Sans" font-size="11.5" font-weight="700" fill="#E08A64" text-anchor="start">Слабый · 74 % (46–91)</text>
+<rect x="455.4" y="217.0" width="220.5" height="8.0" rx="4" fill="#E08A64" fill-opacity="0.45"/>
+<circle cx="592.6" cy="221.0" r="8" fill="#E08A64" stroke="#16201D" stroke-width="2"/>
+<text x="28.0" y="264.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#E6EEEA" text-anchor="start">Jami' al-Tirmidhi 347</text>
+<text x="28.0" y="281.0" font-family="Public Sans" font-size="11.5" font-weight="700" fill="#E07A7A" text-anchor="start">Очень слабый · 17 % (6–33)</text>
+<rect x="259.4" y="263.0" width="132.3" height="8.0" rx="4" fill="#E07A7A" fill-opacity="0.45"/>
+<circle cx="313.3" cy="267.0" r="8" fill="#E07A7A" stroke="#16201D" stroke-width="2"/>
+<line x1="230.0" y1="288.0" x2="230.0" y2="293.0" stroke="#9AA8A2" stroke-width="1"/>
+<text x="230.0" y="307.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">0 %</text>
+<line x1="352.5" y1="288.0" x2="352.5" y2="293.0" stroke="#9AA8A2" stroke-width="1"/>
+<text x="352.5" y="307.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">25 %</text>
+<line x1="475.0" y1="288.0" x2="475.0" y2="293.0" stroke="#9AA8A2" stroke-width="1"/>
+<text x="475.0" y="307.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">50 %</text>
+<line x1="597.5" y1="288.0" x2="597.5" y2="293.0" stroke="#9AA8A2" stroke-width="1"/>
+<text x="597.5" y="307.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">75 %</text>
+<line x1="720.0" y1="288.0" x2="720.0" y2="293.0" stroke="#9AA8A2" stroke-width="1"/>
+<text x="720.0" y="307.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">100 %</text>
+</svg>

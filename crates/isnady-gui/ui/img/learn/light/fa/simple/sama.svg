@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<circle cx="450.0" cy="95.0" r="8.4" fill="#1D4777"/>
+<path d="M434.4 116.4 Q434.4 103.0 450.0 103.0 Q465.6 103.0 465.6 116.4 Z" fill="#1D4777"/>
+<text x="450.0" y="138.0" font-family="Noto Naskh Arabic" font-size="14.040000000000001" font-weight="600" fill="#17231F" text-anchor="middle">استاد</text>
+<circle cx="110.0" cy="95.0" r="8.4" fill="#2E7D4F"/>
+<path d="M94.4 116.4 Q94.4 103.0 110.0 103.0 Q125.6 103.0 125.6 116.4 Z" fill="#2E7D4F"/>
+<text x="110.0" y="138.0" font-family="Noto Naskh Arabic" font-size="14.040000000000001" font-weight="600" fill="#17231F" text-anchor="middle">شاگرد</text>
+<path d="M400.0 100.0 L158.0 100.0" stroke="#B7862A" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M158.0 100.0 L165.2 96.5 L165.2 103.5 Z" fill="#B7862A"/>
+<g transform="translate(560 0) scale(-1 1)"><path d="M271.5 59 A7 7 0 0 1 271.5 73" stroke="#B7862A" stroke-width="3" fill="none" stroke-linecap="round" opacity="1.0"/></g>
+<g transform="translate(560 0) scale(-1 1)"><path d="M275.0 52 A14 14 0 0 1 275.0 80" stroke="#B7862A" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.75"/></g>
+<g transform="translate(560 0) scale(-1 1)"><path d="M278.5 45 A21 21 0 0 1 278.5 87" stroke="#B7862A" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/></g>
+<text x="280.0" y="196.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="500" fill="#5E6B66" text-anchor="middle">از او شنید</text>
+</svg>

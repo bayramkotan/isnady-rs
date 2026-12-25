@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<rect x="170.0" y="24.0" width="220.0" height="32.0" rx="10" fill="#EFEBE1" stroke="#B7862A" stroke-width="1.5"/>
+<text x="280.0" y="45.0" font-family="Public Sans" font-size="13.5" font-weight="700" fill="#B7862A" text-anchor="middle">Nabi ﷺ</text>
+<path d="M280.0 56.0 L280.0 66.0" stroke="#DCD6C8" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="170.0" y="66.0" width="220.0" height="32.0" rx="10" fill="#EFEBE1" stroke="#DCD6C8" stroke-width="1.5"/>
+<text x="280.0" y="87.0" font-family="Public Sans" font-size="13.5" font-weight="500" fill="#5E6B66" text-anchor="middle">Sahabat</text>
+<path d="M280.0 98.0 L280.0 108.0" stroke="#DCD6C8" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="170.0" y="108.0" width="220.0" height="32.0" rx="10" fill="#0D5C50"/>
+<text x="280.0" y="129.0" font-family="Public Sans" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Tabi'in</text>
+<path d="M280.0 140.0 L280.0 150.0" stroke="#DCD6C8" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="170.0" y="150.0" width="220.0" height="32.0" rx="10" fill="#EFEBE1" stroke="#DCD6C8" stroke-width="1.5"/>
+<text x="280.0" y="171.0" font-family="Public Sans" font-size="13.5" font-weight="500" fill="#5E6B66" text-anchor="middle">Kemudian</text>
+<path d="M440 110 q14 0 14 14 q0 14 -14 14 h-12 l-10 9 v-9 h-2 q-14 0 -14 -14 q0 -14 14 -14 z" fill="#17231F"/>
+<text x="436.0" y="129.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#FBFAF6" text-anchor="middle">lafaz</text>
+<text x="474.0" y="129.0" font-family="Public Sans" font-size="12.5" font-weight="600" fill="#17231F" text-anchor="start">disebut di sini</text>
+<text x="130.0" y="129.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#17231F" text-anchor="end">maqtu'</text>
+</svg>

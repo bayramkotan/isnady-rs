@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<g transform="rotate(0 76.0 166.0)">
+<rect x="46.0" y="40.0" width="60.0" height="126.0" rx="3" fill="#5CC4AC"/>
+<rect x="49.0" y="48.0" width="54.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<rect x="49.0" y="154.0" width="54.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<text x="80.0" y="103.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#0E1715" text-anchor="middle" transform="rotate(-90 76.0 103.0)">Sunan</text>
+</g>
+<rect x="140.0" y="44.0" width="220.0" height="22.0" rx="6" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="152.0" y="59.0" font-family="Public Sans" font-size="12.5" font-weight="600" fill="#E6EEEA" text-anchor="start">Chapitre 1 · Pureté</text>
+<rect x="140.0" y="70.0" width="220.0" height="22.0" rx="6" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="152.0" y="85.0" font-family="Public Sans" font-size="12.5" font-weight="600" fill="#E6EEEA" text-anchor="start">Chapitre 2 · Prière</text>
+<rect x="140.0" y="96.0" width="220.0" height="22.0" rx="6" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="152.0" y="111.0" font-family="Public Sans" font-size="12.5" font-weight="600" fill="#E6EEEA" text-anchor="start">Chapitre 3 · Jeûne</text>
+<rect x="140.0" y="122.0" width="220.0" height="22.0" rx="6" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="152.0" y="137.0" font-family="Public Sans" font-size="12.5" font-weight="600" fill="#E6EEEA" text-anchor="start">Chapitre 4 · Zakat</text>
+<rect x="140.0" y="148.0" width="220.0" height="22.0" rx="6" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="152.0" y="163.0" font-family="Public Sans" font-size="12.5" font-weight="600" fill="#E6EEEA" text-anchor="start">Chapitre 5 · Commerce</text>
+<text x="400.0" y="104.0" font-family="Public Sans" font-size="14" font-weight="700" fill="#9AA8A2" text-anchor="start">sujet par sujet</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<circle cx="60.0" cy="47.0" r="4.2" fill="#17231F"/>
+<path d="M52.2 62.2 Q52.2 55.0 60.0 55.0 Q67.8 55.0 67.8 62.2 Z" fill="#17231F"/>
+<rect x="86.0" y="42.0" width="64.0" height="22.0" rx="6" fill="#2E7D4F"/>
+<path d="M150.0 53.0 L290.0 92.0" stroke="#DCD6C8" stroke-width="2" stroke-linecap="round" fill="none"/>
+<circle cx="60.0" cy="87.0" r="4.2" fill="#17231F"/>
+<path d="M52.2 102.2 Q52.2 95.0 60.0 95.0 Q67.8 95.0 67.8 102.2 Z" fill="#17231F"/>
+<rect x="86.0" y="82.0" width="64.0" height="22.0" rx="6" fill="#1D4777"/>
+<path d="M150.0 93.0 L290.0 92.0" stroke="#DCD6C8" stroke-width="2" stroke-linecap="round" fill="none"/>
+<circle cx="60.0" cy="127.0" r="4.2" fill="#17231F"/>
+<path d="M52.2 142.2 Q52.2 135.0 60.0 135.0 Q67.8 135.0 67.8 142.2 Z" fill="#17231F"/>
+<rect x="86.0" y="122.0" width="64.0" height="22.0" rx="6" fill="#2E7D4F"/>
+<path d="M150.0 133.0 L290.0 92.0" stroke="#DCD6C8" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="296.0" y="70.0" width="110.0" height="44.0" rx="12" fill="#17231F"/>
+<text x="351.0" y="97.0" font-family="Public Sans" font-size="14" font-weight="700" fill="#FBFAF6" text-anchor="middle">model</text>
+<path d="M410.0 92.0 L446.0 92.0" stroke="#B7862A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M446.0 92.0 L438.8 95.5 L438.8 88.5 Z" fill="#B7862A"/>
+<rect x="452.0" y="74.0" width="86.0" height="36.0" rx="10" fill="#2E7D4F"/>
+<text x="495.0" y="97.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">eng ehtimolli</text>
+<text x="280.0" y="196.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#5E6B66" text-anchor="middle">Darajalarni birlashtiradi va har bir baholovchi moyilligini o'rganadi</text>
+</svg>

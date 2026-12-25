@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<rect x="170.0" y="24.0" width="220.0" height="32.0" rx="10" fill="#D6B25E"/>
+<text x="280.0" y="45.0" font-family="Public Sans" font-size="13.5" font-weight="700" fill="#0E1715" text-anchor="middle">Nabi ﷺ</text>
+<path d="M280.0 56.0 L280.0 66.0" stroke="#34433E" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="170.0" y="66.0" width="220.0" height="32.0" rx="10" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="280.0" y="87.0" font-family="Public Sans" font-size="13.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">Sahabat</text>
+<path d="M280.0 98.0 L280.0 108.0" stroke="#34433E" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="170.0" y="108.0" width="220.0" height="32.0" rx="10" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="280.0" y="129.0" font-family="Public Sans" font-size="13.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">Tabi'in</text>
+<path d="M280.0 140.0 L280.0 150.0" stroke="#34433E" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="170.0" y="150.0" width="220.0" height="32.0" rx="10" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="280.0" y="171.0" font-family="Public Sans" font-size="13.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">Sesudahnya</text>
+<path d="M440 26 q14 0 14 14 q0 14 -14 14 h-12 l-10 9 v-9 h-2 q-14 0 -14 -14 q0 -14 14 -14 z" fill="#E6EEEA"/>
+<text x="436.0" y="45.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#16201D" text-anchor="middle">lafaz</text>
+<text x="474.0" y="45.0" font-family="Public Sans" font-size="12.5" font-weight="600" fill="#E6EEEA" text-anchor="start">dikatakan di sini</text>
+<text x="130.0" y="45.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#E6EEEA" text-anchor="end">marfu'</text>
+</svg>

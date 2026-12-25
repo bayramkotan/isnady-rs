@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<rect x="30.0" y="52.0" width="41.0" height="64.0" rx="6" fill="#2E7D4F" opacity="1"/>
+<text x="50.5" y="134.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#17231F" text-anchor="middle">1</text>
+<rect x="72.5" y="55.0" width="41.0" height="61.0" rx="6" fill="#2E7D4F" opacity="1"/>
+<text x="93.0" y="134.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#17231F" text-anchor="middle">2</text>
+<rect x="115.0" y="58.0" width="41.0" height="58.0" rx="6" fill="#2E7D4F" opacity="1"/>
+<text x="135.5" y="134.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#17231F" text-anchor="middle">3</text>
+<rect x="157.5" y="61.0" width="41.0" height="55.0" rx="6" fill="#2E7D4F" opacity="1"/>
+<text x="178.0" y="134.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#17231F" text-anchor="middle">4</text>
+<rect x="200.0" y="64.0" width="41.0" height="52.0" rx="6" fill="#2E7D4F" opacity="1"/>
+<text x="220.5" y="134.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#17231F" text-anchor="middle">5</text>
+<rect x="242.5" y="67.0" width="41.0" height="49.0" rx="6" fill="#1D4777" opacity="1"/>
+<text x="263.0" y="134.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#17231F" text-anchor="middle">6</text>
+<rect x="285.0" y="70.0" width="41.0" height="46.0" rx="6" fill="#1D4777" opacity="1"/>
+<text x="305.5" y="134.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#17231F" text-anchor="middle">7</text>
+<rect x="327.5" y="73.0" width="41.0" height="43.0" rx="6" fill="#B4552D" opacity="1"/>
+<text x="348.0" y="134.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#17231F" text-anchor="middle">8</text>
+<rect x="370.0" y="76.0" width="41.0" height="40.0" rx="6" fill="#B4552D" opacity="1"/>
+<text x="390.5" y="134.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#17231F" text-anchor="middle">9</text>
+<rect x="412.5" y="79.0" width="41.0" height="37.0" rx="6" fill="#A33A3A" opacity="1"/>
+<text x="433.0" y="134.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#17231F" text-anchor="middle">10</text>
+<rect x="455.0" y="82.0" width="41.0" height="34.0" rx="6" fill="#A33A3A" opacity="1"/>
+<text x="475.5" y="134.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#17231F" text-anchor="middle">11</text>
+<rect x="497.5" y="85.0" width="41.0" height="31.0" rx="6" fill="#A33A3A" opacity="1"/>
+<text x="518.0" y="134.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#17231F" text-anchor="middle">12</text>
+<text x="30.0" y="40.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#5E6B66" text-anchor="start">le plus fiable</text>
+<text x="538.0" y="40.0" font-family="Public Sans" font-size="11.5" font-weight="500" fill="#5E6B66" text-anchor="end">menteur</text>
+<text x="280.0" y="196.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#5E6B66" text-anchor="middle">Les douze rangs d'Ibn Hajar</text>
+</svg>

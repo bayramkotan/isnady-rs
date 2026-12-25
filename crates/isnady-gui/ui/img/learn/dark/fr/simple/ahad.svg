@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<rect x="222.0" y="17.0" width="116.0" height="34.0" rx="10" fill="#D6B25E"/>
+<text x="280.0" y="39.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#0E1715" text-anchor="middle">Le Prophète ﷺ</text>
+<path d="M280.0 51.0 C280.0 65.0 280.0 65.0 280.0 79.0" stroke="#D6B25E" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.7"/>
+<circle cx="280.0" cy="85.0" r="4.62" fill="#6FC08F"/>
+<path d="M271.4 100.8 Q271.4 93.0 280.0 93.0 Q288.6 93.0 288.6 100.8 Z" fill="#6FC08F"/>
+<path d="M280.0 104.0 C280.0 114.5 245.0 114.5 245.0 125.0" stroke="#D6B25E" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.7"/>
+<circle cx="245.0" cy="131.0" r="4.62" fill="#6FC08F"/>
+<path d="M236.4 146.8 Q236.4 139.0 245.0 139.0 Q253.6 139.0 253.6 146.8 Z" fill="#6FC08F"/>
+<path d="M280.0 104.0 C280.0 114.5 315.0 114.5 315.0 125.0" stroke="#D6B25E" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.7"/>
+<circle cx="315.0" cy="131.0" r="4.62" fill="#6FC08F"/>
+<path d="M306.4 146.8 Q306.4 139.0 315.0 139.0 Q323.6 139.0 323.6 146.8 Z" fill="#6FC08F"/>
+<text x="280.0" y="196.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">moins que le mutawatir</text>
+</svg>

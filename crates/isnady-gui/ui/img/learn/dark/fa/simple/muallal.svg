@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<circle cx="490.0" cy="83.0" r="6.3" fill="#6FC08F"/>
+<path d="M478.3 101.3 Q478.3 91.0 490.0 91.0 Q501.7 91.0 501.7 101.3 Z" fill="#6FC08F"/>
+<text x="490.0" y="121.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="600" fill="#E6EEEA" text-anchor="middle">نویسنده</text>
+<circle cx="395.0" cy="83.0" r="6.3" fill="#6FC08F"/>
+<path d="M383.3 101.3 Q383.3 91.0 395.0 91.0 Q406.7 91.0 406.7 101.3 Z" fill="#6FC08F"/>
+<text x="395.0" y="121.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="600" fill="#E6EEEA" text-anchor="middle">راوی</text>
+<path d="M468.0 88.0 L417.0 88.0" stroke="#6FC08F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<circle cx="300.0" cy="83.0" r="6.3" fill="#6FC08F"/>
+<path d="M288.3 101.3 Q288.3 91.0 300.0 91.0 Q311.7 91.0 311.7 101.3 Z" fill="#6FC08F"/>
+<text x="300.0" y="121.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="600" fill="#E6EEEA" text-anchor="middle">راوی</text>
+<path d="M373.0 88.0 L322.0 88.0" stroke="#6FC08F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<circle cx="205.0" cy="83.0" r="6.3" fill="#6FC08F"/>
+<path d="M193.3 101.3 Q193.3 91.0 205.0 91.0 Q216.7 91.0 216.7 101.3 Z" fill="#6FC08F"/>
+<text x="205.0" y="121.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="600" fill="#E6EEEA" text-anchor="middle">راوی</text>
+<path d="M278.0 88.0 L227.0 88.0" stroke="#6FC08F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M183.0 88.0 L128.0 88.0" stroke="#6FC08F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<rect x="16.0" y="71.0" width="104.0" height="34.0" rx="10" fill="#D6B25E"/>
+<text x="68.0" y="93.0" font-family="Noto Naskh Arabic" font-size="14.040000000000001" font-weight="700" fill="#0E1715" text-anchor="middle">پیامبر ﷺ</text>
+<g transform="translate(560 0) scale(-1 1)"><path d="M207 80 L214 88 L208 92 L216 99" stroke="#E07A7A" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+<circle cx="348.0" cy="89.0" r="19" fill="none" stroke="#E6EEEA" stroke-width="2.6"/>
+<path d="M335.0 103.0 L320.0 122.0" stroke="#E6EEEA" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="280.0" y="196.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">از بیرون سالم؛ از نزدیک ترکی پنهان</text>
+</svg>

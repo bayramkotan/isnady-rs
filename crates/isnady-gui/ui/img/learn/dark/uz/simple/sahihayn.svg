@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<rect x="100.0" y="158.0" width="360.0" height="8.0" rx="3" fill="#34433E"/>
+<g transform="rotate(0 144.0 158.0)">
+<rect x="124.0" y="44.0" width="40.0" height="114.0" rx="3" fill="#6FC08F"/>
+<rect x="127.0" y="52.0" width="34.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<rect x="127.0" y="146.0" width="34.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<text x="148.0" y="101.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#0E1715" text-anchor="middle" transform="rotate(-90 144.0 101.0)">Buxoriy</text>
+</g>
+<g transform="rotate(0 196.0 158.0)">
+<rect x="176.0" y="50.0" width="40.0" height="108.0" rx="3" fill="#7FAEE0"/>
+<rect x="179.0" y="58.0" width="34.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<rect x="179.0" y="146.0" width="34.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<text x="200.0" y="104.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#0E1715" text-anchor="middle" transform="rotate(-90 196.0 104.0)">Muslim</text>
+</g>
+<g transform="rotate(0 248.0 158.0)">
+<rect x="228.0" y="44.0" width="40.0" height="114.0" rx="3" fill="#25322E"/>
+<rect x="231.0" y="52.0" width="34.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<rect x="231.0" y="146.0" width="34.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<text x="252.0" y="101.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#9AA8A2" text-anchor="middle" transform="rotate(-90 248.0 101.0)">Abu Dovud</text>
+</g>
+<g transform="rotate(0 300.0 158.0)">
+<rect x="280.0" y="50.0" width="40.0" height="108.0" rx="3" fill="#25322E"/>
+<rect x="283.0" y="58.0" width="34.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<rect x="283.0" y="146.0" width="34.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<text x="304.0" y="104.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#9AA8A2" text-anchor="middle" transform="rotate(-90 300.0 104.0)">Termiziy</text>
+</g>
+<g transform="rotate(0 352.0 158.0)">
+<rect x="332.0" y="44.0" width="40.0" height="114.0" rx="3" fill="#25322E"/>
+<rect x="335.0" y="52.0" width="34.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<rect x="335.0" y="146.0" width="34.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<text x="356.0" y="101.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#9AA8A2" text-anchor="middle" transform="rotate(-90 352.0 101.0)">Nasoiy</text>
+</g>
+<g transform="rotate(0 404.0 158.0)">
+<rect x="384.0" y="50.0" width="40.0" height="108.0" rx="3" fill="#25322E"/>
+<rect x="387.0" y="58.0" width="34.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<rect x="387.0" y="146.0" width="34.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<text x="408.0" y="104.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#9AA8A2" text-anchor="middle" transform="rotate(-90 404.0 104.0)">Ibn Moja</text>
+</g>
+</svg>

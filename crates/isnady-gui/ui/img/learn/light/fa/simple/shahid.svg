@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<rect x="222.0" y="17.0" width="116.0" height="34.0" rx="10" fill="#B7862A"/>
+<text x="280.0" y="39.0" font-family="Noto Naskh Arabic" font-size="14.040000000000001" font-weight="700" fill="#FFFFFF" text-anchor="middle">پیامبر ﷺ</text>
+<path d="M280.0 51.0 C280.0 65.5 390.0 65.5 390.0 80.0" stroke="#B7862A" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.8"/>
+<circle cx="390.0" cy="87.0" r="5.46" fill="#1D4777"/>
+<path d="M379.9 104.1 Q379.9 95.0 390.0 95.0 Q400.1 95.0 400.1 104.1 Z" fill="#1D4777"/>
+<text x="390.0" y="123.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="600" fill="#17231F" text-anchor="middle">صحابی ۱</text>
+<path d="M390.0 130.0 L390.0 152.0" stroke="#1D4777" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.7"/>
+<rect x="338.0" y="152.0" width="104.0" height="24.0" rx="8" fill="#EFEBE1" stroke="#DCD6C8" stroke-width="1.5"/>
+<text x="390.0" y="168.0" font-family="Noto Naskh Arabic" font-size="12.96" font-weight="600" fill="#17231F" text-anchor="middle">همان معنا</text>
+<path d="M280.0 51.0 C280.0 65.5 170.0 65.5 170.0 80.0" stroke="#B7862A" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.8"/>
+<circle cx="170.0" cy="87.0" r="5.46" fill="#0D5C50"/>
+<path d="M159.9 104.1 Q159.9 95.0 170.0 95.0 Q180.1 95.0 180.1 104.1 Z" fill="#0D5C50"/>
+<text x="170.0" y="123.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="600" fill="#17231F" text-anchor="middle">صحابی ۲</text>
+<path d="M170.0 130.0 L170.0 152.0" stroke="#0D5C50" stroke-width="3" stroke-linecap="round" fill="none" stroke-opacity="0.7"/>
+<rect x="118.0" y="152.0" width="104.0" height="24.0" rx="8" fill="#EFEBE1" stroke="#DCD6C8" stroke-width="1.5"/>
+<text x="170.0" y="168.0" font-family="Noto Naskh Arabic" font-size="12.96" font-weight="600" fill="#17231F" text-anchor="middle">همان معنا</text>
+<text x="280.0" y="196.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="500" fill="#5E6B66" text-anchor="middle">همان معنا از دو صحابی می‌رسد</text>
+</svg>

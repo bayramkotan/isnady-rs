@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<g transform="rotate(0 77.0 132.0)">
+<rect x="60.0" y="40.0" width="34.0" height="92.0" rx="3" fill="#6FC08F"/>
+<rect x="63.0" y="48.0" width="28.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<rect x="63.0" y="120.0" width="28.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<text x="81.0" y="86.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#0E1715" text-anchor="middle" transform="rotate(-90 77.0 86.0)">al-Bujari</text>
+</g>
+<path d="M77.0 136.0 L280.0 160.0" stroke="#34433E" stroke-width="1.6" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/>
+<g transform="rotate(0 173.0 132.0)">
+<rect x="156.0" y="40.0" width="34.0" height="92.0" rx="3" fill="#7FAEE0"/>
+<rect x="159.0" y="48.0" width="28.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<rect x="159.0" y="120.0" width="28.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<text x="177.0" y="86.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#0E1715" text-anchor="middle" transform="rotate(-90 173.0 86.0)">Muslim</text>
+</g>
+<path d="M173.0 136.0 L280.0 160.0" stroke="#34433E" stroke-width="1.6" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/>
+<g transform="rotate(0 269.0 132.0)">
+<rect x="252.0" y="40.0" width="34.0" height="92.0" rx="3" fill="#5CC4AC"/>
+<rect x="255.0" y="48.0" width="28.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<rect x="255.0" y="120.0" width="28.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<text x="273.0" y="86.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#0E1715" text-anchor="middle" transform="rotate(-90 269.0 86.0)">Tirmidhi</text>
+</g>
+<path d="M269.0 136.0 L280.0 160.0" stroke="#34433E" stroke-width="1.6" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/>
+<g transform="rotate(0 365.0 132.0)">
+<rect x="348.0" y="40.0" width="34.0" height="92.0" rx="3" fill="#E08A64"/>
+<rect x="351.0" y="48.0" width="28.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<rect x="351.0" y="120.0" width="28.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<text x="369.0" y="86.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#0E1715" text-anchor="middle" transform="rotate(-90 365.0 86.0)">Nasa'i</text>
+</g>
+<path d="M365.0 136.0 L280.0 160.0" stroke="#34433E" stroke-width="1.6" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/>
+<g transform="rotate(0 461.0 132.0)">
+<rect x="444.0" y="40.0" width="34.0" height="92.0" rx="3" fill="#D6B25E"/>
+<rect x="447.0" y="48.0" width="28.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<rect x="447.0" y="120.0" width="28.0" height="2.2" rx="1" fill="#16201D" opacity="0.55"/>
+<text x="465.0" y="86.0" font-family="Public Sans" font-size="10.5" font-weight="700" fill="#0E1715" text-anchor="middle" transform="rotate(-90 461.0 86.0)">Ahmad</text>
+</g>
+<path d="M461.0 136.0 L280.0 160.0" stroke="#34433E" stroke-width="1.6" stroke-linecap="round" fill="none" stroke-dasharray="4 4"/>
+<rect x="200.0" y="150.0" width="160.0" height="28.0" rx="10" fill="#E6EEEA"/>
+<text x="280.0" y="169.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#16201D" text-anchor="middle">el mismo hadiz</text>
+</svg>

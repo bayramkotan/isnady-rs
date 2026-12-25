@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<g transform="translate(0 10)">
+<circle cx="52.0" cy="83.0" r="6.3" fill="#6FC08F"/>
+<path d="M40.3 101.3 Q40.3 91.0 52.0 91.0 Q63.7 91.0 63.7 101.3 Z" fill="#6FC08F"/>
+<text x="52.0" y="121.0" font-family="Public Sans" font-size="11.5" font-weight="600" fill="#E6EEEA" text-anchor="middle">al-Bukhari</text>
+<circle cx="136.0" cy="83.0" r="6.3" fill="#6FC08F"/>
+<path d="M124.3 101.3 Q124.3 91.0 136.0 91.0 Q147.7 91.0 147.7 101.3 Z" fill="#6FC08F"/>
+<text x="136.0" y="121.0" font-family="Public Sans" font-size="11.5" font-weight="600" fill="#E6EEEA" text-anchor="middle">al-Humaydi</text>
+<circle cx="220.0" cy="83.0" r="6.3" fill="#6FC08F"/>
+<path d="M208.3 101.3 Q208.3 91.0 220.0 91.0 Q231.7 91.0 231.7 101.3 Z" fill="#6FC08F"/>
+<text x="220.0" y="121.0" font-family="Public Sans" font-size="11.5" font-weight="600" fill="#E6EEEA" text-anchor="middle">Sufyan</text>
+<circle cx="304.0" cy="83.0" r="6.3" fill="#6FC08F"/>
+<path d="M292.3 101.3 Q292.3 91.0 304.0 91.0 Q315.7 91.0 315.7 101.3 Z" fill="#6FC08F"/>
+<text x="304.0" y="121.0" font-family="Public Sans" font-size="11.5" font-weight="600" fill="#E6EEEA" text-anchor="middle">Yahya</text>
+<circle cx="388.0" cy="83.0" r="6.3" fill="#6FC08F"/>
+<path d="M376.3 101.3 Q376.3 91.0 388.0 91.0 Q399.7 91.0 399.7 101.3 Z" fill="#6FC08F"/>
+<text x="388.0" y="121.0" font-family="Public Sans" font-size="11.5" font-weight="600" fill="#E6EEEA" text-anchor="middle">'Umar</text>
+<path d="M76.0 88.0 L112.0 88.0" stroke="#6FC08F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M160.0 88.0 L196.0 88.0" stroke="#6FC08F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M244.0 88.0 L280.0 88.0" stroke="#6FC08F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M328.0 88.0 L364.0 88.0" stroke="#6FC08F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M412.0 88.0 L446.0 88.0" stroke="#6FC08F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<rect x="448.0" y="71.0" width="104.0" height="34.0" rx="10" fill="#D6B25E"/>
+<text x="500.0" y="93.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#0E1715" text-anchor="middle">Le Prophète ﷺ</text>
+</g>
+<text x="280.0" y="196.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">Chaque maillon a entendu le précédent ; aucune lacune</text>
+</svg>

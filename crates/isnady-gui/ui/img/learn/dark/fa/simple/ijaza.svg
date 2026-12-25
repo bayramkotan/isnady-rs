@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<circle cx="450.0" cy="95.0" r="8.4" fill="#7FAEE0"/>
+<path d="M434.4 116.4 Q434.4 103.0 450.0 103.0 Q465.6 103.0 465.6 116.4 Z" fill="#7FAEE0"/>
+<text x="450.0" y="138.0" font-family="Noto Naskh Arabic" font-size="14.040000000000001" font-weight="600" fill="#E6EEEA" text-anchor="middle">استاد</text>
+<circle cx="110.0" cy="95.0" r="8.4" fill="#6FC08F"/>
+<path d="M94.4 116.4 Q94.4 103.0 110.0 103.0 Q125.6 103.0 125.6 116.4 Z" fill="#6FC08F"/>
+<text x="110.0" y="138.0" font-family="Noto Naskh Arabic" font-size="14.040000000000001" font-weight="600" fill="#E6EEEA" text-anchor="middle">شاگرد</text>
+<path d="M400.0 100.0 L158.0 100.0" stroke="#D6B25E" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M158.0 100.0 L165.2 96.5 L165.2 103.5 Z" fill="#D6B25E"/>
+<rect x="265.0" y="46.0" width="30.0" height="38.0" rx="3" fill="#D6B25E"/>
+<rect x="270.0" y="53.0" width="20.0" height="2.4" rx="1" fill="#16201D" opacity="0.8"/>
+<rect x="274.0" y="60.0" width="16.0" height="2.4" rx="1" fill="#16201D" opacity="0.8"/>
+<rect x="278.0" y="67.0" width="12.0" height="2.4" rx="1" fill="#16201D" opacity="0.8"/>
+<circle cx="269.0" cy="80.0" r="8" fill="#E07A7A"/>
+<text x="280.0" y="196.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">اجازه داد</text>
+</svg>

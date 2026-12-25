@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#16201D"/>
+<rect x="24.0" y="58.0" width="250.0" height="70.0" rx="12" fill="#1F2B27" stroke="#34433E" stroke-width="1.5"/>
+<text x="149.0" y="50.0" font-family="Public Sans" font-size="11.5" font-weight="700" fill="#9AA8A2" text-anchor="middle">SANAD: quién oyó de quién</text>
+<text x="149.0" y="88.0" font-family="Public Sans" font-size="12.5" font-weight="600" fill="#E6EEEA" text-anchor="middle">al-Bujari ← al-Humaydi ← Sufyan</text>
+<text x="149.0" y="108.0" font-family="Public Sans" font-size="12.5" font-weight="600" fill="#E6EEEA" text-anchor="middle">← … ← 'Umar</text>
+<path d="M282.0 93.0 L306.0 93.0" stroke="#D6B25E" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M306.0 93.0 L298.8 96.5 L298.8 89.5 Z" fill="#D6B25E"/>
+<rect x="314.0" y="58.0" width="222.0" height="70.0" rx="12" fill="#D6B25E"/>
+<text x="425.0" y="50.0" font-family="Public Sans" font-size="11.5" font-weight="700" fill="#D6B25E" text-anchor="middle">MATN: las palabras dichas</text>
+<text x="425.0" y="90.0" font-family="Public Sans" font-size="14" font-weight="700" fill="#0E1715" text-anchor="middle">«Las acciones solo valen</text>
+<text x="425.0" y="110.0" font-family="Public Sans" font-size="14" font-weight="700" fill="#0E1715" text-anchor="middle">por las intenciones.»</text>
+<text x="280.0" y="196.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#9AA8A2" text-anchor="middle">Primero los nombres, luego las palabras</text>
+</svg>

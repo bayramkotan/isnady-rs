@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<rect x="40.0" y="80.0" width="112.0" height="52.0" rx="12" fill="#EFEBE1" stroke="#DCD6C8" stroke-width="1.5"/>
+<text x="96.0" y="112.0" font-family="Public Sans" font-size="15" font-weight="700" fill="#5E6B66" text-anchor="middle">Сахих</text>
+<rect x="162.0" y="80.0" width="112.0" height="52.0" rx="12" fill="#EFEBE1" stroke="#DCD6C8" stroke-width="1.5"/>
+<text x="218.0" y="112.0" font-family="Public Sans" font-size="15" font-weight="700" fill="#5E6B66" text-anchor="middle">Хасан</text>
+<rect x="284.0" y="80.0" width="112.0" height="52.0" rx="12" fill="#1D4777"/>
+<text x="340.0" y="112.0" font-family="Public Sans" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Мувассак</text>
+<rect x="406.0" y="80.0" width="112.0" height="52.0" rx="12" fill="#EFEBE1" stroke="#DCD6C8" stroke-width="1.5"/>
+<text x="462.0" y="112.0" font-family="Public Sans" font-size="15" font-weight="700" fill="#5E6B66" text-anchor="middle">Слабый</text>
+<text x="280.0" y="196.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#5E6B66" text-anchor="middle">Четыре степени имамитских учёных</text>
+</svg>

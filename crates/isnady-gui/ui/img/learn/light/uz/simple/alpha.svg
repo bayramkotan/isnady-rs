@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<circle cx="46.0" cy="53.0" r="4.2" fill="#17231F"/>
+<path d="M38.2 68.2 Q38.2 61.0 46.0 61.0 Q53.8 61.0 53.8 68.2 Z" fill="#17231F"/>
+<rect x="90.0" y="48.0" width="44.0" height="22.0" rx="6" fill="#2E7D4F" opacity="1"/>
+<rect x="144.0" y="48.0" width="44.0" height="22.0" rx="6" fill="#2E7D4F" opacity="0.45"/>
+<rect x="198.0" y="48.0" width="44.0" height="22.0" rx="6" fill="#1D4777" opacity="1"/>
+<rect x="252.0" y="48.0" width="44.0" height="22.0" rx="6" fill="#2E7D4F" opacity="0.45"/>
+<rect x="306.0" y="48.0" width="44.0" height="22.0" rx="6" fill="#B4552D" opacity="0.45"/>
+<rect x="360.0" y="48.0" width="44.0" height="22.0" rx="6" fill="#2E7D4F" opacity="1"/>
+<rect x="414.0" y="48.0" width="44.0" height="22.0" rx="6" fill="#1D4777" opacity="0.45"/>
+<rect x="468.0" y="48.0" width="44.0" height="22.0" rx="6" fill="#A33A3A" opacity="0.45"/>
+<circle cx="46.0" cy="83.0" r="4.2" fill="#17231F"/>
+<path d="M38.2 98.2 Q38.2 91.0 46.0 91.0 Q53.8 91.0 53.8 98.2 Z" fill="#17231F"/>
+<rect x="90.0" y="78.0" width="44.0" height="22.0" rx="6" fill="#2E7D4F" opacity="1"/>
+<rect x="144.0" y="78.0" width="44.0" height="22.0" rx="6" fill="#2E7D4F" opacity="0.45"/>
+<rect x="198.0" y="78.0" width="44.0" height="22.0" rx="6" fill="#1D4777" opacity="1"/>
+<rect x="252.0" y="78.0" width="44.0" height="22.0" rx="6" fill="#1D4777" opacity="0.45"/>
+<rect x="306.0" y="78.0" width="44.0" height="22.0" rx="6" fill="#B4552D" opacity="0.45"/>
+<rect x="360.0" y="78.0" width="44.0" height="22.0" rx="6" fill="#2E7D4F" opacity="1"/>
+<rect x="414.0" y="78.0" width="44.0" height="22.0" rx="6" fill="#1D4777" opacity="0.45"/>
+<rect x="468.0" y="78.0" width="44.0" height="22.0" rx="6" fill="#A33A3A" opacity="0.45"/>
+<circle cx="46.0" cy="113.0" r="4.2" fill="#17231F"/>
+<path d="M38.2 128.2 Q38.2 121.0 46.0 121.0 Q53.8 121.0 53.8 128.2 Z" fill="#17231F"/>
+<rect x="90.0" y="108.0" width="44.0" height="22.0" rx="6" fill="#2E7D4F" opacity="1"/>
+<rect x="144.0" y="108.0" width="44.0" height="22.0" rx="6" fill="#1D4777" opacity="0.45"/>
+<rect x="198.0" y="108.0" width="44.0" height="22.0" rx="6" fill="#1D4777" opacity="1"/>
+<rect x="252.0" y="108.0" width="44.0" height="22.0" rx="6" fill="#2E7D4F" opacity="0.45"/>
+<rect x="306.0" y="108.0" width="44.0" height="22.0" rx="6" fill="#B4552D" opacity="0.45"/>
+<rect x="360.0" y="108.0" width="44.0" height="22.0" rx="6" fill="#2E7D4F" opacity="1"/>
+<rect x="414.0" y="108.0" width="44.0" height="22.0" rx="6" fill="#B4552D" opacity="0.45"/>
+<rect x="468.0" y="108.0" width="44.0" height="22.0" rx="6" fill="#A33A3A" opacity="0.45"/>
+<circle cx="46.0" cy="143.0" r="4.2" fill="#17231F"/>
+<path d="M38.2 158.2 Q38.2 151.0 46.0 151.0 Q53.8 151.0 53.8 158.2 Z" fill="#17231F"/>
+<rect x="90.0" y="138.0" width="44.0" height="22.0" rx="6" fill="#2E7D4F" opacity="1"/>
+<rect x="144.0" y="138.0" width="44.0" height="22.0" rx="6" fill="#2E7D4F" opacity="0.45"/>
+<rect x="198.0" y="138.0" width="44.0" height="22.0" rx="6" fill="#1D4777" opacity="1"/>
+<rect x="252.0" y="138.0" width="44.0" height="22.0" rx="6" fill="#2E7D4F" opacity="0.45"/>
+<rect x="306.0" y="138.0" width="44.0" height="22.0" rx="6" fill="#A33A3A" opacity="0.45"/>
+<rect x="360.0" y="138.0" width="44.0" height="22.0" rx="6" fill="#2E7D4F" opacity="1"/>
+<rect x="414.0" y="138.0" width="44.0" height="22.0" rx="6" fill="#1D4777" opacity="0.45"/>
+<rect x="468.0" y="138.0" width="44.0" height="22.0" rx="6" fill="#B4552D" opacity="0.45"/>
+<text x="280.0" y="196.0" font-family="Public Sans" font-size="12.5" font-weight="500" fill="#5E6B66" text-anchor="middle">Ular bir hadisga bir xil daraja beradimi?</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210">
+<rect width="560" height="210" rx="14" fill="#FBFAF6"/>
+<circle cx="450.0" cy="95.0" r="6.72" fill="#2E7D4F"/>
+<path d="M437.5 113.9 Q437.5 103.0 450.0 103.0 Q462.5 103.0 462.5 113.9 Z" fill="#2E7D4F"/>
+<text x="450.0" y="134.0" font-family="Noto Naskh Arabic" font-size="12.420000000000002" font-weight="600" fill="#17231F" text-anchor="middle">یہ راوی</text>
+<path d="M420.0 96.0 L277.0 60.0" stroke="#DCD6C8" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<g transform="rotate(0 277.0 132.0)">
+<rect x="264.0" y="62.0" width="26.0" height="70.0" rx="3" fill="#1D4777"/>
+<rect x="267.0" y="70.0" width="20.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<rect x="267.0" y="120.0" width="20.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+</g>
+<path d="M420.0 96.0 L241.0 60.0" stroke="#DCD6C8" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<g transform="rotate(0 241.0 132.0)">
+<rect x="228.0" y="62.0" width="26.0" height="70.0" rx="3" fill="#0D5C50"/>
+<rect x="231.0" y="70.0" width="20.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<rect x="231.0" y="120.0" width="20.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+</g>
+<path d="M420.0 96.0 L205.0 60.0" stroke="#DCD6C8" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+<g transform="rotate(0 205.0 132.0)">
+<rect x="192.0" y="62.0" width="26.0" height="70.0" rx="3" fill="#B4552D"/>
+<rect x="195.0" y="70.0" width="20.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+<rect x="195.0" y="120.0" width="20.0" height="2.2" rx="1" fill="#FBFAF6" opacity="0.55"/>
+</g>
+<circle cx="140.0" cy="92.0" r="30" fill="none" stroke="#17231F" stroke-width="3"/>
+<path d="M119.0 114.0 L92.0 144.0" stroke="#17231F" stroke-width="6" stroke-linecap="round" fill="none"/>
+<text x="140.0" y="99.0" font-family="Noto Naskh Arabic" font-size="23.76" font-weight="700" fill="#17231F" text-anchor="middle">?</text>
+<text x="280.0" y="196.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="500" fill="#5E6B66" text-anchor="middle">کیا کسی اور نے بھی یہی کہا؟</text>
+</svg>

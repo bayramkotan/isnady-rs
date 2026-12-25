@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400">
+<rect width="760" height="400" rx="14" fill="#16201D"/>
+<text x="28.0" y="40.0" font-family="Public Sans" font-size="19" font-weight="700" fill="#E6EEEA" text-anchor="start">'Aziz — Sahih al-Bukhari 388</text>
+<text x="28.0" y="64.0" font-family="Public Sans" font-size="12.5" font-weight="400" fill="#9AA8A2" text-anchor="start">Nie weniger als zwei</text>
+<rect x="349.0" y="88.0" width="140.0" height="34.0" rx="10" fill="#D6B25E"/>
+<text x="419.0" y="110.0" font-family="Public Sans" font-size="13" font-weight="700" fill="#0E1715" text-anchor="middle">Der Prophet ﷺ</text>
+<path d="M629.8 260.0 C629.8 280.0 559.5 280.0 559.5 300.0" fill="none" stroke="#34433E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M489.2 260.0 C489.2 280.0 278.5 280.0 278.5 300.0" fill="none" stroke="#34433E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M489.2 260.0 C489.2 280.0 278.5 280.0 278.5 300.0" fill="none" stroke="#34433E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M489.2 260.0 C489.2 280.0 278.5 280.0 278.5 300.0" fill="none" stroke="#34433E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M419.0 122.0 C419.0 130.0 278.5 130.0 278.5 138.0" fill="none" stroke="#D6B25E" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7"/>
+<path d="M278.5 174.0 C278.5 199.0 208.2 199.0 208.2 224.0" fill="none" stroke="#D6B25E" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7"/>
+<path d="M278.5 174.0 C278.5 199.0 348.8 199.0 348.8 224.0" fill="none" stroke="#D6B25E" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7"/>
+<path d="M419.0 122.0 C419.0 130.0 559.5 130.0 559.5 138.0" fill="none" stroke="#D6B25E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7"/>
+<path d="M559.5 174.0 C559.5 199.0 629.8 199.0 629.8 224.0" fill="none" stroke="#D6B25E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7"/>
+<path d="M278.5 174.0 C278.5 199.0 489.2 199.0 489.2 224.0" fill="none" stroke="#D6B25E" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7"/>
+<rect x="20.0" y="132.0" width="720.0" height="48.0" rx="10" fill="#7FAEE0" fill-opacity="0.1"/>
+<text x="28.0" y="154.0" font-family="Public Sans" font-size="12" font-weight="400" fill="#9AA8A2" text-anchor="start">Stelle 1</text>
+<text x="28.0" y="171.0" font-family="Public Sans" font-size="14" font-weight="700" fill="#E6EEEA" text-anchor="start">× 2</text>
+<rect x="173.5" y="138.0" width="210.0" height="36.0" rx="10" fill="#5CC4AC"/>
+<text x="278.5" y="161.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="700" fill="#0E1715" text-anchor="middle">‫المغيرة بن شعبة بن مسعود‬</text>
+<rect x="454.5" y="138.0" width="210.0" height="36.0" rx="10" fill="#5CC4AC"/>
+<text x="559.5" y="161.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="700" fill="#0E1715" text-anchor="middle">‫جرير بن عبد الله‬</text>
+<rect x="20.0" y="218.0" width="720.0" height="48.0" rx="10" fill="#6FC08F" fill-opacity="0.04"/>
+<text x="28.0" y="240.0" font-family="Public Sans" font-size="12" font-weight="400" fill="#9AA8A2" text-anchor="start">Stelle 2</text>
+<text x="28.0" y="257.0" font-family="Public Sans" font-size="14" font-weight="700" fill="#E6EEEA" text-anchor="start">× 4</text>
+<rect x="143.0" y="224.0" width="130.5" height="36.0" rx="10" fill="#5CC4AC"/>
+<text x="208.2" y="247.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="700" fill="#0E1715" text-anchor="middle">‫مسروق بن الأجدع‬</text>
+<rect x="283.5" y="224.0" width="130.5" height="36.0" rx="10" fill="#5CC4AC"/>
+<text x="348.8" y="247.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="700" fill="#0E1715" text-anchor="middle">‫عامر بن شراحيل‬</text>
+<rect x="424.0" y="224.0" width="130.5" height="36.0" rx="10" fill="#5CC4AC"/>
+<text x="489.2" y="247.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="700" fill="#0E1715" text-anchor="middle">‫عروة بن المغيرة‬</text>
+<rect x="564.5" y="224.0" width="130.5" height="36.0" rx="10" fill="#5CC4AC"/>
+<text x="629.8" y="247.0" font-family="Noto Naskh Arabic" font-size="13.5" font-weight="700" fill="#0E1715" text-anchor="middle">‫ربعي بن حراش‬</text>
+<rect x="193.5" y="300.0" width="170.0" height="30.0" rx="9" fill="#16201D" stroke="#34433E" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="278.5" y="320.0" font-family="Noto Naskh Arabic" font-size="12" font-weight="400" fill="#9AA8A2" text-anchor="middle">‫عامر بن شراحيل الشعبي‬</text>
+<rect x="474.5" y="300.0" width="170.0" height="30.0" rx="9" fill="#16201D" stroke="#34433E" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="559.5" y="320.0" font-family="Noto Naskh Arabic" font-size="12" font-weight="400" fill="#9AA8A2" text-anchor="middle">‫حماد بن أبي سليمان‬</text>
+<text x="28.0" y="320.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="start">Darunter: nicht gezählt</text>
+<text x="380.0" y="360.0" font-family="Public Sans" font-size="15" font-weight="700" fill="#5CC4AC" text-anchor="middle">Am wenigsten: 2 → 'Aziz</text>
+<text x="380.0" y="380.0" font-family="Public Sans" font-size="12" font-weight="400" fill="#9AA8A2" text-anchor="middle">7 Ketten</text>
+</svg>

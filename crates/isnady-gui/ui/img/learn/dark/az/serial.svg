@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="444" viewBox="0 0 760 444">
+<rect width="760" height="444" rx="14" fill="#16201D"/>
+<text x="28.0" y="40.0" font-family="Public Sans" font-size="19" font-weight="700" fill="#E6EEEA" text-anchor="start">Bir yol: R = r₁ · r₂ · … · rₙ</text>
+<text x="28.0" y="64.0" font-family="Public Sans" font-size="12.5" font-weight="400" fill="#9AA8A2" text-anchor="start">Zolaqlar: Güclü ≥ 90% · Yaxşı ≥ 75% · Zəif ≥ 50% · aşağısı Çox zəif</text>
+<rect x="70.0" y="92.0" width="500.0" height="29.6" rx="0" fill="#6FC08F" fill-opacity="0.08"/>
+<rect x="70.0" y="121.6" width="500.0" height="44.4" rx="0" fill="#7FAEE0" fill-opacity="0.08"/>
+<rect x="70.0" y="166.0" width="500.0" height="74.0" rx="0" fill="#E08A64" fill-opacity="0.08"/>
+<rect x="70.0" y="240.0" width="500.0" height="148.0" rx="0" fill="#E07A7A" fill-opacity="0.08"/>
+<line x1="66.0" y1="388.0" x2="70.0" y2="388.0" stroke="#9AA8A2" stroke-width="1"/>
+<text x="62.0" y="392.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="end">0%</text>
+<line x1="66.0" y1="314.0" x2="70.0" y2="314.0" stroke="#9AA8A2" stroke-width="1"/>
+<text x="62.0" y="318.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="end">25%</text>
+<line x1="66.0" y1="240.0" x2="70.0" y2="240.0" stroke="#9AA8A2" stroke-width="1"/>
+<text x="62.0" y="244.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="end">50%</text>
+<line x1="66.0" y1="166.0" x2="70.0" y2="166.0" stroke="#9AA8A2" stroke-width="1"/>
+<text x="62.0" y="170.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="end">75%</text>
+<line x1="66.0" y1="92.0" x2="70.0" y2="92.0" stroke="#9AA8A2" stroke-width="1"/>
+<text x="62.0" y="96.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="end">100%</text>
+<line x1="70.0" y1="388.0" x2="570.0" y2="388.0" stroke="#9AA8A2" stroke-width="1"/>
+<line x1="70.0" y1="92.0" x2="70.0" y2="388.0" stroke="#9AA8A2" stroke-width="1"/>
+<text x="70.0" y="406.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">1</text>
+<text x="125.6" y="406.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">2</text>
+<text x="181.1" y="406.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">3</text>
+<text x="236.7" y="406.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">4</text>
+<text x="292.2" y="406.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">5</text>
+<text x="347.8" y="406.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">6</text>
+<text x="403.3" y="406.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">7</text>
+<text x="458.9" y="406.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">8</text>
+<text x="514.4" y="406.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">9</text>
+<text x="570.0" y="406.0" font-family="Public Sans" font-size="11" font-weight="400" fill="#9AA8A2" text-anchor="middle">10</text>
+<text x="320.0" y="426.0" font-family="Public Sans" font-size="12" font-weight="400" fill="#9AA8A2" text-anchor="middle">Sənəddəki ravilər</text>
+<path d="M70.0 96.4 L125.6 100.8 L181.1 105.1 L236.7 109.4 L292.2 113.5 L347.8 117.7 L403.3 121.7 L458.9 125.7 L514.4 129.6 L570.0 133.5" fill="none" stroke="#6FC08F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70.0" cy="96.4" r="3" fill="#6FC08F"/>
+<circle cx="125.6" cy="100.8" r="3" fill="#6FC08F"/>
+<circle cx="181.1" cy="105.1" r="3" fill="#6FC08F"/>
+<circle cx="236.7" cy="109.4" r="3" fill="#6FC08F"/>
+<circle cx="292.2" cy="113.5" r="3" fill="#6FC08F"/>
+<circle cx="347.8" cy="117.7" r="3" fill="#6FC08F"/>
+<circle cx="403.3" cy="121.7" r="3" fill="#6FC08F"/>
+<circle cx="458.9" cy="125.7" r="3" fill="#6FC08F"/>
+<circle cx="514.4" cy="129.6" r="3" fill="#6FC08F"/>
+<circle cx="570.0" cy="133.5" r="3" fill="#6FC08F"/>
+<path d="M70.0 103.8 L125.6 115.2 L181.1 126.1 L236.7 136.6 L292.2 146.6 L347.8 156.3 L403.3 165.6 L458.9 174.5 L514.4 183.0 L570.0 191.2" fill="none" stroke="#7FAEE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70.0" cy="103.8" r="3" fill="#7FAEE0"/>
+<circle cx="125.6" cy="115.2" r="3" fill="#7FAEE0"/>
+<circle cx="181.1" cy="126.1" r="3" fill="#7FAEE0"/>
+<circle cx="236.7" cy="136.6" r="3" fill="#7FAEE0"/>
+<circle cx="292.2" cy="146.6" r="3" fill="#7FAEE0"/>
+<circle cx="347.8" cy="156.3" r="3" fill="#7FAEE0"/>
+<circle cx="403.3" cy="165.6" r="3" fill="#7FAEE0"/>
+<circle cx="458.9" cy="174.5" r="3" fill="#7FAEE0"/>
+<circle cx="514.4" cy="183.0" r="3" fill="#7FAEE0"/>
+<circle cx="570.0" cy="191.2" r="3" fill="#7FAEE0"/>
+<path d="M70.0 115.7 L125.6 137.5 L181.1 157.5 L236.7 175.9 L292.2 192.9 L347.8 208.5 L403.3 222.9 L458.9 236.1 L514.4 248.2 L570.0 259.4" fill="none" stroke="#D6B25E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70.0" cy="115.7" r="3" fill="#D6B25E"/>
+<circle cx="125.6" cy="137.5" r="3" fill="#D6B25E"/>
+<circle cx="181.1" cy="157.5" r="3" fill="#D6B25E"/>
+<circle cx="236.7" cy="175.9" r="3" fill="#D6B25E"/>
+<circle cx="292.2" cy="192.9" r="3" fill="#D6B25E"/>
+<circle cx="347.8" cy="208.5" r="3" fill="#D6B25E"/>
+<circle cx="403.3" cy="222.9" r="3" fill="#D6B25E"/>
+<circle cx="458.9" cy="236.1" r="3" fill="#D6B25E"/>
+<circle cx="514.4" cy="248.2" r="3" fill="#D6B25E"/>
+<circle cx="570.0" cy="259.4" r="3" fill="#D6B25E"/>
+<path d="M70.0 136.4 L125.6 174.1 L181.1 206.2 L236.7 233.5 L292.2 256.7 L347.8 276.4 L403.3 293.1 L458.9 307.3 L514.4 319.4 L570.0 329.7" fill="none" stroke="#E08A64" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70.0" cy="136.4" r="3" fill="#E08A64"/>
+<circle cx="125.6" cy="174.1" r="3" fill="#E08A64"/>
+<circle cx="181.1" cy="206.2" r="3" fill="#E08A64"/>
+<circle cx="236.7" cy="233.5" r="3" fill="#E08A64"/>
+<circle cx="292.2" cy="256.7" r="3" fill="#E08A64"/>
+<circle cx="347.8" cy="276.4" r="3" fill="#E08A64"/>
+<circle cx="403.3" cy="293.1" r="3" fill="#E08A64"/>
+<circle cx="458.9" cy="307.3" r="3" fill="#E08A64"/>
+<circle cx="514.4" cy="319.4" r="3" fill="#E08A64"/>
+<circle cx="570.0" cy="329.7" r="3" fill="#E08A64"/>
+<path d="M70.0 210.4 L125.6 213.1 L181.1 215.7 L236.7 218.3 L292.2 220.8 L347.8 223.3 L403.3 225.8 L458.9 228.2 L514.4 230.6 L570.0 233.0" fill="none" stroke="#E07A7A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70.0" cy="210.4" r="3" fill="#E07A7A"/>
+<circle cx="125.6" cy="213.1" r="3" fill="#E07A7A"/>
+<circle cx="181.1" cy="215.7" r="3" fill="#E07A7A"/>
+<circle cx="236.7" cy="218.3" r="3" fill="#E07A7A"/>
+<circle cx="292.2" cy="220.8" r="3" fill="#E07A7A"/>
+<circle cx="347.8" cy="223.3" r="3" fill="#E07A7A"/>
+<circle cx="403.3" cy="225.8" r="3" fill="#E07A7A"/>
+<circle cx="458.9" cy="228.2" r="3" fill="#E07A7A"/>
+<circle cx="514.4" cy="230.6" r="3" fill="#E07A7A"/>
+<circle cx="570.0" cy="233.0" r="3" fill="#E07A7A"/>
+<text x="580.0" y="137.5" font-family="Public Sans" font-size="12" font-weight="700" fill="#6FC08F" text-anchor="start">siqə 86%</text>
+<text x="580.0" y="195.2" font-family="Public Sans" font-size="12" font-weight="700" fill="#7FAEE0" text-anchor="start">səduq 66%</text>
+<text x="580.0" y="237.0" font-family="Public Sans" font-size="12" font-weight="700" fill="#E07A7A" text-anchor="start">siqələr + bir zəif 52%</text>
+<text x="580.0" y="263.4" font-family="Public Sans" font-size="12" font-weight="700" fill="#D6B25E" text-anchor="start">səduq yəhim 43%</text>
+<text x="580.0" y="333.7" font-family="Public Sans" font-size="12" font-weight="700" fill="#E08A64" text-anchor="start">məqbul 20%</text>
+</svg>
