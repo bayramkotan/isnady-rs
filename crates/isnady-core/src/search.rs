@@ -408,7 +408,18 @@ fn phrase_finds(hay: &str, phrase: &str, whole_words: bool) -> Vec<(usize, usize
         .map(alt_re)
         .collect::<Vec<_>>()
         .join(r"[^\w]+");
-    let Ok(re) = Regex::new(&body) else {
+    // made once per phrase, not once per text (0.8.54: a phrase of common words, "qala rasul allah", checked in
+    // hundreds of thousands of texts spent minutes making the same pattern again and again)
+    thread_local! {
+        static MADE: std::cell::RefCell<Option<(String, Option<Regex>)>> = const { std::cell::RefCell::new(None) };
+    }
+    let Some(re) = MADE.with(|m| {
+        let mut m = m.borrow_mut();
+        if m.as_ref().map(|(b, _)| b != &body).unwrap_or(true) {
+            *m = Some((body.clone(), Regex::new(&body).ok()));
+        }
+        m.as_ref().and_then(|(_, r)| r.clone())
+    }) else {
         return vec![];
     };
     let mut out = vec![];
@@ -627,8 +638,14 @@ fn search_terms(
     } else {
         terms.to_vec()
     };
-    let mut conditions = vec![];
-    let mut params: Vec<String> = vec![];
+    // 0.8.54: the words that need only the index (every spelling long enough) are asked of it at once, one MATCH
+    // "(a) AND (b)" the index answers from its own lists, instead of one list per word joined text by text (a common
+    // first word read hundreds of thousands of texts, 0.45 GB, before the rarer ones narrowed them); the others as
+    // before. When every word is of the first kind the index's answer is the exact one (the texts are normalised as
+    // the words are, and a trigram MATCH of a word is its being in the text), so the texts are not read to check it.
+    let mut fts: Vec<String> = vec![];
+    let mut others: Vec<(String, Vec<String>)> = vec![];
+    let mut exact = !use_index || query.mode == "phrase" || query.whole_words;
     for group in &groups {
         let alts: Vec<&str> = group.split('|').collect();
         let long_: Vec<&str> = alts
@@ -641,24 +658,44 @@ fn search_terms(
             .copied()
             .filter(|a| !long_.contains(a))
             .collect();
+        let literal = long_
+            .iter()
+            .map(|a| fts_literal(a))
+            .collect::<Vec<_>>()
+            .join(" OR ");
+        if long_.iter().any(|a| a.contains('"')) {
+            exact = true;
+        }
+        if short.is_empty() && !long_.is_empty() {
+            fts.push(format!("({literal})"));
+            continue;
+        }
+        exact = true;
         let mut parts = vec![];
+        let mut values = vec![];
         if !long_.is_empty() {
-            parts.push(
-                "n.text_id IN (SELECT rowid FROM texts_fts WHERE texts_fts MATCH ?)".to_string(),
-            );
-            params.push(
-                long_
-                    .iter()
-                    .map(|a| fts_literal(a))
-                    .collect::<Vec<_>>()
-                    .join(" OR "),
-            );
+            parts.push("t.id IN (SELECT rowid FROM texts_fts WHERE texts_fts MATCH ?)".to_string());
+            values.push(literal);
         }
         for a in short {
             parts.push("instr(n.norm, ?) > 0".to_string());
-            params.push(a.to_string());
+            values.push(a.to_string());
         }
-        conditions.push(format!("({})", parts.join(" OR ")));
+        others.push((format!("({})", parts.join(" OR ")), values));
+    }
+    // the index's texts drive the search when they must all be among the found (every word wanted, or only
+    // index words): the books, editions and the normalised text are then read for those texts alone
+    let driven = !fts.is_empty() && (joiner == " AND " || others.is_empty());
+    let mut conditions = vec![];
+    let mut params: Vec<String> = vec![];
+    if !fts.is_empty() {
+        conditions
+            .push("(t.id IN (SELECT rowid FROM texts_fts WHERE texts_fts MATCH ?))".to_string());
+        params.push(fts.join(joiner));
+    }
+    for (c, values) in others {
+        conditions.push(c);
+        params.extend(values);
     }
     let mut wheres = vec![format!("({})", conditions.join(joiner))];
     let keys = if query.collections.is_empty() {
@@ -689,22 +726,46 @@ fn search_terms(
     if !shelf.is_empty() {
         wheres.push(shelf);
     }
-    let sql = format!(
-        "SELECT t.hadith_id, n.norm
-         FROM text_norm n
+    let from = if driven {
+        // in this order: the index's texts first (their hadith and edition from texts_hadith_of, the small index,
+        // not from the texts themselves), the normalised text last, only when the words must be checked in it
+        format!(
+            "{} CROSS JOIN hadiths h ON h.id = t.hadith_id
+         CROSS JOIN collections c ON c.id = h.collection_id
+         CROSS JOIN editions e ON e.id = t.edition_id
+         LEFT JOIN collection_groups g ON g.collection_id = c.id{}",
+            if has_lookup(conn) {
+                "texts t INDEXED BY texts_hadith_of"
+            } else {
+                "texts t"
+            },
+            if exact {
+                "\n         CROSS JOIN text_norm n ON n.text_id = t.id"
+            } else {
+                ""
+            }
+        )
+    } else {
+        "text_norm n
          JOIN texts t ON t.id = n.text_id
          JOIN editions e ON e.id = t.edition_id
          JOIN hadiths h ON h.id = t.hadith_id
          JOIN collections c ON c.id = h.collection_id
-         LEFT JOIN collection_groups g ON g.collection_id = c.id
+         LEFT JOIN collection_groups g ON g.collection_id = c.id"
+            .to_string()
+    };
+    let sql = format!(
+        "SELECT t.hadith_id, {}
+         FROM {from}
          WHERE {}
          ORDER BY {}, h.number_sort, h.number",
+        if exact || !driven { "n.norm" } else { "NULL" },
         wheres.join(" AND "),
         books::order_sql(conn, "c.key")?
     );
     let mut stmt = conn.prepare(&sql)?;
     let rows = stmt.query_map(params_from_iter(params.iter()), |r| {
-        Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?))
+        Ok((r.get::<_, i64>(0)?, r.get::<_, Option<String>>(1)?))
     })?;
     // the exact check, in the hadith's order; the grades and the chapter chosen (GR-FLT, SRCH-SEC1)
     let allowed = grade_filter(conn, query)?;
@@ -716,7 +777,9 @@ fn search_terms(
         if seen.contains(&hid) {
             continue;
         }
-        if text_matches(&norm, terms, &query.mode, query.whole_words) {
+        if norm.map_or(true, |n| {
+            text_matches(&n, terms, &query.mode, query.whole_words)
+        }) {
             seen.insert(hid);
             before += 1;
             if allowed.as_ref().map_or(true, |a| a.contains(&hid)) {
@@ -992,8 +1055,30 @@ fn exists(conn: &Connection, sql: &str) -> rusqlite::Result<bool> {
     Ok(conn.query_row(sql, [], |_| Ok(())).optional()?.is_some())
 }
 
+/// Whether texts_hadith_of is here (0.8.54): every text's hadith and edition in a small index of its own, so the
+/// texts the search index finds are placed in their books without reading the texts (a common word: 0.37 GB → 18 MB).
+pub fn has_lookup(conn: &Connection) -> bool {
+    conn.query_row(
+        "SELECT 1 FROM sqlite_master WHERE type = 'index' AND name = 'texts_hadith_of'",
+        [],
+        |_| Ok(()),
+    )
+    .is_ok()
+}
+
+/// Make texts_hadith_of once (a few seconds on a large database; kept up by SQLite from then on).
+pub fn ensure_lookup(conn: &Connection) -> rusqlite::Result<()> {
+    if !has_lookup(conn) {
+        conn.execute_batch(
+            "CREATE INDEX IF NOT EXISTS texts_hadith_of ON texts(id, hadith_id, edition_id)",
+        )?;
+    }
+    Ok(())
+}
+
 /// Index every text that is not indexed yet; how many were added (`search.ensure_index`).
 pub fn ensure_index(conn: &Connection, say: &dyn Fn(&str)) -> rusqlite::Result<usize> {
+    let _ = ensure_lookup(conn);
     if index_ready(conn) {
         return Ok(0);
     }

@@ -3,6 +3,16 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.54] — 2026-12-25
+
+- **Performance, as isnady 0.8.54, the results the same.** Search: the index-only words in one MATCH, the texts not read
+  when the index's answer is the exact one, texts_hadith_of placing the texts found in their books (a common word:
+  0.45 GB read → 21 MB); a phrase's pattern made once, not once per text (a phrase of common words: minutes → seconds).
+  The Roads pane: the sensitivity counts only the knots above the one changed (strength::reach_with), the books'
+  priors kept on disk (cache/rs-strength-priors.json). Narrators: the names' index made once while person_names is
+  the same (a narrator search 70 ms → 14 ms), the narrators' list counted once per filter while the database is the
+  same; works::ready answered once.
+
 ## [0.8.53] — 2026-12-24
 
 - **The Roads pane is fast, as isnady 0.8.53:** the books' priors of the weighing kept while the database is unchanged

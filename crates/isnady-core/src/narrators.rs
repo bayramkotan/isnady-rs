@@ -619,33 +619,62 @@ pub fn browse_by(
         Option<String>,
         Option<String>,
     );
-    let mut st = conn.prepare(&sql)?;
-    let mut rows: Vec<Raw> = st
-        .query_map(rusqlite::params_from_iter(args.iter()), |r| {
-            Ok((
-                r.get(0)?,
-                r.get(1)?,
-                r.get(2)?,
-                r.get(3)?,
-                r.get(4)?,
-                r.get(5)?,
-                r.get(6)?,
-                r.get(7)?,
-                r.get(8)?,
-                r.get(9)?,
-                r.get(10)?,
-            ))
-        })?
-        .collect::<Result<_, _>>()?;
-    if searched {
+    // 0.8.54: the list counted once while the database is the same — a page further down, a filter put back, a way
+    // back to the list read every narrator's chains again (0.1 s, several times that on a phone)
+    type Lists = Vec<(String, String, std::sync::Arc<Vec<Raw>>)>;
+    static LISTS: std::sync::Mutex<Lists> = std::sync::Mutex::new(Vec::new());
+    let key = format!("{sql}|{args:?}");
+    let stamp = crate::cache::stamp(conn).unwrap_or_default();
+    let kept = LISTS.lock().ok().and_then(|l| {
+        l.iter()
+            .find(|(k, s, _)| *k == key && *s == stamp && !stamp.is_empty())
+            .map(|(_, _, v)| v.clone())
+    });
+    let rows: std::sync::Arc<Vec<Raw>> = if let Some(v) = kept {
+        v
+    } else {
+        let mut st = conn.prepare(&sql)?;
+        let rows: Vec<Raw> = st
+            .query_map(rusqlite::params_from_iter(args.iter()), |r| {
+                Ok((
+                    r.get(0)?,
+                    r.get(1)?,
+                    r.get(2)?,
+                    r.get(3)?,
+                    r.get(4)?,
+                    r.get(5)?,
+                    r.get(6)?,
+                    r.get(7)?,
+                    r.get(8)?,
+                    r.get(9)?,
+                    r.get(10)?,
+                ))
+            })?
+            .collect::<Result<_, _>>()?;
+        let rows = std::sync::Arc::new(rows);
+        if let Ok(mut l) = LISTS.lock() {
+            l.retain(|(k, _, _)| *k != key);
+            l.push((key, stamp, rows.clone()));
+            if l.len() > 24 {
+                l.remove(0);
+            }
+        }
+        rows
+    };
+    let rows = if searched {
         let rank_of: HashMap<i64, usize> = ids.iter().enumerate().map(|(i, p)| (*p, i)).collect();
-        rows.sort_by_key(|r| rank_of.get(&r.0).copied().unwrap_or(ids.len()));
-    }
+        let mut v = (*rows).clone();
+        v.sort_by_key(|r| rank_of.get(&r.0).copied().unwrap_or(ids.len()));
+        std::sync::Arc::new(v)
+    } else {
+        rows
+    };
     let total = rows.len();
     let out = rows
-        .into_iter()
+        .iter()
         .skip(offset)
         .take(limit)
+        .cloned()
         .map(|r| {
             let shown = display_name(&r.1);
             let parts = name_parts::parse(

@@ -362,6 +362,31 @@ pub(crate) fn ordered_score(
 
 type IndexRow = (i64, Vec<String>, bool);
 
+/// The names' index, made once while person_names is the same (0.8.54, as the Python isnady keeps its
+/// _skeleton_index): it was made again — every name read and its skeleton made — at every narrator search.
+fn index_kept(conn: &Connection, latin: bool) -> rusqlite::Result<std::sync::Arc<Vec<IndexRow>>> {
+    type Made = Option<((i64, i64), std::sync::Arc<Vec<IndexRow>>)>;
+    static KEPT: std::sync::Mutex<[Made; 2]> = std::sync::Mutex::new([None, None]);
+    let stamp: (i64, i64) = conn.query_row(
+        "SELECT COUNT(*), COALESCE(MAX(id), 0) FROM person_names",
+        [],
+        |r| Ok((r.get(0)?, r.get(1)?)),
+    )?;
+    let slot = usize::from(latin);
+    if let Ok(k) = KEPT.lock() {
+        if let Some((s, v)) = &k[slot] {
+            if *s == stamp {
+                return Ok(v.clone());
+            }
+        }
+    }
+    let made = std::sync::Arc::new(index(conn, latin)?);
+    if let Ok(mut k) = KEPT.lock() {
+        k[slot] = Some((stamp, made.clone()));
+    }
+    Ok(made)
+}
+
 fn index(conn: &Connection, latin: bool) -> rusqlite::Result<Vec<IndexRow>> {
     let mut st = conn.prepare("SELECT person_id, name, kind FROM person_names")?;
     let rows: Vec<(i64, String, Option<String>)> = st
@@ -444,7 +469,8 @@ pub fn search_persons_close(
     if wanted.is_empty() {
         return Ok(Vec::new());
     }
-    let idx = index(conn, latin)?;
+    let idx = index_kept(conn, latin)?;
+    let idx: &[IndexRow] = &idx;
     let ibn: &[&str] = if latin { &["bn", "bnt"] } else { &["بن"] };
     let core = |words: &[String]| -> Vec<String> {
         words
@@ -465,7 +491,7 @@ pub fn search_persons_close(
                 *e = score;
             }
         };
-    for (pid, words, own) in &idx {
+    for (pid, words, own) in idx {
         if let Some(s) = ordered_score(&wanted, &core(words), &whole, words, exact) {
             put(&mut best, &mut order, *pid, s + 10 * i64::from(*own), -1);
         }
@@ -478,7 +504,7 @@ pub fn search_persons_close(
         if best.len() >= FUZZY_BELOW {
             break;
         }
-        for (pid, words, own) in &idx {
+        for (pid, words, own) in idx {
             if best.get(pid).is_some_and(|b| *b > offset + 500) {
                 continue;
             }

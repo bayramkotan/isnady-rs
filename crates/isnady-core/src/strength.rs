@@ -106,9 +106,44 @@ pub fn verdict(conn: &Connection, person_id: i64) -> (Option<String>, Option<i64
 /// Bukhari), and a hadith's roads run through a dozen books — the Roads pane spent nearly all its time here.
 pub fn prior_kept(conn: &Connection, collection: &str) -> (f64, f64, f64, i64) {
     crate::cache::kept(conn, &format!("strength-prior:{collection}"), || {
-        Ok(prior(conn, collection))
+        Ok(prior_on_disk(conn, collection))
     })
     .unwrap_or_else(|_| prior(conn, collection))
+}
+
+/// The books' priors kept beside the books too (0.8.54, `<data folder>/cache/rs-strength-priors.json`, with the
+/// database's stamp; each figure as its bits, so it comes back to the digit): a new start does not read every link of
+/// a book again.
+fn prior_on_disk(conn: &Connection, collection: &str) -> (f64, f64, f64, i64) {
+    let Ok(stamp) = crate::cache::stamp(conn) else {
+        return prior(conn, collection);
+    };
+    let path = crate::paths::data_dir()
+        .join("cache")
+        .join("rs-strength-priors.json");
+    let mut all: serde_json::Value = std::fs::read_to_string(&path)
+        .ok()
+        .and_then(|t| serde_json::from_str(&t).ok())
+        .filter(|v: &serde_json::Value| v["stamp"].as_str() == Some(stamp.as_str()))
+        .unwrap_or_else(|| serde_json::json!({"stamp": stamp, "books": {}}));
+    if let Some(a) = all["books"][collection].as_array() {
+        let f = |i: usize| a.get(i).and_then(|x| x.as_u64()).map(f64::from_bits);
+        if let (Some(r), Some(lo), Some(hi), Some(n)) =
+            (f(0), f(1), f(2), a.get(3).and_then(|x| x.as_i64()))
+        {
+            return (r, lo, hi, n);
+        }
+    }
+    let v = prior(conn, collection);
+    all["books"][collection] =
+        serde_json::json!([v.0.to_bits(), v.1.to_bits(), v.2.to_bits(), v.3]);
+    if std::fs::create_dir_all(path.parent().unwrap_or(&path)).is_ok() {
+        let tmp = path.with_extension("json.tmp");
+        if std::fs::write(&tmp, all.to_string()).is_ok() {
+            let _ = std::fs::rename(&tmp, &path);
+        }
+    }
+    v
 }
 
 /// (r, lo, hi, links) of a book's identified, ranked narrators (every link, the Companions left out).
@@ -238,6 +273,62 @@ fn reach(kids: &HashMap<i64, Vec<i64>>, value: &HashMap<i64, f64>, n: i64) -> f6
         lost *= 1.0 - reach(kids, value, *c);
     }
     value[&n] * (1.0 - lost)
+}
+
+/// Every knot's reach under `value`, each counted as `reach` counts it (0.8.54).
+fn reach_all(
+    kids: &HashMap<i64, Vec<i64>>,
+    value: &HashMap<i64, f64>,
+    n: i64,
+    out: &mut HashMap<i64, f64>,
+) -> f64 {
+    let r = match kids.get(&n).filter(|b| !b.is_empty()) {
+        None => value[&n],
+        Some(below) => {
+            let mut lost = 1.0;
+            for c in below {
+                lost *= 1.0 - reach_all(kids, value, *c, out);
+            }
+            value[&n] * (1.0 - lost)
+        }
+    };
+    out.insert(n, r);
+    r
+}
+
+/// The top's reach with one knot at another value: only the knots above it counted again, in the order and the way
+/// `reach` counts them, so the figure is the one `reach` gives to the digit (0.8.54: the sensitivity counted the
+/// whole tree again for every narrator, twice — a road of 270 knots 145,000 times).
+fn reach_with(
+    kids: &HashMap<i64, Vec<i64>>,
+    value: &HashMap<i64, f64>,
+    all: &HashMap<i64, f64>,
+    parent: &HashMap<i64, i64>,
+    root: i64,
+    k: i64,
+    v: f64,
+) -> f64 {
+    let mut cur = match kids.get(&k).filter(|b| !b.is_empty()) {
+        None => v,
+        Some(below) => {
+            let mut lost = 1.0;
+            for c in below {
+                lost *= 1.0 - all[c];
+            }
+            v * (1.0 - lost)
+        }
+    };
+    let mut n = k;
+    while n != root {
+        let p = parent[&n];
+        let mut lost = 1.0;
+        for c in &kids[&p] {
+            lost *= 1.0 - if *c == n { cur } else { all[c] };
+        }
+        cur = value[&p] * (1.0 - lost);
+        n = p;
+    }
+    cur
 }
 
 struct Info {
@@ -402,12 +493,17 @@ pub fn analyse(conn: &Connection, hadith_id: i64, lang: &str) -> Strength {
         });
     }
     let mut swings = vec![];
+    let mut all = HashMap::new();
+    reach_all(&kids, &mid, root, &mut all);
+    let parent: HashMap<i64, i64> = kids
+        .iter()
+        .flat_map(|(p, cs)| cs.iter().map(move |c| (*c, *p)))
+        .collect();
     for k in inside.iter().copied().filter(|k| is_man(*k)) {
-        let mut a = mid.clone();
-        a.insert(k, low[&k]);
-        let mut b = mid.clone();
-        b.insert(k, high[&k]);
-        let (l, h) = (pct(reach(&kids, &a, root)), pct(reach(&kids, &b, root)));
+        let (l, h) = (
+            pct(reach_with(&kids, &mid, &all, &parent, root, k, low[&k])),
+            pct(reach_with(&kids, &mid, &all, &parent, root, k, high[&k])),
+        );
         swings.push(Swing {
             knot: k,
             low: l,

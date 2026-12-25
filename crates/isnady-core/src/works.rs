@@ -378,6 +378,25 @@ fn collections(conn: &Connection) -> rusqlite::Result<Vec<(i64, String, String)>
 
 /// Every hadith collection's tree is the one `ensure_collection_works` builds for it now.
 pub fn ready(conn: &Connection) -> bool {
+    // 0.8.54: answered once while the database is the same (it counted every book's hadith, 25 ms, at every opening
+    // of the shelf)
+    static KEPT: std::sync::Mutex<Option<(String, bool)>> = std::sync::Mutex::new(None);
+    let stamp = crate::cache::stamp(conn).unwrap_or_default();
+    if let Ok(k) = KEPT.lock() {
+        if let Some((s, v)) = k.as_ref() {
+            if *s == stamp && !stamp.is_empty() {
+                return *v;
+            }
+        }
+    }
+    let v = ready_now(conn);
+    if let Ok(mut k) = KEPT.lock() {
+        *k = Some((stamp, v));
+    }
+    v
+}
+
+fn ready_now(conn: &Connection) -> bool {
     let run = || -> rusqlite::Result<bool> {
         for (cid, key, name) in collections(conn)? {
             let stamp = collection_stamp(conn, cid, &key, &name)?;
