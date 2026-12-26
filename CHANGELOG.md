@@ -3,6 +3,17 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.56] — 2026-12-26
+
+- **The Roads open at once, as isnady 0.8.56 and isnady-mobile 0.4.38 (Bayram, 2026-12-26: "yollar gibi sikintilari
+  da bitirelim").** After the window opens, the chains brought up to date make the roads index once ("Preparing the
+  roads…", about 20 s): road_paths (each hadith's counted chains), road_first (its first chain, with the written name
+  where the tree shows it) and road_kattani (the first of al-Kattani's entries its Arabic text has, found in every text
+  at once with Aho-Corasick). The Roads card, the common link and the isnad tree read them in one small read each; the
+  stamp in core_meta (road_index) makes them again when the chains, the texts or the identification of the narrators
+  change, and until then everything is read as before. The results are the same either way; the Python isnady makes
+  and reads the same tables, byte for byte.
+
 ## [0.8.55] — 2026-12-25
 
 - **Learn: a term or an article picked in the list opens again (Bayram, 2026-12-25: "isnady rs de Lean de soldaki

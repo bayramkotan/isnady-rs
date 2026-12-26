@@ -91,7 +91,8 @@ fn start(state: tauri::State<Data>, window: tauri::WebviewWindow) -> Value {
     if let Ok(behind) = with_db(&state, |conn| {
         Ok(!isnady_core::search::index_ready(conn)
             || !isnady_core::reader::store::isnads_ready(conn)
-            || (narrators::loaded(conn) && !narrators::links_ready(conn)))
+            || (narrators::loaded(conn) && !narrators::links_ready(conn))
+            || !isnady_core::turuq::index_ready(conn))
     }) {
         out["catch_up"] = json!(behind);
     }
@@ -1276,9 +1277,9 @@ fn catch_say(m: &str) {
 }
 
 /// On a connection of its own, the window staying usable: after a new version (job "start", search_page._CatchUp)
-/// ensure_index → ensure_isnads → link_narrators; from the Tools menu the search index built again ("index",
-/// rebuild_index), every chain read again ("chains", rebuild_chains) or every narrator identified again
-/// ("narrators", identify_narrators).
+/// ensure_index → ensure_isnads → link_narrators → the roads index (turuq.ensure_index, 0.8.56); from the Tools menu
+/// the search index built again ("index", rebuild_index), every chain read again ("chains", rebuild_chains) or every
+/// narrator identified again ("narrators", identify_narrators).
 /// Tools → Narrator Guesses: whether isnady's own inference is on in this database (narrators.guesses_on).
 #[tauri::command]
 fn narrator_guesses_on() -> bool {
@@ -1397,6 +1398,17 @@ fn catch_up(job: Option<String>) {
                     isnady_core::reader::store::ensure_isnads(&conn, &catch_say, false)
                         .map_err(err)?;
                     isnady_core::reader::matcher::link_narrators(&conn, &catch_say, false)?;
+                    // the roads made once (0.8.56, as on the phone in 0.4.38): the Roads open at once after
+                    if !isnady_core::turuq::index_ready(&conn) {
+                        catch_say("Preparing the roads…");
+                        // the roads are read as before meanwhile: nothing else is held up by it
+                        if let Err(e) = isnady_core::turuq::ensure_index(&conn, &|_, _| {}) {
+                            isnady_core::log::error(
+                                "roads",
+                                &format!("the roads index could not be made: {e}"),
+                            );
+                        }
+                    }
                 }
             }
             Ok(())

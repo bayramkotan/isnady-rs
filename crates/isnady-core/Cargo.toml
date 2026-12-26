@@ -18,6 +18,7 @@ rusqlite.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 regex.workspace = true
+aho-corasick.workspace = true
 fancy-regex.workspace = true
 unicode-normalization.workspace = true
 caseless.workspace = true

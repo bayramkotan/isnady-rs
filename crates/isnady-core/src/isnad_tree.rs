@@ -41,7 +41,13 @@ pub struct Tree {
     pub height: i64,
 }
 
-fn chain(conn: &Connection, hadith_id: i64) -> (Vec<(Option<i64>, String)>, bool) {
+fn chain(conn: &Connection, hadith_id: i64, kept: bool) -> (Vec<(Option<i64>, String)>, bool) {
+    // from the roads index when it is made (0.8.56; mobile 0.4.38): the same chain, one small read
+    if kept {
+        if let Some((reaches, _clean, links)) = crate::turuq::first_chain(conn, hadith_id) {
+            return (links, reaches);
+        }
+    }
     let row: Option<(i64, Option<i64>)> = conn
         .query_row(
             "SELECT id, reaches_prophet FROM isnads WHERE hadith_id = ? AND ordinal = 1",
@@ -175,8 +181,9 @@ pub fn build(conn: &Connection, hadith_id: i64, lang: &str) -> Tree {
     };
     let mut names: HashMap<i64, String> = HashMap::new();
     let mut used = 0;
+    let kept = crate::turuq::index_ready(conn);
     for (k, (hid, book_name, number)) in narrations.iter().enumerate() {
-        let (links, reaches) = chain(conn, *hid);
+        let (links, reaches) = chain(conn, *hid, kept);
         if links.is_empty() {
             continue;
         }

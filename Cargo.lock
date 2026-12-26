@@ -1672,7 +1672,7 @@ checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
 
 [[package]]
 name = "isnady"
-version = "0.8.55"
+version = "0.8.56"
 dependencies = [
  "clap",
  "isnady-core",
@@ -1682,8 +1682,9 @@ dependencies = [
 
 [[package]]
 name = "isnady-core"
-version = "0.8.55"
+version = "0.8.56"
 dependencies = [
+ "aho-corasick",
  "caseless",
  "chrono",
  "fancy-regex",
@@ -1703,7 +1704,7 @@ dependencies = [
 
 [[package]]
 name = "isnady-gui"
-version = "0.8.55"
+version = "0.8.56"
 dependencies = [
  "chrono",
  "isnady-core",

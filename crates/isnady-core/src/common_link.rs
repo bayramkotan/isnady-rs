@@ -48,7 +48,23 @@ pub struct Analysis {
 }
 
 /// `_path`: the identified narrators of a hadith's first chain, from the top down, as far as the first unidentified.
-fn path(conn: &Connection, hadith_id: i64) -> Vec<i64> {
+fn path(conn: &Connection, hadith_id: i64, kept: bool) -> Vec<i64> {
+    // from the roads index when it is made (0.8.56; mobile 0.4.38): the same chain, one small read
+    if kept {
+        if let Some((_reaches, clean, links)) = crate::turuq::first_chain(conn, hadith_id) {
+            if !clean {
+                return vec![];
+            }
+            let mut out: Vec<i64> = vec![];
+            for (pid, _) in links {
+                let Some(pid) = pid else { break };
+                if out.last() != Some(&pid) {
+                    out.push(pid);
+                }
+            }
+            return out;
+        }
+    }
     let rows: Vec<Option<i64>> = conn
         .prepare(
             "SELECT l.person_id FROM isnads i JOIN isnad_links l ON l.isnad_id = i.id
@@ -132,8 +148,9 @@ pub fn analyse(conn: &Connection, hadith_id: i64, lang: &str) -> Analysis {
         });
     }
     let mut paths: Vec<Vec<i64>> = vec![];
+    let kept = crate::turuq::index_ready(conn);
     for n in narrations.iter_mut() {
-        n.chain = path(conn, n.hadith_id);
+        n.chain = path(conn, n.hadith_id, kept);
         if n.chain.len() >= 2 {
             paths.push(n.chain.clone());
         }
