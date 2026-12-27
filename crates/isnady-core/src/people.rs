@@ -1017,7 +1017,7 @@ pub fn famous_named(text: &str, tradition: Option<&str>) -> Vec<String> {
     let keys: Vec<&[String; 4]> = f
         .keys
         .iter()
-        .filter(|k| tradition.map_or(true, |t| k[1] == t))
+        .filter(|k| tradition.is_none_or(|t| k[1] == t))
         .collect();
     let found = |pairs: Vec<&String>| -> Vec<String> {
         let mut out: Vec<String> = Vec::new();
@@ -1170,7 +1170,7 @@ pub fn famous_groups(tradition: Option<&str>) -> Vec<Group> {
         .famous
         .groups
         .iter()
-        .filter(|g| tradition.map_or(true, |t| g.2 == t))
+        .filter(|g| tradition.is_none_or(|t| g.2 == t))
         .map(|g| Group {
             id: g.0.clone(),
             title: g.1.clone(),

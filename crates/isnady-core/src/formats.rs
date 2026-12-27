@@ -389,7 +389,7 @@ fn put(z: &mut Zip, name: &str, data: &[u8], deflate: bool) -> Result<(), String
     };
     zerr(z.start_file(
         name,
-        zip::write::FileOptions::default().compression_method(method),
+        zip::write::SimpleFileOptions::default().compression_method(method),
     ))?;
     io(z.write_all(data))
 }
@@ -919,7 +919,7 @@ fn docx_zip(path: &Path, body_path: &Path) -> Result<(), String> {
     zerr(
         z.start_file(
             "word/document.xml",
-            zip::write::FileOptions::default()
+            zip::write::SimpleFileOptions::default()
                 .compression_method(zip::CompressionMethod::Deflated)
                 .large_file(true),
         ),

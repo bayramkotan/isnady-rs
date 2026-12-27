@@ -622,7 +622,7 @@ fn said_name(
     let end;
     if let Some(q) = qala
         .as_ref()
-        .filter(|q| term.as_ref().map_or(true, |t| q.start() < t.start()) && depth < 4)
+        .filter(|q| term.as_ref().is_none_or(|t| q.start() < t.start()) && depth < 4)
     {
         let mut after = q.end();
         while after < norm.len() && " ،,:".contains(norm.at(after).unwrap()) {
@@ -1618,7 +1618,7 @@ pub fn parse_sunni(text: &str, depth: usize) -> Parsed {
     }
     if !links.is_empty() {
         if let Some(g) = &goes_on {
-            if prophet_at.as_ref().map_or(true, |pa| g.end() <= pa.start()) {
+            if prophet_at.as_ref().is_none_or(|pa| g.end() <= pa.start()) {
                 let base = end_of_chain.max(skipped_to).max(story_end);
                 if let Some((again_at, mut rest)) =
                     resume(&tx, &norm, &index_map, base, n.min(base + 320), depth)

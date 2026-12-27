@@ -479,7 +479,7 @@ pub fn analyse(conn: &Connection, hadith_id: i64, lang: &str) -> Strength {
         }
         let mut weakest: Option<i64> = None;
         for k in &men {
-            if weakest.map_or(true, |w| mid[k] < mid[&w]) {
+            if weakest.is_none_or(|w| mid[k] < mid[&w]) {
                 weakest = Some(*k);
             }
         }

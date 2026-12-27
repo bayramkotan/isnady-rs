@@ -76,7 +76,7 @@ pub fn groups(road: Option<&str>) -> Vec<&'static Group> {
     data()
         .groups
         .iter()
-        .filter(|g| road.map_or(true, |r| g.road == r))
+        .filter(|g| road.is_none_or(|r| g.road == r))
         .collect()
 }
 

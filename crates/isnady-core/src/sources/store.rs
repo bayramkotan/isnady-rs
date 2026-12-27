@@ -302,7 +302,11 @@ pub fn stage(file: &str) -> Result<ReadyInfo, String> {
         let f = std::fs::File::open(&src).map_err(|e| e.to_string())?;
         let mut z = zip::ZipArchive::new(f).map_err(|e| e.to_string())?;
         let inner = (0..z.len())
-            .filter_map(|i| z.by_index(i).ok().map(|e| e.name().to_string()))
+            .filter_map(|i| {
+                z.by_index(i)
+                    .ok()
+                    .and_then(|e| e.name().ok().map(|n| n.to_string()))
+            })
             .find(|n| n.ends_with("isnady.db"))
             .ok_or_else(|| format!("{name} holds no isnady.db."))?;
         let mut r = z.by_name(&inner).map_err(|e| e.to_string())?;

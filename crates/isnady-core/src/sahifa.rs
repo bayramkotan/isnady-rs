@@ -67,7 +67,7 @@ pub fn sources(road: Option<&str>) -> Vec<&'static Source> {
     data()
         .sources
         .iter()
-        .filter(|s| road.map_or(true, |r| s.road == r))
+        .filter(|s| road.is_none_or(|r| s.road == r))
         .collect()
 }
 

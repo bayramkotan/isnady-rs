@@ -487,7 +487,7 @@ pub fn ensure_index(conn: &Connection, say: &dyn Fn(usize, usize)) -> Result<boo
                 if let Some(c) = cur {
                     flush(c, &mut links);
                     seen += 1;
-                    if seen % 50000 == 0 {
+                    if seen.is_multiple_of(50000) {
                         say(seen.min(total), total);
                     }
                 }
@@ -650,7 +650,7 @@ pub fn classify(conn: &Connection, hadith_id: i64, names: bool) -> Roads {
             count: who.len(),
             narrators,
         });
-        if fewest.as_ref().map_or(true, |(_, w)| who.len() < w.len()) {
+        if fewest.as_ref().is_none_or(|(_, w)| who.len() < w.len()) {
             fewest = Some((k, who));
         }
     }

@@ -1083,7 +1083,7 @@ impl CardCtx {
                 .query_row("PRAGMA data_version", [], |r| r.get(0))
                 .map_err(err)?;
             let mut kept = cites.0.lock().map_err(err)?;
-            if kept.as_ref().map_or(true, |(v, _)| *v != version) {
+            if kept.as_ref().is_none_or(|(v, _)| *v != version) {
                 *kept = Some((version, quran::cites(conn).map_err(err)?));
             }
             kept.as_ref().map(|(_, c)| c.clone()).unwrap_or_default()

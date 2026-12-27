@@ -221,7 +221,7 @@ pub fn parse(
         }
         i += 1;
     }
-    if out.kunya.as_ref().map_or(true, |v| v.is_empty()) {
+    if out.kunya.as_ref().is_none_or(|v| v.is_empty()) {
         if let Some(k) = kunya.filter(|k| !k.is_empty()) {
             out.kunya = Some(words_of(k));
         }

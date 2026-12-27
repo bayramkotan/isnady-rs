@@ -108,7 +108,7 @@ pub fn fit_ordinal(groups: &[Group], categories: usize) -> Option<Fit> {
         let q = (cum as f64 / total as f64).clamp(1e-4, 1.0 - 1e-4);
         params.push((q / (1.0 - q)).ln());
     }
-    params.extend(std::iter::repeat(0.0).take(p));
+    params.extend(std::iter::repeat_n(0.0, p));
     let n = k + p;
     let (mut ll, mut scores) = loglik_and_scores(groups, &params, k, p);
     let mut converged = false;

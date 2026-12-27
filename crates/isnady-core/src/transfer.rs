@@ -154,7 +154,11 @@ pub fn suffix(fmt: &str) -> String {
 
 fn zip_names(p: &Path) -> Option<Vec<String>> {
     let z = zip::ZipArchive::new(std::fs::File::open(p).ok()?).ok()?;
-    Some(z.file_names().map(str::to_string).collect())
+    Some(
+        z.file_names()
+            .filter_map(|n| n.ok().map(|n| n.to_string()))
+            .collect(),
+    )
 }
 
 /// The format of a file to import, from its name (and, for a zip, its contents) (`guess_format`).
@@ -1407,7 +1411,7 @@ fn export_statistics(
 fn zput(z: &mut zip::ZipWriter<std::fs::File>, name: &str, data: &[u8]) -> Res<()> {
     z.start_file(
         name,
-        zip::write::FileOptions::default()
+        zip::write::SimpleFileOptions::default()
             .compression_method(zip::CompressionMethod::Deflated)
             .large_file(data.len() > 0x7fff_0000),
     )
@@ -2168,12 +2172,19 @@ fn import_book(conn: &Connection, path: &Path, fmt: &str, say: Say) -> Res<Strin
         } else {
             let mut z = zip::ZipArchive::new(io(std::fs::File::open(path))?)
                 .map_err(|e| bad(path, fmt, e))?;
-            let names: Vec<String> = z.file_names().map(str::to_string).collect();
+            let names: Vec<String> = z
+                .file_names()
+                .filter_map(|n| n.ok().map(|n| n.to_string()))
+                .collect();
             let mut inside: Vec<&String> =
                 names.iter().filter(|n| n.ends_with("book.json")).collect();
             inside.sort_by_key(|n| names.iter().position(|x| x == *n));
             let Some(first) = (0..z.len())
-                .filter_map(|i| z.by_index(i).ok().map(|f| f.name().to_string()))
+                .filter_map(|i| {
+                    z.by_index(i)
+                        .ok()
+                        .and_then(|f| f.name().ok().map(|n| n.to_string()))
+                })
                 .find(|n| n.ends_with("book.json"))
             else {
                 return Err(format!("{} holds no book.json.", file_name(path)));
@@ -2202,7 +2213,7 @@ fn import_book(conn: &Connection, path: &Path, fmt: &str, say: Say) -> Res<Strin
             };
             for i in 0..z.len() {
                 let mut f = z.by_index(i).map_err(|e| bad(path, fmt, e))?;
-                let n = f.name().to_string();
+                let n = f.name().map_err(|e| bad(path, fmt, e))?.to_string();
                 if n.starts_with(&base) && !n.ends_with('/') && !n.contains("..") {
                     let out = target.join(&n[base.len()..]);
                     if let Some(d) = out.parent() {

@@ -793,7 +793,7 @@ pub fn match_chain(
                 keep.retain(|p| index.t(*p).is_none_or_ge(low));
             }
             if let Some(high) = earlier.and_then(highest) {
-                keep.retain(|p| index.t(*p).map_or(true, |t| high >= t));
+                keep.retain(|p| index.t(*p).is_none_or(|t| high >= t));
             }
             if !keep.is_empty() && keep != cands[i] {
                 narrowed(&mut cands, &mut by, i, keep, "order");
@@ -935,7 +935,7 @@ trait NoneOrGe {
 impl NoneOrGe for Option<i64> {
     /// `t(p) is None or t(p) >= v`
     fn is_none_or_ge(self, v: i64) -> bool {
-        self.map_or(true, |t| t >= v)
+        self.is_none_or(|t| t >= v)
     }
 }
 
@@ -1608,7 +1608,7 @@ pub fn by_relatives(chains: &mut [Chain], index: &Index) -> i64 {
                 here = (*index.candidates(&toks[..cut.min(toks.len())])).clone();
             }
             if let Some(low) = index.t(student) {
-                here.retain(|p| index.t(*p).map_or(true, |t| t <= low));
+                here.retain(|p| index.t(*p).is_none_or(|t| t <= low));
             }
             let teacher = if i + 1 < ch.results.len() {
                 ch.results[i + 1].0
@@ -2295,7 +2295,7 @@ fn tahwil_join(conn: &Connection) -> rusqlite::Result<(i64, i64)> {
                     {
                         continue;
                     }
-                    if best.as_ref().map_or(true, |b| (said, seen) > (b.0, b.1)) {
+                    if best.as_ref().is_none_or(|b| (said, seen) > (b.0, b.1)) {
                         best = Some((
                             said,
                             seen,

@@ -281,7 +281,7 @@ fn arabic_word(w: &str) -> bool {
 pub fn find(conn: Option<&Connection>, text: &str, tabaqa: Option<i64>) -> Vec<Hafiz> {
     let rows: Vec<Hafiz> = people(conn)
         .into_iter()
-        .filter(|r| tabaqa.map_or(true, |t| r.entry.tabaqa == t))
+        .filter(|r| tabaqa.is_none_or(|t| r.entry.tabaqa == t))
         .collect();
     let words: Vec<&str> = text
         .split_whitespace()

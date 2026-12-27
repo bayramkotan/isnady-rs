@@ -488,7 +488,7 @@ pub fn analyse(
         let mut lens: Vec<usize> = b
             .lengths
             .items()
-            .flat_map(|(k, n)| std::iter::repeat(*k).take(n as usize))
+            .flat_map(|(k, n)| std::iter::repeat_n(*k, n as usize))
             .filter(|n| *n != 0)
             .collect();
         lens.sort_unstable();

@@ -443,9 +443,7 @@ pub(crate) fn masum_in(text: &str) -> String {
     let mut best: Option<(usize, usize, &String)> = None;
     for (rx, len, key) in forms {
         if let Some(m) = rx.search_at(&t, 0) {
-            if best.map_or(true, |b| {
-                m.start() < b.0 || (m.start() == b.0 && *len > b.1)
-            }) {
+            if best.is_none_or(|b| m.start() < b.0 || (m.start() == b.0 && *len > b.1)) {
                 best = Some((m.start(), *len, key));
             }
         }

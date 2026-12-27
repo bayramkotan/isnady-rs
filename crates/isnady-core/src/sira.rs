@@ -79,7 +79,7 @@ pub fn events(period: Option<&str>) -> Vec<&'static Event> {
     data()
         .events
         .iter()
-        .filter(|e| period.map_or(true, |p| e.period == p))
+        .filter(|e| period.is_none_or(|p| e.period == p))
         .collect()
 }
 

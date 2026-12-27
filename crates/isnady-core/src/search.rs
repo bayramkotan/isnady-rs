@@ -777,12 +777,10 @@ fn search_terms(
         if seen.contains(&hid) {
             continue;
         }
-        if norm.map_or(true, |n| {
-            text_matches(&n, terms, &query.mode, query.whole_words)
-        }) {
+        if norm.is_none_or(|n| text_matches(&n, terms, &query.mode, query.whole_words)) {
             seen.insert(hid);
             before += 1;
-            if allowed.as_ref().map_or(true, |a| a.contains(&hid)) {
+            if allowed.as_ref().is_none_or(|a| a.contains(&hid)) {
                 hadith_ids.push(hid);
             }
         }

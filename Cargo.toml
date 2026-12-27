@@ -5,13 +5,13 @@ members = ["crates/isnady-core", "crates/isnady-cli", "crates/isnady-gui"]
 # One version for the whole workspace, always the same number as the Python isnady (Bayram, 2026-11-03:
 # "sürüm numaraları birebir aynı olsun"). tools/bump_version.py writes it.
 [workspace.package]
-version = "0.8.56"
+version = "0.8.57"
 edition = "2021"
 license = "MIT"
 authors = ["Kotan Tech"]
 repository = "https://github.com/bayramkotan/isnady-rs"
 homepage = "https://github.com/bayramkotan/isnady"
-rust-version = "1.75"
+rust-version = "1.89"
 
 [workspace.dependencies]
 rusqlite = { version = "0.32", features = ["bundled"] }
@@ -28,14 +28,15 @@ chrono = { version = "0.4", default-features = false, features = ["clock", "std"
 md5 = "0.7"
 ureq = { version = "2", default-features = false, features = ["tls", "native-certs"] }
 url = "2"
-zip = { version = "0.6", default-features = false, features = ["deflate"] }
-rpassword = "=7.3.1"
+# 9.10: the zip advisories of 2026 (GHSA-m665-v7pm-7grj and the rest) fixed from 9.0.5; deflate through flate2 and zlib-rs, no other method
+zip = { version = "9.10", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+rpassword = "7.5"
 # the PDF writer (A5): Arabic shaped, the text in visual order, the streams compressed
 rustybuzz = "0.20"
 unicode-bidi = "0.3"
 flate2 = "1"
 # the core, with the same version as the workspace (tools/bump_version.py writes both): crates.io needs the version
-isnady-core = { path = "crates/isnady-core", version = "=0.8.56" }
+isnady-core = { path = "crates/isnady-core", version = "=0.8.57" }
 
 [profile.release]
 lto = true

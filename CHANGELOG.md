@@ -3,6 +3,20 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.57] — 2026-12-27
+
+- **The libraries GitHub's Dependabot warned about, brought up to date (Bayram, 2026-12-27: "bu nedir? isnady-rs
+  icin" ... "duzelt").** zip 0.6.6 → 9.10 (the zip advisories of 2026: a zip whose two headers name different files,
+  GHSA-m665-v7pm-7grj, critical, and an AES entry whose check was skipped when the archive ends early, moderate; fixed from 9.0.5 and 9.0.0): every zip
+  isnady writes (Word, EPUB, the profile, the vectors) and reads (packs, books, the profile, the vectors) goes through
+  the new interface, a name the archive cannot give is passed over or reported; deflate only, through flate2 and
+  zlib-rs. rpassword 7.3.1 → 7.5 (the password partly shown when its input is cut short, low). cookie 0.18.2 → 0.18.4
+  (private cookie nonces repeated after a fork, moderate; it comes with Tauri). The fourth, glib 0.18 (moderate, an
+  iterator of GVariant strings), comes with Tauri's GTK on Linux and is fixed only in glib 0.20, which Tauri 2 does
+  not take yet: isnady never makes that iterator; it goes when Tauri moves.
+- The least Rust version is 1.89 (zip 9 asks for it), and the code reads as that Rust would write it (clippy:
+  repeat_n, is_none_or, is_multiple_of and the like).
+
 ## [0.8.56] — 2026-12-26
 
 - **The Roads open at once, as isnady 0.8.56 and isnady-mobile 0.4.38 (Bayram, 2026-12-26: "yollar gibi sikintilari

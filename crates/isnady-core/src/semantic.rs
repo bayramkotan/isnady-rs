@@ -290,7 +290,11 @@ fn read_npz(path: &std::path::Path) -> Result<HashMap<String, (Array, Vec<usize>
     let mut out = HashMap::new();
     for i in 0..z.len() {
         let mut f = z.by_index(i).map_err(|e| e.to_string())?;
-        let name = f.name().trim_end_matches(".npy").to_string();
+        let name = f
+            .name()
+            .map_err(|e| e.to_string())?
+            .trim_end_matches(".npy")
+            .to_string();
         let mut data = vec![];
         f.read_to_end(&mut data).map_err(|e| e.to_string())?;
         out.insert(name, parse_npy(&data)?);
@@ -1019,7 +1023,7 @@ pub fn build(conn: &Connection, dims: usize, say: &dyn Fn(&str)) -> Result<Value
         for (name, body) in arrays {
             z.start_file(
                 format!("{name}.npy"),
-                zip::write::FileOptions::default()
+                zip::write::SimpleFileOptions::default()
                     .compression_method(zip::CompressionMethod::Deflated)
                     .large_file(body.len() > 0x7fff_0000),
             )

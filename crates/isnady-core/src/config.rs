@@ -880,8 +880,8 @@ pub fn export_profile(profile_id: &str, target: &str) -> Result<PathBuf, String>
     }
     let file = std::fs::File::create(&target).map_err(|e| e.to_string())?;
     let mut z = zip::ZipWriter::new(file);
-    let opts =
-        zip::write::FileOptions::default().compression_method(zip::CompressionMethod::Deflated);
+    let opts = zip::write::SimpleFileOptions::default()
+        .compression_method(zip::CompressionMethod::Deflated);
     let mut files = vec![];
     for f in PROFILE_FILES {
         if let Ok(raw) = std::fs::read(source.join(f)) {
