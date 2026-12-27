@@ -213,28 +213,38 @@ fn parse_npy(data: &[u8]) -> Result<(Array, Vec<usize>), String> {
     let body = &data[start + len..];
     let arr = match descr.as_str() {
         "<f2" => Array::F32(
-            body.chunks_exact(2)
-                .map(|b| f16_to_f32(u16::from_le_bytes([b[0], b[1]])))
+            body.as_chunks::<2>()
+                .0
+                .iter()
+                .map(|b| f16_to_f32(u16::from_le_bytes(*b)))
                 .collect(),
         ),
         "<f4" => Array::F32(
-            body.chunks_exact(4)
-                .map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]]))
+            body.as_chunks::<4>()
+                .0
+                .iter()
+                .map(|b| f32::from_le_bytes(*b))
                 .collect(),
         ),
         "<f8" => Array::F32(
-            body.chunks_exact(8)
-                .map(|b| f64::from_le_bytes(b.try_into().expect("8 bytes")) as f32)
+            body.as_chunks::<8>()
+                .0
+                .iter()
+                .map(|b| f64::from_le_bytes(*b) as f32)
                 .collect(),
         ),
         "<i4" => Array::I64(
-            body.chunks_exact(4)
-                .map(|b| i32::from_le_bytes([b[0], b[1], b[2], b[3]]) as i64)
+            body.as_chunks::<4>()
+                .0
+                .iter()
+                .map(|b| i32::from_le_bytes(*b) as i64)
                 .collect(),
         ),
         "<i8" => Array::I64(
-            body.chunks_exact(8)
-                .map(|b| i64::from_le_bytes(b.try_into().expect("8 bytes")))
+            body.as_chunks::<8>()
+                .0
+                .iter()
+                .map(|b| i64::from_le_bytes(*b))
                 .collect(),
         ),
         other => return Err(format!("numpy type {other}")),

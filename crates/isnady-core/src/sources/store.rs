@@ -648,11 +648,11 @@ pub(crate) mod sha256 {
                     self.buf.clear();
                 }
             }
-            let mut chunks = data.chunks_exact(64);
-            for block in &mut chunks {
-                compress(&mut self.h, block.try_into().unwrap());
+            let (blocks, rest) = data.as_chunks::<64>();
+            for block in blocks {
+                compress(&mut self.h, block);
             }
-            self.buf.extend_from_slice(chunks.remainder());
+            self.buf.extend_from_slice(rest);
         }
 
         pub fn hex(mut self) -> String {
