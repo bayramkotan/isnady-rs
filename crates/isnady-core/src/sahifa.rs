@@ -159,7 +159,7 @@ fn arabic(conn: &Connection, filter: &str, args: &[i64]) -> rusqlite::Result<Vec
 use crate::db::number_text as number;
 
 /// Hammam's sahifa in the Musnad and each hadith's parallels elsewhere.
-#[derive(Clone, Default, Debug)]
+#[derive(Clone, Default, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Hammam {
     pub items: Vec<i64>,
     /// hadith of the sahifa → the hadith of the other books matched to it, in the order they were found
@@ -254,7 +254,7 @@ fn hammam(conn: &Connection) -> rusqlite::Result<Hammam> {
 }
 
 /// Everything the page shows, read once per change of the database.
-#[derive(Clone, Default, Debug)]
+#[derive(Clone, Default, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Counted {
     pub hammam: Hammam,
     /// every source but Hammam's → its hadith, in the order of the books
@@ -335,7 +335,7 @@ fn count_all(conn: &Connection) -> rusqlite::Result<Counted> {
 
 /// Everything this page shows, read once per change of the database (`sahifa.counted`, `cache`).
 pub fn counted(conn: &Connection) -> rusqlite::Result<Counted> {
-    cache::kept(conn, "sahifa", || count_all(conn))
+    cache::kept_disk(conn, "sahifa", || count_all(conn))
 }
 
 /// Whether the count is ready for the database as it is now (`sahifa.is_counted`).

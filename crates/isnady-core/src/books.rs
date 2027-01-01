@@ -77,7 +77,7 @@ const KNOWN_SHIA: [&str; 10] = [
     "ghayba-tusi",
 ];
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct Book {
     pub key: String,
     pub name: String,
@@ -180,7 +180,7 @@ pub fn read_keys(conn: &Connection) -> rusqlite::Result<Option<std::collections:
 pub fn languages_of(
     conn: &Connection,
 ) -> rusqlite::Result<std::collections::HashMap<String, Vec<String>>> {
-    let pairs: Vec<(String, String)> = crate::cache::kept(conn, "book-languages-1", || {
+    let pairs: Vec<(String, String)> = crate::cache::kept_disk(conn, "book-languages-1", || {
         let mut st = conn.prepare(
             "SELECT DISTINCT c.key, e.language FROM editions e JOIN collections c ON c.id = e.collection_id \
              WHERE e.language IS NOT NULL AND e.language <> 'Arabic'",
@@ -282,7 +282,7 @@ pub fn all_books(conn: &Connection, include_inactive: bool) -> rusqlite::Result<
     // counted once while the database is unchanged (crate::cache, PERF4): every hadith of 448 books was counted
     // again at each call — half a second, and the book order, the search, the lists ask it many times
     let (off, on) = (disabled(), enabled());
-    let mut rows = crate::cache::kept(conn, "books-3", || counted_books(conn))?;
+    let mut rows = crate::cache::kept_disk(conn, "books-3", || counted_books(conn))?;
     for b in rows.iter_mut() {
         b.active = !is_off(&b.key, &off, &on); // switched on and off by the reader, not by the database
     }

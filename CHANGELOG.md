@@ -3,6 +3,16 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.59] — 2027-01-01
+
+- **The counts kept on disk (Bayram, 2027-01-01: "islenmis bilgiye yogunlasalim … Hicbirseyi hesaplamasin
+  gerekmiyorsa").** isnady-rs kept its counts in memory only and counted them again at every start. cache::kept_disk
+  keeps them in cache-rs/<name>.json in the data folder with the database's stamp, read from there at the next start
+  while the database is unchanged: the grades, the books and their languages, the verses the translations mark, the
+  written sources, the Sira's events and the family edges (the written sources 12.7 s → 0.09 s at the second start on
+  a full database). A database in memory is kept in memory only; clearing the cache deletes the files too.
+- Released together with isnady 0.8.59.
+
 ## [0.8.58] — 2027-01-01
 
 - **Every book with its work in openislamicrepo, as isnady 0.8.58 (Bayram, 2026-12-27: "tum kitaplari/datalari OIR

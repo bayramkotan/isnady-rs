@@ -336,7 +336,7 @@ pub fn tradition_of(conn: &Connection, key: &str) -> String {
 pub fn counts(
     conn: &Connection,
 ) -> rusqlite::Result<std::collections::BTreeMap<String, std::collections::BTreeMap<String, i64>>> {
-    crate::cache::kept(conn, "grade-counts-4", || {
+    crate::cache::kept_disk(conn, "grade-counts-4", || {
         let mut given: HashMap<i64, Vec<String>> = HashMap::new();
         let mut stmt = conn.prepare("SELECT hadith_id, grade FROM grades")?;
         let rows = stmt.query_map([], |r| {

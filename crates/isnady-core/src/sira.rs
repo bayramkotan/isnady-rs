@@ -148,7 +148,7 @@ pub fn sira_chapter(conn: &Connection, e: &Event) -> Option<i64> {
 
 /// How many hadith of the imported Sunni books hold each event's phrase — counted once per change (`cache`).
 pub fn hadith_counts(conn: &Connection) -> rusqlite::Result<HashMap<String, i64>> {
-    cache::kept(conn, "sira-events", || {
+    cache::kept_disk(conn, "sira-events", || {
         let phrases: Vec<(String, String)> = all()
             .iter()
             .filter(|e| !e.phrase.is_empty())

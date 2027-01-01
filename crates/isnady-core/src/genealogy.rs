@@ -408,7 +408,7 @@ type Edges = (HashMap<i64, i64>, HashMap<i64, Vec<i64>>);
 
 /// (father of, sons of): read from every narrator's name once per change of the database and kept.
 fn family_edges(conn: &Connection) -> rusqlite::Result<Edges> {
-    cache::kept(conn, "family-edges", || {
+    cache::kept_disk(conn, "family-edges", || {
         let mut st =
             conn.prepare("SELECT id, name_ar, COALESCE(tradition, 'sunni'), tabaqa FROM persons")?;
         let people: Vec<(i64, String, String, Option<i64>)> = st

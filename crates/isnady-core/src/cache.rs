@@ -91,6 +91,77 @@ pub fn kept<T: Clone + Send + 'static>(
     Ok(v)
 }
 
+/// The value kept under a name, as `kept`, and on disk too (0.8.59): `cache-rs/<name>.json` in the data folder
+/// with the database's stamp, so it is read from there at the next start instead of counted again while the
+/// database is unchanged (Bayram, 2027-01-01: "Hicbirseyi hesaplamasin gerekmiyorsa"). The name carries the way it
+/// is counted ("grade-counts-4"): a change to how a value is counted must change its name.
+pub fn kept_disk<T>(
+    conn: &Connection,
+    name: &str,
+    count: impl FnOnce() -> rusqlite::Result<T>,
+) -> rusqlite::Result<T>
+where
+    T: Clone + Send + serde::Serialize + serde::de::DeserializeOwned + 'static,
+{
+    let now = stamp(conn)?;
+    if let Ok(guard) = KEPT.lock() {
+        if let Some((s, v)) = guard.as_ref().and_then(|m| m.get(name)) {
+            if *s == now {
+                if let Some(v) = v.downcast_ref::<T>() {
+                    return Ok(v.clone());
+                }
+            }
+        }
+    }
+    // a database in memory (the tests) is kept in memory only: another one with the same counts is not the same
+    if conn.path().is_none_or(str::is_empty) {
+        return kept(conn, name, count);
+    }
+    let path = disk_path(name);
+    let from_disk = std::fs::read(&path).ok().and_then(|bytes| {
+        let (s, v): (String, T) = serde_json::from_slice(&bytes).ok()?;
+        (s == now).then_some(v)
+    });
+    let v = match from_disk {
+        Some(v) => v,
+        None => {
+            let v = count()?;
+            if let Some(dir) = path.parent() {
+                let _ = std::fs::create_dir_all(dir);
+            }
+            if let Ok(bytes) = serde_json::to_vec(&(&now, &v)) {
+                let tmp = path.with_extension("tmp");
+                if std::fs::write(&tmp, bytes).is_ok() {
+                    let _ = std::fs::rename(&tmp, &path);
+                }
+            }
+            v
+        }
+    };
+    if let Ok(mut guard) = KEPT.lock() {
+        guard
+            .get_or_insert_with(HashMap::new)
+            .insert(name.to_string(), (now, Box::new(v.clone())));
+    }
+    Ok(v)
+}
+
+fn disk_path(name: &str) -> std::path::PathBuf {
+    let safe: String = name
+        .chars()
+        .map(|c| {
+            if c.is_alphanumeric() || "-_.".contains(c) {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    crate::paths::data_dir()
+        .join("cache-rs")
+        .join(format!("{safe}.json"))
+}
+
 /// Whether a value is kept under a name for the database as it is now (`cache.ready`).
 pub fn is_kept(conn: &Connection, name: &str) -> bool {
     let Ok(now) = stamp(conn) else {
@@ -102,8 +173,15 @@ pub fn is_kept(conn: &Connection, name: &str) -> bool {
         .unwrap_or(false)
 }
 
-/// Forget every value kept (`cache.clear`, in memory).
+/// Forget every value kept (`cache.clear`): in memory, and the files of `kept_disk`.
 pub fn clear() {
+    if let Ok(dir) = std::fs::read_dir(crate::paths::data_dir().join("cache-rs")) {
+        for e in dir.flatten() {
+            if e.path().extension().is_some_and(|x| x == "json") {
+                let _ = std::fs::remove_file(e.path());
+            }
+        }
+    }
     if let Ok(mut g) = KEPT.lock() {
         *g = None;
     }

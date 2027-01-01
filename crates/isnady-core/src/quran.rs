@@ -639,7 +639,7 @@ pub fn remove(edition: &str) -> bool {
 }
 
 /// Every verse each hadith names, and the hadith that name each verse (`quran.cites`), counted once per change.
-#[derive(Clone, Default, Debug)]
+#[derive(Clone, Default, Debug, serde::Serialize, serde::Deserialize)]
 pub struct Named {
     pub hadith: HashMap<i64, Vec<(u32, u32, u32)>>,
     /// "s:a" → the hadith that name it, in the order they were read
@@ -647,7 +647,7 @@ pub struct Named {
 }
 
 pub fn named(conn: &Connection) -> rusqlite::Result<Named> {
-    crate::cache::kept(conn, "quran-cites", || {
+    crate::cache::kept_disk(conn, "quran-cites", || {
         let mut out = Named::default();
         let mut stmt = conn.prepare(
             "SELECT t.hadith_id, t.text FROM texts t JOIN editions e ON e.id = t.edition_id \
