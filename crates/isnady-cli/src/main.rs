@@ -103,6 +103,8 @@ enum Command {
     },
     /// Read a book in its own order: the list, a book's chapters, or a chapter
     Book(BookArgs),
+    /// Each book's work in openislamicrepo (OIR): its ID and its link; --missing: the books OIR does not have yet
+    Oir(OirArgs),
     /// Look up a narrator: verdict, rank, tabaqa, death, books
     Narrator(NarratorArgs),
     /// The life of a Companion, a narrator or a scholar, in English, Turkish or Arabic
@@ -467,6 +469,21 @@ struct BookArgs {
     /// Forget where you left a book (all: every book); markers are kept
     #[arg(long, value_name = "KEY")]
     forget: Option<String>,
+    /// The list, or a book and its chapters, as JSON, with the OIR ID and link of each book
+    #[arg(long)]
+    json: bool,
+}
+
+#[derive(clap::Args)]
+struct OirArgs {
+    /// One book (e.g. bukhari); none = every book
+    key: Option<String>,
+    /// Only the books with no OIR work yet
+    #[arg(long)]
+    missing: bool,
+    /// As JSON
+    #[arg(long)]
+    json: bool,
 }
 
 #[derive(clap::Args)]
@@ -653,6 +670,7 @@ fn run(command: Option<Command>) -> ExitCode {
         Some(Command::Guess { state }) => guess_cmd(state),
         Some(Command::NarratorRules { action, settings }) => narrator_rules_cmd(action, settings),
         Some(Command::Book(a)) => book_cmd(a),
+        Some(Command::Oir(a)) => oir_cmd(a),
         Some(Command::Narrator(a)) => narrator_cmd(a),
         Some(Command::Life(a)) => life_cmd(a),
         Some(Command::Scholar(a)) => scholar_cmd(a),
@@ -3585,6 +3603,50 @@ fn chain_chapter(
     Ok(ExitCode::SUCCESS)
 }
 
+/// Each book and its work in openislamicrepo (0.8.58): the ID, the page, the record on GitHub.
+fn oir_cmd(a: OirArgs) -> ExitCode {
+    use isnady_core::oir;
+    let every = oir::all();
+    let mut rows = every.clone();
+    if let Some(k) = a.key.as_deref() {
+        let key = works::resolve(k);
+        rows.retain(|(b, _)| *b == key || b == k || *b == key.replace('-', "_"));
+        if rows.is_empty() {
+            eprintln!("No book '{k}'. See: iy-rs oir");
+            return ExitCode::from(1);
+        }
+    }
+    if a.missing {
+        rows.retain(|(_, v)| v.is_none());
+    }
+    if a.json {
+        let out: Vec<serde_json::Value> = rows
+            .iter()
+            .map(|(k, v)| {
+                serde_json::json!({"key": k, "oir": v, "oir_url": v.as_deref().map(oir::url),
+                "record": v.as_deref().map(oir::record)})
+            })
+            .collect();
+        println!("{}", serde_json::to_string_pretty(&out).unwrap_or_default());
+        return ExitCode::SUCCESS;
+    }
+    for (k, v) in &rows {
+        match v {
+            Some(id) => println!("  {k:40} {id}  {}", oir::url(id)),
+            None => println!("  {k:40} —  (not in openislamicrepo yet)"),
+        }
+    }
+    if a.key.is_none() {
+        let have = every.iter().filter(|(_, v)| v.is_some()).count();
+        println!(
+            "\n{have} of {} books have their work in openislamicrepo (catalog {}).",
+            every.len(),
+            oir::catalog_version()
+        );
+    }
+    ExitCode::SUCCESS
+}
+
 fn book_cmd(mut a: BookArgs) -> ExitCode {
     let conn = match open() {
         Ok(c) => c,
@@ -3692,19 +3754,35 @@ fn book_shown(conn: &db::Connection, a: &mut BookArgs) -> rusqlite_conn::Result<
         } else {
             Some(a.tradition.as_str())
         };
+        let mut listed = vec![];
         for w in works::list_works(conn, "en")? {
             if let Some(r) = road {
                 if w.tradition != r && w.kind != "sira" && w.kind != "tabaqat" {
                     continue;
                 }
             }
+            // each with its work in openislamicrepo (0.8.58)
+            if a.json {
+                let id = isnady_core::oir::of(&w.key);
+                listed.push(serde_json::json!({"key": w.key, "short": works::short_name(&w.key), "title": w.title,
+                    "kind": w.kind, "tradition": w.tradition, "items": w.leaves, "chapters": w.chapters,
+                    "oir": id, "oir_url": id.map(isnady_core::oir::url)}));
+                continue;
+            }
             println!(
-                "  {:12} {:36} {:8} {:>6} items, {} chapters",
+                "  {:12} {:36} {:8} {:>6} items, {} chapters  {}",
                 works::short_name(&w.key),
                 w.title,
                 w.kind,
                 py::thousands(w.leaves),
-                w.chapters
+                w.chapters,
+                isnady_core::oir::of(&w.key).unwrap_or("")
+            );
+        }
+        if a.json {
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&listed).unwrap_or_default()
             );
         }
         return Ok(ExitCode::SUCCESS);
@@ -3714,6 +3792,21 @@ fn book_shown(conn: &db::Connection, a: &mut BookArgs) -> rusqlite_conn::Result<
         return Ok(ExitCode::from(1));
     };
     let order = works::reading_order(conn, work.id)?;
+    let oir_id = isnady_core::oir::of(&work.key);
+    if a.json && a.chapter.is_none() && !a.resume && resume_mark.is_none() {
+        let mut chapters = vec![];
+        for (i, cid) in order.iter().enumerate() {
+            let trail: Vec<String> = works::path(conn, *cid, "en")
+                .into_iter()
+                .map(|p| p.title)
+                .collect();
+            chapters.push(serde_json::json!({"n": i + 1, "title": trail.join(" › "), "items": works::leaves(conn, *cid, 0, 0)?.1}));
+        }
+        let out = serde_json::json!({"key": work.key, "title": work.title, "kind": work.kind,
+            "oir": oir_id, "oir_url": oir_id.map(isnady_core::oir::url), "chapters": chapters});
+        println!("{}", serde_json::to_string_pretty(&out).unwrap_or_default());
+        return Ok(ExitCode::SUCCESS);
+    }
     let mut focus: Option<i64> = None;
     let mut chapter = a.chapter;
     if a.resume || resume_mark.is_some() {
@@ -3738,6 +3831,10 @@ fn book_shown(conn: &db::Connection, a: &mut BookArgs) -> rusqlite_conn::Result<
         }
     }
     let Some(chapter) = chapter else {
+        match oir_id {
+            Some(id) => println!("{}   OIR {id} · {}", work.title, isnady_core::oir::url(id)),
+            None => println!("{}   (not in openislamicrepo yet)", work.title),
+        }
         for (i, cid) in order.iter().enumerate() {
             let trail: Vec<String> = works::path(conn, *cid, "en")
                 .into_iter()

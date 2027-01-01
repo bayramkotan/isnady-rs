@@ -386,8 +386,9 @@ function nameCard(view, ref) {
       const [title, term, arTerm, meaning] = PART_LABELS[key];
       html += `<div class="nc-head" data-tip="${esc(t(meaning))}"><span style="color:var(--gold)">${starred ? "★" : "&nbsp;&nbsp;"}</span> <b>${esc(t(title))}</b>` +
         (term ? `<br><span class="nc-term">${esc(term)} · ${esc(arTerm)}</span>` : "") + "</div>";
-      html += `<div class="nc-reads${starred ? " starred" : ""}">${values.map(([, r]) => r ? esc(r) : `<span style="color:gray">—</span>`).join(" &nbsp;·&nbsp; ")}</div>`;
-      html += `<div class="nc-ars">${arabicSpan(values.map(([a]) => a).join("  ·  "), 0.72)}</div>`;
+      // each part kept whole on its line, the lines broken only between the parts (0.8.58)
+      html += `<div class="nc-reads${starred ? " starred" : ""}">${values.map(([, r]) => r ? `<span class="nc-part">${esc(r)}</span>` : `<span style="color:gray">—</span>`).join(" &nbsp;·&nbsp; ")}</div>`;
+      html += `<div class="nc-ars">${arabicSpan(values.map(([a]) => a.replace(/ /g, "\u00a0")).join("  ·  "), 0.72)}</div>`;
     }
     html += `</div><div class="caption nc-note">${t(NAME_EXPLAIN)}</div>`;
   }

@@ -512,12 +512,17 @@ button.fcombo .chev { width: 12px; height: 12px; flex: none; margin-inline-start
 .n-ar.muted { color: var(--muted) !important; }
 .nc-top .star { align-self: flex-start; }
 .nc-rule { height: 1px; background: var(--border); margin: 4px 0 2px; }
-.nc-grid { display: grid; grid-template-columns: minmax(130px, auto) 1fr auto; column-gap: 18px; row-gap: 7px; align-items: center; }
+/* the readings and the Arabic share the width equally and each wraps: a long lineage (nasab) in Arabic squeezed the
+   readings into a narrow column (0.8.58, as isnady 0.8.58's name card) */
+.nc-grid { display: grid; grid-template-columns: minmax(130px, auto) minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; row-gap: 7px; align-items: center; }
 .nc-head { align-self: start; }
 .nc-term { color: var(--muted); font-size: 0.83em; }
 .nc-reads { color: var(--ink); user-select: text; }
 .nc-reads.starred { font-weight: 600; }
-.nc-ars { text-align: right; }
+.nc-ars { text-align: right; min-width: 0; overflow-wrap: break-word; }
+.nc-top > .n-ar { flex: 0 1 auto; min-width: 0; }
+.nc-reads { min-width: 0; }
+.nc-part { white-space: nowrap; }
 .nc-note { margin-top: 2px; }
 .n-trees { display: flex; align-items: center; gap: 6px; }
 .lifecard { padding: 14px 20px 16px; gap: 10px; }

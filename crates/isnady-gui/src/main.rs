@@ -1849,7 +1849,7 @@ fn books_shelf(state: tauri::State<Data>) -> Result<Value, String> {
                     "kind_label": labels.get(&w.kind).cloned().unwrap_or_else(|| "Book".into()),
                     "leaves": w.leaves, "chapters": w.chapters, "author": author,
                     "last": readmarks::last(&w.key).map(|p| json!({"number": p.number, "place": p.place})),
-                    "shelf": w.shelf, "genre": w.genre, "road": road,
+                    "shelf": w.shelf, "genre": w.genre, "road": road, "oir": isnady_core::oir::of(&w.key),
                     "genre_label": if w.genre.is_empty() { String::new() } else { works::genre_label(&w.genre, &lang) },
                     "tags": w.tags.iter().map(|t| works::tag_label(t, &lang)).collect::<Vec<_>>(),
                     "langs": langs.get(&w.key),

@@ -29,6 +29,7 @@ pub mod name_parts;
 pub mod names;
 pub mod narrators;
 pub mod normalize;
+pub mod oir;
 pub mod paths;
 pub mod pdf;
 pub mod people;

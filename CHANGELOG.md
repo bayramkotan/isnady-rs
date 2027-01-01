@@ -3,6 +3,17 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [0.8.58] — 2027-01-01
+
+- **Every book with its work in openislamicrepo, as isnady 0.8.58 (Bayram, 2026-12-27: "tum kitaplari/datalari OIR
+  ID ile beraber (hatta linki ile beraber) ver").** isnady-core's new `oir` module reads data/oir.json, the same
+  table as the Python isnady's assets/oir.json: each book's permanent OIR ID (oir-000023) and page
+  (https://openislamicrepo.com/oir-000023), 427 of the 473 books and works. `iy-rs book` shows each book's ID,
+  `iy-rs book KEY` its ID and link, `iy-rs book --json` both; the new `iy-rs oir` lists them (`--missing`,
+  `--json`). In the window, a book's right-click menu opens its OIR page or copies its ID and link.
+- **The narrator's name card: a long lineage no longer squeezed**, as isnady 0.8.58: the readings and the Arabic share
+  the width and each wraps, every part kept whole on its line.
+
 ## [0.8.57] — 2026-12-27
 
 - **The libraries GitHub's Dependabot warned about, brought up to date (Bayram, 2026-12-27: "bu nedir? isnady-rs

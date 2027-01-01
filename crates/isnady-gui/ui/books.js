@@ -724,6 +724,10 @@ async function workMenu(e, key) {
     } : null, "", { disabled: w.kind !== "hadith" }),
     SEP,
     act("Copy the name of the book", () => copyText(w.title)),
+    // its work in openislamicrepo (0.8.58): the page opened, or its ID and link copied
+    ...(w.oir ? [act(t("Open in openislamicrepo ({id})", { id: w.oir }), () => invoke("open_url", { url: `https://openislamicrepo.com/${w.oir}` }), "", { raw: true }),
+      act("Copy the openislamicrepo ID and link", () => copyText(`${w.oir} https://openislamicrepo.com/${w.oir}`))]
+      : [act("Not in openislamicrepo yet", null, "", { disabled: true })]),
   ];
   if (left) entries.push(act("✕  " + t("Forget where I left this book"), () => forgetPlace(key), "", { raw: true }));
   popupAt(e, entries);
