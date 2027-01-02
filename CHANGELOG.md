@@ -3,6 +3,17 @@
 isnady-rs carries the same version number as the Python isnady (github.com/bayramkotan/isnady): each release of one
 is a release of the other. The text of each GitHub Release is taken from its section here.
 
+## [Unreleased]
+
+- As isnady, the audit of 2027-01-02: works::clean_title takes OpenITI's marks ("PARATEXT|", "EDITOR|",
+  "### || CHECK …") out of the chapters' names, in a book's chapters and in the chapter names of the search; a chapter
+  with nothing in it is not listed; search::stray_text leaves out of a hadith a translation that is only its number
+  ("H15", "1.") and an Arabic that is a dash, a letter or a chapter's mark, and shows an Arabic text kept under a
+  translation's name as the Arabic when the hadith has no other; rijal::KNOWN_YEARS, death rule 6: 'Asim b. Damra and
+  Safwan b. Muhriz died in 74, Hiql b. Ziyad in 179, 'Abd al-Rahman b. al-Qasim in 191, not a century later.
+- The catalog's data: Sa'id b. Mansur d. 227, Yahya b. Sallam d. 200, al-Sahmi d. 427; al-Daraqutni's al-Ru'ya is
+  الرؤية. tables.json and isnad_parser.json written again from isnady (the death rule).
+
 ## [0.8.59] — 2027-01-01
 
 - **The counts kept on disk (Bayram, 2027-01-01: "islenmis bilgiye yogunlasalim … Hicbirseyi hesaplamasin

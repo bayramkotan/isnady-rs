@@ -2733,7 +2733,7 @@
 "hadith": 2817,
 "source_name": "isnady-data: Sunan Sa'id ibn Mansur",
 "source_key": "isnady-said-ibn-mansur",
-"description": "Compiled by Sa'id ibn Mansur (d. 220). Arabic, as hadith-kg gives it (CC BY 4.0); numbered as its source numbers them, each hadith with its page in the printed edition (دار العصيمي, الأولى printing); the Prophet's hadith and the words of the Companions and the Followers alike, each marked in the data (type).",
+"description": "Compiled by Sa'id ibn Mansur (d. 227). Arabic, as hadith-kg gives it (CC BY 4.0); numbered as its source numbers them, each hadith with its page in the printed edition (دار العصيمي, الأولى printing); the Prophet's hadith and the words of the Companions and the Followers alike, each marked in the data (type).",
 "genre": "sunan",
 "tags": [
 "athar"
@@ -8932,7 +8932,7 @@
 {
 "id": "al_ruya_al_daraqutni",
 "title": "al-Ru'ya — al-Daraqutni",
-"title_ar": "الرؤيا للدارقطني",
+"title_ar": "الرؤية للدارقطني",
 "kind": "aqida",
 "tradition": "sunni",
 "format": "isnady",
@@ -10849,7 +10849,7 @@
 "tags": [],
 "source_name": "isnady-data: al-Tafsir from the Sunan of Sa'id ibn Mansur",
 "source_key": "isnady-tafsir-said-ibn-mansur",
-"description": "Compiled by Sa'id ibn Mansur (d. 220). Arabic, as hadith-kg gives it (CC BY 4.0), each report under its number in the source, with its page in the printed edition and whose word it is: 158 of its 1,127 reports go back to the Prophet.",
+"description": "Compiled by Sa'id ibn Mansur (d. 227). Arabic, as hadith-kg gives it (CC BY 4.0), each report under its number in the source, with its page in the printed edition and whose word it is: 158 of its 1,127 reports go back to the Prophet.",
 "sha256": "3ecaf194750a08ad636e392b7abd0233a6f53635aaf91266f49071af5b7be986",
 "size": 772051
 },
@@ -11073,7 +11073,7 @@
 "tags": [],
 "source_name": "isnady-data: Tafsir Yahya ibn Sallam",
 "source_key": "isnady-tafsir-yahya-ibn-sallam",
-"description": "Compiled by Yahya ibn Sallam (d. 240). Arabic, as hadith-kg gives it (CC BY 4.0), each report under its number in the source, with its page in the printed edition and whose word it is: 369 of its 601 reports go back to the Prophet.",
+"description": "Compiled by Yahya ibn Sallam (d. 200). Arabic, as hadith-kg gives it (CC BY 4.0), each report under its number in the source, with its page in the printed edition and whose word it is: 369 of its 601 reports go back to the Prophet.",
 "sha256": "7d16eb4231cc169a0c7e8b4ec186bccd0eb88f4a477bb9bbf8f81a5a688d4187",
 "size": 531950
 },
@@ -12187,7 +12187,7 @@
 ],
 "source_name": "isnady-data: Tarikh Jurjan — al-Sahmi",
 "source_key": "isnady-tarikh-jurjan",
-"description": "Compiled by Hamza ibn Yusuf al-Sahmi (d. 345). Arabic, as hadith-kg gives it (CC BY 4.0), each report under its number in the source, with its page in the printed edition and whose word it is: 586 of its 787 reports go back to the Prophet.",
+"description": "Compiled by Hamza ibn Yusuf al-Sahmi (d. 427). Arabic, as hadith-kg gives it (CC BY 4.0), each report under its number in the source, with its page in the printed edition and whose word it is: 586 of its 787 reports go back to the Prophet.",
 "sha256": "8961e8851d48e283698827c4e3dc0c1587dc4c17819448ddb08d5c7e66a54832",
 "size": 917317
 },

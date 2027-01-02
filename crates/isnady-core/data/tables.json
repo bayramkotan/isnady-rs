@@ -438,7 +438,7 @@
   ],
   "trim": "\\s*-.*$|(?<!\\w)(?:رضي الله|حدث\\w*|اخبر\\w*|انه|انها|يقول|تقول|قال|قالت|يحدث|كان|زوج النبي|صاحب|مولي)(?!\\w).*$"
  },
- "death_rule": "5",
+ "death_rule": "6",
  "isnad": {
   "borrowed": "the chain of the hadith before it (\"from him\" / \"with this chain\")",
   "continued": "no chain of its own: the text goes on from the hadith before it",

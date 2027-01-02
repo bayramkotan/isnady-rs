@@ -260,7 +260,8 @@ fn edition_titles(conn: &Connection, collection_id: i64, lang: &str) -> HashMap<
                 let Some(title) = title.filter(|t| !t.trim().is_empty()) else {
                     continue;
                 };
-                let title = title.trim().to_string();
+                // no "PARATEXT|" of OpenITI's text in a chapter's name (`clean_title`)
+                let title = clean_title(title.trim());
                 if language.as_deref() == Some("English") {
                     english.insert(number, title.clone());
                 }
@@ -812,6 +813,48 @@ fn chapter_titles(conn: &Connection, work_id: i64, lang: &str) -> HashMap<String
 }
 
 /// A chapter's title as shown, in the language (`works._shown`).
+/// A heading without the marks of OpenITI's text ("PARATEXT|", "EDITOR|", "### || CHECK", "| 96 - باب …"); a heading
+/// that was only a mark is the book's introduction (`clean_title`; the audit of 2027-01-02, the Fihrist of al-Tusi opened with a chapter
+/// called "PARATEXT|").
+pub fn clean_title(title: &str) -> String {
+    if title.is_empty() {
+        return String::new();
+    }
+    let mut bare = title;
+    loop {
+        let t = bare.trim_start();
+        let cut = if let Some(rest) = t
+            .strip_prefix("PARATEXT")
+            .or_else(|| t.strip_prefix("EDITOR"))
+        {
+            let rest = rest.trim_start();
+            rest.strip_prefix('|').map(|r| r.trim_start_matches('|'))
+        } else if t.starts_with('#') {
+            let rest = t
+                .trim_start_matches('#')
+                .trim_start()
+                .trim_start_matches('|')
+                .trim_start();
+            rest.strip_prefix("CHECK")
+                .filter(|r| !r.starts_with(|c: char| c.is_alphanumeric() || c == '_'))
+        } else if t.starts_with('|') {
+            Some(t.trim_start_matches('|'))
+        } else {
+            None
+        };
+        match cut {
+            Some(r) => bare = r,
+            None => break,
+        }
+    }
+    let bare = bare.trim();
+    if bare.is_empty() {
+        "مقدمة".to_string()
+    } else {
+        bare.to_string()
+    }
+}
+
 pub fn shown(
     conn: &Connection,
     work_id: i64,
@@ -820,7 +863,8 @@ pub fn shown(
     title: Option<&str>,
     lang: &str,
 ) -> String {
-    let title_s = title.unwrap_or("");
+    let cleaned = clean_title(title.unwrap_or(""));
+    let title_s = cleaned.as_str();
     if kind == "kitab" {
         if let Some(l) = label {
             if let Some(k) = l.strip_prefix("book:") {
@@ -921,8 +965,10 @@ pub fn containers(
             ))
         })?
         .collect::<Result<_, _>>()?;
+    // a chapter with nothing in it (the empty introduction of a rijal work) is not listed
     Ok(rows
         .into_iter()
+        .filter(|r| r.4 > 0 || r.5 > 0)
         .map(|(id, kind, label, title, leaves, sub)| Container {
             title: shown(
                 conn,

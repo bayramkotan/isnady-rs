@@ -852,6 +852,30 @@ pub fn grade_filter(
 }
 
 /// A hadith with its texts (the words found marked) and its grades.
+/// The few texts of the sources that are no text (`stray_text`; the audit of 2027-01-02): a translation that
+/// is only its number ("H15", "1."), a dash or a letter where the Arabic should be, a chapter's mark kept as a hadith
+/// ("[chapter=…]"): "empty"; an Arabic text kept under a translation's name: "arabic"; a text to show: "".
+pub fn stray_text(language: &str, text: &str) -> &'static str {
+    let t = text.trim();
+    let letters: Vec<char> = t.chars().filter(|c| c.is_alphabetic()).collect();
+    if letters.len() < 2 {
+        return "empty";
+    }
+    if language == "Arabic" && t.starts_with("[chapter=") {
+        return "empty";
+    }
+    if !matches!(language, "Arabic" | "Urdu" | "Persian") && letters.len() > 20 {
+        let arabic = letters
+            .iter()
+            .filter(|c| ('\u{0600}'..='\u{06ff}').contains(*c))
+            .count();
+        if arabic * 10 > letters.len() * 6 {
+            return "arabic";
+        }
+    }
+    ""
+}
+
 pub fn load_result(
     conn: &Connection,
     hadith_id: i64,
@@ -879,6 +903,8 @@ pub fn load_result(
     );
     let mut stmt = conn.prepare(&sql)?;
     let mut texts = vec![];
+    // an Arabic text kept under another language's name (`stray_text`)
+    let mut stray: Vec<(String, String)> = vec![];
     for row in stmt.query_map(params_from_iter(params.iter()), |r| {
         Ok((
             r.get::<_, String>(0)?,
@@ -889,6 +915,14 @@ pub fn load_result(
     })? {
         let (ekey, lang, dir, text) = row?;
         let lang = lang.unwrap_or_default();
+        match stray_text(&lang, &text) {
+            "arabic" => {
+                stray.push((ekey, text));
+                continue;
+            }
+            "empty" => continue,
+            _ => {}
+        }
         let dir = dir
             .filter(|d| !d.is_empty())
             .unwrap_or_else(|| "ltr".into());
@@ -914,6 +948,24 @@ pub fn load_result(
             spans: to_original(&found, &map, n),
             text,
         });
+    }
+    if !stray.is_empty()
+        && !texts.iter().any(|t| t.language == "Arabic")
+        && (query.languages.is_empty() || query.languages.iter().any(|l| l == "Arabic"))
+    {
+        // the hadith's only Arabic, kept under a translation's name: shown as Arabic
+        let (ekey, text) = stray.swap_remove(0);
+        texts.insert(
+            0,
+            TextHit {
+                edition_key: ekey,
+                language: "Arabic".into(),
+                direction: "rtl".into(),
+                text,
+                spans: vec![],
+                matched: false,
+            },
+        );
     }
     let mut g = conn.prepare(
         "SELECT grader_name, grade FROM grades WHERE hadith_id = ? ORDER BY grader_name",

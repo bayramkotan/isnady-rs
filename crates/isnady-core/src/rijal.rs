@@ -291,7 +291,16 @@ pub fn year_of_death(note: &str, tabaqa: Option<i64>) -> Option<i64> {
 }
 
 /// The years read again once when the rule changes (`DEATH_RULE`).
-pub const DEATH_RULE: &str = "5";
+pub const DEATH_RULE: &str = "6";
+
+/// Where Ibn Hajar's rule gives the wrong century and the chains show it (`KNOWN_YEARS`; the audit of 2027-01-02): 'Asim b. Damra,
+/// Safwan b. Muhriz, Hiql b. Ziyad, 'Abd al-Rahman b. al-Qasim.
+pub const KNOWN_YEARS: [(&str, i64); 4] = [
+    ("taqrib:3063", 74),
+    ("taqrib:2941", 74),
+    ("taqrib:7314", 179),
+    ("taqrib:3980", 191),
+];
 
 /// Read the years of death of the Taqrib's narrators again when the rule changed; how many changed
 /// (`fix_death_years`).
@@ -313,20 +322,25 @@ pub fn fix_death_years(conn: &Connection) -> rusqlite::Result<usize> {
     let mut changes = vec![];
     {
         let mut st = conn.prepare(
-            "SELECT id, death_year_note, tabaqa, death_year_ah FROM persons \
+            "SELECT id, key, death_year_note, tabaqa, death_year_ah FROM persons \
              WHERE key LIKE 'taqrib:%' AND death_year_note IS NOT NULL",
         )?;
         let rows = st.query_map([], |r| {
             Ok((
                 r.get::<_, i64>(0)?,
                 r.get::<_, String>(1)?,
-                r.get::<_, Option<i64>>(2)?,
+                r.get::<_, String>(2)?,
                 r.get::<_, Option<i64>>(3)?,
+                r.get::<_, Option<i64>>(4)?,
             ))
         })?;
         for row in rows {
-            let (pid, note, tabaqa, year) = row?;
-            let new = year_of_death(&note, tabaqa);
+            let (pid, key, note, tabaqa, year) = row?;
+            let new = KNOWN_YEARS
+                .iter()
+                .find(|(k, _)| *k == key)
+                .map(|(_, y)| *y)
+                .or_else(|| year_of_death(&note, tabaqa));
             if new != year {
                 changes.push((new, pid));
             }
