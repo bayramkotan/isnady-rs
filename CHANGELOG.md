@@ -5,6 +5,7 @@ is a release of the other. The text of each GitHub Release is taken from its sec
 
 ## [Unreleased]
 
+- As isnady: Kotan Tech's new logo beside Kotan Tech in About (ui/img/kotan-tech.png).
 - As isnady, the audit of 2027-01-02: works::clean_title takes OpenITI's marks ("PARATEXT|", "EDITOR|",
   "### || CHECK …") out of the chapters' names, in a book's chapters and in the chapter names of the search; a chapter
   with nothing in it is not listed; search::stray_text leaves out of a hadith a translation that is only its number
